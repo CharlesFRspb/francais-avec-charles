@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon espace · Français avec Charles</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1d29; --ink-soft: #3a3f52; --ink-faint: #6b7080;
+    --paper: #f4ecdc; --paper-warm: #ebe1cc; --paper-deep: #e2d6b9;
+    --burgundy: #6f1a2a; --burgundy-soft: #8b2c3e;
+    --ochre: #b8893a; --ochre-deep: #8e6822;
+    --olive: #4a5d23; --rouge: #a8321a;
+    --line: rgba(26,29,41,0.16);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Newsreader', Georgia, serif; background-color: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.65; min-height: 100vh; position: relative; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.12; pointer-events: none; z-index: 1000; }
+  body::after { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 60% 50% at 0% 0%, rgba(184,137,58,0.07) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 100% 100%, rgba(111,26,42,0.05) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+
+  .loading-screen { position: fixed; inset: 0; background: var(--paper); display: flex; align-items: center; justify-content: center; z-index: 500; }
+  .loading-screen p { font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; color: var(--ink-faint); }
+  .loading-screen.hidden { display: none; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(244,236,220,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 0 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .brand em { color: var(--burgundy); font-style: italic; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--burgundy); display: inline-block; flex-shrink: 0; }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .nav-student { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
+  .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--paper); background: var(--burgundy); padding: 4px 12px; }
+  .nav-logout { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); cursor: pointer; transition: color 0.2s; background: none; border: none; }
+  .nav-logout:hover { color: var(--rouge); }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+  .dash-hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--burgundy); }
+  .eyebrow-text { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy); }
+  .dash-hero h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(36px,5vw,56px); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; }
+  .dash-hero h1 em { color: var(--burgundy); font-style: italic; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
+  .stat-card { background: var(--paper); padding: 24px 28px; transition: background 0.2s; }
+  .stat-card:hover { background: var(--paper-warm); }
+  .stat-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; color: var(--ochre-deep); margin-bottom: 8px; }
+  .stat-value { font-family: 'Fraunces', serif; font-weight: 300; font-size: 38px; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+  .stat-value em { color: var(--burgundy); font-style: italic; }
+  .stat-sub { font-family: 'Newsreader', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
+
+  .progress-section { padding: 40px 0 48px; border-bottom: 1px solid var(--line); }
+  .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; }
+  .section-numeral { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 13px; color: var(--burgundy); }
+  .section-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.26em; color: var(--ochre-deep); }
+
+  .level-path { display: flex; align-items: center; }
+  .level-node { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .level-badge { width: 56px; height: 56px; border: 2px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: center; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-faint); }
+  .level-badge.done { border-color: var(--olive); color: var(--olive); background: rgba(74,93,35,0.06); }
+  .level-badge.active { border-color: var(--burgundy); color: var(--paper); background: var(--burgundy); box-shadow: 0 4px 16px rgba(111,26,42,0.2); }
+  .level-badge.locked { opacity: 0.35; }
+  .level-name { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); white-space: nowrap; }
+  .level-connector { flex: 1; height: 2px; background: var(--line); margin-bottom: 24px; }
+  .level-connector.done { background: var(--olive); opacity: 0.4; }
+
+  .lessons-section { padding: 48px 0; }
+  h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px,3.5vw,40px); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px; }
+  h2 em { color: var(--burgundy); font-style: italic; }
+  .section-subtitle { font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; color: var(--ink-faint); margin-bottom: 40px; }
+
+  .level-block { margin-bottom: 56px; }
+  .level-block-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .level-tag { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; padding: 5px 14px; }
+  .level-tag.active { background: var(--burgundy); color: var(--paper); }
+  .level-tag.locked { background: var(--paper-deep); color: var(--ink-faint); }
+  .level-tag.done { background: rgba(74,93,35,0.12); color: var(--olive); }
+  .level-block-title { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; color: var(--ink); }
+  .level-block-title em { color: var(--burgundy); font-style: italic; }
+  .level-block-ru { font-family: 'Newsreader', serif; font-style: italic; font-size: 14px; color: var(--ink-faint); margin-left: auto; }
+
+  .lessons-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .lesson-card { background: var(--paper); padding: 28px; position: relative; transition: background 0.2s, transform 0.2s; text-decoration: none; color: var(--ink); display: block; }
+  .lesson-card.available:hover { background: var(--paper-warm); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,29,41,0.07); z-index: 2; position: relative; }
+  .lesson-card.available::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--burgundy); transition: height 0.3s ease; }
+  .lesson-card.available:hover::before { height: 100%; }
+  .lesson-card.completed { background: rgba(74,93,35,0.04); }
+  .lesson-card.completed::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--olive); opacity: 0.5; }
+  .lesson-card.locked { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+  .lesson-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .lesson-num { font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 36px; color: var(--ink); opacity: 0.15; line-height: 1; }
+  .lesson-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; padding: 3px 10px; }
+  .status-done { color: var(--olive); background: rgba(74,93,35,0.1); }
+  .status-new { color: var(--burgundy); background: rgba(111,26,42,0.08); }
+  .lesson-card h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .lesson-card h3 em { color: var(--burgundy); font-style: italic; }
+  .lesson-card-ru { font-family: 'Newsreader', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); }
+  .lesson-score { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .score-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
+  .score-bar-wrap { flex: 1; height: 3px; background: var(--paper-deep); }
+  .score-bar { height: 100%; background: var(--olive); }
+  .score-val { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--olive); }
+  .coming-soon { border: 1px dashed rgba(26,29,41,0.2); padding: 32px; text-align: center; font-family: 'Newsreader', serif; font-style: italic; color: var(--ink-faint); font-size: 16px; }
+
+  footer { background: var(--ink); padding: 32px; text-align: center; position: relative; z-index: 1; }
+  .footer-sig { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 18px; color: var(--burgundy); }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; } nav { padding: 0 20px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .lessons-grid { grid-template-columns: 1fr; }
+    .nav-student, .level-block-ru { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loading-screen">
+  <p>Chargement… · Загрузка…</p>
+</div>
+
+<nav>
+  <a href="index.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+  <div class="nav-right">
+    <span class="nav-student" id="nav-student-name"></span>
+    <span class="nav-level" id="nav-level">—</span>
+    <button class="nav-logout" onclick="logout()">Déconnexion</button>
+  </div>
+</nav>
+
+<section class="dash-hero">
+  <div class="container">
+    <div class="eyebrow reveal"><span class="eyebrow-line"></span><span class="eyebrow-text">Mon espace · Мой кабинет</span></div>
+    <h1 class="reveal">Bonjour, <em id="student-name">…</em> —<br>où en êtes-vous ?</h1>
+    <div class="stats-row reveal">
+      <div class="stat-card"><div class="stat-label">Niveau · Уровень</div><div class="stat-value"><em id="stat-level">—</em></div><div class="stat-sub" id="stat-level-name">—</div></div>
+      <div class="stat-card"><div class="stat-label">Leçons complétées</div><div class="stat-value" id="stat-done">0</div><div class="stat-sub">sur <span id="stat-total">0</span> disponibles</div></div>
+      <div class="stat-card"><div class="stat-label">Score moyen · Балл</div><div class="stat-value" id="stat-score">—</div><div class="stat-sub">exercices complétés</div></div>
+      <div class="stat-card"><div class="stat-label">Progression · Прогресс</div><div class="stat-value" id="stat-progress">0<span style="font-size:20px;color:var(--ink-faint)">%</span></div><div class="stat-sub">du programme</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="progress-section">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-numeral">I.</span><span class="section-label">Parcours · Программа</span></div>
+    <div class="level-path reveal" id="level-path"></div>
+  </div>
+</section>
+
+<section class="lessons-section">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-numeral">II.</span><span class="section-label">Leçons · Уроки</span></div>
+    <h2 class="reveal">Votre <em>programme.</em></h2>
+    <p class="section-subtitle reveal">Les leçons de votre niveau sont disponibles. Les niveaux supérieurs se débloquent progressivement.</p>
+    <div id="lessons-container"></div>
+  </div>
+</section>
+
+<footer><div class="footer-sig">Français avec Charles</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://kqaiummlgpgmckvpqgz.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_gV7IYrYjzHgFUptR3ti2Aw_ZIjpzg8O';
+
+  const { createClient } = supabase;
+  const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const LEVELS_META = {
+    A1: { name: 'Débutant',      ru: 'Начальный' },
+    A2: { name: 'Élémentaire',   ru: 'Элементарный' },
+    B1: { name: 'Intermédiaire', ru: 'Средний' },
+    B2: { name: 'Avancé',        ru: 'Продвинутый' },
+  };
+  const LEVEL_ORDER = ['A1','A2','B1','B2'];
+
+  async function init() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { window.location.href = 'login.html'; return; }
+
+    const { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+    if (!profile) { window.location.href = 'login.html'; return; }
+
+    const { data: lessons } = await sb.from('lessons').select('*').eq('active', true).order('order_num');
+    const { data: progress } = await sb.from('progress').select('*').eq('user_id', session.user.id);
+
+    document.getElementById('loading-screen').classList.add('hidden');
+    renderPage(profile, lessons || [], progress || []);
+  }
+
+  function renderPage(profile, lessons, progress) {
+    const level = profile.level;
+    const levelIdx = LEVEL_ORDER.indexOf(level);
+
+    document.getElementById('nav-student-name').textContent = profile.display_name;
+    document.getElementById('nav-level').textContent = level;
+    document.getElementById('student-name').textContent = profile.display_name;
+    document.getElementById('stat-level').textContent = level;
+    document.getElementById('stat-level-name').textContent = `${LEVELS_META[level].name} · ${LEVELS_META[level].ru}`;
+
+    const progressMap = {};
+    progress.forEach(p => { progressMap[p.lesson_id] = p; });
+
+    const accessible = lessons.filter(l => LEVEL_ORDER.indexOf(l.level) <= levelIdx);
+    const completed  = accessible.filter(l => progressMap[l.id]?.completed);
+    const scores     = completed.filter(l => progressMap[l.id]?.score !== null).map(l => progressMap[l.id].score);
+    const avgScore   = scores.length ? Math.round(scores.reduce((a,b) => a+b,0) / scores.length) : null;
+    const pct        = accessible.length ? Math.round((completed.length / accessible.length) * 100) : 0;
+
+    document.getElementById('stat-done').textContent = completed.length;
+    document.getElementById('stat-total').textContent = accessible.length;
+    document.getElementById('stat-score').textContent = avgScore !== null ? avgScore + '%' : '—';
+    document.getElementById('stat-progress').innerHTML = `${pct}<span style="font-size:20px;color:var(--ink-faint)">%</span>`;
+
+    // Parcours
+    const pathEl = document.getElementById('level-path');
+    pathEl.innerHTML = '';
+    LEVEL_ORDER.forEach((lvl, i) => {
+      const node = document.createElement('div');
+      node.className = 'level-node';
+      const state = i < levelIdx ? 'done' : i === levelIdx ? 'active' : 'locked';
+      node.innerHTML = `<div class="level-badge ${state}">${lvl}</div><span class="level-name">${LEVELS_META[lvl].name}</span>`;
+      pathEl.appendChild(node);
+      if (i < LEVEL_ORDER.length - 1) {
+        const conn = document.createElement('div');
+        conn.className = `level-connector ${i < levelIdx ? 'done' : ''}`;
+        pathEl.appendChild(conn);
+      }
+    });
+
+    // Leçons
+    const container = document.getElementById('lessons-container');
+    container.innerHTML = '';
+    LEVEL_ORDER.forEach((lvl, i) => {
+      const isAccessible = i <= levelIdx;
+      const isDoneLevel  = i < levelIdx;
+      const lvlLessons   = lessons.filter(l => l.level === lvl);
+      const block = document.createElement('div');
+      block.className = 'level-block reveal';
+      const tagClass = isDoneLevel ? 'done' : isAccessible ? 'active' : 'locked';
+      const tagLabel = isDoneLevel ? 'Complété' : isAccessible ? 'En cours · Текущий' : 'Verrouillé · Заблокировано';
+      block.innerHTML = `
+        <div class="level-block-header">
+          <span class="level-tag ${tagClass}">${lvl}</span>
+          <span class="level-block-title">${LEVELS_META[lvl].name} — <em>${LEVELS_META[lvl].ru}</em></span>
+          <span class="level-block-ru">${tagLabel}</span>
+        </div>`;
+
+      if (!isAccessible) {
+        block.innerHTML += `<div class="coming-soon">Ce niveau se débloque après ${LEVEL_ORDER[i-1]}.<br><span style="font-size:14px;">Уровень откроется после ${LEVEL_ORDER[i-1]}.</span></div>`;
+      } else if (lvlLessons.length === 0) {
+        block.innerHTML += `<div class="coming-soon">Les leçons arrivent bientôt · Уроки скоро появятся</div>`;
+      } else {
+        const grid = document.createElement('div');
+        grid.className = 'lessons-grid';
+        lvlLessons.forEach((lesson, j) => {
+          const prog = progressMap[lesson.id];
+          const isCompleted = prog?.completed;
+          const card = document.createElement('a');
+          card.className = `lesson-card ${isCompleted ? 'completed' : 'available'}`;
+          card.href = lesson.file_path;
+          const scoreHTML = isCompleted && prog.score !== null ? `
+            <div class="lesson-score">
+              <span class="score-label">Score</span>
+              <div class="score-bar-wrap"><div class="score-bar" style="width:${prog.score}%"></div></div>
+              <span class="score-val">${prog.score}%</span>
+            </div>` : '';
+          card.innerHTML = `
+            <div class="lesson-card-top">
+              <span class="lesson-num">0${j+1}</span>
+              <span class="lesson-status ${isCompleted ? 'status-done' : 'status-new'}">${isCompleted ? 'Complété' : 'Nouveau · Новый'}</span>
+            </div>
+            <h3>${lesson.title_fr}</h3>
+            <div class="lesson-card-ru">${lesson.title_ru}</div>
+            ${scoreHTML}`;
+          grid.appendChild(card);
+        });
+        block.appendChild(grid);
+      }
+      container.appendChild(block);
+    });
+
+    setTimeout(() => {
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 70);
+      });
+    }, 50);
+  }
+
+  async function logout() {
+    await sb.auth.signOut();
+    window.location.href = 'login.html';
+  }
+
+  init();
+</script>
+</body>
+</html>
