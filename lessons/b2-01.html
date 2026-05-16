@@ -1,0 +1,1648 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le subjonctif passé · Français avec Charles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1d29;
+    --ink-soft: #3a3f52;
+    --ink-faint: #6b7080;
+    --paper: #f4ecdc;
+    --paper-warm: #ebe1cc;
+    --paper-deep: #e2d6b9;
+    --burgundy: #6f1a2a;
+    --burgundy-soft: #8b2c3e;
+    --ochre: #b8893a;
+    --ochre-deep: #8e6822;
+    --bleu: #1e3a5f;
+    --olive: #4a5d23;
+    --rouge: #a8321a;
+    --line: rgba(26, 29, 41, 0.16);
+    --line-strong: rgba(26, 29, 41, 0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 380;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    background-image:
+      radial-gradient(at 20% 10%, rgba(184, 137, 58, 0.08) 0px, transparent 50%),
+      radial-gradient(at 80% 70%, rgba(111, 26, 42, 0.06) 0px, transparent 50%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============== TOP NAV ============== */
+  nav.top {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    background: rgba(244, 236, 220, 0.85);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav.top .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .brand .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--burgundy);
+    border-radius: 50%;
+    transform: translateY(-3px);
+  }
+  .nav-meta {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+  }
+
+  /* ============== HERO ============== */
+  header.hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .eyebrow {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--burgundy);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--burgundy);
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--burgundy);
+  }
+  .subtitle-ru {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--ink-soft);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .hero-meta div span {
+    display: block;
+    color: var(--ink);
+    font-size: 15px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+  .ornament {
+    position: absolute;
+    right: 32px;
+    top: 80px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 200px;
+    color: rgba(111, 26, 42, 0.08);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ============== SECTIONS ============== */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--ochre-deep);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .section-label .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--burgundy);
+    letter-spacing: 0;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  h2 em {
+    font-style: italic;
+    color: var(--burgundy);
+  }
+  .section-ru {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-faint);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  /* Two-column bilingual content */
+  .bilingual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 24px;
+  }
+  .bilingual > div {
+    padding: 24px 28px;
+    background: rgba(255, 250, 240, 0.5);
+    border-left: 2px solid var(--line-strong);
+  }
+  .bilingual .ru {
+    border-left-color: var(--burgundy);
+    background: rgba(111, 26, 42, 0.03);
+  }
+  .lang-tag {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+  .bilingual .ru .lang-tag { color: var(--burgundy); }
+  .bilingual p { margin-bottom: 12px; font-size: 17px; }
+  .bilingual p:last-child { margin-bottom: 0; }
+
+  /* Formation table */
+  .formula {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+    padding: 32px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+  }
+  .formula .pill {
+    padding: 10px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .formula .pill.alt { background: var(--burgundy); }
+  .formula .pill.aux { background: var(--ochre-deep); }
+  .formula .plus { font-size: 28px; color: var(--ink-faint); }
+
+  .conj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .conj-table {
+    background: rgba(255, 250, 240, 0.6);
+    border: 1px solid var(--line);
+    padding: 24px;
+  }
+  .conj-table h4 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--burgundy);
+    margin-bottom: 4px;
+  }
+  .conj-table .meta {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+  }
+  .conj-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 17px;
+  }
+  .conj-row:last-child { border-bottom: none; }
+  .conj-row .pronoun {
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+  .conj-row .form {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* Use cases */
+  .use-cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .use-card {
+    padding: 28px;
+    background: rgba(255, 250, 240, 0.5);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ochre);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .use-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26, 29, 41, 0.08);
+  }
+  .use-card:nth-child(2) { border-top-color: var(--burgundy); }
+  .use-card:nth-child(3) { border-top-color: var(--bleu); }
+  .use-card:nth-child(4) { border-top-color: var(--olive); }
+  .use-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .use-card .ru-label {
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .use-card .trigger {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ochre-deep);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .use-card .example {
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--line-strong);
+    padding-left: 12px;
+    margin-top: 12px;
+  }
+  .use-card .example strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--burgundy);
+    background: rgba(111, 26, 42, 0.08);
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  /* Video */
+  .video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-caption {
+    margin-top: 16px;
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  /* ============== EXERCISES ============== */
+  .exercise-block {
+    margin-top: 36px;
+    background: rgba(255, 250, 240, 0.6);
+    border: 1px solid var(--line);
+    padding: 36px 40px;
+    position: relative;
+  }
+  .exercise-block::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 60px;
+    height: 3px;
+    background: var(--burgundy);
+  }
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ex-header h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .ex-counter {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+  .ex-counter strong {
+    color: var(--burgundy);
+    font-weight: 700;
+  }
+  .ex-instructions {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+  .ex-instructions .ru-inline {
+    color: var(--burgundy);
+    font-style: italic;
+  }
+
+  /* Conjugation exercise */
+  .conj-question {
+    padding: 20px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .conj-question:last-of-type { border-bottom: none; }
+  .conj-question .sentence {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .conj-question .infinitive {
+    font-style: italic;
+    color: var(--ochre-deep);
+    font-size: 15px;
+    margin-left: 4px;
+  }
+  .conj-input {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-style: italic;
+    padding: 6px 14px;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    background: transparent;
+    min-width: 200px;
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+  .conj-input:focus {
+    outline: none;
+    border-bottom-color: var(--burgundy);
+    background: rgba(184, 137, 58, 0.08);
+  }
+  .conj-input.correct {
+    border-bottom-color: var(--olive);
+    background: rgba(74, 93, 35, 0.08);
+    color: var(--olive);
+  }
+  .conj-input.incorrect {
+    border-bottom-color: var(--rouge);
+    background: rgba(168, 50, 26, 0.08);
+    color: var(--rouge);
+  }
+  .feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    font-family: 'Hanken Grotesk', sans-serif;
+    min-height: 22px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .feedback.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .feedback.correct { color: var(--olive); }
+  .feedback.incorrect { color: var(--rouge); }
+  .feedback em {
+    font-family: 'Newsreader', serif;
+    font-size: 15px;
+  }
+
+  /* Auxiliary choice */
+  .aux-question {
+    padding: 22px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .aux-question:last-of-type { border-bottom: none; }
+  .aux-question .sentence {
+    font-size: 19px;
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+  .aux-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .aux-btn {
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    font-style: italic;
+    padding: 10px 22px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+  }
+  .aux-btn:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .aux-btn.correct {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: white;
+  }
+  .aux-btn.incorrect {
+    background: var(--rouge);
+    border-color: var(--rouge);
+    color: white;
+  }
+  .aux-btn.dimmed {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .aux-btn:disabled { cursor: default; }
+
+  /* QCM */
+  .qcm-question {
+    padding: 24px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .qcm-question:last-of-type { border-bottom: none; }
+  .qcm-question .prompt {
+    font-size: 18px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .qcm-question .prompt strong {
+    background: rgba(184, 137, 58, 0.18);
+    padding: 1px 4px;
+  }
+  .qcm-options {
+    display: grid;
+    gap: 10px;
+  }
+  .qcm-opt {
+    padding: 14px 20px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 250, 240, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    color: var(--ink);
+    text-align: left;
+    line-height: 1.5;
+  }
+  .qcm-opt:hover:not(.locked) {
+    border-color: var(--ink);
+    background: rgba(255, 250, 240, 0.9);
+    transform: translateX(2px);
+  }
+  .qcm-opt.correct {
+    border-color: var(--olive);
+    background: rgba(74, 93, 35, 0.1);
+    color: var(--olive);
+    font-weight: 500;
+  }
+  .qcm-opt.incorrect {
+    border-color: var(--rouge);
+    background: rgba(168, 50, 26, 0.1);
+    color: var(--rouge);
+  }
+  .qcm-opt.locked { cursor: default; }
+  .qcm-opt .letter {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--burgundy);
+    margin-right: 12px;
+    font-weight: 500;
+  }
+
+  /* Builder exercise */
+  .builder-task {
+    padding: 28px;
+    background: rgba(184, 137, 58, 0.05);
+    border: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .builder-task .instruction {
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .builder-task .ru-prompt {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    color: var(--burgundy);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .builder-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+    min-height: 50px;
+    padding: 14px;
+    border: 1.5px dashed var(--line-strong);
+    background: rgba(255, 250, 240, 0.6);
+  }
+  .builder-target {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 50px;
+    padding: 14px;
+    background: rgba(111, 26, 42, 0.04);
+    border: 1.5px solid var(--burgundy);
+    margin-bottom: 12px;
+  }
+  .word-chip {
+    padding: 8px 16px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line-strong);
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+    user-select: none;
+  }
+  .word-chip:hover {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-2px);
+  }
+  .word-chip.placed {
+    background: var(--burgundy);
+    color: var(--paper);
+    border-color: var(--burgundy);
+  }
+  .builder-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .ctrl-btn {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+  }
+  .ctrl-btn.secondary {
+    background: transparent;
+    color: var(--ink);
+  }
+  .ctrl-btn:hover { background: var(--burgundy); border-color: var(--burgundy); color: white; }
+  .ctrl-btn.secondary:hover { background: var(--ink); color: var(--paper); }
+
+  /* Validate all button */
+  .check-all {
+    margin-top: 28px;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 14px 32px;
+    background: var(--burgundy);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-weight: 600;
+  }
+  .check-all:hover { background: var(--ink); }
+  .check-all:disabled { background: var(--ink-faint); cursor: not-allowed; }
+
+  /* Score */
+  .score-banner {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s, max-height 0.4s, margin-top 0.4s, padding 0.4s;
+  }
+  .score-banner.show {
+    opacity: 1;
+    max-height: 200px;
+  }
+  .score-banner .score-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 400;
+  }
+  .score-banner .score-num em {
+    font-style: italic;
+    color: var(--ochre);
+  }
+  .score-banner .score-text {
+    font-style: italic;
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    max-width: 60%;
+  }
+
+  /* Final recap */
+  .recap {
+    text-align: center;
+    padding: 100px 0;
+    background: var(--ink);
+    color: var(--paper);
+    margin-top: 0;
+    border-bottom: none;
+  }
+  .recap .container { max-width: 700px; }
+  .recap .eyebrow { color: var(--ochre); justify-content: center; }
+  .recap .eyebrow::before { background: var(--ochre); }
+  .recap h2 { color: var(--paper); }
+  .recap h2 em { color: var(--ochre); }
+  .total-score {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(80px, 14vw, 160px);
+    line-height: 1;
+    font-weight: 300;
+    margin: 40px 0 8px;
+    color: var(--paper);
+  }
+  .total-score em {
+    font-style: italic;
+    color: var(--ochre);
+  }
+  .total-label {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: rgba(244, 236, 220, 0.6);
+    margin-bottom: 32px;
+  }
+  .total-message {
+    font-style: italic;
+    font-size: 22px;
+    color: rgba(244, 236, 220, 0.85);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .reset-btn {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid var(--paper);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .reset-btn:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+    background: var(--paper);
+  }
+  footer .signature {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--burgundy);
+    margin-top: 8px;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
+    .container { padding: 0 20px; }
+    section { padding: 60px 0; }
+    header.hero { padding: 50px 0 40px; }
+    .bilingual { grid-template-columns: 1fr; gap: 20px; }
+    .conj-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 24px; }
+    .ornament { display: none; }
+    .exercise-block { padding: 24px 20px; }
+    .formula { padding: 20px; font-size: 16px; }
+    .score-banner { flex-direction: column; align-items: flex-start; }
+    .score-banner .score-text { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="container">
+    <div class="brand"><span class="dot"></span>Français <em style="font-style: italic; color: var(--ink-faint);">avec</em> Charles</div>
+    <div class="nav-meta">Leçon · Niveau B2</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="ornament">§</div>
+    <div class="eyebrow">Grammaire · Грамматика</div>
+    <h1 class="title">Le subjonctif <em>passé</em></h1>
+    <div class="subtitle-ru">Прошедшее сослагательное наклонение</div>
+    <div class="hero-meta">
+      <div>Niveau<span>B2 — Intermédiaire+</span></div>
+      <div>Durée<span>≈ 25 minutes</span></div>
+      <div>Exercices<span>4 activités · 17 questions</span></div>
+      <div>Format<span>FR / RU bilingue</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== SECTION 1 : DÉFINITION ========== -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-label"><span class="num">I.</span> Définition · Определение</div>
+    <h2>Qu'est-ce que le <em>subjonctif passé</em> ?</h2>
+    <div class="section-ru">Что такое прошедшее сослагательное наклонение?</div>
+
+    <div class="bilingual">
+      <div class="fr">
+        <div class="lang-tag">En français</div>
+        <p>Le subjonctif passé exprime une action <strong>antérieure</strong> à celle du verbe principal, dans une subordonnée introduite par <em>que</em>.</p>
+        <p>Il s'emploie après les mêmes déclencheurs que le subjonctif présent (volonté, doute, émotion, nécessité, conjonctions…), mais lorsque le procès est <em>déjà accompli</em>.</p>
+        <p style="font-style: italic; color: var(--burgundy); margin-top: 16px;">→ Je suis content que tu <strong>sois venu</strong>.</p>
+      </div>
+      <div class="ru">
+        <div class="lang-tag">На русском</div>
+        <p>Прошедшее сослагательное наклонение выражает действие, <strong>предшествующее</strong> действию главного предложения.</p>
+        <p>Употребляется после тех же выражений, что и présent du subjonctif (желание, сомнение, эмоция, необходимость, союзы…), но когда действие <em>уже совершено</em>.</p>
+        <p style="font-style: italic; color: var(--burgundy); margin-top: 16px;">→ Я рад, что ты <strong>пришёл</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 2 : FORMATION ========== -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-label"><span class="num">II.</span> Formation · Образование</div>
+    <h2>Comment le <em>former</em> ?</h2>
+    <div class="section-ru">Как образуется?</div>
+
+    <div class="formula">
+      <span class="pill aux">auxiliaire</span>
+      <span style="font-style: italic; color: var(--ink-faint); font-size: 14px;">(avoir / être)</span>
+      <span class="plus">+</span>
+      <span class="pill">au subjonctif présent</span>
+      <span class="plus">+</span>
+      <span class="pill alt">participe passé</span>
+    </div>
+
+    <p style="margin-bottom: 8px;">Comme au passé composé, le choix de l'auxiliaire suit les mêmes règles : <em>être</em> avec les verbes de mouvement et les verbes pronominaux ; <em>avoir</em> pour tous les autres.</p>
+    <p style="color: var(--ink-faint); font-style: italic;">Как и в passé composé: <em>être</em> с глаголами движения и возвратными, <em>avoir</em> со всеми остальными.</p>
+
+    <div class="conj-grid">
+      <div class="conj-table">
+        <h4>avoir</h4>
+        <div class="meta">auxiliaire · вспомогательный</div>
+        <div class="conj-row"><span class="pronoun">que j'</span><span class="form">aie</span></div>
+        <div class="conj-row"><span class="pronoun">que tu</span><span class="form">aies</span></div>
+        <div class="conj-row"><span class="pronoun">qu'il / elle</span><span class="form">ait</span></div>
+        <div class="conj-row"><span class="pronoun">que nous</span><span class="form">ayons</span></div>
+        <div class="conj-row"><span class="pronoun">que vous</span><span class="form">ayez</span></div>
+        <div class="conj-row"><span class="pronoun">qu'ils / elles</span><span class="form">aient</span></div>
+      </div>
+      <div class="conj-table">
+        <h4>être</h4>
+        <div class="meta">auxiliaire · вспомогательный</div>
+        <div class="conj-row"><span class="pronoun">que je</span><span class="form">sois</span></div>
+        <div class="conj-row"><span class="pronoun">que tu</span><span class="form">sois</span></div>
+        <div class="conj-row"><span class="pronoun">qu'il / elle</span><span class="form">soit</span></div>
+        <div class="conj-row"><span class="pronoun">que nous</span><span class="form">soyons</span></div>
+        <div class="conj-row"><span class="pronoun">que vous</span><span class="form">soyez</span></div>
+        <div class="conj-row"><span class="pronoun">qu'ils / elles</span><span class="form">soient</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 3 : EMPLOIS ========== -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-label"><span class="num">III.</span> Emplois · Употребление</div>
+    <h2>Quand l'<em>utiliser</em> ?</h2>
+    <div class="section-ru">Когда использовать?</div>
+
+    <div class="use-cases">
+      <div class="use-card">
+        <h4>Émotion</h4>
+        <div class="ru-label">Эмоция, чувство</div>
+        <div class="trigger">être content / triste / surpris que…</div>
+        <div class="example">Je suis ravi que tu <strong>aies réussi</strong> ton examen.</div>
+      </div>
+      <div class="use-card">
+        <h4>Doute</h4>
+        <div class="ru-label">Сомнение</div>
+        <div class="trigger">douter que · ne pas croire que…</div>
+        <div class="example">Je doute qu'il <strong>ait dit</strong> la vérité.</div>
+      </div>
+      <div class="use-card">
+        <h4>Nécessité</h4>
+        <div class="ru-label">Необходимость</div>
+        <div class="trigger">il faut que · il est nécessaire que…</div>
+        <div class="example">Il faut qu'elle <strong>ait fini</strong> avant midi.</div>
+      </div>
+      <div class="use-card">
+        <h4>Conjonctions</h4>
+        <div class="ru-label">Союзы</div>
+        <div class="trigger">bien que · avant que · pourvu que…</div>
+        <div class="example">Bien que nous <strong>ayons travaillé</strong>, l'examen était dur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VIDÉO ========== -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-label"><span class="num">IV.</span> Vidéo · Видео</div>
+    <h2>Explication en <em>vidéo</em></h2>
+    <div class="section-ru">Видеообъяснение</div>
+
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/ZIEBi3PtsaQ"
+        title="Le subjonctif passé"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <div class="video-caption">Regardez attentivement avant de passer aux exercices · Посмотрите внимательно перед упражнениями</div>
+  </div>
+</section>
+
+<!-- ========== EXERCICE 1 : CONJUGAISON ========== -->
+<section class="reveal">
+  <div class="container">
+    <div class="section-label"><span class="num">V.</span> Pratique · Практика</div>
+    <h2>Exercice 1 — <em>Conjuguer</em></h2>
+    <div class="section-ru">Упражнение 1 — Спрягать</div>
+
+    <div class="exercise-block">
+      <div class="ex-header">
+        <h3>Mettez le verbe au subjonctif passé</h3>
+        <div class="ex-counter">Score: <strong id="ex1-score">0</strong> / 5</div>
+      </div>
+      <div class="ex-instructions">
+        Complétez avec la forme correcte. <span class="ru-inline">Поставьте глагол в subjonctif passé.</span>
+      </div>
+
+      <div id="ex1-container"></div>
+      <button class="check-all" onclick="checkExercise1()">Vérifier · Проверить</button>
+      <div class="score-banner" id="ex1-banner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCICE 2 : AUXILIAIRE ========== -->
+<section class="reveal">
+  <div class="container">
+    <h2>Exercice 2 — <em>Choisir l'auxiliaire</em></h2>
+    <div class="section-ru">Упражнение 2 — Выбрать вспомогательный глагол</div>
+
+    <div class="exercise-block">
+      <div class="ex-header">
+        <h3>Avoir ou être ?</h3>
+        <div class="ex-counter">Score: <strong id="ex2-score">0</strong> / 5</div>
+      </div>
+      <div class="ex-instructions">
+        Cliquez sur l'auxiliaire correct. <span class="ru-inline">Нажмите на правильный вспомогательный глагол.</span>
+      </div>
+
+      <div id="ex2-container"></div>
+      <div class="score-banner" id="ex2-banner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCICE 3 : QCM DÉCLENCHEURS ========== -->
+<section class="reveal">
+  <div class="container">
+    <h2>Exercice 3 — <em>Identifier</em></h2>
+    <div class="section-ru">Упражнение 3 — Определить</div>
+
+    <div class="exercise-block">
+      <div class="ex-header">
+        <h3>Quelle phrase est correcte ?</h3>
+        <div class="ex-counter">Score: <strong id="ex3-score">0</strong> / 4</div>
+      </div>
+      <div class="ex-instructions">
+        Choisissez la phrase qui utilise correctement le subjonctif passé. <span class="ru-inline">Выберите правильное предложение.</span>
+      </div>
+
+      <div id="ex3-container"></div>
+      <div class="score-banner" id="ex3-banner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCICE 4 : CONSTRUIRE UNE PHRASE ========== -->
+<section class="reveal">
+  <div class="container">
+    <h2>Exercice 4 — <em>Construire</em></h2>
+    <div class="section-ru">Упражнение 4 — Построить</div>
+
+    <div class="exercise-block">
+      <div class="ex-header">
+        <h3>Reconstituez la phrase</h3>
+        <div class="ex-counter">Score: <strong id="ex4-score">0</strong> / 3</div>
+      </div>
+      <div class="ex-instructions">
+        Cliquez sur les mots dans l'ordre pour former la traduction française. <span class="ru-inline">Нажимайте на слова по порядку, чтобы составить французский перевод.</span>
+      </div>
+
+      <div id="ex4-container"></div>
+      <div class="score-banner" id="ex4-banner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RÉCAPITULATIF FINAL ========== -->
+<section class="recap reveal" id="recap">
+  <div class="container">
+    <div class="eyebrow">Bilan · Итог</div>
+    <h2>Votre <em>résultat</em></h2>
+    <div class="total-score"><span id="total-score">0</span><em>/17</em></div>
+    <div class="total-label">Score total · Общий счёт</div>
+    <div class="total-message" id="total-message">Commencez les exercices pour voir votre progression.</div>
+    <button class="reset-btn" onclick="resetAll()">Recommencer · Начать заново</button>
+  </div>
+</section>
+
+<footer>
+  Une leçon de
+  <div class="signature">Français avec Charles</div>
+</footer>
+
+<script>
+/* ============================================
+   DATA
+   ============================================ */
+
+const exercise1 = [
+  {
+    sentence: "Je suis content que tu ____ à la fête hier soir.",
+    infinitive: "venir",
+    pronoun: "tu",
+    answers: ["sois venu", "sois venue"],
+    explanation: "« venir » se conjugue avec être · sois venu(e)"
+  },
+  {
+    sentence: "Il faut qu'elle ____ son devoir avant la pause.",
+    infinitive: "finir",
+    pronoun: "elle",
+    answers: ["ait fini"],
+    explanation: "« finir » avec avoir · ait fini"
+  },
+  {
+    sentence: "Bien que nous ____ toute la nuit, l'examen était difficile.",
+    infinitive: "travailler",
+    pronoun: "nous",
+    answers: ["ayons travaillé"],
+    explanation: "« travailler » avec avoir · ayons travaillé"
+  },
+  {
+    sentence: "Je doute qu'ils ____ la vérité.",
+    infinitive: "dire",
+    pronoun: "ils",
+    answers: ["aient dit"],
+    explanation: "« dire » avec avoir · aient dit"
+  },
+  {
+    sentence: "Pourvu qu'elles ____ à temps !",
+    infinitive: "arriver",
+    pronoun: "elles",
+    answers: ["soient arrivées", "soient arrivees"],
+    explanation: "« arriver » avec être, accord au féminin pluriel · soient arrivées"
+  }
+];
+
+const exercise2 = [
+  {
+    sentence: "Je regrette qu'elle ____ partie sans nous.",
+    correct: "soit",
+    options: ["soit", "ait"],
+    explanation: "« partir » est un verbe de mouvement → être"
+  },
+  {
+    sentence: "Il est possible que tu ____ oublié le rendez-vous.",
+    correct: "aies",
+    options: ["sois", "aies"],
+    explanation: "« oublier » → avoir"
+  },
+  {
+    sentence: "Bien qu'ils ____ nés en France, ils parlent russe.",
+    correct: "soient",
+    options: ["aient", "soient"],
+    explanation: "« naître » → être"
+  },
+  {
+    sentence: "Je ne crois pas que vous ____ compris la consigne.",
+    correct: "ayez",
+    options: ["soyez", "ayez"],
+    explanation: "« comprendre » → avoir"
+  },
+  {
+    sentence: "C'est dommage que nous ne nous ____ pas rencontrés plus tôt.",
+    correct: "soyons",
+    options: ["ayons", "soyons"],
+    explanation: "verbe pronominal « se rencontrer » → être"
+  }
+];
+
+const exercise3 = [
+  {
+    prompt: "Laquelle de ces phrases est correctement formulée ?",
+    options: [
+      "Je suis contente que tu as fini ton travail.",
+      "Je suis contente que tu aies fini ton travail.",
+      "Je suis contente que tu finisses ton travail hier.",
+      "Je suis contente que tu finiras ton travail."
+    ],
+    correct: 1,
+    explanation: "Après « être contente que » + action antérieure → subjonctif passé."
+  },
+  {
+    prompt: "Quelle phrase utilise correctement le subjonctif passé ?",
+    options: [
+      "Il faut qu'il a terminé avant midi.",
+      "Il faut qu'il termine avant midi demain.",
+      "Il faut qu'il ait terminé avant midi.",
+      "Il faut qu'il avait terminé avant midi."
+    ],
+    correct: 2,
+    explanation: "« il faut que » + action déjà accomplie → subjonctif passé."
+  },
+  {
+    prompt: "Trouvez la phrase correcte :",
+    options: [
+      "Bien qu'elle soit arrivée en retard, elle a réussi.",
+      "Bien qu'elle est arrivée en retard, elle a réussi.",
+      "Bien qu'elle ait arrivée en retard, elle a réussi.",
+      "Bien qu'elle arrive en retard hier, elle a réussi."
+    ],
+    correct: 0,
+    explanation: "« arriver » → auxiliaire être · « soit arrivée » (accord au féminin)."
+  },
+  {
+    prompt: "Choisissez la bonne formulation :",
+    options: [
+      "Je doute qu'ils ont compris.",
+      "Je doute qu'ils aient compris.",
+      "Je doute qu'ils soient compris.",
+      "Je doute qu'ils comprenaient."
+    ],
+    correct: 1,
+    explanation: "« douter que » exige le subjonctif ; « comprendre » → avoir."
+  }
+];
+
+const exercise4 = [
+  {
+    ruPrompt: "Я рад, что ты пришёл.",
+    instruction: "Я рад, что ты пришёл · Forme attendue au masculin.",
+    words: ["Je", "suis", "content", "que", "tu", "sois", "venu", "."],
+    correct: ["Je", "suis", "content", "que", "tu", "sois", "venu", "."]
+  },
+  {
+    ruPrompt: "Жаль, что они не позвонили.",
+    instruction: "Жаль, что они не позвонили",
+    words: ["C'est", "dommage", "qu'ils", "n'aient", "pas", "appelé", "."],
+    correct: ["C'est", "dommage", "qu'ils", "n'aient", "pas", "appelé", "."]
+  },
+  {
+    ruPrompt: "Хотя она и закончила вовремя, она устала.",
+    instruction: "Хотя она и закончила вовремя, она устала.",
+    words: ["Bien", "qu'elle", "ait", "fini", "à", "temps", ",", "elle", "est", "fatiguée", "."],
+    correct: ["Bien", "qu'elle", "ait", "fini", "à", "temps", ",", "elle", "est", "fatiguée", "."]
+  }
+];
+
+/* ============================================
+   STATE
+   ============================================ */
+
+const state = {
+  ex1: { score: 0, completed: false },
+  ex2: { score: 0, completed: 0, total: exercise2.length },
+  ex3: { score: 0, completed: 0, total: exercise3.length },
+  ex4: { score: 0, currentIdx: 0, target: [], remaining: [] }
+};
+
+/* ============================================
+   EXERCISE 1 — CONJUGATION
+   ============================================ */
+
+function renderExercise1() {
+  const container = document.getElementById('ex1-container');
+  container.innerHTML = exercise1.map((q, i) => `
+    <div class="conj-question">
+      <div class="sentence">
+        ${i + 1}. ${q.sentence.replace('____', `<input type="text" class="conj-input" id="ex1-input-${i}" autocomplete="off" placeholder="…">`)}
+        <span class="infinitive">(${q.infinitive})</span>
+      </div>
+      <div class="feedback" id="ex1-fb-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function normalize(s) {
+  return s.toLowerCase()
+    .trim()
+    .replace(/\s+/g, ' ')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function checkExercise1() {
+  if (state.ex1.completed) return;
+  let score = 0;
+  exercise1.forEach((q, i) => {
+    const input = document.getElementById(`ex1-input-${i}`);
+    const fb = document.getElementById(`ex1-fb-${i}`);
+    const userAnswer = normalize(input.value);
+    const accepted = q.answers.map(normalize);
+    if (accepted.includes(userAnswer)) {
+      input.classList.add('correct');
+      input.disabled = true;
+      fb.className = 'feedback correct show';
+      fb.innerHTML = '✓ Correct · Правильно — <em>' + q.explanation + '</em>';
+      score++;
+    } else {
+      input.classList.add('incorrect');
+      input.disabled = true;
+      fb.className = 'feedback incorrect show';
+      fb.innerHTML = '✗ Réponse attendue · правильный ответ : <em><strong>' + q.answers[0] + '</strong></em> — ' + q.explanation;
+    }
+  });
+  state.ex1.score = score;
+  state.ex1.completed = true;
+  document.getElementById('ex1-score').textContent = score;
+  showBanner('ex1-banner', score, exercise1.length);
+  document.querySelector('.check-all').disabled = true;
+  updateTotalScore();
+}
+
+/* ============================================
+   EXERCISE 2 — AUXILIARY CHOICE
+   ============================================ */
+
+function renderExercise2() {
+  const container = document.getElementById('ex2-container');
+  container.innerHTML = exercise2.map((q, i) => {
+    const opts = q.options.map(opt => `
+      <button class="aux-btn" data-idx="${i}" data-val="${opt}" onclick="answerEx2(${i}, '${opt}', this)">${opt}</button>
+    `).join('');
+    return `
+      <div class="aux-question" id="ex2-q-${i}">
+        <div class="sentence">${i + 1}. ${q.sentence}</div>
+        <div class="aux-options">${opts}</div>
+        <div class="feedback" id="ex2-fb-${i}"></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function answerEx2(idx, val, btn) {
+  const q = exercise2[idx];
+  const qDiv = document.getElementById(`ex2-q-${idx}`);
+  if (qDiv.dataset.answered === 'true') return;
+  qDiv.dataset.answered = 'true';
+
+  const buttons = qDiv.querySelectorAll('.aux-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById(`ex2-fb-${idx}`);
+  if (val === q.correct) {
+    btn.classList.add('correct');
+    buttons.forEach(b => { if (b !== btn) b.classList.add('dimmed'); });
+    fb.className = 'feedback correct show';
+    fb.innerHTML = '✓ Bravo — <em>' + q.explanation + '</em>';
+    state.ex2.score++;
+  } else {
+    btn.classList.add('incorrect');
+    buttons.forEach(b => {
+      if (b.dataset.val === q.correct) b.classList.add('correct');
+      else if (b !== btn) b.classList.add('dimmed');
+    });
+    fb.className = 'feedback incorrect show';
+    fb.innerHTML = '✗ La bonne réponse était <strong>' + q.correct + '</strong> — <em>' + q.explanation + '</em>';
+  }
+  state.ex2.completed++;
+  document.getElementById('ex2-score').textContent = state.ex2.score;
+
+  if (state.ex2.completed === state.ex2.total) {
+    showBanner('ex2-banner', state.ex2.score, state.ex2.total);
+  }
+  updateTotalScore();
+}
+
+/* ============================================
+   EXERCISE 3 — QCM
+   ============================================ */
+
+function renderExercise3() {
+  const container = document.getElementById('ex3-container');
+  const letters = ['a', 'b', 'c', 'd'];
+  container.innerHTML = exercise3.map((q, i) => {
+    const opts = q.options.map((opt, j) => `
+      <button class="qcm-opt" id="ex3-opt-${i}-${j}" onclick="answerEx3(${i}, ${j})">
+        <span class="letter">${letters[j]}.</span>${opt}
+      </button>
+    `).join('');
+    return `
+      <div class="qcm-question" id="ex3-q-${i}">
+        <div class="prompt">${i + 1}. ${q.prompt}</div>
+        <div class="qcm-options">${opts}</div>
+        <div class="feedback" id="ex3-fb-${i}"></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function answerEx3(qi, oi) {
+  const q = exercise3[qi];
+  const qDiv = document.getElementById(`ex3-q-${qi}`);
+  if (qDiv.dataset.answered === 'true') return;
+  qDiv.dataset.answered = 'true';
+
+  const opts = qDiv.querySelectorAll('.qcm-opt');
+  opts.forEach(o => o.classList.add('locked'));
+  const chosen = document.getElementById(`ex3-opt-${qi}-${oi}`);
+  const correctEl = document.getElementById(`ex3-opt-${qi}-${q.correct}`);
+  const fb = document.getElementById(`ex3-fb-${qi}`);
+
+  if (oi === q.correct) {
+    chosen.classList.add('correct');
+    fb.className = 'feedback correct show';
+    fb.innerHTML = '✓ Exact — <em>' + q.explanation + '</em>';
+    state.ex3.score++;
+  } else {
+    chosen.classList.add('incorrect');
+    correctEl.classList.add('correct');
+    fb.className = 'feedback incorrect show';
+    fb.innerHTML = '✗ La bonne réponse est marquée en vert — <em>' + q.explanation + '</em>';
+  }
+  state.ex3.completed++;
+  document.getElementById('ex3-score').textContent = state.ex3.score;
+
+  if (state.ex3.completed === state.ex3.total) {
+    showBanner('ex3-banner', state.ex3.score, state.ex3.total);
+  }
+  updateTotalScore();
+}
+
+/* ============================================
+   EXERCISE 4 — SENTENCE BUILDER
+   ============================================ */
+
+function renderExercise4() {
+  const container = document.getElementById('ex4-container');
+  container.innerHTML = exercise4.map((q, i) => `
+    <div class="builder-task" id="ex4-task-${i}">
+      <div class="instruction">Phrase ${i + 1} / ${exercise4.length}</div>
+      <div class="ru-prompt">${q.ruPrompt}</div>
+      <div class="builder-target" id="ex4-target-${i}"></div>
+      <div class="builder-words" id="ex4-words-${i}"></div>
+      <div class="builder-controls">
+        <button class="ctrl-btn" onclick="checkBuilder(${i})">Vérifier · Проверить</button>
+        <button class="ctrl-btn secondary" onclick="resetBuilder(${i})">Effacer · Очистить</button>
+      </div>
+      <div class="feedback" id="ex4-fb-${i}"></div>
+    </div>
+  `).join('');
+
+  exercise4.forEach((q, i) => {
+    const shuffled = shuffleArray([...q.words]);
+    renderBuilderWords(i, shuffled, []);
+  });
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderBuilderWords(idx, remaining, target) {
+  const wordsDiv = document.getElementById(`ex4-words-${idx}`);
+  const targetDiv = document.getElementById(`ex4-target-${idx}`);
+
+  wordsDiv.innerHTML = remaining.map((w, i) => `
+    <span class="word-chip" onclick="placeWord(${idx}, ${i})">${w}</span>
+  `).join('') || '<em style="color:var(--ink-faint); font-size: 14px;">— tous les mots placés —</em>';
+
+  targetDiv.innerHTML = target.map((w, i) => `
+    <span class="word-chip placed" onclick="unplaceWord(${idx}, ${i})">${w}</span>
+  `).join('') || '<em style="color:var(--ink-faint); font-size: 14px;">— cliquez sur les mots ci-dessous —</em>';
+
+  // store state on element
+  document.getElementById(`ex4-task-${idx}`).dataset.remaining = JSON.stringify(remaining);
+  document.getElementById(`ex4-task-${idx}`).dataset.target = JSON.stringify(target);
+}
+
+function placeWord(idx, wordIdx) {
+  const task = document.getElementById(`ex4-task-${idx}`);
+  if (task.dataset.locked === 'true') return;
+  const remaining = JSON.parse(task.dataset.remaining);
+  const target = JSON.parse(task.dataset.target);
+  const word = remaining.splice(wordIdx, 1)[0];
+  target.push(word);
+  renderBuilderWords(idx, remaining, target);
+}
+
+function unplaceWord(idx, targetIdx) {
+  const task = document.getElementById(`ex4-task-${idx}`);
+  if (task.dataset.locked === 'true') return;
+  const remaining = JSON.parse(task.dataset.remaining);
+  const target = JSON.parse(task.dataset.target);
+  const word = target.splice(targetIdx, 1)[0];
+  remaining.push(word);
+  renderBuilderWords(idx, remaining, target);
+}
+
+function resetBuilder(idx) {
+  const task = document.getElementById(`ex4-task-${idx}`);
+  if (task.dataset.locked === 'true') return;
+  const shuffled = shuffleArray([...exercise4[idx].words]);
+  renderBuilderWords(idx, shuffled, []);
+  const fb = document.getElementById(`ex4-fb-${idx}`);
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+}
+
+function checkBuilder(idx) {
+  const task = document.getElementById(`ex4-task-${idx}`);
+  if (task.dataset.locked === 'true') return;
+  const target = JSON.parse(task.dataset.target);
+  const correct = exercise4[idx].correct;
+  const fb = document.getElementById(`ex4-fb-${idx}`);
+
+  const userStr = target.join(' ').replace(/\s+([.,!?])/g, '$1');
+  const correctStr = correct.join(' ').replace(/\s+([.,!?])/g, '$1');
+
+  if (target.length === correct.length && target.every((w, i) => w === correct[i])) {
+    fb.className = 'feedback correct show';
+    fb.innerHTML = '✓ Parfait · Отлично — <em>' + correctStr + '</em>';
+    task.dataset.locked = 'true';
+    state.ex4.score++;
+    document.getElementById('ex4-score').textContent = state.ex4.score;
+  } else {
+    fb.className = 'feedback incorrect show';
+    fb.innerHTML = '✗ Pas encore — réponse : <em><strong>' + correctStr + '</strong></em>';
+    task.dataset.locked = 'true';
+    document.querySelectorAll(`#ex4-task-${idx} .word-chip`).forEach(c => c.style.pointerEvents = 'none');
+  }
+
+  // Check if all builder tasks are done
+  const allLocked = exercise4.every((_, i) =>
+    document.getElementById(`ex4-task-${i}`).dataset.locked === 'true'
+  );
+  if (allLocked) {
+    showBanner('ex4-banner', state.ex4.score, exercise4.length);
+  }
+  updateTotalScore();
+}
+
+/* ============================================
+   SCORE BANNER + TOTAL
+   ============================================ */
+
+function showBanner(id, score, total) {
+  const banner = document.getElementById(id);
+  const pct = score / total;
+  let msg = '';
+  if (pct === 1) msg = "Excellent ! Maîtrise parfaite. · Превосходно !";
+  else if (pct >= 0.7) msg = "Très bien — encore un effort sur les cas délicats. · Очень хорошо !";
+  else if (pct >= 0.4) msg = "Pas mal ! Relisez la formation et réessayez. · Неплохо, но повторите правила.";
+  else msg = "Reprenez la leçon avant de continuer. · Повторите урок.";
+  banner.innerHTML = `
+    <div class="score-num"><em>${score}</em> / ${total}</div>
+    <div class="score-text">${msg}</div>
+  `;
+  banner.classList.add('show');
+}
+
+function updateTotalScore() {
+  const total = state.ex1.score + state.ex2.score + state.ex3.score + state.ex4.score;
+  const max = 17;
+  document.getElementById('total-score').textContent = total;
+  const pct = total / max;
+  const msgEl = document.getElementById('total-message');
+  if (total === 0) {
+    msgEl.textContent = "Commencez les exercices pour voir votre progression.";
+  } else if (pct === 1) {
+    msgEl.innerHTML = "Maîtrise impeccable du subjonctif passé. <br><em>Безупречное владение!</em>";
+  } else if (pct >= 0.8) {
+    msgEl.innerHTML = "Très bon niveau — quelques nuances à affiner. <br><em>Очень хороший уровень.</em>";
+  } else if (pct >= 0.6) {
+    msgEl.innerHTML = "Bonne base — relisez les règles d'accord du participe. <br><em>Хорошая база.</em>";
+  } else if (pct >= 0.4) {
+    msgEl.innerHTML = "Encore du travail sur la formation et les déclencheurs. <br><em>Нужно ещё поработать.</em>";
+  } else {
+    msgEl.innerHTML = "Reprenez la leçon depuis le début. <br><em>Повторите урок с начала.</em>";
+  }
+}
+
+function resetAll() {
+  state.ex1 = { score: 0, completed: false };
+  state.ex2 = { score: 0, completed: 0, total: exercise2.length };
+  state.ex3 = { score: 0, completed: 0, total: exercise3.length };
+  state.ex4 = { score: 0, currentIdx: 0, target: [], remaining: [] };
+
+  document.querySelectorAll('.score-banner').forEach(b => b.classList.remove('show'));
+  document.getElementById('ex1-score').textContent = '0';
+  document.getElementById('ex2-score').textContent = '0';
+  document.getElementById('ex3-score').textContent = '0';
+  document.getElementById('ex4-score').textContent = '0';
+
+  renderExercise1();
+  renderExercise2();
+  renderExercise3();
+  renderExercise4();
+
+  document.querySelector('.check-all').disabled = false;
+  updateTotalScore();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================
+   REVEAL ON SCROLL
+   ============================================ */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ============================================
+   INIT
+   ============================================ */
+
+renderExercise1();
+renderExercise2();
+renderExercise3();
+renderExercise4();
+</script>
+
+</body>
+</html>
