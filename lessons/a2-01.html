@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Français avec Charles — Le Passé Composé (Avancé)</title>
+    
+    <!-- Typographie -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --ink: #1a1d29;
+            --ink-soft: #3a3f52;
+            --ink-faint: #6b7080;
+            --paper: #f4ecdc;
+            --paper-warm: #ebe1cc;
+            --paper-deep: #e2d6b9;
+            --burgundy: #6f1a2a;
+            --burgundy-soft: #8b2c3e;
+            --ochre: #b8893a;
+            --ochre-deep: #8e6822;
+            --bleu: #1e3a5f;
+            --olive: #4a5d23;
+            --rouge: #a8321a;
+            --line: rgba(26, 29, 41, 0.16);
+            --line-strong: rgba(26, 29, 41, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Newsreader', serif;
+            font-weight: 380;
+            font-size: 18px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           EFFETS ATMOSPHÉRIQUES
+           ========================================================================== */
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.12;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .halo {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .halo-tl { top: -100px; left: -100px; width: 600px; height: 600px; background: radial-gradient(circle, var(--ochre) 0%, transparent 70%); opacity: 0.08; }
+        .halo-br { bottom: -200px; right: -100px; width: 800px; height: 800px; background: radial-gradient(circle, var(--burgundy) 0%, transparent 70%); opacity: 0.06; }
+
+        .ornament {
+            position: absolute;
+            top: 120px;
+            right: 10%;
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 280px;
+            color: var(--ink);
+            opacity: 0.04;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+
+        /* ==========================================================================
+           TYPOGRAPHIE
+           ========================================================================== */
+        h1, h2, h3 {
+            font-family: 'Fraunces', serif;
+            color: var(--ink);
+            font-weight: 400;
+        }
+
+        h1 {
+            font-weight: 300;
+            font-size: clamp(48px, 8vw, 96px);
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin-bottom: 24px;
+            letter-spacing: -0.015em;
+        }
+
+        h3 {
+            font-weight: 500;
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            color: var(--burgundy);
+            margin-bottom: 24px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 32px;
+            height: 1px;
+            background-color: var(--burgundy);
+            margin-right: 16px;
+        }
+
+        em, i, .italic { font-style: italic; }
+        .accent { color: var(--burgundy); }
+        .accent-bg { background-color: rgba(111, 26, 42, 0.08); padding: 0 4px; }
+        .target-word { font-weight: 700; font-style: normal; background-color: rgba(184, 137, 58, 0.15); padding: 0 4px; }
+
+        .subtitle-ru {
+            font-family: 'Newsreader', serif;
+            font-style: italic;
+            font-weight: 300;
+            color: var(--ink-soft);
+            font-size: clamp(20px, 3vw, 28px);
+            margin-bottom: 48px;
+        }
+
+        .bilingual-label {
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ink-faint);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* ==========================================================================
+           LAYOUT & STRUCTURE
+           ========================================================================== */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Nav */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(244, 236, 220, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+            z-index: 100;
+            padding: 16px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Newsreader', serif;
+            font-size: 20px;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand .dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--burgundy);
+            border-radius: 50%;
+        }
+
+        .meta-tag {
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ink-faint);
+            border: 1px solid var(--line);
+            padding: 4px 12px;
+            border-radius: 2px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px;
+        }
+
+        .meta-row {
+            display: flex;
+            gap: 48px;
+            border-top: 1px solid var(--line);
+            padding-top: 24px;
+            margin-top: 48px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-item .label {
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--ink-faint);
+        }
+
+        .meta-item .value {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            color: var(--ink);
+        }
+
+        /* Section Labels */
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .section-label {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--burgundy);
+            font-size: 32px;
+        }
+
+        .section-label-text {
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--ochre-deep);
+        }
+
+        /* Blocs Bilingues */
+        .bilingual-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .col-fr {
+            padding-left: 24px;
+            border-left: 2px solid var(--line-strong);
+        }
+
+        .col-ru {
+            padding-left: 24px;
+            border-left: 2px solid var(--burgundy);
+            background-color: rgba(111, 26, 42, 0.03);
+            padding: 16px 24px;
+        }
+
+        .example-box {
+            margin-top: 16px;
+            padding-left: 16px;
+            border-left: 2px solid var(--ochre);
+            font-style: italic;
+            color: var(--ink-soft);
+        }
+
+        /* Vidéo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            margin: 40px 0 16px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .caption {
+            text-align: center;
+            font-style: italic;
+            color: var(--ink-faint);
+            font-size: 15px;
+        }
+
+        /* Exercices */
+        .exercise-box {
+            background-color: var(--paper-warm);
+            border: 1px solid var(--line);
+            padding: 48px;
+            position: relative;
+            margin-top: 40px;
+            border-radius: 2px;
+            transition: translateY 0.2s, box-shadow 0.2s;
+        }
+
+        .exercise-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 29, 41, 0.08);
+        }
+
+        .exercise-box::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 60px;
+            height: 3px;
+            background-color: var(--burgundy);
+        }
+
+        .score-display {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--ochre-deep);
+        }
+
+        .question-item {
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        /* Inputs */
+        input.fill-blank {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--ink);
+            font-family: 'Newsreader', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--burgundy);
+            padding: 0 8px;
+            width: 140px;
+            text-align: center;
+            transition: all 0.2s;
+            outline: none;
+            border-radius: 0;
+        }
+
+        input.fill-blank:focus {
+            border-bottom: 2px solid var(--burgundy);
+            background-color: rgba(184, 137, 58, 0.1);
+        }
+
+        input.fill-blank:disabled {
+            color: var(--ink);
+            border-bottom-color: transparent;
+            background-color: transparent;
+        }
+
+        /* Boutons */
+        .btn-primary {
+            background-color: var(--burgundy);
+            color: var(--paper);
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            border: none;
+            padding: 16px 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 2px;
+            display: inline-block;
+            margin-top: 24px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--burgundy-soft);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--ink);
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            border: 1px solid var(--ink);
+            padding: 16px 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 2px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--ink);
+            color: var(--paper);
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 12px;
+            font-size: 16px;
+            display: none;
+            padding: 12px 16px;
+            border-radius: 2px;
+            animation: fadeIn 0.4s;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: rgba(74, 93, 35, 0.08);
+            color: var(--olive);
+            border-left: 2px solid var(--olive);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: rgba(168, 50, 26, 0.08);
+            color: var(--rouge);
+            border-left: 2px solid var(--rouge);
+        }
+
+        /* Recap */
+        .recap-section {
+            background-color: var(--ink);
+            color: var(--paper);
+            text-align: center;
+            padding: 120px 0;
+            border-top: 4px solid var(--burgundy);
+        }
+
+        .recap-section h2 {
+            color: var(--paper);
+        }
+
+        .score-giant {
+            font-family: 'Fraunces', serif;
+            font-size: 120px;
+            font-weight: 300;
+            color: var(--ochre);
+            line-height: 1;
+            margin: 24px 0;
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--line);
+        }
+
+        .signature {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 24px;
+            color: var(--burgundy);
+        }
+
+        /* Bannière de reprise (Save State) */
+        .resume-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--paper-deep);
+            border-top: 1px solid var(--line-strong);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 -4px 24px rgba(26, 29, 41, 0.1);
+        }
+
+        .resume-banner.visible {
+            transform: translateY(0);
+        }
+
+        .resume-text {
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-size: 14px;
+        }
+
+        .resume-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bilingual-block {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .ornament { display: none; }
+            .meta-row { flex-wrap: wrap; gap: 24px; }
+            .container { padding: 0 20px; }
+            section { padding: 60px 0; }
+            h1 { font-size: 40px; }
+            .resume-banner { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Effets atmosphériques -->
+    <div class="grain-overlay"></div>
+    <div class="halo halo-tl"></div>
+    <div class="halo halo-br"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-inner">
+            <div class="brand"><span class="dot"></span>Français <em>avec</em> Charles</div>
+            <div class="meta-tag">Niveau A2+</div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO -->
+        <header class="hero container reveal">
+            <div class="ornament">&</div>
+            <div class="eyebrow">Grammaire Avancée</div>
+            <h1>Le <em>Passé Composé</em> Avancé</h1>
+            <div class="subtitle-ru">Продвинутое прошедшее сложное время</div>
+            
+            <div class="meta-row">
+                <div class="meta-item">
+                    <span class="label">Durée</span>
+                    <span class="value">25 min</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">Format</span>
+                    <span class="value">Théorie + Pratique</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">Difficulté</span>
+                    <span class="value">Élevée</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECTION I: Rappel -->
+        <section class="container reveal">
+            <div class="section-header">
+                <span class="section-label">I.</span>
+                <span class="section-label-text">Les Fondations · Базовые правила</span>
+            </div>
+            
+            <div class="bilingual-block">
+                <div class="col-fr">
+                    <p>Le passé composé se forme avec l'auxiliaire <em class="accent">avoir</em> ou <em class="accent">être</em> au présent, suivi du participe passé.</p>
+                    <p>La majorité des verbes utilisent <strong>avoir</strong>. On utilise <strong>être</strong> pour :</p>
+                    <ul style="margin-left: 20px; margin-top: 12px;">
+                        <li>Les verbes pronominaux (<em>se laver, se lever...</em>)</li>
+                        <li>Les verbes de mouvement dits "Dr & Mrs Vandertramp" (<em>aller, venir, naître, mourir...</em>)</li>
+                    </ul>
+                </div>
+                <div class="col-ru">
+                    <p>Passé composé образуется с помощью вспомогательного глагола <em class="accent">avoir</em> или <em class="accent">être</em> в настоящем времени и причастия прошедшего времени.</p>
+                    <p>Большинство глаголов спрягаются с <strong>avoir</strong>. Мы используем <strong>être</strong> для:</p>
+                    <ul style="margin-left: 20px; margin-top: 12px;">
+                        <li>Возвратных глаголов (<em>умываться, вставать...</em>)</li>
+                        <li>Глаголов движения и состояния (<em>aller, venir...</em>)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION II: L'accord avec AVOIR -->
+        <section class="container reveal">
+            <div class="section-header">
+                <span class="section-label">II.</span>
+                <span class="section-label-text">L'accord mystère · Согласование с Avoir</span>
+            </div>
+
+            <div class="bilingual-block">
+                <div class="col-fr">
+                    <p>C'est la règle d'or de la grammaire française : avec l'auxiliaire <em>avoir</em>, le participe passé <em class="accent">s'accorde</em> avec le Complément d'Objet Direct (COD) <strong>si, et seulement si</strong>, ce COD est placé <span class="accent-bg">avant le verbe</span>.</p>
+                    
+                    <div class="example-box">
+                        J'ai mangé <strong>la pomme</strong>. (Pas d'accord)<br>
+                        La pomme que j'ai mangé<span class="target-word">e</span>. (Accord féminin singulier)<br>
+                        Les livres ? Je les ai lu<span class="target-word">s</span>. (Accord masculin pluriel)
+                    </div>
+                </div>
+                <div class="col-ru">
+                    <p>Золотое правило французской грамматики: со вспомогательным глаголом <em>avoir</em> причастие <em class="accent">согласуется</em> с прямым дополнением (COD) <strong>только в том случае</strong>, если оно стоит <span class="accent-bg">перед глаголом</span>.</p>
+                    
+                    <div class="example-box">
+                        Я съел <strong>яблоко</strong>. (Нет согласования)<br>
+                        Яблоко, которое я съел<span class="target-word">e</span>. (Согласование ж.р. ед.ч.)<br>
+                        Книги? Я их прочитал<span class="target-word">s</span>. (Согласование м.р. мн.ч.)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION III: Les verbes à double auxiliaire -->
+        <section class="container reveal">
+            <div class="section-header">
+                <span class="section-label">III.</span>
+                <span class="section-label-text">Les caméléons · Глаголы-хамелеоны</span>
+            </div>
+
+            <div class="bilingual-block">
+                <div class="col-fr">
+                    <p>Certains verbes (<em>monter, descendre, rentrer, sortir, retourner, passer</em>) peuvent utiliser les deux auxiliaires. Le sens change :</p>
+                    <p>Ils utilisent <em class="accent">être</em> s'il n'y a pas d'objet (action du sujet).<br>
+                    Ils utilisent <em class="accent">avoir</em> s'il y a un objet direct (action sur quelque chose).</p>
+                    
+                    <div class="example-box">
+                        Elle <strong>est</strong> sortie. (Elle-même)<br>
+                        Elle <strong>a</strong> sorti <em>le chien</em>. (Action sur le chien)
+                    </div>
+                </div>
+                <div class="col-ru">
+                    <p>Некоторые глаголы (<em>monter, descendre, rentrer, sortir, retourner, passer</em>) могут использовать оба вспомогательных глагола. Смысл при этом меняется:</p>
+                    <p>С <em class="accent">être</em>, если нет прямого дополнения (действие субъекта).<br>
+                    С <em class="accent">avoir</em>, если есть прямое дополнение (воздействие на объект).</p>
+                    
+                    <div class="example-box">
+                        Она <strong>est</strong> sortie (вышла). (Сама)<br>
+                        Она <strong>a</strong> sorti <em>собаку</em> (вывела). (Действие на собаку)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION IV: Vidéo -->
+        <section class="container reveal">
+            <div class="section-header">
+                <span class="section-label">IV.</span>
+                <span class="section-label-text">La leçon en vidéo · Видеоурок</span>
+            </div>
+            
+            <p>Regardez attentivement ces explications avant de passer aux exercices. · <em>Внимательно посмотрите эти объяснения перед выполнением упражнений.</em></p>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/ym6nOZDW5ac" title="Le passé composé (cas difficiles)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p class="caption">Le Passé Composé et ses particularités · Особенности прошедшего времени</p>
+        </section>
+
+        <!-- SECTION V: Exercices -->
+        <section class="container reveal" id="exercices">
+            <div class="section-header">
+                <span class="section-label">V.</span>
+                <span class="section-label-text">Mise en pratique · Практика</span>
+            </div>
+
+            <!-- Exercice 1 -->
+            <div class="exercise-box" id="ex-container-1">
+                <div class="score-display" id="score-1">Score: --/3</div>
+                <h3>1. Avoir ou Être ? · Выбор глагола</h3>
+                <p style="margin-bottom: 24px; color: var(--ink-soft); font-style: italic;">Complétez avec le bon auxiliaire (au présent). · Вставьте правильный вспомогательный глагол.</p>
+                
+                <div class="question-item">
+                    <p>Hier soir, je <input type="text" class="fill-blank ex-input" data-answer="suis" data-ex="1"> rentré très tard du travail.</p>
+                    <div class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>Il <input type="text" class="fill-blank ex-input" data-answer="a" data-ex="1"> rentré la voiture dans le garage.</p>
+                    <div class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>Nous <input type="text" class="fill-blank ex-input" data-answer="sommes" data-ex="1"> passés par Paris pour aller à Lyon.</p>
+                    <div class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Exercice 2 -->
+            <div class="exercise-box" id="ex-container-2">
+                <div class="score-display" id="score-2">Score: --/3</div>
+                <h3>2. L'accord du participe · Согласование причастия</h3>
+                <p style="margin-bottom: 24px; color: var(--ink-soft); font-style: italic;">Écrivez le participe passé correctement accordé. · Напишите правильно согласованное причастие.</p>
+                
+                <div class="question-item">
+                    <p>Où sont les clés ? Je ne les ai pas <input type="text" class="fill-blank ex-input" data-answer="trouvées" data-ex="2"> (trouver).</p>
+                    <div class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>La lettre qu'elle a <input type="text" class="fill-blank ex-input" data-answer="écrite" data-ex="2"> (écrire) est magnifique.</p>
+                    <div class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>Ils ont <input type="text" class="fill-blank ex-input" data-answer="acheté" data-ex="2"> (acheter) une nouvelle maison.</p>
+                    <div class="feedback"></div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn-primary" onclick="checkAllExercises()">Vérifier mes réponses</button>
+            </div>
+        </section>
+
+        <!-- RECAP FINAL -->
+        <section class="recap-section reveal" id="recap-section" style="display: none;">
+            <div class="container">
+                <span class="bilingual-label">Bilan de la leçon · Итог урока</span>
+                <h2>Votre score final</h2>
+                <div class="score-giant" id="final-score-display">0/6</div>
+                <p id="final-feedback-msg" style="font-size: 24px; font-style: italic; color: var(--paper-warm);"></p>
+                
+                <button class="btn-secondary" style="margin-top: 40px; border-color: var(--paper); color: var(--paper);" onclick="clearStateAndReload()">
+                    Recommencer la leçon
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="signature">Charles</div>
+            <p style="font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-top: 16px;">
+                © 2026 Français avec Charles. Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bannière de Sauvegarde -->
+    <div class="resume-banner" id="resume-banner">
+        <div class="resume-text">
+            <strong>Sauvegarde trouvée · Найдено сохранение</strong><br>
+            Voulez-vous reprendre là où vous vous étiez arrêté ? · <em>Хотите продолжить с того места, где остановились?</em>
+        </div>
+        <div class="resume-actions">
+            <button class="btn-secondary" onclick="discardState()" style="padding: 10px 20px; font-size: 11px;">Recommencer</button>
+            <button class="btn-primary" onclick="restoreState()" style="padding: 10px 20px; font-size: 11px; margin-top:0;">Oui, reprendre</button>
+        </div>
+    </div>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // ==========================================================================
+        // CONSTANTES & VARIABLES D'ÉTAT
+        // ==========================================================================
+        const STORAGE_KEY = 'charles_passe_compose_a2_state';
+        let currentState = {
+            inputs: {},
+            isCompleted: false
+        };
+
+        // Messages bilingues pour le feedback final
+        const FEEDBACK_MESSAGES = {
+            perfect: "Excellent ! · Превосходно !",
+            good: "Très bien ! · Очень хорошо !",
+            average: "Bon effort, à revoir. · Хорошая попытка, нужно повторить.",
+            poor: "Il faut s'entraîner encore. · Нужно еще потренироваться."
+        };
+
+        // ==========================================================================
+        // INTERACTIONS DOM (Scroll Reveal)
+        // ==========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            reveals.forEach(reveal => observer.observe(reveal));
+
+            // Initialiser les écouteurs pour la sauvegarde automatique
+            initAutoSave();
+            
+            // Vérifier s'il y a une sauvegarde au chargement
+            checkSavedState();
+        });
+
+        // ==========================================================================
+        // LOGIQUE DES EXERCICES
+        // ==========================================================================
+        function checkAllExercises() {
+            const inputs = document.querySelectorAll('.ex-input');
+            let totalCorrect = 0;
+            let scoreEx1 = 0;
+            let scoreEx2 = 0;
+
+            inputs.forEach(input => {
+                const correctAnswer = input.getAttribute('data-answer').toLowerCase().trim();
+                const userAnswer = input.value.toLowerCase().trim();
+                const exNumber = input.getAttribute('data-ex');
+                const feedbackDiv = input.nextElementSibling;
+                
+                input.disabled = true; // Verrouiller l'input
+
+                if (userAnswer === correctAnswer) {
+                    feedbackDiv.innerHTML = `✓ Correct.`;
+                    feedbackDiv.className = 'feedback correct';
+                    totalCorrect++;
+                    if(exNumber === "1") scoreEx1++;
+                    if(exNumber === "2") scoreEx2++;
+                } else {
+                    feedbackDiv.innerHTML = `✗ Incorrect. La bonne réponse est : <span class="target-word"><em>${correctAnswer}</em></span>`;
+                    feedbackDiv.className = 'feedback incorrect';
+                }
+            });
+
+            // Mise à jour de l'affichage des scores partiels
+            document.getElementById('score-1').innerText = `Score: ${scoreEx1}/3`;
+            document.getElementById('score-2').innerText = `Score: ${scoreEx2}/3`;
+
+            // Afficher la section recap
+            showRecap(totalCorrect, inputs.length);
+            
+            // Sauvegarder l'état final
+            currentState.isCompleted = true;
+            saveCurrentState();
+        }
+
+        function showRecap(score, total) {
+            const recapSection = document.getElementById('recap-section');
+            const scoreDisplay = document.getElementById('final-score-display');
+            const feedbackMsg = document.getElementById('final-feedback-msg');
+
+            recapSection.style.display = 'block';
+            setTimeout(() => recapSection.classList.add('active'), 50); // Pour l'animation reveal
+
+            scoreDisplay.innerText = `${score}/${total}`;
+
+            const ratio = score / total;
+            if (ratio === 1) {
+                feedbackMsg.innerText = FEEDBACK_MESSAGES.perfect;
+            } else if (ratio >= 0.6) {
+                feedbackMsg.innerText = FEEDBACK_MESSAGES.good;
+            } else if (ratio >= 0.3) {
+                feedbackMsg.innerText = FEEDBACK_MESSAGES.average;
+            } else {
+                feedbackMsg.innerText = FEEDBACK_MESSAGES.poor;
+            }
+            
+            // Scroll fluide vers le résultat
+            recapSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================================================
+        // SYSTÈME DE SAUVEGARDE (LocalStorage)
+        // ==========================================================================
+        function initAutoSave() {
+            const inputs = document.querySelectorAll('.ex-input');
+            inputs.forEach((input, index) => {
+                // Assigner un ID unique à chaque input s'il n'en a pas
+                if(!input.id) input.id = `input_ex_${index}`;
+                
+                // Écouter les changements
+                input.addEventListener('input', () => {
+                    currentState.inputs[input.id] = input.value;
+                    saveCurrentState();
+                });
+            });
+        }
+
+        function saveCurrentState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentState));
+        }
+
+        function checkSavedState() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                // Si on a des réponses sauvegardées, on affiche la bannière
+                if (Object.keys(parsedData.inputs).length > 0) {
+                    // Si c'était déjà complété, on ne propose pas de reprendre au milieu, on recharge l'état complété directement
+                    if (parsedData.isCompleted) {
+                        restoreDataToDOM(parsedData);
+                        checkAllExercises(); // Re-valide pour afficher l'état final
+                    } else {
+                        // Sinon, on demande à l'utilisateur
+                        document.getElementById('resume-banner').classList.add('visible');
+                        // Stocker temporairement en mémoire pour la restauration
+                        window.tempSavedState = parsedData; 
+                    }
+                }
+            }
+        }
+
+        function restoreState() {
+            if (window.tempSavedState) {
+                currentState = window.tempSavedState;
+                restoreDataToDOM(currentState);
+            }
+            hideBanner();
+        }
+
+        function restoreDataToDOM(data) {
+            for (const [id, value] of Object.entries(data.inputs)) {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.value = value;
+                }
+            }
+        }
+
+        function discardState() {
+            clearStateAndReload();
+        }
+
+        function hideBanner() {
+            document.getElementById('resume-banner').classList.remove('visible');
+        }
+
+        function clearStateAndReload() {
+            localStorage.removeItem(STORAGE_KEY);
+            window.location.reload();
+        }
+
+    </script>
+</body>
+</html>
