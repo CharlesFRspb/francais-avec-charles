@@ -127,7 +127,7 @@
   <div class="nav-right">
     <span class="nav-student" id="nav-student-name"></span>
     <span class="nav-level" id="nav-level">—</span>
-    <button class="nav-logout" onclick="logout()">Déconnexion</button>
+    <button class="nav-logout" id="btn-logout">Déconnexion</button>
   </div>
 </nav>
 
@@ -162,13 +162,23 @@
 
 <footer><div class="footer-sig">Français avec Charles</div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = 'https://kqaiummlgpgmckvpqgz.supabase.co';
-  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxYWl1bW1sZ3BnbWNra3ZwcWd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MzM3MTYsImV4cCI6MjA5NDUwOTcxNn0.RY3y8FAuQqnc6w6a53t74BDeetBz77tQU6-Q5posj-U';
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+  import { getFirestore, doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-  const { createClient } = supabase;
-  const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+  const firebaseConfig = {
+    apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+    authDomain: "francais-avec-charles.firebaseapp.com",
+    projectId: "francais-avec-charles",
+    storageBucket: "francais-avec-charles.firebasestorage.app",
+    messagingSenderId: "782000189020",
+    appId: "1:782000189020:web:910e722b7e4f2524778099"
+  };
+
+  const app  = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db   = getFirestore(app);
 
   const LEVELS_META = {
     A1: { name: 'Débutant',      ru: 'Начальный' },
@@ -178,22 +188,36 @@
   };
   const LEVEL_ORDER = ['A1','A2','B1','B2'];
 
-  async function init() {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session) { window.location.href = 'login.html'; return; }
+  onAuthStateChanged(auth, async user => {
+    if (!user) { window.location.href = 'login.html'; return; }
 
-    const { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
-    if (!profile) { window.location.href = 'login.html'; return; }
+    // Charge profil depuis Firestore
+    const profileSnap = await getDoc(doc(db, 'profiles', user.uid));
+    if (!profileSnap.exists()) { window.location.href = 'login.html'; return; }
+    const profile = profileSnap.data();
 
-    const { data: lessons } = await sb.from('lessons').select('*').eq('active', true).order('order_num');
-    const { data: progress } = await sb.from('progress').select('*').eq('user_id', session.user.id);
+    // Charge leçons
+    const lessonsSnap = await getDocs(collection(db, 'lessons'));
+    const lessons = [];
+    lessonsSnap.forEach(d => lessons.push({ id: d.id, ...d.data() }));
+    lessons.sort((a,b) => a.order_num - b.order_num);
+
+    // Charge progression
+    const progressSnap = await getDocs(collection(db, 'users', user.uid, 'progress'));
+    const progressMap = {};
+    progressSnap.forEach(d => { progressMap[d.id] = d.data(); });
 
     document.getElementById('loading-screen').classList.add('hidden');
-    renderPage(profile, lessons || [], progress || []);
-  }
+    renderPage(profile, lessons, progressMap);
+  });
 
-  function renderPage(profile, lessons, progress) {
-    const level = profile.level;
+  document.getElementById('btn-logout').addEventListener('click', async () => {
+    await signOut(auth);
+    window.location.href = 'login.html';
+  });
+
+  function renderPage(profile, lessons, progressMap) {
+    const level = profile.level || 'A1';
     const levelIdx = LEVEL_ORDER.indexOf(level);
 
     document.getElementById('nav-student-name').textContent = profile.display_name;
@@ -202,18 +226,15 @@
     document.getElementById('stat-level').textContent = level;
     document.getElementById('stat-level-name').textContent = `${LEVELS_META[level].name} · ${LEVELS_META[level].ru}`;
 
-    const progressMap = {};
-    progress.forEach(p => { progressMap[p.lesson_id] = p; });
-
     const accessible = lessons.filter(l => LEVEL_ORDER.indexOf(l.level) <= levelIdx);
     const completed  = accessible.filter(l => progressMap[l.id]?.completed);
-    const scores     = completed.filter(l => progressMap[l.id]?.score !== null).map(l => progressMap[l.id].score);
-    const avgScore   = scores.length ? Math.round(scores.reduce((a,b) => a+b,0) / scores.length) : null;
-    const pct        = accessible.length ? Math.round((completed.length / accessible.length) * 100) : 0;
+    const scores     = completed.filter(l => progressMap[l.id]?.score != null).map(l => progressMap[l.id].score);
+    const avgScore   = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : null;
+    const pct        = accessible.length ? Math.round((completed.length/accessible.length)*100) : 0;
 
     document.getElementById('stat-done').textContent = completed.length;
     document.getElementById('stat-total').textContent = accessible.length;
-    document.getElementById('stat-score').textContent = avgScore !== null ? avgScore + '%' : '—';
+    document.getElementById('stat-score').textContent = avgScore !== null ? avgScore+'%' : '—';
     document.getElementById('stat-progress').innerHTML = `${pct}<span style="font-size:20px;color:var(--ink-faint)">%</span>`;
 
     // Parcours
@@ -225,7 +246,7 @@
       const state = i < levelIdx ? 'done' : i === levelIdx ? 'active' : 'locked';
       node.innerHTML = `<div class="level-badge ${state}">${lvl}</div><span class="level-name">${LEVELS_META[lvl].name}</span>`;
       pathEl.appendChild(node);
-      if (i < LEVEL_ORDER.length - 1) {
+      if (i < LEVEL_ORDER.length-1) {
         const conn = document.createElement('div');
         conn.className = `level-connector ${i < levelIdx ? 'done' : ''}`;
         pathEl.appendChild(conn);
@@ -263,7 +284,7 @@
           const card = document.createElement('a');
           card.className = `lesson-card ${isCompleted ? 'completed' : 'available'}`;
           card.href = lesson.file_path;
-          const scoreHTML = isCompleted && prog.score !== null ? `
+          const scoreHTML = isCompleted && prog.score != null ? `
             <div class="lesson-score">
               <span class="score-label">Score</span>
               <div class="score-bar-wrap"><div class="score-bar" style="width:${prog.score}%"></div></div>
@@ -290,13 +311,6 @@
       });
     }, 50);
   }
-
-  async function logout() {
-    await sb.auth.signOut();
-    window.location.href = 'login.html';
-  }
-
-  init();
 </script>
 </body>
 </html>
