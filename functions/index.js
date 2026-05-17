@@ -109,6 +109,7 @@ exports.getStudents = onRequest({ cors: true }, async (req, res) => {
         homework: data.homework || "",
         objective: data.objective || "",
         homework_date: data.homework_date || null,
+        lastLoginAt: data.lastLoginAt || null,
         completed,
         avgScore
       });
