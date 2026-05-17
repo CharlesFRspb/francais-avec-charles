@@ -9,10 +9,120 @@ const db = getFirestore();
 
 const DAILY_LIMIT = 20;
 
+// Vérifie que l'appelant est un professeur
+async function requireTeacher(req, res) {
+  const token = (req.headers.authorization || "").replace("Bearer ", "");
+  try {
+    const decoded = await getAuth().verifyIdToken(token);
+    const snap = await db.collection("profiles").doc(decoded.uid).get();
+    if (!snap.exists || snap.data().role !== "teacher") {
+      res.status(403).json({ error: "Accès réservé aux professeurs." });
+      return null;
+    }
+    return decoded.uid;
+  } catch {
+    res.status(401).json({ error: "Non autorisé." });
+    return null;
+  }
+}
+
+// Crée un compte étudiant
+exports.createStudent = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireTeacher(req, res)) return;
+
+  const { email, password, displayName, level } = req.body;
+  if (!email || !password || !displayName || !level)
+    return res.status(400).json({ error: "Champs manquants." });
+
+  try {
+    const user = await getAuth().createUser({ email, password, displayName });
+    await db.collection("profiles").doc(user.uid).set({
+      display_name: displayName,
+      email,
+      level,
+      role: "student",
+      created_at: FieldValue.serverTimestamp()
+    });
+    res.json({ uid: user.uid, message: "Étudiant créé avec succès." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Met à jour le niveau d'un étudiant
+exports.updateStudentLevel = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireTeacher(req, res)) return;
+
+  const { uid, level } = req.body;
+  if (!uid || !level) return res.status(400).json({ error: "Champs manquants." });
+
+  try {
+    await db.collection("profiles").doc(uid).update({ level });
+    res.json({ message: "Niveau mis à jour." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Envoie un devoir et un objectif à un étudiant
+exports.setHomework = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireTeacher(req, res)) return;
+
+  const { uid, homework, objective } = req.body;
+  if (!uid) return res.status(400).json({ error: "UID manquant." });
+
+  try {
+    await db.collection("profiles").doc(uid).update({
+      homework: homework || "",
+      objective: objective || "",
+      homework_date: FieldValue.serverTimestamp()
+    });
+    res.json({ message: "Devoir envoyé." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Récupère tous les étudiants avec leur progression
+exports.getStudents = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "GET") return res.status(405).send("Method Not Allowed");
+  if (!await requireTeacher(req, res)) return;
+
+  try {
+    const snap = await db.collection("profiles").where("role", "==", "student").get();
+    const students = [];
+    for (const doc of snap.docs) {
+      const data = doc.data();
+      const progressSnap = await db.collection("users").doc(doc.id).collection("progress").get();
+      const completed = progressSnap.size;
+      const scores = [];
+      progressSnap.forEach(p => { if (p.data().score != null) scores.push(p.data().score); });
+      const avgScore = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : null;
+      students.push({
+        uid: doc.id,
+        display_name: data.display_name,
+        email: data.email,
+        level: data.level,
+        homework: data.homework || "",
+        objective: data.objective || "",
+        homework_date: data.homework_date || null,
+        completed,
+        avgScore
+      });
+    }
+    res.json({ students });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Chat Mistral
 exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
 
-  // Vérifie le token Firebase de l'étudiant
   const authHeader = req.headers.authorization || "";
   const token = authHeader.replace("Bearer ", "");
   let uid;
@@ -23,7 +133,6 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
     return res.status(401).json({ error: "Non autorisé" });
   }
 
-  // Vérifie et incrémente le compteur journalier
   const today = new Date().toISOString().slice(0, 10);
   const counterRef = db.collection("chat_limits").doc(`${uid}_${today}`);
   const counterSnap = await counterRef.get();
@@ -37,7 +146,6 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
 
   await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
 
-  // Appel Mistral
   const { messages } = req.body;
   const payload = JSON.stringify({
     model: "mistral-small-latest",
@@ -52,7 +160,12 @@ Règles strictes :
 - Si l'étudiant fait une faute de français dans sa question, corrige-la gentiment avant de répondre.
 - Si la question n'a rien à voir avec le français ou la culture française, décline poliment et redirige vers le sujet : "Je suis uniquement là pour t'aider avec le français ! · Я здесь только чтобы помочь тебе с французским !"
 - Pose une courte question à l'étudiant à la fin de chaque réponse pour encourager la pratique.
-- Ne parle jamais de politique, religion, ou tout autre sujet hors apprentissage du français.`
+- Ne parle jamais de politique, religion, ou tout autre sujet hors apprentissage du français.
+Leçons disponibles sur le site (redirige l'étudiant vers la leçon correspondante si le sujet est abordé) :
+- [A2] Le Passé Composé Avancé → lessons/a2-01.html
+- [A2] L'Imparfait → lessons/a2-02.html
+- [A2] Le Futur Proche → lessons/a2-03.html
+- [B2] Le Subjonctif Passé → lessons/b2-01.html`
       },
       ...messages
     ]

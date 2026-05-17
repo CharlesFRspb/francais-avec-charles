@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeacher() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == "teacher";
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Profils
+    match /profiles/{uid} {
+      allow read: if isOwner(uid) || isTeacher();
+      allow write: if isTeacher();
+      allow create: if isOwner(uid);
+    }
+
+    // Progression des étudiants
+    match /users/{uid}/progress/{lessonId} {
+      allow read, write: if isOwner(uid);
+      allow read: if isTeacher();
+    }
+
+    // Limites de chat
+    match /chat_limits/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
