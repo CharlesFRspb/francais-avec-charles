@@ -86,10 +86,15 @@
   /* STUDENTS TABLE */
   .students-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);}
   .student-row{background:var(--paper);padding:0;}
-  .student-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;transition:background 0.2s;}
+  .student-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;transition:background 0.2s;}
   .student-main:hover{background:var(--paper-warm);}
   .student-name{font-family:'Fraunces',serif;font-weight:500;font-size:18px;}
   .student-email{font-family:'Newsreader',serif;font-style:italic;font-size:13px;color:var(--ink-faint);}
+  .activity-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);}
+  .activity-value{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--ink);margin-top:3px;}
+  .activity-value.online{color:var(--olive);}
+  .activity-value.recent{color:var(--ochre-deep);}
+  .activity-value.inactive{color:var(--ink-faint);font-weight:400;}
   .level-badge{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;padding:4px 12px;background:var(--bleu);color:var(--paper);display:inline-block;}
   .progress-info{font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.15em;}
   .progress-info strong{color:var(--olive);}
@@ -132,7 +137,7 @@
     .container{padding:0 16px;}nav{padding:0 16px;}
     .form-grid{grid-template-columns:1fr;}
     .student-main{grid-template-columns:1fr auto;gap:8px;}
-    .student-main .progress-info,.student-main .level-badge{display:none;}
+    .student-main .progress-info,.student-main .level-badge,.student-main .activity-value,.student-main .activity-label{display:none;}
     .detail-grid{grid-template-columns:1fr;}
     .tabs{overflow-x:auto;}
   }
@@ -315,6 +320,21 @@ document.getElementById('btn-create-student').addEventListener('click', async ()
 document.getElementById('btn-refresh').addEventListener('click', loadStudents);
 
 // CHARGER ÉTUDIANTS
+function formatActivity(ts) {
+  if (!ts) return { label: 'Jamais connecté', cls: 'inactive' };
+  const date = new Date(ts._seconds * 1000);
+  const diff  = Date.now() - date;
+  const mins  = Math.floor(diff / 60000);
+  const hours = Math.floor(diff / 3600000);
+  const days  = Math.floor(diff / 86400000);
+  if (mins  <  5) return { label: 'En ligne',            cls: 'online'   };
+  if (mins  < 60) return { label: `il y a ${mins} min`,  cls: 'recent'   };
+  if (hours < 24) return { label: `il y a ${hours}h`,    cls: 'recent'   };
+  if (days  ===1) return { label: 'Hier',                cls: ''         };
+  if (days  <  7) return { label: `il y a ${days} jours`,cls: ''         };
+  return { label: date.toLocaleDateString('fr-FR', { day:'numeric', month:'short' }), cls: 'inactive' };
+}
+
 async function loadStudents() {
   const list = document.getElementById('students-list');
   list.innerHTML = '<div class="empty">Chargement…</div>';
@@ -342,6 +362,7 @@ async function loadStudents() {
       const row = document.createElement('div');
       row.className = 'student-row';
       const hwDate = s.homework_date ? new Date(s.homework_date._seconds * 1000).toLocaleDateString('fr-FR') : '';
+      const activity = formatActivity(s.lastLoginAt);
       row.innerHTML = `
         <div class="student-main" data-uid="${s.uid}">
           <div>
@@ -351,6 +372,7 @@ async function loadStudents() {
           <span class="level-badge">${s.level}</span>
           <div class="progress-info"><strong>${s.completed}</strong> leçon${s.completed !== 1 ? 's' : ''}<br>${s.avgScore !== null ? s.avgScore + '% moy.' : '—'}</div>
           <div class="progress-info">${s.homework ? '📋 Devoir en cours' : '<span style="opacity:0.4">Pas de devoir</span>'}</div>
+          <div><div class="activity-label">Dernière connexion</div><div class="activity-value ${activity.cls}">${activity.label}</div></div>
           <span class="chevron" id="chev-${s.uid}">›</span>
         </div>
         <div class="student-detail" id="detail-${s.uid}">
