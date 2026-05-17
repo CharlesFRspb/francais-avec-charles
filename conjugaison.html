@@ -67,14 +67,21 @@ h1 em{color:var(--ochre-deep);font-style:italic;}
 .result-copy:hover{border-color:var(--ochre);color:var(--ochre-deep);}
 
 .conj-table{width:100%;border-collapse:collapse;}
-.conj-row{display:grid;grid-template-columns:180px 1fr;align-items:baseline;gap:0;border-bottom:1px solid var(--line);}
+.conj-row{display:grid;grid-template-columns:180px 1fr;align-items:start;gap:0;border-bottom:1px solid var(--line);}
 .conj-row:last-child{border-bottom:none;}
-.conj-person{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);padding:18px 20px 18px 0;}
-.conj-form-cell{font-family:'Fraunces',serif;font-style:italic;font-size:26px;font-weight:300;letter-spacing:-.01em;color:var(--ink);padding:14px 0;}
-.conj-form-cell em{color:var(--ochre-deep);font-style:italic;}
+.conj-person{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);padding:20px 20px 20px 0;}
+.conj-form-cell{font-family:'Fraunces',serif;font-style:italic;font-size:26px;font-weight:300;letter-spacing:-.01em;color:var(--ink);padding:14px 0 16px;}
+.conj-ru{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-style:normal;font-weight:400;color:var(--ink-faint);margin-top:4px;letter-spacing:.01em;}
 
 /* Single-form display (participes, infinitifs, gérondifs) */
-.conj-single{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(36px,5vw,64px);font-weight:300;letter-spacing:-.02em;color:var(--ink);padding:32px 0;border-bottom:1px solid var(--line);}
+.conj-single{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(28px,4vw,52px);font-weight:300;letter-spacing:-.02em;color:var(--ink);padding:28px 0 24px;border-bottom:1px solid var(--line);}
+
+/* Examples block */
+.examples-block{margin-top:36px;padding-top:32px;border-top:1px solid var(--line);}
+.examples-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;color:var(--ochre-deep);margin-bottom:20px;}
+.example-line{border-left:2px solid var(--ochre);padding:8px 0 8px 20px;margin-bottom:14px;font-family:'Newsreader',serif;font-style:italic;font-size:18px;color:var(--ink-soft);line-height:1.55;}
+.example-line:last-child{margin-bottom:0;}
+.example-ru{display:block;font-size:13px;color:var(--ink-faint);margin-top:5px;font-style:normal;font-family:'Hanken Grotesk',sans-serif;letter-spacing:.01em;}
 
 /* Error */
 .result-error{padding:24px;background:rgba(168,50,26,.06);border-left:3px solid var(--rouge);font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--rouge);}
@@ -236,33 +243,73 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   function buildPrompt(verb, tense) {
     if (NOMINAL_FORMS.includes(tense)) {
-      return `Donne le ${tense} du verbe "${verb}". Réponds uniquement avec la forme (ou les formes si plusieurs variantes), sans introduction ni explication.`;
+      return `Donne le ${tense} du verbe "${verb}" suivi de sa traduction en russe, séparée par " — ", sur une seule ligne. Ensuite, saute une ligne, écris "Exemples :" et donne 2 phrases d'exemple utilisant cette forme, avec leur traduction russe sur la même ligne séparée par " — ", une phrase par ligne. Aucune introduction, aucune question, aucun commentaire.`;
     }
     if (IMPERATIVE_FORMS.includes(tense)) {
-      return `Conjugue le verbe "${verb}" à l'${tense}. Donne uniquement les 3 formes personnelles (tu, nous, vous), une par ligne, au format strict "tu : forme conjuguée". Aucune introduction ni explication.`;
+      return `Conjugue le verbe "${verb}" à l'${tense}. Format strict — exactement 3 lignes : "tu : forme — traduction russe", "nous : forme — traduction russe", "vous : forme — traduction russe". Ensuite, saute une ligne, écris "Exemples :" et donne 2 phrases d'exemple avec leur traduction russe sur la même ligne séparée par " — ", une phrase par ligne. Aucune introduction, aucune question.`;
     }
-    return `Conjugue le verbe "${verb}" au ${tense}. Donne uniquement les 6 formes personnelles (je, tu, il/elle, nous, vous, ils/elles), une par ligne, au format strict "je : forme conjuguée". Aucune introduction ni explication.`;
+    return `Conjugue le verbe "${verb}" au ${tense}. Format strict — exactement 6 lignes : "je : forme — traduction russe", "tu : forme — traduction russe", "il/elle : forme — traduction russe", "nous : forme — traduction russe", "vous : forme — traduction russe", "ils/elles : forme — traduction russe". Ensuite, saute une ligne, écris "Exemples :" et donne 2 phrases d'exemple avec leur traduction russe sur la même ligne séparée par " — ", une phrase par ligne. Aucune introduction, aucune question.`;
   }
 
   function renderResult(text, tense) {
     const body = document.getElementById('result-body');
-    const lines = text.trim().split('\n').map(l => l.trim()).filter(l => l.length > 0);
 
-    if (NOMINAL_FORMS.includes(tense) || lines.length <= 2) {
-      body.innerHTML = `<div class="conj-single">${text.trim()}</div>`;
-      return;
+    // Split conjugation table from examples section
+    const parts = text.trim().split(/\nExemples\s*:\s*\n?/i);
+    const conjText  = parts[0].trim();
+    const examplesText = parts.length > 1 ? parts[1].trim() : '';
+
+    const lines = conjText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+    let html = '';
+
+    if (NOMINAL_FORMS.includes(tense) || lines.length <= 1) {
+      const em = conjText.indexOf(' — ');
+      if (em === -1) {
+        html += `<div class="conj-single">${conjText}</div>`;
+      } else {
+        const fr = conjText.slice(0, em).trim();
+        const ru = conjText.slice(em + 3).trim();
+        html += `<div class="conj-single">${fr}<span class="conj-ru">${ru}</span></div>`;
+      }
+    } else {
+      html += '<div class="conj-table">';
+      lines.forEach(line => {
+        const col = line.indexOf(' : ');
+        if (col === -1) {
+          html += `<div class="conj-row"><span class="conj-person"></span><span class="conj-form-cell">${line}</span></div>`;
+          return;
+        }
+        const person = line.slice(0, col).trim();
+        const rest   = line.slice(col + 3).trim();
+        const em     = rest.indexOf(' — ');
+        if (em === -1) {
+          html += `<div class="conj-row"><span class="conj-person">${person}</span><span class="conj-form-cell">${rest}</span></div>`;
+        } else {
+          const fr = rest.slice(0, em).trim();
+          const ru = rest.slice(em + 3).trim();
+          html += `<div class="conj-row"><span class="conj-person">${person}</span><span class="conj-form-cell">${fr}<span class="conj-ru">${ru}</span></span></div>`;
+        }
+      });
+      html += '</div>';
     }
 
-    const rows = lines.map(line => {
-      const colonIdx = line.indexOf(':');
-      if (colonIdx === -1) {
-        return `<div class="conj-row"><span class="conj-person"></span><span class="conj-form-cell">${line}</span></div>`;
-      }
-      const person = line.slice(0, colonIdx).trim();
-      const form = line.slice(colonIdx + 1).trim();
-      return `<div class="conj-row"><span class="conj-person">${person}</span><span class="conj-form-cell">${form}</span></div>`;
-    });
-    body.innerHTML = rows.join('');
+    if (examplesText) {
+      const exLines = examplesText.split('\n').map(l => l.replace(/^[•\-\*\d\.]\s*/, '').trim()).filter(l => l.length > 0);
+      html += '<div class="examples-block"><div class="examples-label">Exemples · Примеры</div>';
+      exLines.forEach(line => {
+        const em = line.indexOf(' — ');
+        if (em === -1) {
+          html += `<div class="example-line">${line}</div>`;
+        } else {
+          const fr = line.slice(0, em).trim();
+          const ru = line.slice(em + 3).trim();
+          html += `<div class="example-line">${fr}<span class="example-ru">${ru}</span></div>`;
+        }
+      });
+      html += '</div>';
+    }
+
+    body.innerHTML = html;
   }
 
   window._rawResult = '';
