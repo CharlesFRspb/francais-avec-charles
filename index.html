@@ -342,6 +342,42 @@
 
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(0.96); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* SCROLL PROGRESS */
+  .scroll-line { position: fixed; top: 53px; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, var(--burgundy), var(--ochre)); z-index: 101; pointer-events: none; will-change: width; }
+
+  /* HERO GRID */
+  .hero-grid { position: absolute; top: 0; right: 0; width: 55%; height: 100%; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(0,0,0,0.6) 0%, transparent 68%);
+    mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(0,0,0,0.6) 0%, transparent 68%);
+  }
+
+  /* GEO CORNER */
+  .geo-corner { position: absolute; width: 22px; height: 22px; pointer-events: none; z-index: 2; }
+  .geo-corner::before, .geo-corner::after { content: ''; position: absolute; background: var(--ochre); opacity: 0.3; }
+  .geo-corner::before { width: 1px; height: 100%; top: 0; left: 0; }
+  .geo-corner::after  { width: 100%; height: 1px; top: 0; left: 0; }
+  .geo-corner.tr::before { left: auto; right: 0; }
+  .geo-corner.tr::after  { left: auto; right: 0; }
+  .geo-corner.br::before { top: auto; bottom: 0; left: auto; right: 0; }
+  .geo-corner.br::after  { top: auto; bottom: 0; left: auto; right: 0; }
+  .geo-corner.bl::before { top: auto; bottom: 0; }
+  .geo-corner.bl::after  { top: auto; bottom: 0; }
+
+  /* SECTION BIG NUMERAL */
+  .section-bg-num { position: absolute; right: 0; top: 32px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; line-height: 1; color: var(--ink); opacity: 0.032; user-select: none; pointer-events: none; transform: skewX(-5deg); z-index: 0; }
+
+  /* SLASH DIVIDER */
+  .slash-divider { position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; overflow: visible; pointer-events: none; z-index: 2; }
+  .slash-divider::before { content: ''; display: block; width: 40%; height: 2px; background: linear-gradient(90deg, transparent, var(--ochre) 40%, var(--burgundy) 65%, transparent); opacity: 0.22; transform: skewX(-20deg); margin-left: 30%; }
 
   @media (max-width: 768px) {
     .container { padding: 0 20px; }
@@ -361,6 +397,7 @@
 </style>
 </head>
 <body>
+<div class="scroll-line" id="scroll-line"></div>
 
 <nav>
   <div class="container">
@@ -378,8 +415,12 @@
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-grid"></div>
+  <div class="geo-corner tl" style="top:40px;left:0"></div>
+  <div class="geo-corner tr" style="top:40px;right:0"></div>
+  <div class="slash-divider"></div>
   <div class="container">
-    <div class="ornament">¶</div>
+    <div class="ornament" id="hero-ornament">¶</div>
     <div class="eyebrow reveal">
       <span class="eyebrow-line"></span>
       <span class="eyebrow-text">Cours de français · Уроки французского</span>
@@ -411,7 +452,11 @@
 </section>
 
 <!-- CE QUE JE PROPOSE -->
-<section id="offre">
+<section id="offre" style="position:relative">
+  <div class="section-bg-num">I</div>
+  <div class="geo-corner tl" style="top:56px;left:0"></div>
+  <div class="geo-corner br" style="bottom:40px;right:0"></div>
+  <div class="slash-divider"></div>
   <div class="container">
     <div class="section-header reveal">
       <span class="section-numeral">I.</span>
@@ -452,7 +497,11 @@
 </section>
 
 <!-- POURQUOI ME CHOISIR -->
-<section id="pourquoi">
+<section id="pourquoi" style="position:relative">
+  <div class="section-bg-num">II</div>
+  <div class="geo-corner tl" style="top:56px;left:0"></div>
+  <div class="geo-corner tr" style="top:56px;right:0"></div>
+  <div class="slash-divider"></div>
   <div class="container">
     <div class="section-header reveal">
       <span class="section-numeral">II.</span>
@@ -460,12 +509,12 @@
     </div>
     <h2 class="reveal">Ce qui fait la<br><em>différence.</em></h2>
     <div class="why-layout">
-      <div class="why-text reveal">
+      <div class="why-text reveal-left">
         <p>Apprendre une langue, c'est plus facile quand celui qui vous l'enseigne la <em>parle vraiment</em> — et comprend d'où vous venez.</p>
         <p>En tant que natif vivant à Saint-Pétersbourg et apprenant le russe moi-même, je connais les deux côtés : celui de l'enseignant et celui de l'apprenant. Je sais quels points du français posent problème aux russophones, et j'adapte mes explications en conséquence.</p>
         <p>Les leçons s'appuient sur des <em>méthodes actuelles</em> — contexte, répétition espacée, exemples tirés de la vie réelle — pas sur la récitation mécanique.</p>
       </div>
-      <div class="why-atouts reveal">
+      <div class="why-atouts reveal-right">
         <div class="atout">
           <div class="atout-num">1</div>
           <div class="atout-body">
@@ -507,14 +556,18 @@
 </section>
 
 <!-- QUI SUIS-JE -->
-<section id="about">
+<section id="about" style="position:relative">
+  <div class="section-bg-num">III</div>
+  <div class="geo-corner tl" style="top:56px;left:0"></div>
+  <div class="geo-corner br" style="bottom:40px;right:0"></div>
+  <div class="slash-divider"></div>
   <div class="container">
     <div class="section-header reveal">
       <span class="section-numeral">III.</span>
       <span class="section-label">À propos · Обо мне</span>
     </div>
     <h2 class="reveal">Charles —<br><em>qui suis-je ?</em></h2>
-    <div class="about-grid reveal">
+    <div class="about-grid reveal-scale">
       <div class="about-col">
         <span class="col-lang">Français</span>
         <p>Français natif, étudiant en <em>sciences politiques</em> à la Higher School of Economics de Saint-Pétersbourg. Formé au Conservatoire d'Amiens et titulaire d'un baccalauréat avec mention, j'ai toujours eu un intérêt marqué pour les langue, la culture et la transmission. Je vis en Russie et j'apprends le russe — ce qui m'a rendu plus attentif encore aux obstacles que rencontre un apprenant face à une langue étrangère.</p>
@@ -596,7 +649,7 @@
 </footer>
 
 <script>
-  const reveals = document.querySelectorAll('.reveal');
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -606,6 +659,14 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   reveals.forEach(el => observer.observe(el));
+
+  const scrollLine = document.getElementById('scroll-line');
+  const ornament = document.getElementById('hero-ornament');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+    scrollLine.style.width = (pct * 100) + '%';
+    if (ornament) ornament.style.transform = `translateY(${window.scrollY * 0.12}px)`;
+  }, { passive: true });
 </script>
 </body>
 </html>
