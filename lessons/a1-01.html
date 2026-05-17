@@ -815,9 +815,9 @@
     }, { threshold: 0.05 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    requestAnimationFrame(() => {
+    window.addEventListener('load', () => {
       document.querySelectorAll('.reveal').forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('visible'); observer.unobserve(el); }
+        if (el.getBoundingClientRect().top < window.innerHeight + 100) { el.classList.add('visible'); observer.unobserve(el); }
       });
     });
 
