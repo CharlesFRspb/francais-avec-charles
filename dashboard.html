@@ -103,6 +103,15 @@
   .score-val { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--olive); }
   .coming-soon { border: 1px dashed rgba(26,29,41,0.2); padding: 32px; text-align: center; font-family: 'Newsreader', serif; font-style: italic; color: var(--ink-faint); font-size: 16px; }
 
+  .all-lessons-section { padding: 48px 0; border-top: 1px solid var(--line); }
+  .all-lessons-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .all-lesson-card { background: var(--paper); padding: 28px; position: relative; transition: background 0.2s, transform 0.2s; text-decoration: none; color: var(--ink); display: block; }
+  .all-lesson-card:hover { background: var(--paper-warm); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,29,41,0.07); z-index: 2; position: relative; }
+  .all-lesson-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--ochre); transition: height 0.3s ease; }
+  .all-lesson-card:hover::before { height: 100%; }
+  .all-lesson-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; padding: 3px 10px; background: var(--paper-deep); color: var(--ochre-deep); display: inline-block; margin-bottom: 14px; }
+  @media (max-width: 768px) { .all-lessons-grid { grid-template-columns: 1fr; } }
+
   footer { background: var(--ink); padding: 32px; text-align: center; position: relative; z-index: 1; }
   .footer-sig { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 18px; color: var(--burgundy); }
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -157,6 +166,15 @@
     <h2 class="reveal">Votre <em>programme.</em></h2>
     <p class="section-subtitle reveal">Les leçons de votre niveau sont disponibles. Les niveaux supérieurs se débloquent progressivement.</p>
     <div id="lessons-container"></div>
+  </div>
+</section>
+
+<section class="all-lessons-section">
+  <div class="container">
+    <div class="section-header reveal"><span class="section-numeral">III.</span><span class="section-label">Toutes les leçons · Все уроки</span></div>
+    <h2 class="reveal">Toutes les <em>leçons.</em></h2>
+    <p class="section-subtitle reveal">Accès libre à l'ensemble du contenu, tous niveaux confondus. · Все материалы без ограничений.</p>
+    <div class="all-lessons-grid" id="all-lessons-container"></div>
   </div>
 </section>
 
@@ -303,6 +321,33 @@
         block.appendChild(grid);
       }
       container.appendChild(block);
+    });
+
+    // Toutes les leçons — sans contrainte de niveau
+    const allGrid = document.getElementById('all-lessons-container');
+    allGrid.innerHTML = '';
+    lessons.forEach((lesson, j) => {
+      const prog = progressMap[lesson.id];
+      const isCompleted = prog?.completed;
+      const card = document.createElement('a');
+      card.className = 'all-lesson-card reveal';
+      card.href = lesson.file_path;
+      const scoreHTML = isCompleted && prog.score != null ? `
+        <div class="lesson-score">
+          <span class="score-label">Score</span>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:${prog.score}%"></div></div>
+          <span class="score-val">${prog.score}%</span>
+        </div>` : '';
+      card.innerHTML = `
+        <span class="all-lesson-level">${lesson.level}</span>
+        <div class="lesson-card-top">
+          <span class="lesson-num">0${j+1}</span>
+          <span class="lesson-status ${isCompleted ? 'status-done' : 'status-new'}">${isCompleted ? 'Complété' : 'Nouveau · Новый'}</span>
+        </div>
+        <h3>${lesson.title_fr}</h3>
+        <div class="lesson-card-ru">${lesson.title_ru}</div>
+        ${scoreHTML}`;
+      allGrid.appendChild(card);
     });
 
     setTimeout(() => {
