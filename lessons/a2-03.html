@@ -633,6 +633,11 @@ part3 = """
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('visible'); observer.unobserve(el); }
+    });
+  });
 
   // State
   const state = { A:0, B:0, C:0, D:0, E:0, done: {A:false, B:false, C:false, D:false, E:false} };
