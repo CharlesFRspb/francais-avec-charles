@@ -311,8 +311,13 @@
 
     // Charge profil depuis Firestore
     const profileSnap = await getDoc(doc(db, 'profiles', user.uid));
-    if (!profileSnap.exists()) { window.location.href = 'login.html'; return; }
+    if (!profileSnap.exists()) {
+      await signOut(auth);
+      window.location.href = 'login.html';
+      return;
+    }
     const profile = profileSnap.data();
+    if (profile.role === 'teacher') { window.location.href = 'teacher.html'; return; }
 
     // Charge leçons
     const lessonsSnap = await getDocs(collection(db, 'lessons'));
