@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les verbes transitifs et intransitifs - Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 16px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 5vw, 52px); margin-bottom: 24px; }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px; margin-bottom: 16px; }
+
+    .eyebrow {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy);
+    }
+    
+    .subtitle-ru { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; color: var(--ink-soft); font-size: 22px; }
+
+    .container { max-width: 1080px; padding: 0 32px; margin: 0 auto; position: relative; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(244,236,220,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { font-family: 'Newsreader', serif; font-size: 18px; }
+    .nav-brand em { font-family: 'Fraunces', serif; color: var(--burgundy); font-style: italic; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); margin-right: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 24px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; }
+    #nav-save-status { color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-back { color: var(--ink); text-decoration: none; }
+    .nav-back:hover { text-decoration: underline; }
+
+    .hero { padding: 100px 0 80px 0; position: relative; border-bottom: 1px solid var(--line); }
+    .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%); pointer-events: none; }
+    .hero-ornament { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; opacity: 0.08; color: var(--burgundy); pointer-events: none; user-select: none; }
+    .hero-meta { display: flex; gap: 32px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); }
+
+    .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .section-num { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 24px; }
+    .section-title { color: var(--ochre-deep); }
+
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
+    .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.03); padding: 16px 20px; }
+    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 12px; }
+
+    .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin: 16px 0; }
+    .example em { font-style: italic; color: var(--ink); }
+    .example-trans { display: block; color: var(--ink-soft); font-size: 0.9em; margin-top: 4px; }
+    .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin: 32px 0; }
+    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ochre-deep); padding: 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { font-family: 'Newsreader', serif; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+
+    .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .pill { padding: 6px 12px; border-radius: 2px; }
+    .pill-subject { background: var(--paper-deep); color: var(--ink); }
+    .pill-verb { background: rgba(184,137,58,0.15); color: var(--ochre-deep); border: 1px solid rgba(184,137,58,0.3); }
+    .pill-obj { background: rgba(111,26,42,0.1); color: var(--burgundy); border: 1px solid rgba(111,26,42,0.2); }
+    .pill-op { font-family: 'Newsreader', serif; font-size: 20px; color: var(--ink-faint); }
+
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 32px 0; border: 1px solid var(--line); background: var(--ink); }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+    /* Exercices */
+    .exercise-block { margin: 48px 0; padding-left: 24px; border-left: 3px solid var(--burgundy); }
+    .exercise-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.1em; }
+    .exercise-instructions { margin-bottom: 32px; font-style: italic; color: var(--ink-soft); }
+    
+    .fill-item, .binary-item, .qcm-item, .translation-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--line); }
+    .fill-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; border: none; border-bottom: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 4px 8px; min-width: 140px; transition: all 0.2s; }
+    .fill-input:focus { outline: none; border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.06); }
+    
+    .binary-options { display: flex; gap: 12px; margin-top: 12px; }
+    .btn-option { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; background: var(--paper-warm); border: 1px solid var(--line); padding: 8px 24px; cursor: pointer; transition: 0.2s; border-radius: 2px; }
+    .btn-option:hover { background: var(--paper-deep); }
+    .btn-option.selected { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); }
+    
+    .qcm-options { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .qcm-opt { text-align: left; font-family: 'Newsreader', serif; font-size: 18px; background: var(--paper-warm); border: 1px solid var(--line); padding: 12px 20px; cursor: pointer; transition: 0.2s; border-radius: 2px; }
+    .qcm-opt:hover { background: var(--paper-deep); }
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 12px; font-size: 20px; }
+    .qcm-opt.selected { background: rgba(184,137,58,0.15); border-color: var(--ochre); }
+    
+    .translation-input { width: 100%; font-family: 'Newsreader', serif; font-size: 18px; padding: 12px 16px; border: 1px solid var(--line-strong); background: var(--paper-warm); border-radius: 2px; margin-top: 12px; }
+    .translation-input:focus { outline: none; border-color: var(--burgundy); background: var(--paper); }
+
+    .exercise-actions { margin-top: 32px; }
+    .btn-primary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: var(--burgundy); color: var(--paper); padding: 16px 32px; border: none; cursor: pointer; transition: background 0.2s; border-radius: 2px; }
+    .btn-primary:hover { background: var(--burgundy-soft); }
+    .btn-secondary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 15px 32px; cursor: pointer; transition: 0.2s; border-radius: 2px; margin-left: 12px; }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    .feedback { margin-top: 12px; font-size: 16px; }
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 8px 12px; display: inline-block; border-radius: 2px; }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 8px 12px; display: inline-block; border-radius: 2px; }
+    .score-banner { margin-top: 24px; padding: 16px 24px; border-radius: 2px; font-weight: 500; }
+
+    /* Recap */
+    .recap { background: var(--ink); color: var(--paper); text-align: center; padding: 100px 0; }
+    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; }
+    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-size: 24px; margin: 24px 0 48px; color: var(--paper-warm); }
+    .recap-actions { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--ochre); border: 1px solid var(--ochre); padding: 16px 32px; cursor: pointer; transition: 0.2s; border-radius: 2px; }
+    .btn-restart:hover { background: var(--ochre); color: var(--ink); }
+    .btn-dashboard { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--paper); text-decoration: none; padding: 16px 32px; border: 1px solid transparent; transition: 0.2s; }
+    .btn-dashboard:hover { border-color: var(--line-strong); }
+
+    .footer { text-align: center; padding: 48px 32px; border-top: 1px solid var(--line); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-meta { flex-direction: column; gap: 12px; }
+      .hero-ornament { display: none; }
+      .nav { padding: 16px 20px; }
+      .nav-level, #nav-save-status { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</div>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span class="nav-level">Niveau B1</span>
+      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    </div>
+  </nav>
+
+  <header class="hero container reveal">
+    <span class="hero-ornament">❦</span>
+    <div class="eyebrow" style="margin-bottom: 24px;">Grammaire · Грамматика</div>
+    <h1>Les verbes <em style="color:var(--burgundy)">transitifs</em> et intransitifs</h1>
+    <p class="subtitle-ru">Как правильно использовать глаголы с дополнениями и без них</p>
+    
+    <div class="hero-meta">
+      <span>Niveau · Уровень : B1</span>
+      <span>Durée · Продолж. : 25 min</span>
+      <span>Exercices · Упр. : 5</span>
+      <span>Lecture + Pratique</span>
+    </div>
+  </header>
+
+  <section id="s1" class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">I.</span>
+        <span class="section-title eyebrow">INTRODUCTION · ВВЕДЕНИЕ</span>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p class="col-label">Français</p>
+          <p>En français, les verbes se divisent en deux grandes catégories selon leur relation avec les autres mots de la phrase : les verbes transitifs et les verbes intransitifs. Un verbe est <em style="color:var(--burgundy)">transitif</em> s'il est accompagné d'un objet (direct ou indirect) pour compléter son sens. Il est <em style="color:var(--burgundy)">intransitif</em> s'il se suffit à lui-même et n'a pas besoin d'objet. Comprendre cette distinction est indispensable, car elle détermine l'utilisation des pronoms (le/la vs lui/leur) et le choix de l'auxiliaire (avoir ou être) au passé composé pour certains verbes.</p>
+        </div>
+        <div class="col-ru">
+          <p class="col-label">Русский</p>
+          <p>Во французском языке глаголы делятся на две большие категории в зависимости от их связи с другими словами в предложении: переходные (transitifs) и непереходные (intransitifs) глаголы. Глагол является переходным, если он сопровождается дополнением (прямым или косвенным) для завершения смысла. Он непереходный, если имеет самостоятельный смысл и не требует дополнения. Понимание этого различия необходимо, так как оно определяет выбор местоимений (le/la или lui/leur) и вспомогательного глагола (avoir или être) в passé composé для некоторых глаголов.</p>
+        </div>
+      </div>
+
+      <div style="padding: 24px; border: 1px solid var(--ochre); background: var(--paper-warm); margin-top: 32px; border-radius: 2px;">
+        <strong style="color: var(--ochre-deep); font-family: 'Hanken Grotesk', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px;">Nota bene :</strong>
+        Contrairement au russe où падежи (les cas) dictent la fonction, le français utilise des prépositions (ou leur absence) pour marquer l'objet. De plus, beaucoup de verbes français peuvent être à la fois transitifs et intransitifs selon le contexte, ce qui change parfois complètement leur sens !
+      </div>
+    </div>
+  </section>
+
+  <section id="s2" class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">II.</span>
+        <span class="section-title eyebrow">FORMATION · ОБРАЗОВАНИЕ</span>
+      </div>
+      
+      <p style="margin-bottom: 24px;">Voici les trois structures fondamentales :</p>
+
+      <h3 style="font-size: 20px; margin-top: 32px;">1. Le verbe transitif direct (VTD)</h3>
+      <div class="formula">
+        <span class="pill pill-subject">[SUJET]</span> <span class="pill-op">+</span>
+        <span class="pill pill-verb">[VERBE]</span> <span class="pill-op">+</span>
+        <span class="pill pill-obj">[COD — sans préposition]</span>
+      </div>
+
+      <h3 style="font-size: 20px; margin-top: 32px;">2. Le verbe transitif indirect (VTI)</h3>
+      <div class="formula">
+        <span class="pill pill-subject">[SUJET]</span> <span class="pill-op">+</span>
+        <span class="pill pill-verb">[VERBE]</span> <span class="pill-op">+</span>
+        <span class="pill pill-obj" style="background: rgba(184,137,58,0.1); border-color: var(--ochre);">[PRÉPOSITION (à/de)]</span> <span class="pill-op">+</span>
+        <span class="pill pill-obj">[COI]</span>
+      </div>
+
+      <h3 style="font-size: 20px; margin-top: 32px;">3. Le verbe intransitif (VI)</h3>
+      <div class="formula">
+        <span class="pill pill-subject">[SUJET]</span> <span class="pill-op">+</span>
+        <span class="pill pill-verb">[VERBE]</span> <span class="pill-op">+</span>
+        <span class="pill" style="border: 1px dashed var(--line-strong); background: transparent;">[(Complément de lieu/temps - optionnel)]</span>
+      </div>
+
+      <div style="overflow-x: auto; margin-top: 40px;">
+        <table>
+          <tr>
+            <th>Type de verbe</th>
+            <th>Exemple FR</th>
+            <th>Traduction RU</th>
+          </tr>
+          <tr>
+            <td><strong>Transitif direct</strong></td>
+            <td>Je <strong class="verb-target">lis</strong> un livre.</td>
+            <td>Я читаю книгу. <em style="color:var(--ink-faint); font-size:14px;">(Прямое дополнение)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Transitif indirect</strong></td>
+            <td>Je <strong class="verb-target">parle</strong> à mon frère.</td>
+            <td>Я разговариваю с братом. <em style="color:var(--ink-faint); font-size:14px;">(Косвенное дополнение)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Intransitif</strong></td>
+            <td>Je <strong class="verb-target">dors</strong>.</td>
+            <td>Я сплю. <em style="color:var(--ink-faint); font-size:14px;">(Без дополнения)</em></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="s3" class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">III.</span>
+        <span class="section-title eyebrow">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+      </div>
+
+      <h3 style="margin-top: 40px; color: var(--burgundy);">Cas 1 — Les verbes exclusivement transitifs</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Certains verbes ont obligatoirement besoin d'une cible pour exister. On ne peut pas simplement dire "j'achète" ou "je trouve" sans préciser quoi.</p>
+        </div>
+        <div class="col-ru">
+          <p>Некоторым глаголам обязательно нужна цель для существования. Нельзя просто сказать "я покупаю" или "я нахожу", не уточнив что именно.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Elle <strong class="verb-target">a acheté</strong> une nouvelle voiture.</em> <span style="font-size:14px; color:var(--ink-faint);">(Transitif direct)</span>
+        <span class="example-trans">— Она купила новую машину.</span>
+      </div>
+      <div class="example">
+        <em>Il <strong class="verb-target">se souvient</strong> de ses vacances.</em> <span style="font-size:14px; color:var(--ink-faint);">(Transitif indirect)</span>
+        <span class="example-trans">— Он вспоминает о своих каникулах.</span>
+      </div>
+
+      <h3 style="margin-top: 56px; color: var(--burgundy);">Cas 2 — Les verbes exclusivement intransitifs</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Ces verbes expriment un état ou une action absolue qui ne peut pas être transférée sur un objet. Ils répondent aux questions "où ?" ou "quand ?", mais jamais "qui ?" ou "quoi ?".</p>
+        </div>
+        <div class="col-ru">
+          <p>Эти глаголы выражают состояние или абсолютное действие, которое не может быть перенесено на объект. Они отвечают на вопросы "где?" или "когда?", но никогда "кого?" или "что?".</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Les enfants <strong class="verb-target">nagent</strong> dans la piscine.</em>
+        <span class="example-trans">— Дети плавают в бассейне.</span>
+      </div>
+      <div class="example" style="margin-bottom: 24px;">
+        <em>Le train <strong class="verb-target">arrive</strong> à 18h.</em>
+        <span class="example-trans">— Поезд прибывает в 18:00.</span>
+      </div>
+      <div style="padding: 16px; background: var(--paper-warm); border-left: 3px solid var(--ochre);">
+        <span class="eyebrow" style="color: var(--ochre-deep); margin-bottom: 8px; display: block;">Exemple littéraire (B1+)</span>
+        <em>« Longtemps, je me suis couché de bonne heure. »</em> — Marcel Proust<br>
+        <span class="example-trans" style="margin-top: 8px;">— Долгое время я ложился спать рано. (Ici, <em>se coucher</em> est intransitif).</span>
+      </div>
+
+      <h3 style="margin-top: 56px; color: var(--burgundy);">Cas 3 — Les verbes à double construction (changement de sens)</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Certains verbes de mouvement (passer, sortir, monter, descendre, rentrer, retourner) changent de catégorie. <strong>Intransitifs</strong>, ils utilisent l'auxiliaire ÊTRE. <strong>Transitifs directs</strong>, ils utilisent l'auxiliaire AVOIR.</p>
+        </div>
+        <div class="col-ru">
+          <p>Некоторые глаголы движения (passer, sortir, monter, descendre, rentrer, retourner) меняют категорию. Как <strong>непереходные</strong>, они используют вспомогательный глагол ÊTRE. Как <strong>прямо-переходные</strong>, они используют AVOIR.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Je <strong class="verb-target">suis sorti</strong> dans la rue.</em> <span style="font-size:14px; color:var(--ink-faint);">(Intransitif = Être)</span>
+        <span class="example-trans">— Я вышел на улицу.</span>
+      </div>
+      <div class="example">
+        <em>J'<strong class="verb-target">ai sorti</strong> la poubelle.</em> <span style="font-size:14px; color:var(--ink-faint);">(Transitif direct = Avoir)</span>
+        <span class="example-trans">— Я вынес мусорное ведро.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="s4" class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">IV.</span>
+        <span class="section-title eyebrow">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+      </div>
+
+      <h3 style="margin-top: 32px;">Piège 1 — Faux amis de transitivité (Aider / Écouter / Chercher)</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Certains verbes prennent un COD en français (transitifs directs), alors que leur équivalent russe prend un cas indirect (comme le datif ou nécessite un préfixe/préposition).</p>
+        </div>
+        <div class="col-ru">
+          <p>Некоторые глаголы во французском требуют прямого дополнения (без предлога), в то время как их русский эквивалент требует косвенного падежа (например, дательного) или предлога.</p>
+        </div>
+      </div>
+      <ul style="list-style:none; margin: 24px 0;">
+        <li style="margin-bottom: 16px;">
+          <span style="color:var(--rouge); text-decoration:line-through;">J'aide à ma mère.</span> &rarr; <span style="color:var(--olive); font-weight:bold;">J'aide ma mère.</span>
+          <span class="example-trans">Я помогаю маме (RU: Дательный / FR: COD direct)</span>
+        </li>
+        <li style="margin-bottom: 16px;">
+          <span style="color:var(--rouge); text-decoration:line-through;">Je cherche pour mes clés.</span> &rarr; <span style="color:var(--olive); font-weight:bold;">Je cherche mes clés.</span>
+          <span class="example-trans">Я ищу свои ключи</span>
+        </li>
+        <li style="margin-bottom: 16px;">
+          <span style="color:var(--rouge); text-decoration:line-through;">J'écoute à la musique.</span> &rarr; <span style="color:var(--olive); font-weight:bold;">J'écoute la musique.</span>
+          <span class="example-trans">Я слушаю музыку</span>
+        </li>
+      </ul>
+      <p style="padding: 12px 16px; background: rgba(184,137,58,0.1); border-left: 2px solid var(--ochre); font-weight: 500;">Règle à retenir : <em>Aider, chercher, écouter, regarder</em> et <em>attendre</em> se construisent toujours sans préposition (VTD) en français.</p>
+
+      <h3 style="margin-top: 48px;">Piège 2 — Faux amis (Téléphoner / Demander / Répondre)</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>À l'inverse, certains verbes sont transitifs indirects (avec "à") en français, ce qui peut troubler les russophones quand on utilise les pronoms.</p>
+        </div>
+        <div class="col-ru">
+          <p>Наоборот, некоторые глаголы требуют предлога "à" во французском языке (косвенные), что может сбить с толку русскоговорящих при использовании местоимений.</p>
+        </div>
+      </div>
+      <ul style="list-style:none; margin: 24px 0;">
+        <li style="margin-bottom: 16px;">
+          <span style="color:var(--rouge); text-decoration:line-through;">Je le téléphone.</span> &rarr; <span style="color:var(--olive); font-weight:bold;">Je lui téléphone.</span>
+          <span class="example-trans">Я ему звоню (téléphoner à qqn)</span>
+        </li>
+        <li style="margin-bottom: 16px;">
+          <span style="color:var(--rouge); text-decoration:line-through;">Je le demande une question.</span> &rarr; <span style="color:var(--olive); font-weight:bold;">Je lui demande une question.</span>
+          <span class="example-trans">Я задаю ему вопрос (demander qqch à qqn)</span>
+        </li>
+      </ul>
+      <p style="padding: 12px 16px; background: rgba(184,137,58,0.1); border-left: 2px solid var(--ochre); font-weight: 500;">Règle à retenir : <em>Téléphoner, parler, répondre, demander</em> se construisent avec à + personne (COI : pronoms lui/leur).</p>
+    </div>
+  </section>
+
+  <section id="s5" class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">V.</span>
+        <span class="section-title eyebrow">VIDÉO</span>
+      </div>
+
+      <h2>Les verbes de mouvement avec AVOIR et ÊTRE</h2>
+      <p class="subtitle-ru" style="margin-top: -16px; margin-bottom: 32px;">Глаголы движения с AVOIR и ÊTRE</p>
+
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/Us0bQNTKym0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Cette vidéo explore le fameux Cas 3 de notre leçon. Charles vous montre visuellement comment "monter", "descendre" ou "passer" changent d'auxiliaire selon qu'ils ont un COD ou non.</p>
+        </div>
+        <div class="col-ru">
+          <p>Это видео исследует знаменитый Случай 3 нашего урока. Шарль наглядно показывает, как "monter", "descendre" или "passer" меняют вспомогательный глагол в зависимости от наличия прямого дополнения.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s6" class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">VI.</span>
+        <span class="section-title eyebrow">EXERCICES · УПРАЖНЕНИЯ</span>
+      </div>
+
+      <!-- EXERCICE A -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice A — Complétion libre</h3>
+          <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Complétez avec la bonne forme au passé composé (faites attention à l'auxiliaire). · Поставьте глагол в passé composé.</p>
+        
+        <div class="fill-item">
+          <p>1. Hier matin, je <input type="text" class="fill-input" id="qA1" data-ans="suis descendu|suis descendue"> à la cave.</p>
+          <div class="feedback" id="fbA1"></div>
+        </div>
+        <div class="fill-item">
+          <p>2. Nous <input type="text" class="fill-input" id="qA2" data-ans="avons descendu"> nos valises dans le salon.</p>
+          <div class="feedback" id="fbA2"></div>
+        </div>
+        <div class="fill-item">
+          <p>3. Ils <input type="text" class="fill-input" id="qA3" data-ans="ont passé"> leurs vacances en Italie.</p>
+          <div class="feedback" id="fbA3"></div>
+        </div>
+        <div class="fill-item">
+          <p>4. Elle <input type="text" class="fill-input" id="qA4" data-ans="est passée"> par la pharmacie.</p>
+          <div class="feedback" id="fbA4"></div>
+        </div>
+        <div class="fill-item">
+          <p>5. Tu <input type="text" class="fill-input" id="qA5" data-ans="as aidé"> tes parents ce week-end ?</p>
+          <div class="feedback" id="fbA5"></div>
+        </div>
+        <div class="fill-item">
+          <p>6. Je <input type="text" class="fill-input" id="qA6" data-ans="ai répondu"> au professeur.</p>
+          <div class="feedback" id="fbA6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkExA()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerA" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE B -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice B — Choix binaire</h3>
+          <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Sélectionnez la bonne option pour compléter le passé composé. · Выберите правильный вариант вспомогательного глагола.</p>
+
+        <div class="binary-item">
+          <p>1. Il _____ sorti le chien dans le parc.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="selectBinary(this, 'qB1', 'a')">a</button>
+            <button class="btn-option" onclick="selectBinary(this, 'qB1', 'est')">est</button>
+          </div>
+          <input type="hidden" id="qB1" data-ans="a" data-expl-c="a sorti — 'le chien' est un COD (transitif)." data-expl-i="Il y a un objet direct (le chien), il faut l'auxiliaire avoir.">
+          <div class="feedback" id="fbB1"></div>
+        </div>
+        <div class="binary-item">
+          <p>2. Sophie _____ rentrée très tard hier soir.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="selectBinary(this, 'qB2', 'a')">a</button>
+            <button class="btn-option" onclick="selectBinary(this, 'qB2', 'est')">est</button>
+          </div>
+          <input type="hidden" id="qB2" data-ans="est" data-expl-c="est rentrée — sans COD, déplacement du sujet (intransitif)." data-expl-i="Sophie rentre elle-même, il n'y a pas d'objet → être.">
+          <div class="feedback" id="fbB2"></div>
+        </div>
+        <div class="binary-item">
+          <p>3. Nous _____ téléphoné à nos grands-parents.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="selectBinary(this, 'qB3', 'avons')">avons</button>
+            <button class="btn-option" onclick="selectBinary(this, 'qB3', 'sommes')">sommes</button>
+          </div>
+          <input type="hidden" id="qB3" data-ans="avons" data-expl-c="avons téléphoné — verbe transitif indirect ('à' nos grands-parents)." data-expl-i="Téléphoner n'est pas un verbe de déplacement de la liste 'être'.">
+          <div class="feedback" id="fbB3"></div>
+        </div>
+        <div class="binary-item">
+          <p>4. Marc _____ monté par les escaliers.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="selectBinary(this, 'qB4', 'a')">a</button>
+            <button class="btn-option" onclick="selectBinary(this, 'qB4', 'est')">est</button>
+          </div>
+          <input type="hidden" id="qB4" data-ans="est" data-expl-c="est monté — 'par les escaliers' est un lieu, pas un objet direct (intransitif)." data-expl-i="Il n'y a pas de COD après le verbe → être.">
+          <div class="feedback" id="fbB4"></div>
+        </div>
+        <div class="binary-item">
+          <p>5. Ils _____ cherché les clés partout.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="selectBinary(this, 'qB5', 'ont')">ont</button>
+            <button class="btn-option" onclick="selectBinary(this, 'qB5', 'sont')">sont</button>
+          </div>
+          <input type="hidden" id="qB5" data-ans="ont" data-expl-c="ont cherché — chercher prend toujours 'avoir' avec son COD." data-expl-i="Chercher n'est jamais conjugué avec être.">
+          <div class="feedback" id="fbB5"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkExB()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerB" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE C -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice C — Accord du participe passé</h3>
+          <span class="score-display">Score : <span id="scoreC">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Donnez la bonne forme du participe passé (attention à l'accord avec le COD s'il est placé avant !). · Вставьте правильную форму причастия.</p>
+        
+        <div class="fill-item">
+          <p>1. Ces montagnes ? Je les ai <input type="text" class="fill-input" id="qC1" data-ans="montées"> à vélo.</p>
+          <div class="feedback" id="fbC1"></div>
+        </div>
+        <div class="fill-item">
+          <p>2. Des pommes ? J'en ai <input type="text" class="fill-input" id="qC2" data-ans="acheté"> trois.</p>
+          <div class="feedback" id="fbC2"></div>
+        </div>
+        <div class="fill-item">
+          <p>3. Combien de lettres a-t-il <input type="text" class="fill-input" id="qC3" data-ans="écrites"> ?</p>
+          <div class="feedback" id="fbC3"></div>
+        </div>
+        <div class="fill-item">
+          <p>4. Ma sœur est <input type="text" class="fill-input" id="qC4" data-ans="sortie"> ce matin.</p>
+          <div class="feedback" id="fbC4"></div>
+        </div>
+        <div class="fill-item">
+          <p>5. Les valises qu'il a <input type="text" class="fill-input" id="qC5" data-ans="descendues"> sont lourdes.</p>
+          <div class="feedback" id="fbC5"></div>
+        </div>
+        <div class="fill-item">
+          <p>6. Ils se sont <input type="text" class="fill-input" id="qC6" data-ans="parlé"> hier soir.</p>
+          <div class="feedback" id="fbC6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkExC()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerC" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE D -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice D — QCM</h3>
+          <span class="score-display">Score : <span id="scoreD">0</span> / 4</span>
+        </div>
+        <p class="exercise-instructions">Choisissez la seule phrase correcte. · Выберите единственное правильное предложение.</p>
+
+        <div class="qcm-item">
+          <p><strong>1.</strong> Comment dit-on "Я помогаю своему другу" ?</p>
+          <div class="qcm-options" id="qD1">
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD1', false)"><em class="opt-letter">A.</em> J'aide à mon ami.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD1', false)"><em class="opt-letter">B.</em> J'aide pour mon ami.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD1', true)"><em class="opt-letter">C.</em> J'aide mon ami.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD1', false)"><em class="opt-letter">D.</em> Je lui aide.</button>
+          </div>
+          <div class="feedback" id="fbD1" data-expl="En français, 'aider' est un verbe transitif direct (pas de préposition 'à')."></div>
+        </div>
+
+        <div class="qcm-item">
+          <p><strong>2.</strong> Quelle phrase est grammaticalement correcte ?</p>
+          <div class="qcm-options" id="qD2">
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD2', false)"><em class="opt-letter">A.</em> Je lui regarde.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD2', true)"><em class="opt-letter">B.</em> Je la regarde.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD2', false)"><em class="opt-letter">C.</em> Je regarde à elle.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD2', false)"><em class="opt-letter">D.</em> Je regarde pour elle.</button>
+          </div>
+          <div class="feedback" id="fbD2" data-expl="'Regarder' est transitif direct, il faut utiliser le pronom COD 'la', et non 'lui'."></div>
+        </div>
+
+        <div class="qcm-item">
+          <p><strong>3.</strong> "Sortir" au passé composé. Trouvez la bonne construction :</p>
+          <div class="qcm-options" id="qD3">
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD3', false)"><em class="opt-letter">A.</em> Elle est sortie la voiture du garage.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD3', false)"><em class="opt-letter">B.</em> Elle a sortie la voiture du garage.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD3', true)"><em class="opt-letter">C.</em> Elle a sorti la voiture du garage.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD3', false)"><em class="opt-letter">D.</em> Elle est sorti la voiture du garage.</button>
+          </div>
+          <div class="feedback" id="fbD3" data-expl="Transitif direct (COD = la voiture) → AVOIR sans accord avec le sujet."></div>
+        </div>
+
+        <div class="qcm-item">
+          <p><strong>4.</strong> Ils ont passé...</p>
+          <div class="qcm-options" id="qD4">
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD4', false)"><em class="opt-letter">A.</em> par le parc.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD4', true)"><em class="opt-letter">B.</em> de bonnes vacances.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD4', false)"><em class="opt-letter">C.</em> au supermarché.</button>
+            <button class="qcm-opt" onclick="selectQCM(this, 'qD4', false)"><em class="opt-letter">D.</em> dans la rue.</button>
+          </div>
+          <div class="feedback" id="fbD4" data-expl="Avec l'auxiliaire 'avoir', 'passer' a besoin d'un COD (ici : de bonnes vacances)."></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkExD()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerD" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE E -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice E — Traduction</h3>
+          <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Traduisez en français en faisant attention aux verbes transitifs et intransitifs. · Переведите на французский.</p>
+
+        <div class="translation-item">
+          <p class="ru-source" style="font-weight: 500;">1. Я ищу свои очки. (lunettes)</p>
+          <input type="text" class="translation-input" id="qE1" placeholder="Écrivez votre traduction..." data-ans="je cherche mes lunettes">
+          <div class="feedback" id="fbE1" data-expl="chercher est transitif direct (pas de 'pour')."></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source" style="font-weight: 500;">2. Вчера вечером она вынесла (sortir) мусор. (la poubelle)</p>
+          <input type="text" class="translation-input" id="qE2" placeholder="Écrivez votre traduction..." data-ans="hier soir elle a sorti la poubelle|elle a sorti la poubelle hier soir">
+          <div class="feedback" id="fbE2" data-expl="sortir avec COD → auxiliaire avoir."></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source" style="font-weight: 500;">3. Мы слушаем музыку.</p>
+          <input type="text" class="translation-input" id="qE3" placeholder="Écrivez votre traduction..." data-ans="nous ecoutons la musique|nous ecoutons de la musique">
+          <div class="feedback" id="fbE3" data-expl="écouter est transitif direct (pas de 'à')."></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source" style="font-weight: 500;">4. Я ему звоню каждый день.</p>
+          <input type="text" class="translation-input" id="qE4" placeholder="Écrivez votre traduction..." data-ans="je lui telephone tous les jours">
+          <div class="feedback" id="fbE4" data-expl="téléphoner est transitif indirect (téléphoner à quelqu'un → pronom COI 'lui')."></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source" style="font-weight: 500;">5. Они провели (passer) три дня в Париже.</p>
+          <input type="text" class="translation-input" id="qE5" placeholder="Écrivez votre traduction..." data-ans="ils ont passe trois jours a paris|elles ont passe trois jours a paris">
+          <div class="feedback" id="fbE5" data-expl="passer avec COD ('trois jours') → auxiliaire avoir."></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkExE()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerE" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="recap">
+    <div class="container">
+      <div class="eyebrow" style="color: var(--ochre);">Résultat · Результат</div>
+      <div class="total-score">
+        <span class="score-num" id="totalNum">0</span>
+        <span class="score-den"> / <span id="totalDen">26</span></span>
+      </div>
+      <p class="recap-message" id="recapMessage">Complétez les exercices pour voir votre score final.</p>
+      <div class="recap-actions">
+        <button class="btn-restart" onclick="window.scrollTo(0,0); location.reload();">Recommencer · Начать заново</button>
+        <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <em style="font-family:'Fraunces', serif; color:var(--burgundy); font-size: 20px;">Français avec Charles</em><br>
+    <span style="font-family:'Hanken Grotesk', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-faint); margin-top: 12px; display: inline-block;">
+      — Toujours apprendre · Всегда учиться
+    </span>
+  </footer>
+
+  <script>
+    // Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Logic
+    let scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    let done = { A: false, B: false, C: false, D: false, E: false };
+
+    function normalizeStr(s) {
+      return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.,!?;:'"-]/g, '').trim();
+    }
+
+    function getScoreMessage(pct) {
+      if (pct === 1)   return { fr: "Parfait ! La mécanique des verbes n'a plus de secrets pour vous.", ru: "Идеально! Механика глаголов больше не имеет для вас секретов.", color: "var(--olive)" };
+      if (pct >= 0.8)  return { fr: "Très bien, vous maîtrisez bien la différence direct/indirect.", ru: "Очень хорошо, вы отлично усвоили разницу.", color: "var(--olive)" };
+      if (pct >= 0.6)  return { fr: "Bien, mais faites attention au choix de l'auxiliaire.", ru: "Хорошо, но будьте внимательны при выборе вспомогательного глагола.", color: "var(--ochre)" };
+      if (pct >= 0.4)  return { fr: "Vous avez compris la base, mais une révision est nécessaire.", ru: "База понятна, но нужно повторить исключения.", color: "var(--ochre-deep)" };
+      return           { fr: "Ne vous découragez pas, relisez la leçon et refaites l'exercice.", ru: "Не отчаивайтесь, перечитайте урок и сделайте упражнение снова.", color: "var(--rouge)" };
+    }
+
+    function showBanner(id, pct) {
+      const b = document.getElementById('banner' + id);
+      const msg = getScoreMessage(pct);
+      b.style.display = 'block';
+      b.style.backgroundColor = msg.color;
+      b.style.color = 'var(--paper)';
+      b.innerHTML = `${msg.fr}<br><span style="font-size:0.9em; opacity:0.8;">${msg.ru}</span>`;
+    }
+
+    function updateTotal() {
+      if(Object.values(done).every(v => v)) {
+        let t = Object.values(scores).reduce((a, b) => a + b, 0);
+        document.getElementById('totalNum').textContent = t;
+        let pct = t / 26;
+        let msg = getScoreMessage(pct);
+        document.getElementById('recapMessage').innerHTML = `${msg.fr}<br><span style="font-size:0.8em; opacity:0.7;">${msg.ru}</span>`;
+        if (typeof window.saveProgressToFirebase === 'function') {
+          window.saveProgressToFirebase(Math.round(pct * 100));
+        }
+      }
+    }
+
+    // Ex A & C
+    function checkFill(exId, max) {
+      if(done[exId]) return;
+      let s = 0;
+      for(let i=1; i<=max; i++) {
+        let el = document.getElementById(`q${exId}${i}`);
+        let fb = document.getElementById(`fb${exId}${i}`);
+        let val = el.value.trim().toLowerCase();
+        let ans = el.getAttribute('data-ans').split('|');
+        if(ans.includes(val)) {
+          s++;
+          el.style.borderBottomColor = 'var(--olive)';
+          fb.innerHTML = `<span class="correct">✓ <em>${val}</em> — correct</span>`;
+        } else {
+          el.style.borderBottomColor = 'var(--rouge)';
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est <em><strong>${ans[0]}</strong></em>.</span>`;
+        }
+      }
+      scores[exId] = s; done[exId] = true;
+      document.getElementById('score'+exId).textContent = s;
+      showBanner(exId, s/max);
+      updateTotal();
+    }
+    window.checkExA = () => checkFill('A', 6);
+    window.checkExC = () => checkFill('C', 6);
+
+    // Ex B
+    window.selectBinary = function(btn, qId, val) {
+      if(done['B']) return;
+      document.querySelectorAll(`#${qId} ~ .binary-options .btn-option`).forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById(qId).value = val;
+    }
+    window.checkExB = function() {
+      if(done['B']) return;
+      let s = 0;
+      for(let i=1; i<=5; i++) {
+        let el = document.getElementById(`qB${i}`);
+        let fb = document.getElementById(`fbB${i}`);
+        let ans = el.getAttribute('data-ans');
+        let val = el.value;
+        if(val === ans) {
+          s++;
+          fb.innerHTML = `<span class="correct">✓ ${el.getAttribute('data-expl-c')}</span>`;
+        } else {
+          fb.innerHTML = `<span class="incorrect">✗ ${el.getAttribute('data-expl-i')}</span>`;
+        }
+      }
+      scores['B'] = s; done['B'] = true;
+      document.getElementById('scoreB').textContent = s;
+      showBanner('B', s/5);
+      updateTotal();
+    }
+
+    // Ex D
+    window.selectQCM = function(btn, qId, isCorrect) {
+      if(done['D']) return;
+      document.querySelectorAll(`#${qId} .qcm-opt`).forEach(b => { b.classList.remove('selected'); b.dataset.sel = '0'; });
+      btn.classList.add('selected');
+      btn.dataset.sel = '1';
+      document.getElementById(qId).dataset.correct = isCorrect;
+    }
+    window.checkExD = function() {
+      if(done['D']) return;
+      let s = 0;
+      for(let i=1; i<=4; i++) {
+        let container = document.getElementById(`qD${i}`);
+        let fb = document.getElementById(`fbD${i}`);
+        if(container.dataset.correct === 'true') {
+          s++;
+          fb.innerHTML = `<span class="correct">✓ Correct. ${fb.getAttribute('data-expl')}</span>`;
+        } else {
+          fb.innerHTML = `<span class="incorrect">✗ Incorrect. ${fb.getAttribute('data-expl')}</span>`;
+        }
+      }
+      scores['D'] = s; done['D'] = true;
+      document.getElementById('scoreD').textContent = s;
+      showBanner('D', s/4);
+      updateTotal();
+    }
+
+    // Ex E
+    window.checkExE = function() {
+      if(done['E']) return;
+      let s = 0;
+      for(let i=1; i<=5; i++) {
+        let el = document.getElementById(`qE${i}`);
+        let fb = document.getElementById(`fbE${i}`);
+        let val = normalizeStr(el.value);
+        let ans = el.getAttribute('data-ans').split('|').map(x => normalizeStr(x));
+        if(ans.includes(val) || (val.length>5 && ans[0].includes(val))) {
+          s++;
+          el.style.borderColor = 'var(--olive)';
+          fb.innerHTML = `<span class="correct">✓ Correct. ${fb.getAttribute('data-expl')}</span>`;
+        } else {
+          el.style.borderColor = 'var(--rouge)';
+          let firstAns = el.getAttribute('data-ans').split('|')[0];
+          fb.innerHTML = `<span class="incorrect">✗ <em>${firstAns}</em>. ${fb.getAttribute('data-expl')}</span>`;
+        }
+      }
+      scores['E'] = s; done['E'] = true;
+      document.getElementById('scoreE').textContent = s;
+      showBanner('E', s/5);
+      updateTotal();
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+      authDomain: "francais-avec-charles.firebaseapp.com",
+      projectId: "francais-avec-charles",
+      storageBucket: "francais-avec-charles.firebasestorage.app",
+      messagingSenderId: "782000189020",
+      appId: "1:782000189020:web:910e722b7e4f2524778099"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    window.saveProgressToFirebase = async function(scorePct) {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await setDoc(doc(db, 'users', user.uid, 'progress', 'b1-transitifs-intransitifs'), {
+          completed: true,
+          score: scorePct,
+          completedAt: new Date().toISOString()
+        });
+        const status = document.getElementById('nav-save-status');
+        if (status) {
+          status.style.opacity = '1';
+          setTimeout(() => status.style.opacity = '0', 3000);
+        }
+      } catch(e) {
+        console.error('Erreur sauvegarde:', e);
+      }
+    };
+
+    onAuthStateChanged(auth, user => {
+      if (!user) window.location.href = '../login.html';
+    });
+  </script>
+</body>
+</html>
