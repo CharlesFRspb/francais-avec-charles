@@ -80,6 +80,8 @@
     .nav-back { color: var(--ink); text-decoration: none; transition: color 0.2s; }
     .nav-back:hover { color: var(--burgundy); }
     #nav-save-status { color: var(--olive); opacity: 0; transition: opacity 0.4s; letter-spacing: 0.2em; }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
 
     .hero { position: relative; padding: 120px 0 80px; border-bottom: 1px solid var(--line); overflow: hidden; }
     .hero::before {
@@ -189,6 +191,7 @@
   </div>
   <div class="nav-right">
     <span id="nav-save-status">✓ SAUVEGARDÉ</span>
+    <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
     <span class="nav-level">Niveau A2</span>
     <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
   </div>
@@ -790,6 +793,32 @@
       }
     }
   }
+
+  // ── LOCAL STORAGE ────────────────────────────────────────────────────────────
+  const STORAGE_KEY = 'lesson_progress_a2-futur-proche';
+  function saveToLocalStorage() {
+    try {
+      const data = {};
+      document.querySelectorAll('input[type="text"]').forEach(inp => { data[inp.id] = inp.value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+  function restoreProgress() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      document.querySelectorAll('input[type="text"]').forEach(inp => { if (data[inp.id] !== undefined) inp.value = data[inp.id]; });
+      document.getElementById('nav-resume-badge').style.display = 'none';
+    } catch(e) {}
+  }
+  let _saveTimer;
+  document.addEventListener('input', e => {
+    if (e.target.matches('input[type="text"]')) { clearTimeout(_saveTimer); _saveTimer = setTimeout(saveToLocalStorage, 800); }
+  });
+  window.addEventListener('DOMContentLoaded', () => {
+    try { if (localStorage.getItem(STORAGE_KEY)) document.getElementById('nav-resume-badge').style.display = 'inline-block'; } catch(e) {}
+  });
 </script>
 
 <script type="module">

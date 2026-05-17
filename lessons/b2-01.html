@@ -92,6 +92,9 @@
     letter-spacing: 0.18em;
     color: var(--ink-faint);
   }
+  #nav-save-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+  #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+  #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
 
   /* ============== HERO ============== */
   header.hero {
@@ -883,7 +886,12 @@
 <nav class="top">
   <div class="container">
     <div class="brand"><span class="dot"></span>Français <em style="font-style: italic; color: var(--ink-faint);">avec</em> Charles</div>
-    <div class="nav-meta">Leçon · Niveau B2</div>
+    <div class="nav-right" style="display:flex;align-items:center;gap:20px;">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <span class="nav-meta">Niveau B2</span>
+      <a href="../dashboard.html" style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.2em;color:var(--ink-faint);text-decoration:none;" onmouseover="this.style.color='var(--burgundy)'" onmouseout="this.style.color='var(--ink-faint)'">← Mon espace · Мой кабинет</a>
+    </div>
   </div>
 </nav>
 
@@ -1597,6 +1605,9 @@ function updateTotalScore() {
   } else {
     msgEl.innerHTML = "Reprenez la leçon depuis le début. <br><em>Повторите урок с начала.</em>";
   }
+  if (pct === 1 && window.saveProgressToFirebase) {
+    window.saveProgressToFirebase(100);
+  }
 }
 
 function resetAll() {
@@ -1618,6 +1629,7 @@ function resetAll() {
 
   document.querySelector('.check-all').disabled = false;
   updateTotalScore();
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1648,6 +1660,75 @@ renderExercise1();
 renderExercise2();
 renderExercise3();
 renderExercise4();
+
+const STORAGE_KEY = 'lesson_progress_b2-subjonctif-passe';
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('input[type="text"]').forEach(inp => { data[inp.id] = inp.value; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('input[type="text"]').forEach(inp => { if (data[inp.id] !== undefined) inp.value = data[inp.id]; });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+let _saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('input[type="text"]')) { clearTimeout(_saveTimer); _saveTimer = setTimeout(saveToLocalStorage, 800); }
+});
+window.addEventListener('DOMContentLoaded', () => {
+  try { if (localStorage.getItem(STORAGE_KEY)) document.getElementById('nav-resume-badge').style.display = 'inline-block'; } catch(e) {}
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'b2-subjonctif-passe'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity='1'; setTimeout(()=>status.style.opacity='0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href='../login.html'; return; }
+  try {
+    const snap = await getDoc(doc(db, 'users', user.uid, 'progress', 'b2-subjonctif-passe'));
+    if (snap.exists() && snap.data().completed) {
+      const status = document.getElementById('nav-save-status');
+      if (status) { status.style.opacity='1'; setTimeout(()=>status.style.opacity='0', 4000); }
+    }
+  } catch(e) {}
+});
 </script>
 
 </body>

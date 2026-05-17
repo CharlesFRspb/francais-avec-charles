@@ -22,6 +22,8 @@ nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-
 .nav-right{display:flex;align-items:center;gap:20px;}
 .nav-level{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ink-faint);}
 .nav-save-status{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--olive);opacity:0;transition:opacity .4s;}
+#nav-resume-badge{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--bleu);border:1px solid var(--bleu);padding:3px 10px;cursor:pointer;transition:all .2s;display:none;}
+#nav-resume-badge:hover{background:var(--bleu);color:var(--paper);}
 .nav-back{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
 .nav-back:hover{color:var(--burgundy);}
 /* HERO */
@@ -229,6 +231,7 @@ ul li::before{content:'—';position:absolute;left:0;color:var(--burgundy);font-
       </a>
       <div class="nav-right">
         <span id="nav-save-status" class="nav-save-status">&#10003; Sauvegard&eacute;</span>
+        <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
         <span class="nav-level">Niveau A2</span>
         <a href="../dashboard.html" class="nav-back">&larr; Mon espace &middot; &Mcy;&oy;&jcy; &kcy;&acy;&bcy;&icy;&ncy;&ecy;&tcy;</a>
       </div>
@@ -1066,9 +1069,36 @@ function restartLesson(){
   });
   document.getElementById('banner-d') && document.getElementById('banner-d').classList.remove('visible');
   updateScoreDisplay('d',0,5);
+  localStorage.removeItem(STORAGE_KEY);
   updateTotal();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
+// ── LOCAL STORAGE ──────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'lesson_progress_a2-pc-avance';
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('input[type="text"]').forEach(inp => { data[inp.id] = inp.value; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('input[type="text"]').forEach(inp => { if (data[inp.id] !== undefined) inp.value = data[inp.id]; });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+let _saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('input[type="text"]')) { clearTimeout(_saveTimer); _saveTimer = setTimeout(saveToLocalStorage, 800); }
+});
+window.addEventListener('DOMContentLoaded', () => {
+  try { if (localStorage.getItem(STORAGE_KEY)) document.getElementById('nav-resume-badge').style.display = 'inline-block'; } catch(e) {}
+});
 </script>
 
 <script type="module">
