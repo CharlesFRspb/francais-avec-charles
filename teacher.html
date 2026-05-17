@@ -195,11 +195,6 @@
           <input type="text" id="new-name" placeholder="Ex: Иван Петров">
         </div>
         <div class="form-group">
-          <label>Identifiant de connexion</label>
-          <input type="text" id="new-email" placeholder="Ex: ivan.petrov">
-          <small style="color:#888;font-size:12px;">L'élève se connectera avec cet identifiant</small>
-        </div>
-        <div class="form-group">
           <label>Mot de passe</label>
           <input type="password" id="new-password" placeholder="Minimum 6 caractères">
         </div>
@@ -281,12 +276,12 @@ document.querySelectorAll('.tab').forEach(tab => {
 // CRÉER ÉTUDIANT
 document.getElementById('btn-create-student').addEventListener('click', async () => {
   const name     = document.getElementById('new-name').value.trim();
-  const login    = document.getElementById('new-email').value.trim().toLowerCase();
   const password = document.getElementById('new-password').value;
   const level    = document.getElementById('new-level').value;
-  const email    = login.includes('@') ? login : `${login}@francaisaveccharles.pro`;
+  const login    = name.toLowerCase().replace(/\s+/g, '');
+  const email    = `${login}@francaisaveccharles.pro`;
 
-  if (!name || !login || !password) {
+  if (!name || !password) {
     showMsg('create-msg', 'Veuillez remplir tous les champs.', false); return;
   }
 
@@ -302,7 +297,7 @@ document.getElementById('btn-create-student').addEventListener('click', async ()
     });
     const data = await res.json();
     if (res.ok) {
-      showMsg('create-msg', `Compte créé ! ${name} · identifiant : ${login} · Niveau ${level}`, true);
+      showMsg('create-msg', `Compte créé ! ${name} se connecte avec son nom · Niveau ${level}`, true);
       document.getElementById('new-name').value = '';
       document.getElementById('new-email').value = '';
       document.getElementById('new-password').value = '';

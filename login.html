@@ -150,7 +150,7 @@
     btnText.textContent = 'Connexion…';
 
     // Identifiant → email Firebase
-    const email = loginVal.includes('@') ? loginVal : `${loginVal}@francaisaveccharles.pro`;
+    const email = loginVal.includes('@') ? loginVal : `${loginVal.toLowerCase().replace(/\s+/g, '')}@francaisaveccharles.pro`;
 
     try {
       await signInWithEmailAndPassword(auth, email, passVal);
