@@ -1,729 +1,984 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le passé simple (les bases) - Français avec Charles</title>
-    <style>
-        :root {
-            --primary-color: #0055a5;
-            --primary-dark: #003b75;
-            --accent-color: #cc2b33;
-            --text-main: #2d3748;
-            --text-muted: #718096;
-            --text-ru: #4a5568;
-            --bg-main: #f7fafc;
-            --bg-card: #ffffff;
-            --bg-ru: #f0f4f8;
-            --border-color: #e2e8f0;
-            --success-color: #38a169;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-main);
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Header Styling */
-        header {
-            text-align: center;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 30px;
-            margin-bottom: 40px;
-        }
-
-        .eyebrow {
-            text-transform: uppercase;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            color: var(--accent-color);
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            color: var(--primary-dark);
-            margin-bottom: 5px;
-        }
-
-        .title-ru {
-            font-size: 1.5rem;
-            color: var(--text-muted);
-            font-weight: 400;
-            margin-bottom: 15px;
-        }
-
-        .meta-info {
-            display: inline-flex;
-            gap: 20px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            background: var(--bg-main);
-            padding: 8px 20px;
-            border-radius: 20px;
-            margin-bottom: 20px;
-        }
-
-        .meta-item strong {
-            color: var(--text-main);
-        }
-
-        .ornament {
-            font-size: 1.8rem;
-            color: var(--primary-color);
-            margin-top: 10px;
-        }
-
-        /* Section Global Styling */
-        section {
-            margin-bottom: 40px;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            border-left: 4px solid var(--accent-color);
-            padding-left: 12px;
-            margin-bottom: 20px;
-            padding-top: 5px;
-            padding-bottom: 5px;
-        }
-
-        /* Bilingual block layout */
-        .lang-block {
-            margin-bottom: 20px;
-        }
-
-        .lang-fr {
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-        }
-
-        .lang-ru {
-            font-size: 1rem;
-            color: var(--text-ru);
-            background-color: var(--bg-ru);
-            padding: 12px 18px;
-            border-radius: 6px;
-            border-left: 3px solid var(--text-muted);
-            font-style: italic;
-        }
-
-        .nota-bene {
-            background-color: #fffaf0;
-            border: 1px solid #feebc8;
-            border-left: 4px solid #dd6b20;
-            padding: 15px 20px;
-            border-radius: 6px;
-            margin-top: 20px;
-        }
-
-        .nota-bene strong {
-            color: #dd6b20;
-        }
-
-        /* Formula & Grammar Tables */
-        .formula {
-            background: var(--primary-dark);
-            color: #ffffff;
-            text-align: center;
-            padding: 15px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 6px;
-            letter-spacing: 1px;
-            margin: 20px 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 0.95rem;
-        }
-
-        th, td {
-            border: 1px solid var(--border-color);
-            padding: 12px 15px;
-            text-align: left;
-        }
-
-        th {
-            background-color: var(--primary-color);
-            color: white;
-            font-weight: 600;
-        }
-
-        tr:nth-child(even) {
-            background-color: var(--bg-main);
-        }
-
-        .verb-target {
-            color: var(--accent-color);
-            font-weight: bold;
-            background-color: #fff5f5;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        /* Case & Examples */
-        .case-box {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-        }
-
-        .case-title {
-            font-weight: bold;
-            color: var(--primary-dark);
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-        }
-
-        .example-list {
-            list-style: none;
-            margin-top: 10px;
-        }
-
-        .example-item {
-            margin-bottom: 12px;
-            padding-left: 15px;
-            position: relative;
-        }
-
-        .example-item::before {
-            content: "•";
-            color: var(--accent-color);
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .ex-ru {
-            display: block;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* Warnings & Pitfalls */
-        .pitfall-box {
-            background: #fff5f5;
-            border: 1px solid #fed7d7;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .pitfall-title {
-            font-weight: bold;
-            color: #c53030;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pitfall-box ul {
-            padding-left: 20px;
-            margin-top: 8px;
-        }
-
-        .error-text {
-            text-decoration: line-through;
-            color: #e53e3e;
-        }
-
-        .correct-text {
-            color: var(--success-color);
-            font-weight: bold;
-        }
-
-        /* Video Section */
-        .video-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 25px;
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .video-btn {
-            display: inline-block;
-            background-color: #ff0000;
-            color: white;
-            text-decoration: none;
-            padding: 12px 25px;
-            border-radius: 30px;
-            font-weight: bold;
-            margin-top: 15px;
-            transition: background 0.2s;
-        }
-
-        .video-btn:hover {
-            background-color: #cc0000;
-        }
-
-        /* Exercises Styling */
-        .exercise-section {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .exercise-title {
-            font-weight: bold;
-            color: var(--primary-dark);
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-            border-bottom: 1px dashed var(--border-color);
-            padding-bottom: 8px;
-        }
-
-        .exercise-item-q {
-            margin-bottom: 15px;
-        }
-
-        .exercise-item-q input[type="text"] {
-            border: none;
-            border-bottom: 2px solid var(--text-muted);
-            padding: 2px 5px;
-            font-size: 1rem;
-            width: 150px;
-            text-align: center;
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .exercise-item-q input[type="text"]:focus {
-            outline: none;
-            border-bottom-color: var(--primary-color);
-        }
-
-        .options-list {
-            list-style: none;
-            margin-left: 10px;
-            margin-top: 5px;
-        }
-
-        .options-list li {
-            margin-bottom: 4px;
-        }
-
-        /* Interactive Corrigé using pure HTML details/summary */
-        details {
-            margin-top: 15px;
-            background: #f0fff4;
-            border: 1px solid #c6f6d5;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        summary {
-            padding: 10px 15px;
-            font-weight: bold;
-            color: #22543d;
-            cursor: pointer;
-            background: #e6fffa;
-            user-select: none;
-        }
-
-        summary:hover {
-            background: #b2f5ea;
-        }
-
-        .corrigé-content {
-            padding: 15px;
-            font-size: 0.95rem;
-            color: #234e52;
-            line-height: 1.5;
-        }
-
-        .corrigé-content ol, .corrigé-content ul {
-            padding-left: 20px;
-        }
-
-        .corrigé-content li {
-            margin-bottom: 6px;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Passé Simple · Français avec Charles</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1d29;--ink-soft:#3a3f52;--ink-faint:#6b7080;--paper:#f4ecdc;--paper-warm:#ebe1cc;--paper-deep:#e2d6b9;--burgundy:#6f1a2a;--burgundy-soft:#8b2c3e;--ochre:#b8893a;--ochre-deep:#8e6822;--bleu:#1e3a5f;--olive:#4a5d23;--rouge:#a8321a;--line:rgba(26,29,41,0.16);--line-strong:rgba(26,29,41,0.4);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--paper);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.65;font-weight:380;position:relative;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(184,137,58,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(111,26,42,.06) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.container{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-brand{font-family:'Fraunces',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
+.nav-brand em{color:var(--burgundy);font-style:italic;}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-level{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ink-faint);}
+.nav-save-status{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--olive);opacity:0;transition:opacity .4s;}
+.nav-back{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--burgundy);}
+.hero{padding:80px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+.hero-ornament{position:absolute;right:-20px;top:-20px;font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:200px;color:var(--ink);opacity:.055;line-height:1;user-select:none;pointer-events:none;}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.eyebrow-line{width:32px;height:1px;background:var(--burgundy);}
+.eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--burgundy);}
+h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(42px,7vw,88px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:16px;}
+h1 em{color:var(--burgundy);font-style:italic;}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(28px,4vw,46px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin-bottom:12px;}
+h2 em{color:var(--burgundy);font-style:italic;}
+h3{font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--ink);margin-bottom:10px;}
+.hero-subtitle{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ink-soft);margin-bottom:32px;}
+.hero-meta{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:24px;}
+.meta-item{display:flex;flex-direction:column;gap:3px;}
+.meta-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ink-faint);}
+.meta-value{font-family:'Newsreader',serif;font-size:16px;font-weight:500;color:var(--ink);}
+.lesson-section{padding:72px 0;border-bottom:1px solid var(--line);}
+.section-header{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
+.section-numeral{font-family:'Fraunces',serif;font-style:italic;font-size:20px;font-weight:400;color:var(--burgundy);flex-shrink:0;}
+.section-label-wrap{display:flex;flex-direction:column;gap:2px;}
+.section-label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ochre-deep);}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin:28px 0;}
+.bil-fr,.bil-ru{padding:24px 28px;}
+.bil-fr{border-left:3px solid var(--line-strong);}
+.bil-ru{border-left:3px solid var(--burgundy);background:rgba(111,26,42,.03);}
+.bil-lang{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3em;color:var(--ink-faint);margin-bottom:10px;display:block;}
+.bil-ru .bil-lang{color:var(--burgundy);}
+.example-block{border-left:2px solid var(--line-strong);padding:5px 0 5px 18px;margin:9px 0;font-style:italic;color:var(--ink-soft);font-size:17px;}
+.example-block .verb-target{font-style:normal;font-weight:600;background:rgba(184,137,58,.12);padding:1px 4px;}
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:16px;}
+th{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.24em;color:var(--ink-faint);border-bottom:1px solid var(--line-strong);padding:8px 14px;text-align:left;background:var(--paper-warm);}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-family:'Newsreader',serif;}
+td em{color:var(--burgundy);font-style:italic;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--paper-warm);}
+.td-v{font-weight:600;color:var(--ink);}
+.td-pp{color:var(--burgundy-soft);font-weight:500;}
+.td-note{color:var(--ink-faint);font-style:italic;font-size:14px;}
+.formula{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:20px 0;padding:16px 20px;background:var(--paper-warm);border:1px solid var(--line);}
+.pill{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;padding:4px 11px;border:1px solid currentColor;}
+.p-rad{color:var(--bleu);background:rgba(30,58,95,.06);}
+.p-term{color:var(--burgundy);background:rgba(111,26,42,.06);}
+.p-suj{color:var(--ink-soft);background:transparent;}
+.p-plus{color:var(--ink-faint);font-size:14px;background:none;border:none;letter-spacing:0;}
+.rule-card{border:1px solid var(--line);margin:20px 0;position:relative;transition:transform .2s,box-shadow .2s;}
+.rule-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,29,41,.08);}
+.rule-card-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--burgundy);}
+.rule-card-inner{padding:20px 24px 20px 28px;}
+.rule-card h4{font-family:'Fraunces',serif;font-weight:500;font-size:18px;color:var(--ink);margin-bottom:8px;}
+.rule-card h4 em{color:var(--burgundy);}
+.rule-card p{color:var(--ink-soft);font-size:16px;margin-bottom:6px;}
+.rc-note{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.24em;color:var(--ochre-deep);margin-bottom:6px;}
+.piege-block{border:1px solid rgba(168,50,26,.25);background:rgba(168,50,26,.03);padding:20px 24px 20px 28px;margin:20px 0;position:relative;}
+.piege-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rouge);}
+.piege-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.28em;color:var(--rouge);margin-bottom:8px;}
+.wrong{color:var(--rouge);text-decoration:line-through;font-style:italic;}
+.right{color:var(--olive);font-style:italic;font-weight:600;}
+.video-wrapper{margin:24px 0 8px;border:1px solid var(--line);position:relative;padding-bottom:56.25%;height:0;overflow:hidden;}
+.video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+.video-caption{text-align:center;font-style:italic;font-size:14px;color:var(--ink-faint);margin-top:8px;font-family:'Newsreader',serif;}
+.exercise-block{border:1px solid var(--line);margin:28px 0;position:relative;background:var(--paper);}
+.exercise-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--burgundy);}
+.exercise-inner{padding:24px 28px;}
+.exercise-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;flex-wrap:wrap;gap:10px;}
+.exercise-title{font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--ink);}
+.exercise-title em{color:var(--burgundy);}
+.score-display{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);white-space:nowrap;}
+.exercise-instr{font-size:15px;color:var(--ink-faint);font-style:italic;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px;}
+.fill-item{margin:14px 0;display:flex;flex-direction:column;gap:5px;}
+.fill-sentence{font-size:17px;color:var(--ink);font-family:'Newsreader',serif;line-height:1.6;}
+.fill-sentence em{color:var(--burgundy-soft);font-style:italic;}
+.fill-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.fill-input{font-family:'Newsreader',serif;font-style:italic;font-size:17px;background:transparent;border:none;border-bottom:1.5px solid var(--line-strong);padding:3px 6px;color:var(--ink);width:180px;outline:none;transition:border-color .2s,background .2s;}
+.fill-input:focus{border-bottom-color:var(--burgundy);background:rgba(184,137,58,.05);}
+.fill-input.correct{border-bottom-color:var(--olive);color:var(--olive);background:rgba(74,93,35,.06);}
+.fill-input.incorrect{border-bottom-color:var(--rouge);color:var(--rouge);background:rgba(168,50,26,.06);}
+.fill-feedback{font-size:14px;margin-top:3px;font-family:'Newsreader',serif;min-height:18px;}
+.fb-ok{color:var(--olive);}
+.fb-ok::before{content:"✓ ";font-weight:700;}
+.fb-err{color:var(--rouge);}
+.fb-err::before{content:"✗ ";font-weight:700;}
+.choice-group{margin:16px 0;display:flex;flex-direction:column;gap:8px;}
+.choice-sentence{font-size:17px;margin-bottom:6px;font-family:'Newsreader',serif;}
+.choice-sentence em{color:var(--burgundy-soft);font-style:italic;}
+.choice-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.choice-btn{font-family:'Newsreader',serif;font-size:16px;font-style:italic;padding:7px 18px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer;transition:all .2s;}
+.choice-btn:hover:not(:disabled){background:var(--paper-warm);border-color:var(--burgundy);color:var(--burgundy);}
+.choice-btn.correct{background:rgba(74,93,35,.1);border-color:var(--olive);color:var(--olive);}
+.choice-btn.incorrect{background:rgba(168,50,26,.1);border-color:var(--rouge);color:var(--rouge);}
+.choice-btn:disabled{cursor:default;}
+.choice-feedback{font-size:14px;font-family:'Newsreader',serif;min-height:18px;margin-top:3px;}
+.qcm-item{margin:18px 0;}
+.qcm-q{font-size:17px;margin-bottom:10px;font-family:'Newsreader',serif;}
+.qcm-q em{color:var(--burgundy-soft);}
+.qcm-options{display:flex;flex-direction:column;gap:7px;}
+.qcm-opt{display:flex;align-items:baseline;gap:10px;padding:9px 14px;border:1px solid var(--line);cursor:pointer;background:transparent;transition:all .2s;font-family:'Newsreader',serif;font-size:16px;text-align:left;width:100%;}
+.qcm-opt:hover:not(:disabled){background:var(--paper-warm);border-color:var(--burgundy);}
+.qcm-opt.correct{background:rgba(74,93,35,.08);border-color:var(--olive);color:var(--olive);}
+.qcm-opt.incorrect{background:rgba(168,50,26,.08);border-color:var(--rouge);color:var(--rouge);}
+.qcm-opt.reveal-right{background:rgba(74,93,35,.05);border-color:var(--olive);color:var(--olive);opacity:.8;}
+.qcm-opt:disabled{cursor:default;}
+.qcm-letter{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--burgundy);font-weight:400;flex-shrink:0;width:18px;}
+.qcm-feedback{font-size:14px;font-family:'Newsreader',serif;margin-top:5px;min-height:18px;}
+.trad-item{margin:18px 0;}
+.trad-ru{font-family:'Newsreader',serif;font-style:italic;font-size:17px;color:var(--ink-soft);margin-bottom:8px;}
+.trad-input{width:100%;font-family:'Newsreader',serif;font-style:italic;font-size:17px;background:transparent;border:none;border-bottom:1.5px solid var(--line-strong);padding:4px 6px;color:var(--ink);outline:none;transition:border-color .2s,background .2s;}
+.trad-input:focus{border-bottom-color:var(--burgundy);background:rgba(184,137,58,.04);}
+.trad-input.correct{border-bottom-color:var(--olive);color:var(--olive);background:rgba(74,93,35,.05);}
+.trad-input.incorrect{border-bottom-color:var(--rouge);color:var(--rouge);background:rgba(168,50,26,.05);}
+.trad-feedback{font-size:14px;font-family:'Newsreader',serif;margin-top:5px;min-height:18px;}
+.score-banner{margin-top:20px;padding:16px 20px;background:var(--paper-warm);border:1px solid var(--line);display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.score-banner.visible{display:flex;}
+.score-banner-num{font-family:'Fraunces',serif;font-weight:300;font-size:36px;color:var(--ink);}
+.score-banner-num span{color:var(--ochre);}
+.score-banner-msg{font-family:'Newsreader',serif;font-style:italic;font-size:15px;color:var(--ink-soft);}
+.btn-primary{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;padding:10px 24px;background:var(--burgundy);color:var(--paper);border:1px solid var(--burgundy);cursor:pointer;transition:background .2s;}
+.btn-primary:hover{background:var(--burgundy-soft);}
+.btn-secondary{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;padding:10px 24px;background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:pointer;transition:background .2s,color .2s;}
+.btn-secondary:hover{background:var(--ink);color:var(--paper);}
+.btn-small{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;padding:6px 14px;background:transparent;color:var(--ink-faint);border:1px solid var(--line-strong);cursor:pointer;transition:all .2s;}
+.btn-small:hover{border-color:var(--burgundy);color:var(--burgundy);}
+.exercise-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;}
+.recap-section{background:var(--ink);padding:80px 0;position:relative;overflow:hidden;}
+.recap-score-label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:rgba(244,236,220,.5);margin-bottom:12px;}
+.recap-score-num{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(72px,12vw,120px);color:var(--paper);line-height:1;letter-spacing:-.04em;margin-bottom:8px;}
+.recap-score-num span{color:var(--ochre);}
+.recap-msg{font-family:'Newsreader',serif;font-style:italic;font-size:22px;color:rgba(244,236,220,.75);margin-bottom:36px;}
+.recap-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-recap-primary{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;padding:12px 28px;background:var(--ochre);color:var(--ink);border:1px solid var(--ochre);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-recap-primary:hover{background:var(--ochre-deep);}
+.btn-recap-secondary{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;padding:12px 28px;background:transparent;color:rgba(244,236,220,.7);border:1px solid rgba(244,236,220,.3);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-recap-secondary:hover{background:rgba(244,236,220,.08);color:var(--paper);}
+footer{padding:32px 0;border-top:1px solid var(--line);}
+.footer-sig{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--burgundy);}
+.reveal{opacity:0;transform:translateY(20px);animation:revealFade 0.7s ease 0.15s forwards;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@keyframes revealFade{to{opacity:1;transform:translateY(0);}}
+.nota{background:var(--paper-warm);border:1px solid var(--line);border-left:3px solid var(--ochre);padding:16px 20px;margin:20px 0;font-size:15px;color:var(--ink-soft);}
+.nota strong{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.24em;color:var(--ochre-deep);display:block;margin-bottom:6px;}
+p{margin-bottom:14px;}
+p:last-child{margin-bottom:0;}
+.kw{font-style:italic;color:var(--burgundy);}
+.sub-ital{font-family:'Newsreader',serif;font-style:italic;font-size:18px;color:var(--ink-faint);margin-bottom:26px;display:block;}
+@media(max-width:768px){
+  .container{padding:0 20px;}
+  .hero{padding:48px 0 36px;}
+  .hero-ornament{display:none;}
+  .bilingual{grid-template-columns:1fr;}
+  .bil-ru{border-top:2px solid var(--burgundy);border-left:none;}
+  .lesson-section{padding:52px 0;}
+  .exercise-inner{padding:18px;}
+  nav .nav-back{display:none;}
+  h1{font-size:clamp(36px,10vw,56px);}
+}
+</style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <div class="eyebrow">Grammaire • Грамматика</div>
-        <h1>Le passé simple (les bases)</h1>
-        <div class="title-ru">Простое прошедшее время (основы)</div>
-        <div class="meta-info">
-            <span class="meta-item">Niveau : <strong>B1</strong></span>
-            <span class="meta-item">Durée estimée : <strong>20 minutes</strong></span>
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../dashboard.html" class="nav-brand">
+        <span class="dot"></span>Fran&ccedil;ais <em>avec</em> Charles
+      </a>
+      <div class="nav-right">
+        <span id="nav-save-status" class="nav-save-status">&#10003; Sauvegard&eacute;</span>
+        <span class="nav-level">Niveau B1</span>
+        <a href="../dashboard.html" class="nav-back">&larr; Mon espace &middot; Мой кабинет</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-ornament">&#182;</div>
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire &middot; Грамматика</span>
+    </div>
+    <h1>Le pass&eacute; <em>simple</em></h1>
+    <p class="hero-subtitle">Les bases &mdash; lire et reconnaître</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Niveau &middot; Уровень</span>
+        <span class="meta-value">B1</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Dur&eacute;e &middot; Время</span>
+        <span class="meta-value">20 min</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Exercices &middot; Упражнения</span>
+        <span class="meta-value">5 types &middot; 27 questions</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Format</span>
+        <span class="meta-value">Le&ccedil;on interactive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- I. INTRODUCTION -->
+<section class="lesson-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-numeral">I.</span>
+      <div class="section-label-wrap"><span class="section-label">Introduction &middot; Введение</span></div>
+    </div>
+    <h2>Qu'est-ce que le pass&eacute; <em>simple</em>&nbsp;?</h2>
+    <span class="sub-ital">Что такое простое прошедшее время ?</span>
+
+    <div class="bilingual">
+      <div class="bil-fr">
+        <span class="bil-lang">Fran&ccedil;ais</span>
+        <p>Le <span class="kw">pass&eacute; simple</span> est un temps du pass&eacute; utilis&eacute; presque exclusivement &agrave; l&rsquo;&eacute;crit. Vous le rencontrerez dans la litt&eacute;rature, les contes, les articles de presse et les biographies. Il sert &agrave; d&eacute;crire des actions achev&eacute;es, soudaines ou chronologiques dans un r&eacute;cit. Il remplace le <span class="kw">pass&eacute; compos&eacute;</span> &agrave; l&rsquo;&eacute;crit. &Agrave; l&rsquo;oral, les Fran&ccedil;ais ne l&rsquo;utilisent pratiquement plus.</p>
+      </div>
+      <div class="bil-ru">
+        <span class="bil-lang">Русский</span>
+        <p><span class="kw">Passé simple</span> — это прошедшее время, которое используется почти исключительно на письме. Вы встретите его в литературе, сказках, газетных статьях и биографиях. Оно служит для описания завершённых, внезапных или хронологических действий в повествовании. На письме оно заменяет <span class="kw">passé composé</span>. В устной речи французы его практически не используют.</p>
+      </div>
+    </div>
+
+    <div class="nota">
+      <strong>Nota bene</strong>
+      &Agrave; ce niveau, votre objectif n&rsquo;est pas de <em>parler</em> au pass&eacute; simple, mais de le <span class="kw">reconnaître</span> pour lire confortablement en fran&ccedil;ais. Concentrez-vous sur les formes &laquo;&nbsp;il/elle&nbsp;&raquo; et &laquo;&nbsp;ils/elles&nbsp;&raquo; !
+    </div>
+  </div>
+</section>
+
+<!-- II. FORMATION -->
+<section class="lesson-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-numeral">II.</span>
+      <div class="section-label-wrap"><span class="section-label">Formation &middot; Образование</span></div>
+    </div>
+    <h2><em>Former</em> le pass&eacute; simple</h2>
+
+    <div class="bilingual">
+      <div class="bil-fr">
+        <span class="bil-lang">Fran&ccedil;ais</span>
+        <p>Pour former le pass&eacute; simple, on ajoute des terminaisons sp&eacute;cifiques au <span class="kw">radical</span> du verbe. Ces terminaisons d&eacute;pendent du groupe auquel le verbe appartient.</p>
+      </div>
+      <div class="bil-ru">
+        <span class="bil-lang">Русский</span>
+        <p>Для образования passé simple к <span class="kw">основе</span> глагола добавляются специальные окончания. Эти окончания зависят от группы, к которой принадлежит глагол.</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <span class="pill p-rad">Radical</span>
+      <span class="p-plus">+</span>
+      <span class="pill p-term">Terminaison du pass&eacute; simple</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Cat&eacute;gorie</th>
+          <th>Terminaisons</th>
+          <th>Exemples (il / ils)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Verbes en -ER</strong> <span class="td-note">(sauf <em>aller</em>)</span></td>
+          <td class="td-pp">-a &nbsp; -&egrave;rent</td>
+          <td>Il <em>r&eacute;para</em> &nbsp;/&nbsp; Ils <em>r&eacute;par&egrave;rent</em></td>
+        </tr>
+        <tr>
+          <td><strong>Verbes en -IR / -RE</strong> <span class="td-note">(type 1)</span></td>
+          <td class="td-pp">-it &nbsp; -irent</td>
+          <td>Il <em>finit</em> &nbsp;/&nbsp; Ils <em>finirent</em></td>
+        </tr>
+        <tr>
+          <td><strong>Verbes en -OIR / -RE</strong> <span class="td-note">(type 2)</span></td>
+          <td class="td-pp">-ut &nbsp; -urent</td>
+          <td>Il <em>lut</em> &nbsp;/&nbsp; Ils <em>lurent</em></td>
+        </tr>
+        <tr>
+          <td><strong>Être / Avoir</strong></td>
+          <td class="td-pp">irréguliers</td>
+          <td>Il <em>fut</em> (être) &nbsp;/&nbsp; Il <em>eut</em> (avoir)</td>
+        </tr>
+        <tr>
+          <td><strong>Venir / Tenir</strong></td>
+          <td class="td-pp">-int &nbsp; -inrent</td>
+          <td>Il <em>vint</em> &nbsp;/&nbsp; Ils <em>vinrent</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-block">Il <span class="verb-target">r&eacute;para</span> le moteur en quelques heures. <span style="font-style:normal;font-size:14px;color:var(--ink-faint);">&mdash; Он починил мотор за несколько часов.</span></div>
+    <div class="example-block">Ils <span class="verb-target">lurent</span> les &oelig;uvres de Kant. <span style="font-style:normal;font-size:14px;color:var(--ink-faint);">&mdash; Они прочитали труды Канта.</span></div>
+    <div class="example-block">Charles et Nikita <span class="verb-target">vinrent</span> me voir. <span style="font-style:normal;font-size:14px;color:var(--ink-faint);">&mdash; Шарль и Никита пришли ко мне.</span></div>
+  </div>
+</section>
+
+<!-- III. CAS D'USAGE -->
+<section class="lesson-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-numeral">III.</span>
+      <div class="section-label-wrap"><span class="section-label">Cas d&rsquo;usage &middot; Случаи употребления</span></div>
+    </div>
+    <h2>Quand l&rsquo;utiliser <em>?</em></h2>
+
+    <div class="rule-card">
+      <div class="rule-card-bar"></div>
+      <div class="rule-card-inner">
+        <p class="rc-note">Cas 1 &mdash; Action ponctuelle et soudaine · Точечное и внезапное действие</p>
+        <h4>L&rsquo;événement qui <em>surgit</em></h4>
+        <p>On utilise le pass&eacute; simple pour exprimer un &eacute;v&eacute;nement soudain et de courte dur&eacute;e. Il fait avancer le r&eacute;cit.</p>
+        <div class="example-block">Il lisait calmement, quand soudain, la porte <span class="verb-target">s&rsquo;ouvrit</span>.</div>
+        <div class="example-block">La lumi&egrave;re <span class="verb-target">s&rsquo;&eacute;teignit</span> d&rsquo;un seul coup.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-card-bar"></div>
+      <div class="rule-card-inner">
+        <p class="rc-note">Cas 2 &mdash; Succession d'actions · Последовательность действий</p>
+        <h4>La cha&icirc;ne <em>chronologique</em></h4>
+        <p>Le pass&eacute; simple est id&eacute;al pour lister des actions qui se suivent dans le temps.</p>
+        <div class="example-block">Elle <span class="verb-target">arriva</span> &agrave; Saint-P&eacute;tersbourg, <span class="verb-target">prit</span> un taxi et <span class="verb-target">rejoignit</span> l&rsquo;universit&eacute;.</div>
+        <div class="example-block">Il <span class="verb-target">entra</span>, <span class="verb-target">pr&eacute;para</span> un flan et <span class="verb-target">s&rsquo;assit</span>.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-card-bar"></div>
+      <div class="rule-card-inner">
+        <p class="rc-note">Cas 3 &mdash; Premier plan littéraire · Передний план в литературе</p>
+        <h4>Imparfait + pass&eacute; simple : le <em>duo</em> narratif</h4>
+        <p>Dans un roman, l&rsquo;imparfait plante le d&eacute;cor (arri&egrave;re-plan), tandis que le pass&eacute; simple d&eacute;crit les actions principales (premier plan).</p>
+        <div class="example-block">Il <em>pleuvait</em> fort. La marquise <span class="verb-target">sortit</span> &agrave; cinq heures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IV. PIEGES -->
+<section class="lesson-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-numeral">IV.</span>
+      <div class="section-label-wrap"><span class="section-label">Pi&egrave;ges &middot; Ловушки</span></div>
+    </div>
+    <h2>Pi&egrave;ges et <em>exceptions</em></h2>
+
+    <div class="piege-block">
+      <p class="piege-label">Pi&egrave;ge 1 &mdash; Être &laquo;&nbsp;il fut&nbsp;&raquo; vs Faire &laquo;&nbsp;il fit&nbsp;&raquo;</p>
+      <p>Ces deux verbes très courants se ressemblent &agrave; la 3&deg; personne et sont souvent confondus.</p>
+      <p style="margin-top:8px;"><span class="wrong">Il fut un grand voyage.</span> &rarr; <span class="right">Il fit un grand voyage.</span></p>
+      <p style="font-size:15px;color:var(--ink-faint);margin-top:6px;font-style:italic;">«&nbsp;Fut&nbsp;» = il a été (être). «&nbsp;Fit&nbsp;» = il a fait (faire).</p>
+    </div>
+
+    <div class="piege-block">
+      <p class="piege-label">Pi&egrave;ge 2 &mdash; La prononciation de &laquo;&nbsp;il eut&nbsp;&raquo;</p>
+      <p>La forme &laquo;&nbsp;eut&nbsp;&raquo; du verbe <em>avoir</em> s&rsquo;&eacute;crit avec &laquo;&nbsp;eu&nbsp;&raquo; mais se prononce exactement comme la lettre U [y].</p>
+      <p style="font-size:15px;color:var(--ink-faint);margin-top:6px;font-style:italic;">Ne dites pas «&nbsp;e-u&nbsp;», dites simplement [y]. Произносится как французская буква «U», а не «э-у».</p>
+    </div>
+
+    <div class="piege-block">
+      <p class="piege-label">Pi&egrave;ge 3 &mdash; Venir / Tenir : terminaison unique en -int</p>
+      <p>Ces verbes ont une terminaison unique au pass&eacute; simple : <em>-ins, -ins, -int, -înmes, -întes, -inrent</em>.</p>
+      <div class="example-block">Il <span class="verb-target">vint</span> me voir. &mdash; Ils <span class="verb-target">vinrent</span> me voir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- V. VIDEO -->
+<section class="lesson-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-numeral">V.</span>
+      <div class="section-label-wrap"><span class="section-label">Vid&eacute;o &middot; Видео</span></div>
+    </div>
+    <h2>Le pass&eacute; simple <em>expliqu&eacute;</em></h2>
+    <p class="hero-subtitle" style="margin-bottom:20px;">Des astuces visuelles pour rep&eacute;rer les formes sans douleur. &middot; Визуальные подсказки для распознавания форм.</p>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/A9FicIKJaA4" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="video-caption">Le pass&eacute; simple expliqu&eacute; — conseils mném&ocirc;techniques</p>
+  </div>
+</section>
+
+<!-- VI. EXERCICES -->
+<section class="lesson-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-numeral">VI.</span>
+      <div class="section-label-wrap"><span class="section-label">Exercices &middot; Упражнения</span></div>
+    </div>
+    <h2>Mise en <em>pratique</em></h2>
+
+    <!-- EX A -->
+    <div class="exercise-block">
+      <div class="exercise-bar"></div>
+      <div class="exercise-inner">
+        <div class="exercise-header">
+          <h3 class="exercise-title">A. Conjugaison &mdash; <em>Complétion</em></h3>
+          <span class="score-display" id="score-a">Score : 0 / 6</span>
         </div>
-        <div class="ornament">❦</div>
-    </header>
+        <p class="exercise-instr">Complétez avec la bonne forme au passé simple. &middot; Вставьте нужную форму.</p>
 
-    <!-- SECTION I -->
-    <section>
-        <h2>I. INTRODUCTION · ВВЕДЕНИЕ</h2>
-        <div class="lang-block">
-            <div class="lang-fr">
-                <p>Le <strong>passé simple</strong> est un temps du passé utilisé presque exclusivement à l'écrit. Vous le rencontrerez dans la littérature, les contes, les articles de presse et les biographies. Il sert à décrire des actions achevées, soudaines ou chronologiques dans un récit. Il remplace le <em>passé composé</em> à l'écrit. À l'oral, les Français ne l'utilisent pratiquement plus.</p>
-            </div>
-            <div class="lang-ru">
-                <p><strong>Passé simple</strong> — это прошедшее время, которое используется почти исключительно на письме. Вы встретите его в литературе, сказках, газетных статьях и биографиях. Оно служит для описания завершенных, внезапных или хронологических действий в повествовании. На письме оно заменяет <em>passé composé</em>. В устной речи французы его практически больше не используют.</p>
-            </div>
+        <div class="fill-item">
+          <div class="fill-sentence">1. Soudain, le téléphone <span class="fill-wrap"><input class="fill-input" id="a1" placeholder="sonner" autocomplete="off"></span>.</div>
+          <div class="fill-feedback" id="fb-a1"></div>
         </div>
-        <div class="nota-bene">
-            <p><strong>Nota bene :</strong> À ce niveau, votre objectif principal n'est pas de <em>parler</em> au passé simple, mais d'être capable de le <em>reconnaître</em> pour lire confortablement en français. Concentrez-vous surtout sur les formes "il/elle" et "ils/elles" !</p>
+        <div class="fill-item">
+          <div class="fill-sentence">2. Ils <span class="fill-wrap"><input class="fill-input" id="a2" placeholder="finir" autocomplete="off"></span> leur projet très tard.</div>
+          <div class="fill-feedback" id="fb-a2"></div>
         </div>
-    </section>
-
-    <!-- SECTION II -->
-    <section>
-        <h2>II. FORMATION · ОБРАЗОВАНИЕ</h2>
-        <div class="lang-block">
-            <div class="lang-fr">
-                <p>Pour former le passé simple, on ajoute des terminaisons spécifiques au radical du verbe. Ces terminaisons dépendent du groupe auquel le verbe appartient.</p>
-            </div>
-            <div class="lang-ru">
-                <p>Для образования простого прошедшего времени к основе глагола добавляются специальные окончания. Эти окончания зависят от группы, к которой принадлежит глагол.</p>
-            </div>
+        <div class="fill-item">
+          <div class="fill-sentence">3. Elle <span class="fill-wrap"><input class="fill-input" id="a3" placeholder="être" autocomplete="off"></span> très surprise par cette théorie.</div>
+          <div class="fill-feedback" id="fb-a3"></div>
         </div>
-
-        <div class="formula">[RADICAL] + [TERMINAISON DU PASSÉ SIMPLE]</div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Catégorie de verbes</th>
-                    <th>Terminaisons</th>
-                    <th>Exemples (3e personne singulier / pluriel)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>1. Verbes en -ER</strong> (sauf <em>aller</em>)</td>
-                    <td>-ai, -as, -a, -âmes, -âtes, -èrent</td>
-                    <td>Il <span class="verb-target">répara</span> / Ils <span class="verb-target">réparèrent</span></td>
-                </tr>
-                <tr>
-                    <td><strong>2. Verbes en -IR / -RE</strong> (Type 1)</td>
-                    <td>-is, -is, -it, -îmes, -îtes, -irent</td>
-                    <td>Il <span class="verb-target">finit</span> / Ils <span class="verb-target">finirent</span></td>
-                </tr>
-                <tr>
-                    <td><strong>3. Verbes en -OIR / -RE</strong> (Type 2)</td>
-                    <td>-us, -us, -ut, -ûmes, -ûtes, -urent</td>
-                    <td>Il <span class="verb-target">lut</span> / Ils <span class="verb-target">lurent</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Auxiliaires (Être / Avoir)</strong></td>
-                    <td>Formes très irrégulières</td>
-                    <td>Il <span class="verb-target">fut</span> (Être) / Il <span class="verb-target">eut</span> (Avoir)</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h3 style="margin-top:20px; margin-bottom:10px; font-size:1.1rem; color: var(--primary-dark);">Exemples d'application :</h3>
-        <ul class="example-list">
-            <li class="example-item">
-                Il <span class="verb-target">répara</span> le Boxer en quelques heures.
-                <span class="ex-ru">— Он починил Боксер за несколько часов.</span>
-            </li>
-            <li class="example-item">
-                Soudain, le chien César <span class="verb-target">aboya</span>.
-                <span class="ex-ru">— Внезапно пес Цезарь залаял.</span>
-            </li>
-            <li class="example-item">
-                Ils <span class="verb-target">lurent</span> les œuvres de Kant.
-                <span class="ex-ru">— Они прочитали труды Канта.</span>
-            </li>
-        </ul>
-    </section>
-
-    <!-- SECTION III -->
-    <section>
-        <h2>III. CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</h2>
-        
-        <div class="case-box">
-            <div class="case-title">Cas 1 — L'action ponctuelle et soudaine · Точечное и внезапное действие</div>
-            <p>On utilise le passé simple pour exprimer un événement soudain et de courte durée dans le passé. Il fait avancer l'histoire.</p>
-            <p style="font-style: italic; color: var(--text-ru); font-size: 0.95rem; margin-bottom: 10px;">В письменной речи используется для выражения внезапного и кратковременного события в прошлом. Оно двигает сюжет вперед.</p>
-            <ul class="example-list">
-                <li class="example-item">Il lisait calmement, quand soudain, la porte <span class="verb-target">s'ouvrit</span>. <span class="ex-ru">— Он спокойно читал, как вдруг дверь открылась.</span></li>
-                <li class="example-item">La lumière <span class="verb-target">s'éteignit</span> d'un seul coup. <span class="ex-ru">— Свет погас в одно мгновение.</span></li>
-            </ul>
+        <div class="fill-item">
+          <div class="fill-sentence">4. Ce vieux véhicule <span class="fill-wrap"><input class="fill-input" id="a4" placeholder="rouler" autocomplete="off"></span> encore 173 000 km.</div>
+          <div class="fill-feedback" id="fb-a4"></div>
         </div>
-
-        <div class="case-box">
-            <div class="case-title">Cas 2 — La succession d'actions · Последовательность действий</div>
-            <p>Le passé simple est parfait pour lister des actions qui se suivent chronologiquement.</p>
-            <p style="font-style: italic; color: var(--text-ru); font-size: 0.95rem; margin-bottom: 10px;">Идеально подходит для перечисления действий, следующих друг за другом в хронологическом порядке.</p>
-            <ul class="example-list">
-                <li class="example-item">Elle <span class="verb-target">arriva</span> à Saint-Pétersbourg, <span class="verb-target">prit</span> un taxi et <span class="verb-target">rejoignit</span> l'université. <span class="ex-ru">— Она прибыла в Санкт-Петербург, взяла такси и добралась до университета.</span></li>
-                <li class="example-item">Il <span class="verb-target">entra</span>, <span class="verb-target">prépara</span> un flan et <span class="verb-target">s'assit</span>. <span class="ex-ru">— Он вошел, приготовил флан и сел.</span></li>
-            </ul>
+        <div class="fill-item">
+          <div class="fill-sentence">5. Kant <span class="fill-wrap"><input class="fill-input" id="a5" placeholder="écrire" autocomplete="off"></span> de grands ouvrages philosophiques.</div>
+          <div class="fill-feedback" id="fb-a5"></div>
         </div>
-
-        <div class="case-box">
-            <div class="case-title">Cas 3 — L'action de premier plan (littérature) · Действие на переднем плане (литература)</div>
-            <p>Dans un roman, l'imparfait plante le décor (arrière-plan), tandis que le passé simple décrit les actions principales.</p>
-            <p style="font-style: italic; color: var(--text-ru); font-size: 0.95rem; margin-bottom: 10px;">В романе Imparfait задает фон, тогда как Passé simple описывает основные действия.</p>
-            <ul class="example-list">
-                <li class="example-item">Il pleuvait fort. La marquise <span class="verb-target">sortit</span> à cinq heures. <span class="ex-ru">— Шел сильный дождь. Маркиза вышла в пять часов.</span></li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- SECTION IV -->
-    <section>
-        <h2>IV. PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</h2>
-        
-        <div class="pitfall-box">
-            <div class="pitfall-title">⚠️ Piège 1 — Être ("il fut") vs Faire ("il fit")</div>
-            <p><strong>Explication :</strong> Ces deux verbes très courants se ressemblent énormément à la 3e personne et sont souvent confondus par les apprenants.</p>
-            <p><strong>Règle :</strong> "Fut" = il a été (être). "Fit" = il a fait (faire). En russe, "был" (fut) и "сделал" (fit) абсолютно разные, но по-французски их легко перепутать при чтении.</p>
-            <p style="margin-top: 5px;"><strong>Erreur :</strong> <span class="error-text">Il fut un grand voyage en Russie.</span> → <span class="correct-text">Il fit un grand voyage en Russie.</span></p>
-        </div>
-
-        <div class="pitfall-box">
-            <div class="pitfall-title">⚠️ Piège 2 — La prononciation de "il eut" (Avoir)</div>
-            <p><strong>Explication :</strong> La forme "eut" du verbe avoir s'écrit avec "eu" mais se prononce exactement comme la lettre "U" française [y].</p>
-            <p><strong>Règle :</strong> Ne dites pas "e-u", dites simplement [y]. Это читается точно так же, как буква "U", а не как "ё".</p>
-        </div>
-
-        <div class="pitfall-box">
-            <div class="pitfall-title">⚠️ Piège 3 — Les verbes Venir et Tenir</div>
-            <p><strong>Explication :</strong> Ces verbes ont une terminaison unique en "-in" au passé simple.</p>
-            <p><strong>Règle :</strong> Je vins, tu vins, il vint, nous vînmes, vous vîntes, ils vinrent.</p>
-            <p><strong>Exemple :</strong> <em>Charles et Nikita vinrent me voir.</em> (Шарль и Никита пришли ко мне).</p>
-        </div>
-    </section>
-
-    <!-- SECTION V -->
-    <section>
-        <h2>V. VIDÉO · ВИДЕО</h2>
-        <div class="video-card">
-            <h3 style="color: var(--primary-dark); margin-bottom: 10px;">Le passé simple expliqué de façon simple</h3>
-            <p>Cette vidéo vous donne des astuces visuelles et mnémotechniques pour repérer les différentes formes du passé simple sans douleur.</p>
-            <p style="font-style: italic; color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Это видео дает визуальные и мнемонические подсказки, чтобы легко распознавать различные формы простого прошедшего времени при чтении.</p>
-            <a href="https://www.youtube.com/watch?v=A9FicIKJaA4" target="_blank" class="video-btn">▶ Regarder la vidéo sur YouTube</a>
-        </div>
-    </section>
-
-    <!-- SECTION VI -->
-    <section>
-        <h2>VI. EXERCICES · УПРАЖНЕНИЯ</h2>
-        
-        <!-- EXERCICE A -->
-        <div class="exercise-section">
-            <div class="exercise-title">A. Exercice A — Conjugaison / Complétion libre</div>
-            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Complétez avec la bonne forme au passé simple. · Вставьте нужную форму в простом прошедшем времени.</p>
-            <div class="exercise-item-q">1. Soudain, le téléphone <input type="text" placeholder="sonner">.</div>
-            <div class="exercise-item-q">2. Ils <input type="text" placeholder="finir"> leur projet de recherche très tard.</div>
-            <div class="exercise-item-q">3. Elle <input type="text" placeholder="être"> très surprise par cette théorie.</div>
-            <div class="exercise-item-q">4. Ce vieux véhicule <input type="text" placeholder="rouler"> encore 173 000 kilomètres.</div>
-            <div class="exercise-item-q">5. Kant <input type="text" placeholder="écrire"> de grands ouvrages philosophiques.</div>
-            <div class="exercise-item-q">6. Leurs amis <input type="text" placeholder="venir"> à la maison en mai.</div>
-
-            <details>
-                <summary>Voir le corrigé (Exercice A)</summary>
-                <div class="corrigé-content">
-                    <ol>
-                        <li><strong>sonna</strong> — verbe en -er, 3e pers. singulier.</li>
-                        <li><strong>finirent</strong> — verbe en -ir (2e groupe), 3e pers. pluriel.</li>
-                        <li><strong>fut</strong> — verbe être, irrégulier.</li>
-                        <li><strong>roula</strong> — verbe en -er, 3e pers. singulier.</li>
-                        <li><strong>écrivit</strong> — verbe du 3e groupe en -ir/it.</li>
-                        <li><strong>vinrent</strong> — exception des verbes en -enir (venir/tenir).</li>
-                    </ol>
-                </div>
-            </details>
-        </div>
-
-        <!-- EXERCICE B -->
-        <div class="exercise-section">
-            <div class="exercise-title">B. Exercice B — Choix binaire</div>
-            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Sélectionnez la bonne option. · Выберите правильный вариант.</p>
-            <div class="exercise-item-q">
-                1. Il ___ très fatigué après la rénovation de la maison.
-                <ul class="options-list">
-                    <li>[ ] fut</li>
-                    <li>[ ] fit</li>
-                </ul>
-            </div>
-            <div class="exercise-item-q">
-                2. Charles ___ une excellente idée.
-                <ul class="options-list">
-                    <li>[ ] eut</li>
-                    <li>[ ] ut</li>
-                </ul>
-            </div>
-            <div class="exercise-item-q">
-                3. Ils ___ à la gare de justesse.
-                <ul class="options-list">
-                    <li>[ ] arrivèrent</li>
-                    <li>[ ] arriva</li>
-                </ul>
-            </div>
-            <div class="exercise-item-q">
-                4. Le chien ___ toute la nuit.
-                <ul class="options-list">
-                    <li>[ ] aboyât</li>
-                    <li>[ ] aboya</li>
-                </ul>
-            </div>
-            <div class="exercise-item-q">
-                5. Il ___ le train pour la Pologne.
-                <ul class="options-list">
-                    <li>[ ] prenna</li>
-                    <li>[ ] prit</li>
-                </ul>
-            </div>
-
-            <details>
-                <summary>Voir le corrigé (Exercice B)</summary>
-                <div class="corrigé-content">
-                    <ol>
-                        <li><strong>fut</strong> ✓ (être fatigué) / <em>fit</em> ✗ (faire)</li>
-                        <li><strong>eut</strong> ✓ (avoir, orthographe correcte) / <em>ut</em> ✗ (n'existe pas)</li>
-                        <li><strong>arrivèrent</strong> ✓ (sujet "ils" au pluriel) / <em>arriva</em> ✗ (singulier)</li>
-                        <li><strong>aboya</strong> ✓ (indicatif) / <em>aboyât</em> ✗ (subjonctif imparfait)</li>
-                        <li><strong>prit</strong> ✓ (forme irrégulière correcte de prendre) / <em>prenna</em> ✗ (n'existe pas)</li>
-                    </ol>
-                </div>
-            </details>
-        </div>
-
-        <!-- EXERCICE C -->
-        <div class="exercise-section">
-            <div class="exercise-title">C. Exercice C — Complétion avec forme précise</div>
-            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Donnez la bonne forme du verbe (attention aux irréguliers !). · Вставьте правильную форму.</p>
-            <div class="exercise-item-q">1. Elle (naître) <input type="text" placeholder="naître"> en 1970.</div>
-            <div class="exercise-item-q">2. Des flans à la vanille ? Il en (manger) <input type="text" placeholder="manger"> trois.</div>
-            <div class="exercise-item-q">3. La voiture qu'elle (acheter) <input type="text" placeholder="acheter"> fut très utile.</div>
-            <div class="exercise-item-q">4. Soudain, il (voir) <input type="text" placeholder="voir"> la solution au problème.</div>
-            <div class="exercise-item-q">5. Face à la tempête, ils (devoir) <input type="text" placeholder="devoir"> faire demi-tour.</div>
-            <div class="exercise-item-q">6. Il le (lire) <input type="text" placeholder="lire"> en une seule journée.</div>
-
-            <details>
-                <summary>Voir le corrigé (Exercice C)</summary>
-                <div class="corrigé-content">
-                    <ol>
-                        <li><strong>naquit</strong> — naître est très irrégulier.</li>
-                        <li><strong>mangea</strong> — manger garde le "e" pour faire le son [ʒa].</li>
-                        <li><strong>acheta</strong> — verbe en -er classique.</li>
-                        <li><strong>vit</strong> — voir donne "il vit" (ne pas confondre avec vivre !).</li>
-                        <li><strong>durent</strong> — devoir fait son passé simple en "u".</li>
-                        <li><strong>lut</strong> — lire fait aussi son passé simple en "u".</li>
-                    </ol>
-                </div>
-            </details>
-        </div>
-
-        <!-- EXERCICE D -->
-        <div class="exercise-section">
-            <div class="exercise-title">D. Exercice D — QCM</div>
-            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
-            <div class="exercise-item-q">
-                <strong>1. Forme correcte de <em>faire</em> ("il") :</strong><br>
-                a. il fesa / b. il fait / c. il fit / d. il fut
-            </div>
-            <div class="exercise-item-q">
-                <strong>2. Forme correcte de <em>aller</em> ("ils") :</strong><br>
-                a. ils allèrent / b. ils sont allés / c. ils allirent / d. ils allurent
-            </div>
-            <div class="exercise-item-q">
-                <strong>3. Quel verbe est au passé simple ?</strong><br>
-                a. il a pris / b. il prenait / c. il prend / d. il prit
-            </div>
-            <div class="exercise-item-q">
-                <strong>4. Forme correcte de <em>pouvoir</em> ("elle") :</strong><br>
-                a. elle pouvait / b. elle put / c. elle pouva / d. elle pût
-            </div>
-            <div class="exercise-item-q">
-                <strong>5. "Nous fûmes" correspond au verbe :</strong><br>
-                a. faire / b. fumer / c. être / d. fuir
-            </div>
-
-            <details>
-                <summary>Voir le corrigé (Exercice D)</summary>
-                <div class="corrigé-content">
-                    <ul>
-                        <li><strong>1. c. il fit</strong> (Explication : "faire" donne "il fit", "fut" c'est "être")</li>
-                        <li><strong>2. a. ils allèrent</strong> (Explication : "aller", bien qu'irrégulier, prend les terminaisons du 1er groupe au passé simple)</li>
-                        <li><strong>3. d. il prit</strong> (Explication : A est au passé composé, B à l'imparfait, C au présent)</li>
-                        <li><strong>4. b. elle put</strong> (Explication : "pouvoir" se construit en "u", attention au "pût" avec accent qui est du subjonctif)</li>
-                        <li><strong>5. c. être</strong> (Explication : "être" donne "je fus, nous fûmes")</li>
-                    </ul>
-                </div>
-            </details>
+        <div class="fill-item">
+          <div class="fill-sentence">6. Leurs amis <span class="fill-wrap"><input class="fill-input" id="a6" placeholder="venir" autocomplete="off"></span> en mai.</div>
+          <div class="fill-feedback" id="fb-a6"></div>
         </div>
 
-        <!-- EXERCICE E -->
-        <div class="exercise-section">
-            <div class="exercise-title">E. Exercice E — Traduction RU → FR</div>
-            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Traduisez en français en utilisant le passé simple. · Переведите на французский, используя простое прошедшее время.</p>
-            <div class="exercise-item-q">1. Внезапно он всё понял. (comprendre)</div>
-            <div class="exercise-item-q">2. Собака залаяла. (aboyer)</div>
-            <div class="exercise-item-q">3. Она поехала в Санкт-Петербург. (aller)</div>
-            <div class="exercise-item-q">4. Они закончили работу. (finir)</div>
-            <div class="exercise-item-q">5. Он был очень счастлив. (être)</div>
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkA()">Vérifier &middot; Проверить</button>
+          <button class="btn-small" onclick="resetA()">Réinitialiser</button>
+        </div>
+        <div class="score-banner" id="banner-a">
+          <span class="score-banner-num" id="banner-a-num">0 <span>/ 6</span></span>
+          <span class="score-banner-msg" id="banner-a-msg"></span>
+        </div>
+      </div>
+    </div>
 
-            <details>
-                <summary>Voir le corrigé (Exercice E)</summary>
-                <div class="corrigé-content">
-                    <ol>
-                        <li><strong>Soudain, il comprit tout.</strong> — comprendre → verbe en "u" / "i" : il comprit.</li>
-                        <li><strong>Le chien aboya.</strong> — aboyer → 1er groupe : il aboya.</li>
-                        <li><strong>Elle alla à Saint-Pétersbourg.</strong> — aller → se conjugue comme le 1er groupe : elle alla.</li>
-                        <li><strong>Ils finirent le travail.</strong> — finir → 2e groupe pluriel : ils finirent.</li>
-                        <li><strong>Il fut très heureux.</strong> — être → totalement irrégulier : il fut.</li>
-                    </ol>
-                </div>
-            </details>
+    <!-- EX B -->
+    <div class="exercise-block">
+      <div class="exercise-bar"></div>
+      <div class="exercise-inner">
+        <div class="exercise-header">
+          <h3 class="exercise-title">B. Choix binaire &mdash; <em>Quelle forme&nbsp;?</em></h3>
+          <span class="score-display" id="score-b">Score : 0 / 5</span>
+        </div>
+        <p class="exercise-instr">Sélectionnez la bonne option. &middot; Выберите правильный вариант.</p>
+
+        <div class="choice-group">
+          <div class="choice-sentence">1. Il ___ très fatigué après la rénovation.</div>
+          <div class="choice-btns">
+            <button class="choice-btn" onclick="ansB(0,this,true,'<em>fut</em> — être + fatigué. «&nbsp;Fit&nbsp;» = faire.')">fut</button>
+            <button class="choice-btn" onclick="ansB(0,this,false,'<em>fit</em> = faire, pas être.')">fit</button>
+          </div>
+          <div class="choice-feedback" id="b0-fb"></div>
+        </div>
+        <div class="choice-group">
+          <div class="choice-sentence">2. Charles ___ une excellente idée.</div>
+          <div class="choice-btns">
+            <button class="choice-btn" onclick="ansB(1,this,true,'<em>eut</em> — avoir au passé simple. Prononcé [y].')">eut</button>
+            <button class="choice-btn" onclick="ansB(1,this,false,'«&nbsp;ut&nbsp;» n\'existe pas.')">ut</button>
+          </div>
+          <div class="choice-feedback" id="b1-fb"></div>
+        </div>
+        <div class="choice-group">
+          <div class="choice-sentence">3. Ils ___ à la gare de justesse.</div>
+          <div class="choice-btns">
+            <button class="choice-btn" onclick="ansB(2,this,true,'<em>arrivèrent</em> — sujet «&nbsp;ils&nbsp;» → pluriel.')">arrivèrent</button>
+            <button class="choice-btn" onclick="ansB(2,this,false,'<em>arriva</em> = singulier (il/elle).')">arriva</button>
+          </div>
+          <div class="choice-feedback" id="b2-fb"></div>
+        </div>
+        <div class="choice-group">
+          <div class="choice-sentence">4. Le chien ___ toute la nuit.</div>
+          <div class="choice-btns">
+            <button class="choice-btn" onclick="ansB(3,this,false,'<em>aboyât</em> = subjonctif imparfait, pas passé simple.')">aboyât</button>
+            <button class="choice-btn" onclick="ansB(3,this,true,'<em>aboya</em> — indicatif passé simple, verbe en -er.')">aboya</button>
+          </div>
+          <div class="choice-feedback" id="b3-fb"></div>
+        </div>
+        <div class="choice-group">
+          <div class="choice-sentence">5. Il ___ le train pour la Pologne.</div>
+          <div class="choice-btns">
+            <button class="choice-btn" onclick="ansB(4,this,false,'«&nbsp;prenna&nbsp;» n\'existe pas.')">prenna</button>
+            <button class="choice-btn" onclick="ansB(4,this,true,'<em>prit</em> — prendre → irrégulier en -it.')">prit</button>
+          </div>
+          <div class="choice-feedback" id="b4-fb"></div>
         </div>
 
-    </section>
+        <div class="exercise-actions">
+          <div class="score-banner" id="banner-b">
+            <span class="score-banner-num" id="banner-b-num">0 <span>/ 5</span></span>
+            <span class="score-banner-msg" id="banner-b-msg"></span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <footer>
-        <p>Français avec Charles — Leçon de Grammaire B1</p>
-    </footer>
-</div>
+    <!-- EX C -->
+    <div class="exercise-block">
+      <div class="exercise-bar"></div>
+      <div class="exercise-inner">
+        <div class="exercise-header">
+          <h3 class="exercise-title">C. Irréguliers &mdash; <em>Formes délicates</em></h3>
+          <span class="score-display" id="score-c">Score : 0 / 6</span>
+        </div>
+        <p class="exercise-instr">Donnez la bonne forme (attention aux irréguliers !). &middot; Вставьте правильную форму.</p>
+
+        <div class="fill-item">
+          <div class="fill-sentence">1. Elle (naître) <span class="fill-wrap"><input class="fill-input" id="c1" placeholder="naître" autocomplete="off"></span> en 1970.</div>
+          <div class="fill-feedback" id="fb-c1"></div>
+        </div>
+        <div class="fill-item">
+          <div class="fill-sentence">2. Il en (manger) <span class="fill-wrap"><input class="fill-input" id="c2" placeholder="manger" autocomplete="off"></span> trois.</div>
+          <div class="fill-feedback" id="fb-c2"></div>
+        </div>
+        <div class="fill-item">
+          <div class="fill-sentence">3. La voiture qu'elle (acheter) <span class="fill-wrap"><input class="fill-input" id="c3" placeholder="acheter" autocomplete="off"></span> fut très utile.</div>
+          <div class="fill-feedback" id="fb-c3"></div>
+        </div>
+        <div class="fill-item">
+          <div class="fill-sentence">4. Soudain, il (voir) <span class="fill-wrap"><input class="fill-input" id="c4" placeholder="voir" autocomplete="off"></span> la solution.</div>
+          <div class="fill-feedback" id="fb-c4"></div>
+        </div>
+        <div class="fill-item">
+          <div class="fill-sentence">5. Face à la tempête, ils (devoir) <span class="fill-wrap"><input class="fill-input" id="c5" placeholder="devoir" autocomplete="off"></span> faire demi-tour.</div>
+          <div class="fill-feedback" id="fb-c5"></div>
+        </div>
+        <div class="fill-item">
+          <div class="fill-sentence">6. Il le (lire) <span class="fill-wrap"><input class="fill-input" id="c6" placeholder="lire" autocomplete="off"></span> en une seule journée.</div>
+          <div class="fill-feedback" id="fb-c6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkC()">Vérifier &middot; Проверить</button>
+          <button class="btn-small" onclick="resetC()">Réinitialiser</button>
+        </div>
+        <div class="score-banner" id="banner-c">
+          <span class="score-banner-num" id="banner-c-num">0 <span>/ 6</span></span>
+          <span class="score-banner-msg" id="banner-c-msg"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX D QCM -->
+    <div class="exercise-block">
+      <div class="exercise-bar"></div>
+      <div class="exercise-inner">
+        <div class="exercise-header">
+          <h3 class="exercise-title">D. QCM &mdash; <em>Choisissez</em></h3>
+          <span class="score-display" id="score-d">Score : 0 / 5</span>
+        </div>
+        <p class="exercise-instr">Choisissez la seule réponse correcte. &middot; Выберите единственный правильный ответ.</p>
+
+        <div class="qcm-item">
+          <div class="qcm-q">1. Forme correcte de <em>faire</em> à la 3<sup>e</sup> personne singulier :</div>
+          <div class="qcm-options" id="qd1">
+            <button class="qcm-opt" onclick="ansD('qd1',this,false,'<em>fesa</em> n\'existe pas.')"><span class="qcm-letter">a.</span> il fesa</button>
+            <button class="qcm-opt" onclick="ansD('qd1',this,false,'<em>fait</em> = présent, pas passé simple.')"><span class="qcm-letter">b.</span> il fait</button>
+            <button class="qcm-opt" onclick="ansD('qd1',this,true,'<em>fit</em> ✓ — faire est irrégulier au passé simple.')"><span class="qcm-letter">c.</span> il fit</button>
+            <button class="qcm-opt" onclick="ansD('qd1',this,false,'<em>fut</em> = être, pas faire.')"><span class="qcm-letter">d.</span> il fut</button>
+          </div>
+          <div class="qcm-feedback" id="fb-qd1"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-q">2. Forme correcte de <em>aller</em> à la 3<sup>e</sup> personne pluriel :</div>
+          <div class="qcm-options" id="qd2">
+            <button class="qcm-opt" onclick="ansD('qd2',this,true,'<em>allèrent</em> ✓ — aller prend les terminaisons du 1<sup>er</sup> groupe.')"><span class="qcm-letter">a.</span> ils allèrent</button>
+            <button class="qcm-opt" onclick="ansD('qd2',this,false,'<em>sont allés</em> = passé composé.')"><span class="qcm-letter">b.</span> ils sont allés</button>
+            <button class="qcm-opt" onclick="ansD('qd2',this,false,'<em>allirent</em> n\'existe pas.')"><span class="qcm-letter">c.</span> ils allirent</button>
+            <button class="qcm-opt" onclick="ansD('qd2',this,false,'<em>allurent</em> n\'existe pas.')"><span class="qcm-letter">d.</span> ils allurent</button>
+          </div>
+          <div class="qcm-feedback" id="fb-qd2"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-q">3. Quel verbe est au passé simple ?</div>
+          <div class="qcm-options" id="qd3">
+            <button class="qcm-opt" onclick="ansD('qd3',this,false,'<em>a pris</em> = passé composé.')"><span class="qcm-letter">a.</span> il a pris</button>
+            <button class="qcm-opt" onclick="ansD('qd3',this,false,'<em>prenait</em> = imparfait.')"><span class="qcm-letter">b.</span> il prenait</button>
+            <button class="qcm-opt" onclick="ansD('qd3',this,false,'<em>prend</em> = présent.')"><span class="qcm-letter">c.</span> il prend</button>
+            <button class="qcm-opt" onclick="ansD('qd3',this,true,'<em>prit</em> ✓ — passé simple de prendre.')"><span class="qcm-letter">d.</span> il prit</button>
+          </div>
+          <div class="qcm-feedback" id="fb-qd3"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-q">4. Forme correcte de <em>pouvoir</em> (elle) :</div>
+          <div class="qcm-options" id="qd4">
+            <button class="qcm-opt" onclick="ansD('qd4',this,false,'<em>pouvait</em> = imparfait.')"><span class="qcm-letter">a.</span> elle pouvait</button>
+            <button class="qcm-opt" onclick="ansD('qd4',this,true,'<em>put</em> ✓ — pouvoir en -u, indicatif passé simple.')"><span class="qcm-letter">b.</span> elle put</button>
+            <button class="qcm-opt" onclick="ansD('qd4',this,false,'<em>pouva</em> n\'existe pas.')"><span class="qcm-letter">c.</span> elle pouva</button>
+            <button class="qcm-opt" onclick="ansD('qd4',this,false,'<em>pût</em> = subjonctif imparfait.')"><span class="qcm-letter">d.</span> elle p&ucirc;t</button>
+          </div>
+          <div class="qcm-feedback" id="fb-qd4"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-q">5. «&nbsp;Nous f&ucirc;mes&nbsp;» correspond au verbe :</div>
+          <div class="qcm-options" id="qd5">
+            <button class="qcm-opt" onclick="ansD('qd5',this,false,'faire → nous f&icirc;mes, pas f&ucirc;mes.')"><span class="qcm-letter">a.</span> faire</button>
+            <button class="qcm-opt" onclick="ansD('qd5',this,false,'fumer est régulier : nous fum&acirc;mes.')"><span class="qcm-letter">b.</span> fumer</button>
+            <button class="qcm-opt" onclick="ansD('qd5',this,true,'<em>être</em> ✓ — je fus, tu fus, il fut, nous f&ucirc;mes…')"><span class="qcm-letter">c.</span> être</button>
+            <button class="qcm-opt" onclick="ansD('qd5',this,false,'fuir → nous fuîmes, pas f&ucirc;mes.')"><span class="qcm-letter">d.</span> fuir</button>
+          </div>
+          <div class="qcm-feedback" id="fb-qd5"></div>
+        </div>
+
+        <div class="score-banner" id="banner-d">
+          <span class="score-banner-num" id="banner-d-num">0 <span>/ 5</span></span>
+          <span class="score-banner-msg" id="banner-d-msg"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX E TRADUCTION -->
+    <div class="exercise-block">
+      <div class="exercise-bar"></div>
+      <div class="exercise-inner">
+        <div class="exercise-header">
+          <h3 class="exercise-title">E. Traduction RU &rarr; <em>FR</em></h3>
+          <span class="score-display" id="score-e">Score : 0 / 5</span>
+        </div>
+        <p class="exercise-instr">Traduisez en français au passé simple. La casse et la ponctuation sont ignorées. &middot; Переведите на французский, используя passé simple.</p>
+
+        <div class="trad-item">
+          <div class="trad-ru">Внезапно он всё понял. (comprendre)</div>
+          <input class="trad-input" id="e1" placeholder="…" autocomplete="off">
+          <div class="trad-feedback" id="fb-e1"></div>
+        </div>
+        <div class="trad-item">
+          <div class="trad-ru">Собака залаяла. (aboyer)</div>
+          <input class="trad-input" id="e2" placeholder="…" autocomplete="off">
+          <div class="trad-feedback" id="fb-e2"></div>
+        </div>
+        <div class="trad-item">
+          <div class="trad-ru">Она поехала в Санкт-Петербург. (aller)</div>
+          <input class="trad-input" id="e3" placeholder="…" autocomplete="off">
+          <div class="trad-feedback" id="fb-e3"></div>
+        </div>
+        <div class="trad-item">
+          <div class="trad-ru">Они закончили работу. (finir)</div>
+          <input class="trad-input" id="e4" placeholder="…" autocomplete="off">
+          <div class="trad-feedback" id="fb-e4"></div>
+        </div>
+        <div class="trad-item">
+          <div class="trad-ru">Он был очень счастлив. (être)</div>
+          <input class="trad-input" id="e5" placeholder="…" autocomplete="off">
+          <div class="trad-feedback" id="fb-e5"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" onclick="checkE()">Vérifier &middot; Проверить</button>
+          <button class="btn-small" onclick="resetE()">Réinitialiser</button>
+        </div>
+        <div class="score-banner" id="banner-e">
+          <span class="score-banner-num" id="banner-e-num">0 <span>/ 5</span></span>
+          <span class="score-banner-msg" id="banner-e-msg"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RECAP -->
+<section class="recap-section">
+  <div class="container">
+    <p class="recap-score-label">Score final &middot; Итоговый результат</p>
+    <div class="recap-score-num" id="recap-num">0 <span>/ 27</span></div>
+    <p class="recap-msg" id="recap-msg">Terminez les exercices pour voir votre score. &middot; Завершите упражнения.</p>
+    <div class="recap-btns">
+      <button class="btn-recap-primary" onclick="restartLesson()">Recommencer &middot; Заново</button>
+      <a href="../dashboard.html" class="btn-recap-secondary">&larr; Mon espace &middot; Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="footer-sig">Fran&ccedil;ais <em>avec</em> Charles</span>
+  </div>
+</footer>
+
+<script>
+const state = {
+  a: {scores: new Array(6).fill(null), total: 6},
+  b: {scores: new Array(5).fill(null), total: 5},
+  c: {scores: new Array(6).fill(null), total: 6},
+  d: {scores: new Array(5).fill(null), total: 5},
+  e: {scores: new Array(5).fill(null), total: 5}
+};
+
+function norm(s){ return s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.,!?]/g,''); }
+function bannerMsg(n,t){
+  const p=n/t;
+  if(p===1) return 'Parfait ! &middot; Отлично !';
+  if(p>=0.8) return 'Très bien ! &middot; Очень хорошо !';
+  if(p>=0.6) return 'Bien ! &middot; Хорошо !';
+  if(p>=0.4) return 'Continue ! &middot; Продолжайте !';
+  return 'Encore un effort ! &middot; Ещё раз !';
+}
+function showBanner(id,n,t){
+  const b=document.getElementById('banner-'+id);
+  b.querySelector('[id$="-num"]').innerHTML=n+' <span>/ '+t+'</span>';
+  b.querySelector('[id$="-msg"]').innerHTML=bannerMsg(n,t);
+  b.classList.add('visible');
+}
+function updateScoreDisplay(id,n,t){ document.getElementById('score-'+id).textContent='Score : '+n+' / '+t; }
+function setFb(id,ok,msg){ const el=document.getElementById(id); el.className='fill-feedback '+(ok?'fb-ok':'fb-err'); el.innerHTML=msg; }
+function updateTotal(){
+  let tot=0,max=0;
+  ['a','b','c','d','e'].forEach(k=>{
+    tot+=state[k].scores.filter(x=>x===true).length;
+    max+=state[k].total;
+  });
+  document.getElementById('recap-num').innerHTML=tot+' <span>/ '+max+'</span>';
+  const p=tot/max;
+  let msg;
+  if(p===1) msg='Excellent ! &middot; Превосходно !';
+  else if(p>=0.8) msg='Très bien ! &middot; Очень хорошо !';
+  else if(p>=0.6) msg='Bien ! &middot; Хорошо !';
+  else if(p>=0.4) msg='Continue ! &middot; Продолжайте !';
+  else msg='Courage ! &middot; Смелее !';
+  document.getElementById('recap-msg').innerHTML=msg;
+  if(window.saveProgressToFirebase){
+    const allDone=['a','b','c','d','e'].every(k=>state[k].scores.every(x=>x!==null));
+    if(allDone) window.saveProgressToFirebase(Math.round(p*100));
+  }
+}
+
+// EX A
+const answersA=[
+  {id:'a1',correct:['sonna'],msg:'<em>sonna</em> — verbe en -er, 3<sup>e</sup> pers. sing.'},
+  {id:'a2',correct:['finirent'],msg:'<em>finirent</em> — verbe en -ir (2<sup>e</sup> groupe), 3<sup>e</sup> pers. plur.'},
+  {id:'a3',correct:['fut'],msg:'<em>fut</em> — être est irrégulier.'},
+  {id:'a4',correct:['roula'],msg:'<em>roula</em> — verbe en -er, 3<sup>e</sup> pers. sing.'},
+  {id:'a5',correct:['ecrivit','écrivit'],msg:'<em>écrivit</em> — écrire → irrégulier en -it.'},
+  {id:'a6',correct:['vinrent'],msg:'<em>vinrent</em> — venir → exception en -inrent.'}
+];
+function checkA(){
+  let ok=0;
+  answersA.forEach((q,i)=>{
+    const inp=document.getElementById(q.id);
+    const val=norm(inp.value);
+    const isOk=q.correct.some(a=>norm(a)===val);
+    inp.classList.remove('correct','incorrect');
+    inp.classList.add(isOk?'correct':'incorrect');
+    setFb('fb-'+q.id,isOk,isOk?'Correct !':q.msg);
+    inp.disabled=true;
+    state.a.scores[i]=isOk;
+    if(isOk) ok++;
+  });
+  updateScoreDisplay('a',ok,6);
+  showBanner('a',ok,6);
+  updateTotal();
+}
+function resetA(){
+  answersA.forEach((q,i)=>{
+    const inp=document.getElementById(q.id);
+    inp.value=''; inp.disabled=false;
+    inp.classList.remove('correct','incorrect');
+    document.getElementById('fb-'+q.id).textContent='';
+    state.a.scores[i]=null;
+  });
+  document.getElementById('banner-a').classList.remove('visible');
+  updateScoreDisplay('a',0,6); updateTotal();
+}
+
+// EX B
+function ansB(idx,btn,isOk,msg){
+  const group=btn.closest('.choice-group');
+  if(group.dataset.done) return;
+  group.dataset.done='1';
+  group.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  btn.classList.add(isOk?'correct':'incorrect');
+  if(!isOk) group.querySelectorAll('.choice-btn').forEach(b=>{ if(b.getAttribute('onclick').includes(',true,')) b.classList.add('correct'); });
+  const fb=group.querySelector('.choice-feedback');
+  fb.className='choice-feedback '+(isOk?'fb-ok':'fb-err');
+  fb.innerHTML=msg;
+  state.b.scores[idx]=isOk;
+  const ok=state.b.scores.filter(x=>x===true).length;
+  updateScoreDisplay('b',ok,5);
+  if(state.b.scores.every(x=>x!==null)){showBanner('b',ok,5);}
+  updateTotal();
+}
+
+// EX C
+const answersC=[
+  {id:'c1',correct:['naquit'],msg:'<em>naquit</em> — naître est très irrégulier.'},
+  {id:'c2',correct:['mangea'],msg:'<em>mangea</em> — manger garde le «e» pour le son [ʒa].'},
+  {id:'c3',correct:['acheta'],msg:'<em>acheta</em> — verbe en -er classique.'},
+  {id:'c4',correct:['vit'],msg:'<em>vit</em> — voir donne «&nbsp;il vit&nbsp;» (ne pas confondre avec vivre !).'},
+  {id:'c5',correct:['durent'],msg:'<em>durent</em> — devoir fait son passé simple en «u».'},
+  {id:'c6',correct:['lut'],msg:'<em>lut</em> — lire fait aussi son passé simple en «u».'}
+];
+function checkC(){
+  let ok=0;
+  answersC.forEach((q,i)=>{
+    const inp=document.getElementById(q.id);
+    const val=norm(inp.value);
+    const isOk=q.correct.some(a=>norm(a)===val);
+    inp.classList.remove('correct','incorrect');
+    inp.classList.add(isOk?'correct':'incorrect');
+    setFb('fb-'+q.id,isOk,isOk?'Correct !':q.msg);
+    inp.disabled=true;
+    state.c.scores[i]=isOk;
+    if(isOk) ok++;
+  });
+  updateScoreDisplay('c',ok,6);
+  showBanner('c',ok,6);
+  updateTotal();
+}
+function resetC(){
+  answersC.forEach((q,i)=>{
+    const inp=document.getElementById(q.id);
+    inp.value=''; inp.disabled=false;
+    inp.classList.remove('correct','incorrect');
+    document.getElementById('fb-'+q.id).textContent='';
+    state.c.scores[i]=null;
+  });
+  document.getElementById('banner-c').classList.remove('visible');
+  updateScoreDisplay('c',0,6); updateTotal();
+}
+
+// EX D
+function ansD(gid,btn,isOk,msg){
+  const container=document.getElementById(gid);
+  if(container.dataset.done) return;
+  container.dataset.done='1';
+  container.querySelectorAll('.qcm-opt').forEach(b=>b.disabled=true);
+  btn.classList.add(isOk?'correct':'incorrect');
+  if(!isOk) container.querySelectorAll('.qcm-opt').forEach(b=>{ if(b.getAttribute('onclick').includes(',true,')) b.classList.add('reveal-right'); });
+  const idx=parseInt(gid.replace('qd',''))-1;
+  const fb=document.getElementById('fb-'+gid);
+  fb.className='qcm-feedback '+(isOk?'fb-ok':'fb-err');
+  fb.innerHTML=msg;
+  state.d.scores[idx]=isOk;
+  const ok=state.d.scores.filter(x=>x===true).length;
+  updateScoreDisplay('d',ok,5);
+  if(state.d.scores.every(x=>x!==null)){showBanner('d',ok,5);}
+  updateTotal();
+}
+
+// EX E
+const answersE=[
+  {id:'e1',correct:['soudain il comprit tout','il comprit tout','soudain, il comprit tout'],msg:'<em>Soudain, il comprit tout.</em> — comprendre → irrégulier en -it.'},
+  {id:'e2',correct:['le chien aboya','le chien aboya.'],msg:'<em>Le chien aboya.</em> — aboyer → verbe en -er, 3<sup>e</sup> pers. sing.'},
+  {id:'e3',correct:['elle alla a saint-petersbourg','elle alla a saint petersbourg','elle alla'],msg:'<em>Elle alla à Saint-Pétersbourg.</em> — aller prend les terminaisons du 1<sup>er</sup> groupe.'},
+  {id:'e4',correct:['ils finirent le travail','ils finirent la travail','ils finirent'],msg:'<em>Ils finirent le travail.</em> — finir → 2<sup>e</sup> groupe pluriel.'},
+  {id:'e5',correct:['il fut tres heureux','il fut heureux','il fut très heureux'],msg:'<em>Il fut très heureux.</em> — être → totalement irrégulier : il fut.'}
+];
+function checkE(){
+  let ok=0;
+  answersE.forEach((q,i)=>{
+    const inp=document.getElementById(q.id);
+    const val=norm(inp.value);
+    const isOk=q.correct.some(a=>norm(a)===val);
+    inp.classList.remove('correct','incorrect');
+    inp.classList.add(isOk?'correct':'incorrect');
+    const fb=document.getElementById('fb-'+q.id);
+    fb.className='trad-feedback '+(isOk?'fb-ok':'fb-err');
+    fb.innerHTML=isOk?'Correct !':q.msg;
+    inp.disabled=true;
+    state.e.scores[i]=isOk;
+    if(isOk) ok++;
+  });
+  updateScoreDisplay('e',ok,5);
+  showBanner('e',ok,5);
+  updateTotal();
+}
+function resetE(){
+  answersE.forEach((q,i)=>{
+    const inp=document.getElementById(q.id);
+    inp.value=''; inp.disabled=false;
+    inp.classList.remove('correct','incorrect');
+    document.getElementById('fb-'+q.id).textContent='';
+    state.e.scores[i]=null;
+  });
+  document.getElementById('banner-e').classList.remove('visible');
+  updateScoreDisplay('e',0,5); updateTotal();
+}
+
+function restartLesson(){
+  resetA(); resetC(); resetE();
+  document.querySelectorAll('.choice-group').forEach((g,i)=>{
+    delete g.dataset.done;
+    g.querySelectorAll('.choice-btn').forEach(b=>{ b.disabled=false; b.classList.remove('correct','incorrect'); });
+    g.querySelector('.choice-feedback').textContent='';
+    state.b.scores[i]=null;
+  });
+  document.getElementById('banner-b').classList.remove('visible');
+  updateScoreDisplay('b',0,5);
+  ['qd1','qd2','qd3','qd4','qd5'].forEach((gid,i)=>{
+    const c=document.getElementById(gid);
+    delete c.dataset.done;
+    c.querySelectorAll('.qcm-opt').forEach(b=>{ b.disabled=false; b.classList.remove('correct','incorrect','reveal-right'); });
+    document.getElementById('fb-'+gid).textContent='';
+    state.d.scores[i]=null;
+  });
+  document.getElementById('banner-d').classList.remove('visible');
+  updateScoreDisplay('d',0,5);
+  updateTotal();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'b1-passe-simple'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity='1'; setTimeout(()=>status.style.opacity='0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href='../login.html'; return; }
+  try {
+    const snap = await getDoc(doc(db, 'users', user.uid, 'progress', 'b1-passe-simple'));
+    if (snap.exists() && snap.data().completed) {
+      const status = document.getElementById('nav-save-status');
+      if (status) { status.style.opacity='1'; setTimeout(()=>status.style.opacity='0', 4000); }
+    }
+  } catch(e) {}
+});
+</script>
 
 </body>
 </html>
