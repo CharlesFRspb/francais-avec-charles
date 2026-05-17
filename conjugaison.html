@@ -271,14 +271,20 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     const verb  = document.getElementById('verb-input').value.trim();
     const tense = document.getElementById('tense-select').value;
     if (!verb) { document.getElementById('verb-input').focus(); return; }
-    if (!currentUser) return;
+
+    const user = currentUser || auth.currentUser;
+    if (!user) {
+      document.getElementById('auth-gate').style.display = 'block';
+      document.getElementById('tool-content').style.display = 'none';
+      return;
+    }
 
     document.getElementById('result-area').style.display = 'none';
-    document.getElementById('loading-state').style.display = '';
+    document.getElementById('loading-state').style.display = 'block';
     document.getElementById('conj-btn').disabled = true;
 
     try {
-      const token = await currentUser.getIdToken();
+      const token = await user.getIdToken();
       const prompt = buildPrompt(verb, tense);
 
       const res = await fetch(FUNCTION_URL, {
@@ -289,7 +295,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
       const data = await res.json();
       document.getElementById('loading-state').style.display = 'none';
-      document.getElementById('result-area').style.display = '';
+      document.getElementById('result-area').style.display = 'block';
 
       if (!res.ok) {
         document.getElementById('result-body').innerHTML = `<div class="result-error">${data.error || 'Erreur serveur · Ошибка сервера'}</div>`;
@@ -305,7 +311,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
     } catch {
       document.getElementById('loading-state').style.display = 'none';
-      document.getElementById('result-area').style.display = '';
+      document.getElementById('result-area').style.display = 'block';
       document.getElementById('result-body').innerHTML = `<div class="result-error">Erreur de connexion · Ошибка подключения</div>`;
     }
 
