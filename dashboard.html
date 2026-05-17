@@ -154,6 +154,23 @@
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
+  /* MOT DU JOUR */
+  .wotd-section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .wotd-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .wotd-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--ochre); }
+  .wotd-left { background: var(--paper); padding: 28px 32px 28px 36px; }
+  .wotd-right { background: rgba(184,137,58,.04); padding: 28px 32px; }
+  .wotd-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .wotd-day-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .28em; color: var(--ochre-deep); }
+  .wotd-type-pill { font-family: 'Hanken Grotesk', sans-serif; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; color: var(--ink-faint); background: var(--paper-deep); padding: 2px 8px; }
+  .wotd-level-pill { font-family: 'Hanken Grotesk', sans-serif; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; color: var(--paper); background: var(--burgundy); padding: 2px 8px; }
+  .wotd-word { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(26px,3.5vw,42px); letter-spacing: -.025em; color: var(--ink); margin-bottom: 8px; font-style: italic; }
+  .wotd-def { font-family: 'Newsreader', serif; font-style: italic; font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+  .wotd-example { font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; color: var(--ink); border-left: 2px solid var(--ochre); padding-left: 16px; margin-bottom: 16px; line-height: 1.6; }
+  .wotd-translation { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; color: var(--ochre-deep); margin-bottom: 6px; }
+  .wotd-example-ru { font-family: 'Newsreader', serif; font-style: italic; font-size: 14px; color: var(--ink-faint); padding-left: 18px; line-height: 1.6; }
+  @media(max-width:768px) { .wotd-card { grid-template-columns: 1fr; } }
+
   /* DEVOIR & OBJECTIF */
   .homework-section { padding: 32px 0; border-bottom: 1px solid var(--line); }
   .hw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
@@ -196,6 +213,27 @@
       <div class="stat-card"><div class="stat-label">Leçons complétées</div><div class="stat-value" id="stat-done">0</div><div class="stat-sub">sur <span id="stat-total">0</span> disponibles</div></div>
       <div class="stat-card"><div class="stat-label">Score moyen · Балл</div><div class="stat-value" id="stat-score">—</div><div class="stat-sub">exercices complétés</div></div>
       <div class="stat-card"><div class="stat-label">Progression · Прогресс</div><div class="stat-value" id="stat-progress">0<span style="font-size:20px;color:var(--ink-faint)">%</span></div><div class="stat-sub">du programme</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wotd-section" id="wotd-section" style="display:none">
+  <div class="container">
+    <div class="wotd-card reveal">
+      <div class="wotd-left">
+        <div class="wotd-eyebrow">
+          <span class="wotd-day-label">Mot du jour · Слово дня</span>
+          <span class="wotd-type-pill" id="wotd-type"></span>
+          <span class="wotd-level-pill" id="wotd-level"></span>
+        </div>
+        <div class="wotd-word" id="wotd-word"></div>
+        <div class="wotd-def" id="wotd-def"></div>
+      </div>
+      <div class="wotd-right">
+        <div class="wotd-example" id="wotd-example"></div>
+        <div class="wotd-translation" id="wotd-ru"></div>
+        <div class="wotd-example-ru" id="wotd-example-ru"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -283,7 +321,7 @@
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-  import { getFirestore, doc, getDoc, collection, getDocs, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -351,12 +389,51 @@
 
     document.getElementById('loading-screen').classList.add('hidden');
     renderPage(profile, lessons, progressMap);
+    loadWordOfDay(user.uid);
   });
 
   document.getElementById('btn-logout').addEventListener('click', async () => {
     await signOut(auth);
     window.location.href = 'login.html';
   });
+
+  const MISTRAL_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+
+  async function loadWordOfDay(uid) {
+    const today  = new Date().toISOString().slice(0, 10);
+    const wotdRef = doc(db, 'users', uid, 'daily', 'word_of_the_day');
+    try {
+      const snap = await getDoc(wotdRef);
+      if (snap.exists() && snap.data().date === today) {
+        displayWordOfDay(snap.data()); return;
+      }
+      const token = await auth.currentUser.getIdToken();
+      const prompt = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
+      const res  = await fetch(MISTRAL_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const jsonStr = data.reply.replace(/```json\n?/gi, '').replace(/```\n?/g, '').trim();
+      const wotd = JSON.parse(jsonStr);
+      wotd.date = today;
+      await setDoc(wotdRef, wotd);
+      displayWordOfDay(wotd);
+    } catch(e) { /* non-critique, la carte reste cachée */ }
+  }
+
+  function displayWordOfDay(w) {
+    document.getElementById('wotd-type').textContent       = w.type;
+    document.getElementById('wotd-level').textContent      = w.level;
+    document.getElementById('wotd-word').textContent       = w.word;
+    document.getElementById('wotd-def').textContent        = w.definition_fr;
+    document.getElementById('wotd-example').textContent    = w.example_fr;
+    document.getElementById('wotd-ru').textContent         = w.translation_ru;
+    document.getElementById('wotd-example-ru').textContent = w.example_ru;
+    document.getElementById('wotd-section').style.display  = '';
+  }
 
   function renderPage(profile, lessons, progressMap) {
     const level = profile.level || 'A1';
