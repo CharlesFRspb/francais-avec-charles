@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le passé simple (les bases) - Français avec Charles</title>
+    <style>
+        :root {
+            --primary-color: #0055a5;
+            --primary-dark: #003b75;
+            --accent-color: #cc2b33;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --text-ru: #4a5568;
+            --bg-main: #f7fafc;
+            --bg-card: #ffffff;
+            --bg-ru: #f0f4f8;
+            --border-color: #e2e8f0;
+            --success-color: #38a169;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .title-ru {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .meta-info {
+            display: inline-flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: var(--bg-main);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+        }
+
+        .ornament {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+
+        /* Section Global Styling */
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 12px;
+            margin-bottom: 20px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        /* Bilingual block layout */
+        .lang-block {
+            margin-bottom: 20px;
+        }
+
+        .lang-fr {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .lang-ru {
+            font-size: 1rem;
+            color: var(--text-ru);
+            background-color: var(--bg-ru);
+            padding: 12px 18px;
+            border-radius: 6px;
+            border-left: 3px solid var(--text-muted);
+            font-style: italic;
+        }
+
+        .nota-bene {
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            border-left: 4px solid #dd6b20;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .nota-bene strong {
+            color: #dd6b20;
+        }
+
+        /* Formula & Grammar Tables */
+        .formula {
+            background: var(--primary-dark);
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 6px;
+            letter-spacing: 1px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--bg-main);
+        }
+
+        .verb-target {
+            color: var(--accent-color);
+            font-weight: bold;
+            background-color: #fff5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Case & Examples */
+        .case-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .case-title {
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .example-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .example-item {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .example-item::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .ex-ru {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Warnings & Pitfalls */
+        .pitfall-box {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pitfall-title {
+            font-weight: bold;
+            color: #c53030;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pitfall-box ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .error-text {
+            text-decoration: line-through;
+            color: #e53e3e;
+        }
+
+        .correct-text {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* Video Section */
+        .video-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .video-btn {
+            display: inline-block;
+            background-color: #ff0000;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+
+        .video-btn:hover {
+            background-color: #cc0000;
+        }
+
+        /* Exercises Styling */
+        .exercise-section {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .exercise-item-q {
+            margin-bottom: 15px;
+        }
+
+        .exercise-item-q input[type="text"] {
+            border: none;
+            border-bottom: 2px solid var(--text-muted);
+            padding: 2px 5px;
+            font-size: 1rem;
+            width: 150px;
+            text-align: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .exercise-item-q input[type="text"]:focus {
+            outline: none;
+            border-bottom-color: var(--primary-color);
+        }
+
+        .options-list {
+            list-style: none;
+            margin-left: 10px;
+            margin-top: 5px;
+        }
+
+        .options-list li {
+            margin-bottom: 4px;
+        }
+
+        /* Interactive Corrigé using pure HTML details/summary */
+        details {
+            margin-top: 15px;
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 10px 15px;
+            font-weight: bold;
+            color: #22543d;
+            cursor: pointer;
+            background: #e6fffa;
+            user-select: none;
+        }
+
+        summary:hover {
+            background: #b2f5ea;
+        }
+
+        .corrigé-content {
+            padding: 15px;
+            font-size: 0.95rem;
+            color: #234e52;
+            line-height: 1.5;
+        }
+
+        .corrigé-content ol, .corrigé-content ul {
+            padding-left: 20px;
+        }
+
+        .corrigé-content li {
+            margin-bottom: 6px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="eyebrow">Grammaire • Грамматика</div>
+        <h1>Le passé simple (les bases)</h1>
+        <div class="title-ru">Простое прошедшее время (основы)</div>
+        <div class="meta-info">
+            <span class="meta-item">Niveau : <strong>B1</strong></span>
+            <span class="meta-item">Durée estimée : <strong>20 minutes</strong></span>
+        </div>
+        <div class="ornament">❦</div>
+    </header>
+
+    <!-- SECTION I -->
+    <section>
+        <h2>I. INTRODUCTION · ВВЕДЕНИЕ</h2>
+        <div class="lang-block">
+            <div class="lang-fr">
+                <p>Le <strong>passé simple</strong> est un temps du passé utilisé presque exclusivement à l'écrit. Vous le rencontrerez dans la littérature, les contes, les articles de presse et les biographies. Il sert à décrire des actions achevées, soudaines ou chronologiques dans un récit. Il remplace le <em>passé composé</em> à l'écrit. À l'oral, les Français ne l'utilisent pratiquement plus.</p>
+            </div>
+            <div class="lang-ru">
+                <p><strong>Passé simple</strong> — это прошедшее время, которое используется почти исключительно на письме. Вы встретите его в литературе, сказках, газетных статьях и биографиях. Оно служит для описания завершенных, внезапных или хронологических действий в повествовании. На письме оно заменяет <em>passé composé</em>. В устной речи французы его практически больше не используют.</p>
+            </div>
+        </div>
+        <div class="nota-bene">
+            <p><strong>Nota bene :</strong> À ce niveau, votre objectif principal n'est pas de <em>parler</em> au passé simple, mais d'être capable de le <em>reconnaître</em> pour lire confortablement en français. Concentrez-vous surtout sur les formes "il/elle" et "ils/elles" !</p>
+        </div>
+    </section>
+
+    <!-- SECTION II -->
+    <section>
+        <h2>II. FORMATION · ОБРАЗОВАНИЕ</h2>
+        <div class="lang-block">
+            <div class="lang-fr">
+                <p>Pour former le passé simple, on ajoute des terminaisons spécifiques au radical du verbe. Ces terminaisons dépendent du groupe auquel le verbe appartient.</p>
+            </div>
+            <div class="lang-ru">
+                <p>Для образования простого прошедшего времени к основе глагола добавляются специальные окончания. Эти окончания зависят от группы, к которой принадлежит глагол.</p>
+            </div>
+        </div>
+
+        <div class="formula">[RADICAL] + [TERMINAISON DU PASSÉ SIMPLE]</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Catégorie de verbes</th>
+                    <th>Terminaisons</th>
+                    <th>Exemples (3e personne singulier / pluriel)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Verbes en -ER</strong> (sauf <em>aller</em>)</td>
+                    <td>-ai, -as, -a, -âmes, -âtes, -èrent</td>
+                    <td>Il <span class="verb-target">répara</span> / Ils <span class="verb-target">réparèrent</span></td>
+                </tr>
+                <tr>
+                    <td><strong>2. Verbes en -IR / -RE</strong> (Type 1)</td>
+                    <td>-is, -is, -it, -îmes, -îtes, -irent</td>
+                    <td>Il <span class="verb-target">finit</span> / Ils <span class="verb-target">finirent</span></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Verbes en -OIR / -RE</strong> (Type 2)</td>
+                    <td>-us, -us, -ut, -ûmes, -ûtes, -urent</td>
+                    <td>Il <span class="verb-target">lut</span> / Ils <span class="verb-target">lurent</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Auxiliaires (Être / Avoir)</strong></td>
+                    <td>Formes très irrégulières</td>
+                    <td>Il <span class="verb-target">fut</span> (Être) / Il <span class="verb-target">eut</span> (Avoir)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top:20px; margin-bottom:10px; font-size:1.1rem; color: var(--primary-dark);">Exemples d'application :</h3>
+        <ul class="example-list">
+            <li class="example-item">
+                Il <span class="verb-target">répara</span> le Boxer en quelques heures.
+                <span class="ex-ru">— Он починил Боксер за несколько часов.</span>
+            </li>
+            <li class="example-item">
+                Soudain, le chien César <span class="verb-target">aboya</span>.
+                <span class="ex-ru">— Внезапно пес Цезарь залаял.</span>
+            </li>
+            <li class="example-item">
+                Ils <span class="verb-target">lurent</span> les œuvres de Kant.
+                <span class="ex-ru">— Они прочитали труды Канта.</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- SECTION III -->
+    <section>
+        <h2>III. CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</h2>
+        
+        <div class="case-box">
+            <div class="case-title">Cas 1 — L'action ponctuelle et soudaine · Точечное и внезапное действие</div>
+            <p>On utilise le passé simple pour exprimer un événement soudain et de courte durée dans le passé. Il fait avancer l'histoire.</p>
+            <p style="font-style: italic; color: var(--text-ru); font-size: 0.95rem; margin-bottom: 10px;">В письменной речи используется для выражения внезапного и кратковременного события в прошлом. Оно двигает сюжет вперед.</p>
+            <ul class="example-list">
+                <li class="example-item">Il lisait calmement, quand soudain, la porte <span class="verb-target">s'ouvrit</span>. <span class="ex-ru">— Он спокойно читал, как вдруг дверь открылась.</span></li>
+                <li class="example-item">La lumière <span class="verb-target">s'éteignit</span> d'un seul coup. <span class="ex-ru">— Свет погас в одно мгновение.</span></li>
+            </ul>
+        </div>
+
+        <div class="case-box">
+            <div class="case-title">Cas 2 — La succession d'actions · Последовательность действий</div>
+            <p>Le passé simple est parfait pour lister des actions qui se suivent chronologiquement.</p>
+            <p style="font-style: italic; color: var(--text-ru); font-size: 0.95rem; margin-bottom: 10px;">Идеально подходит для перечисления действий, следующих друг за другом в хронологическом порядке.</p>
+            <ul class="example-list">
+                <li class="example-item">Elle <span class="verb-target">arriva</span> à Saint-Pétersbourg, <span class="verb-target">prit</span> un taxi et <span class="verb-target">rejoignit</span> l'université. <span class="ex-ru">— Она прибыла в Санкт-Петербург, взяла такси и добралась до университета.</span></li>
+                <li class="example-item">Il <span class="verb-target">entra</span>, <span class="verb-target">prépara</span> un flan et <span class="verb-target">s'assit</span>. <span class="ex-ru">— Он вошел, приготовил флан и сел.</span></li>
+            </ul>
+        </div>
+
+        <div class="case-box">
+            <div class="case-title">Cas 3 — L'action de premier plan (littérature) · Действие на переднем плане (литература)</div>
+            <p>Dans un roman, l'imparfait plante le décor (arrière-plan), tandis que le passé simple décrit les actions principales.</p>
+            <p style="font-style: italic; color: var(--text-ru); font-size: 0.95rem; margin-bottom: 10px;">В романе Imparfait задает фон, тогда как Passé simple описывает основные действия.</p>
+            <ul class="example-list">
+                <li class="example-item">Il pleuvait fort. La marquise <span class="verb-target">sortit</span> à cinq heures. <span class="ex-ru">— Шел сильный дождь. Маркиза вышла в пять часов.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECTION IV -->
+    <section>
+        <h2>IV. PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</h2>
+        
+        <div class="pitfall-box">
+            <div class="pitfall-title">⚠️ Piège 1 — Être ("il fut") vs Faire ("il fit")</div>
+            <p><strong>Explication :</strong> Ces deux verbes très courants se ressemblent énormément à la 3e personne et sont souvent confondus par les apprenants.</p>
+            <p><strong>Règle :</strong> "Fut" = il a été (être). "Fit" = il a fait (faire). En russe, "был" (fut) и "сделал" (fit) абсолютно разные, но по-французски их легко перепутать при чтении.</p>
+            <p style="margin-top: 5px;"><strong>Erreur :</strong> <span class="error-text">Il fut un grand voyage en Russie.</span> → <span class="correct-text">Il fit un grand voyage en Russie.</span></p>
+        </div>
+
+        <div class="pitfall-box">
+            <div class="pitfall-title">⚠️ Piège 2 — La prononciation de "il eut" (Avoir)</div>
+            <p><strong>Explication :</strong> La forme "eut" du verbe avoir s'écrit avec "eu" mais se prononce exactement comme la lettre "U" française [y].</p>
+            <p><strong>Règle :</strong> Ne dites pas "e-u", dites simplement [y]. Это читается точно так же, как буква "U", а не как "ё".</p>
+        </div>
+
+        <div class="pitfall-box">
+            <div class="pitfall-title">⚠️ Piège 3 — Les verbes Venir et Tenir</div>
+            <p><strong>Explication :</strong> Ces verbes ont une terminaison unique en "-in" au passé simple.</p>
+            <p><strong>Règle :</strong> Je vins, tu vins, il vint, nous vînmes, vous vîntes, ils vinrent.</p>
+            <p><strong>Exemple :</strong> <em>Charles et Nikita vinrent me voir.</em> (Шарль и Никита пришли ко мне).</p>
+        </div>
+    </section>
+
+    <!-- SECTION V -->
+    <section>
+        <h2>V. VIDÉO · ВИДЕО</h2>
+        <div class="video-card">
+            <h3 style="color: var(--primary-dark); margin-bottom: 10px;">Le passé simple expliqué de façon simple</h3>
+            <p>Cette vidéo vous donne des astuces visuelles et mnémotechniques pour repérer les différentes formes du passé simple sans douleur.</p>
+            <p style="font-style: italic; color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Это видео дает визуальные и мнемонические подсказки, чтобы легко распознавать различные формы простого прошедшего времени при чтении.</p>
+            <a href="https://www.youtube.com/watch?v=A9FicIKJaA4" target="_blank" class="video-btn">▶ Regarder la vidéo sur YouTube</a>
+        </div>
+    </section>
+
+    <!-- SECTION VI -->
+    <section>
+        <h2>VI. EXERCICES · УПРАЖНЕНИЯ</h2>
+        
+        <!-- EXERCICE A -->
+        <div class="exercise-section">
+            <div class="exercise-title">A. Exercice A — Conjugaison / Complétion libre</div>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Complétez avec la bonne forme au passé simple. · Вставьте нужную форму в простом прошедшем времени.</p>
+            <div class="exercise-item-q">1. Soudain, le téléphone <input type="text" placeholder="sonner">.</div>
+            <div class="exercise-item-q">2. Ils <input type="text" placeholder="finir"> leur projet de recherche très tard.</div>
+            <div class="exercise-item-q">3. Elle <input type="text" placeholder="être"> très surprise par cette théorie.</div>
+            <div class="exercise-item-q">4. Ce vieux véhicule <input type="text" placeholder="rouler"> encore 173 000 kilomètres.</div>
+            <div class="exercise-item-q">5. Kant <input type="text" placeholder="écrire"> de grands ouvrages philosophiques.</div>
+            <div class="exercise-item-q">6. Leurs amis <input type="text" placeholder="venir"> à la maison en mai.</div>
+
+            <details>
+                <summary>Voir le corrigé (Exercice A)</summary>
+                <div class="corrigé-content">
+                    <ol>
+                        <li><strong>sonna</strong> — verbe en -er, 3e pers. singulier.</li>
+                        <li><strong>finirent</strong> — verbe en -ir (2e groupe), 3e pers. pluriel.</li>
+                        <li><strong>fut</strong> — verbe être, irrégulier.</li>
+                        <li><strong>roula</strong> — verbe en -er, 3e pers. singulier.</li>
+                        <li><strong>écrivit</strong> — verbe du 3e groupe en -ir/it.</li>
+                        <li><strong>vinrent</strong> — exception des verbes en -enir (venir/tenir).</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- EXERCICE B -->
+        <div class="exercise-section">
+            <div class="exercise-title">B. Exercice B — Choix binaire</div>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Sélectionnez la bonne option. · Выберите правильный вариант.</p>
+            <div class="exercise-item-q">
+                1. Il ___ très fatigué après la rénovation de la maison.
+                <ul class="options-list">
+                    <li>[ ] fut</li>
+                    <li>[ ] fit</li>
+                </ul>
+            </div>
+            <div class="exercise-item-q">
+                2. Charles ___ une excellente idée.
+                <ul class="options-list">
+                    <li>[ ] eut</li>
+                    <li>[ ] ut</li>
+                </ul>
+            </div>
+            <div class="exercise-item-q">
+                3. Ils ___ à la gare de justesse.
+                <ul class="options-list">
+                    <li>[ ] arrivèrent</li>
+                    <li>[ ] arriva</li>
+                </ul>
+            </div>
+            <div class="exercise-item-q">
+                4. Le chien ___ toute la nuit.
+                <ul class="options-list">
+                    <li>[ ] aboyât</li>
+                    <li>[ ] aboya</li>
+                </ul>
+            </div>
+            <div class="exercise-item-q">
+                5. Il ___ le train pour la Pologne.
+                <ul class="options-list">
+                    <li>[ ] prenna</li>
+                    <li>[ ] prit</li>
+                </ul>
+            </div>
+
+            <details>
+                <summary>Voir le corrigé (Exercice B)</summary>
+                <div class="corrigé-content">
+                    <ol>
+                        <li><strong>fut</strong> ✓ (être fatigué) / <em>fit</em> ✗ (faire)</li>
+                        <li><strong>eut</strong> ✓ (avoir, orthographe correcte) / <em>ut</em> ✗ (n'existe pas)</li>
+                        <li><strong>arrivèrent</strong> ✓ (sujet "ils" au pluriel) / <em>arriva</em> ✗ (singulier)</li>
+                        <li><strong>aboya</strong> ✓ (indicatif) / <em>aboyât</em> ✗ (subjonctif imparfait)</li>
+                        <li><strong>prit</strong> ✓ (forme irrégulière correcte de prendre) / <em>prenna</em> ✗ (n'existe pas)</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- EXERCICE C -->
+        <div class="exercise-section">
+            <div class="exercise-title">C. Exercice C — Complétion avec forme précise</div>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Donnez la bonne forme du verbe (attention aux irréguliers !). · Вставьте правильную форму.</p>
+            <div class="exercise-item-q">1. Elle (naître) <input type="text" placeholder="naître"> en 1970.</div>
+            <div class="exercise-item-q">2. Des flans à la vanille ? Il en (manger) <input type="text" placeholder="manger"> trois.</div>
+            <div class="exercise-item-q">3. La voiture qu'elle (acheter) <input type="text" placeholder="acheter"> fut très utile.</div>
+            <div class="exercise-item-q">4. Soudain, il (voir) <input type="text" placeholder="voir"> la solution au problème.</div>
+            <div class="exercise-item-q">5. Face à la tempête, ils (devoir) <input type="text" placeholder="devoir"> faire demi-tour.</div>
+            <div class="exercise-item-q">6. Il le (lire) <input type="text" placeholder="lire"> en une seule journée.</div>
+
+            <details>
+                <summary>Voir le corrigé (Exercice C)</summary>
+                <div class="corrigé-content">
+                    <ol>
+                        <li><strong>naquit</strong> — naître est très irrégulier.</li>
+                        <li><strong>mangea</strong> — manger garde le "e" pour faire le son [ʒa].</li>
+                        <li><strong>acheta</strong> — verbe en -er classique.</li>
+                        <li><strong>vit</strong> — voir donne "il vit" (ne pas confondre avec vivre !).</li>
+                        <li><strong>durent</strong> — devoir fait son passé simple en "u".</li>
+                        <li><strong>lut</strong> — lire fait aussi son passé simple en "u".</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- EXERCICE D -->
+        <div class="exercise-section">
+            <div class="exercise-title">D. Exercice D — QCM</div>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
+            <div class="exercise-item-q">
+                <strong>1. Forme correcte de <em>faire</em> ("il") :</strong><br>
+                a. il fesa / b. il fait / c. il fit / d. il fut
+            </div>
+            <div class="exercise-item-q">
+                <strong>2. Forme correcte de <em>aller</em> ("ils") :</strong><br>
+                a. ils allèrent / b. ils sont allés / c. ils allirent / d. ils allurent
+            </div>
+            <div class="exercise-item-q">
+                <strong>3. Quel verbe est au passé simple ?</strong><br>
+                a. il a pris / b. il prenait / c. il prend / d. il prit
+            </div>
+            <div class="exercise-item-q">
+                <strong>4. Forme correcte de <em>pouvoir</em> ("elle") :</strong><br>
+                a. elle pouvait / b. elle put / c. elle pouva / d. elle pût
+            </div>
+            <div class="exercise-item-q">
+                <strong>5. "Nous fûmes" correspond au verbe :</strong><br>
+                a. faire / b. fumer / c. être / d. fuir
+            </div>
+
+            <details>
+                <summary>Voir le corrigé (Exercice D)</summary>
+                <div class="corrigé-content">
+                    <ul>
+                        <li><strong>1. c. il fit</strong> (Explication : "faire" donne "il fit", "fut" c'est "être")</li>
+                        <li><strong>2. a. ils allèrent</strong> (Explication : "aller", bien qu'irrégulier, prend les terminaisons du 1er groupe au passé simple)</li>
+                        <li><strong>3. d. il prit</strong> (Explication : A est au passé composé, B à l'imparfait, C au présent)</li>
+                        <li><strong>4. b. elle put</strong> (Explication : "pouvoir" se construit en "u", attention au "pût" avec accent qui est du subjonctif)</li>
+                        <li><strong>5. c. être</strong> (Explication : "être" donne "je fus, nous fûmes")</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <!-- EXERCICE E -->
+        <div class="exercise-section">
+            <div class="exercise-title">E. Exercice E — Traduction RU → FR</div>
+            <p style="margin-bottom: 15px; font-size: 0.95rem; font-style: italic; color: var(--text-muted);">Instruction : Traduisez en français en utilisant le passé simple. · Переведите на французский, используя простое прошедшее время.</p>
+            <div class="exercise-item-q">1. Внезапно он всё понял. (comprendre)</div>
+            <div class="exercise-item-q">2. Собака залаяла. (aboyer)</div>
+            <div class="exercise-item-q">3. Она поехала в Санкт-Петербург. (aller)</div>
+            <div class="exercise-item-q">4. Они закончили работу. (finir)</div>
+            <div class="exercise-item-q">5. Он был очень счастлив. (être)</div>
+
+            <details>
+                <summary>Voir le corrigé (Exercice E)</summary>
+                <div class="corrigé-content">
+                    <ol>
+                        <li><strong>Soudain, il comprit tout.</strong> — comprendre → verbe en "u" / "i" : il comprit.</li>
+                        <li><strong>Le chien aboya.</strong> — aboyer → 1er groupe : il aboya.</li>
+                        <li><strong>Elle alla à Saint-Pétersbourg.</strong> — aller → se conjugue comme le 1er groupe : elle alla.</li>
+                        <li><strong>Ils finirent le travail.</strong> — finir → 2e groupe pluriel : ils finirent.</li>
+                        <li><strong>Il fut très heureux.</strong> — être → totalement irrégulier : il fut.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Français avec Charles — Leçon de Grammaire B1</p>
+    </footer>
+</div>
+
+</body>
+</html>
