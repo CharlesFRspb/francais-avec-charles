@@ -398,30 +398,50 @@
   });
 
   const MISTRAL_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const WOTD_PROMPT = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
+
+  let _wotdCalling = false;
 
   async function loadWordOfDay(uid) {
-    const today  = new Date().toISOString().slice(0, 10);
-    const wotdRef = doc(db, 'users', uid, 'daily', 'word_of_the_day');
+    if (_wotdCalling) return;
+    const today = new Date().toISOString().slice(0, 10);
+
+    // 1. localStorage — instantané, aucun réseau
     try {
-      const snap = await getDoc(wotdRef);
-      if (snap.exists() && snap.data().date === today) {
-        displayWordOfDay(snap.data()); return;
+      const cached = localStorage.getItem('wotd_' + today);
+      if (cached) { displayWordOfDay(JSON.parse(cached)); return; }
+    } catch(e) {}
+
+    // 2. profiles/{uid}.wotd — cache Firestore (persiste entre appareils)
+    _wotdCalling = true;
+    try {
+      const profileSnap = await getDoc(doc(db, 'profiles', uid));
+      const saved = profileSnap.exists() ? profileSnap.data().wotd : null;
+      if (saved && saved.date === today) {
+        try { localStorage.setItem('wotd_' + today, JSON.stringify(saved)); } catch(e) {}
+        displayWordOfDay(saved); return;
       }
+
+      // 3. Appel Mistral — uniquement si rien en cache
       const token = await auth.currentUser.getIdToken();
-      const prompt = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
-      const res  = await fetch(MISTRAL_URL, {
+      const res = await fetch(MISTRAL_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+        body: JSON.stringify({ messages: [{ role: 'user', content: WOTD_PROMPT }] })
       });
       if (!res.ok) return;
+
       const data = await res.json();
       const jsonStr = data.reply.replace(/```json\n?/gi, '').replace(/```\n?/g, '').trim();
       const wotd = JSON.parse(jsonStr);
       wotd.date = today;
-      await setDoc(wotdRef, wotd);
+
+      try { localStorage.setItem('wotd_' + today, JSON.stringify(wotd)); } catch(e) {}
+      updateDoc(doc(db, 'profiles', uid), { wotd }).catch(() => {});
       displayWordOfDay(wotd);
-    } catch(e) { /* non-critique, la carte reste cachée */ }
+    } catch(e) { /* non-critique */ } finally {
+      _wotdCalling = false;
+    }
   }
 
   function displayWordOfDay(w) {
