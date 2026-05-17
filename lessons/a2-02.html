@@ -1301,11 +1301,11 @@ const revealObs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-window.addEventListener('load', () => {
+setTimeout(() => {
   document.querySelectorAll('.reveal').forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight + 100) { el.classList.add('revealed'); revealObs.unobserve(el); }
+    el.classList.add('revealed'); revealObs.unobserve(el);
   });
-});
+}, 200);
 
 // ── AUTO-SAVE ON INPUT ────────────────────────────────────────────────────────
 let saveTimer;

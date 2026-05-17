@@ -633,11 +633,11 @@ part3 = """
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  window.addEventListener('load', () => {
+  setTimeout(() => {
     document.querySelectorAll('.reveal').forEach(el => {
-      if (el.getBoundingClientRect().top < window.innerHeight + 100) { el.classList.add('visible'); observer.unobserve(el); }
+      el.classList.add('visible'); observer.unobserve(el);
     });
-  });
+  }, 200);
 
   // State
   const state = { A:0, B:0, C:0, D:0, E:0, done: {A:false, B:false, C:false, D:false, E:false} };

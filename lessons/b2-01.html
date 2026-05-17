@@ -1633,11 +1633,11 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-window.addEventListener('load', () => {
+setTimeout(() => {
   document.querySelectorAll('.reveal').forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight + 100) { el.classList.add('visible'); observer.unobserve(el); }
+    el.classList.add('visible'); observer.unobserve(el);
   });
-});
+}, 200);
 
 /* ============================================
    INIT

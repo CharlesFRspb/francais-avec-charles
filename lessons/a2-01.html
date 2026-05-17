@@ -831,11 +831,11 @@ const obs = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
 }), {threshold: 0.08});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-window.addEventListener('load', () => {
+setTimeout(() => {
   document.querySelectorAll('.reveal').forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight + 100) { el.classList.add('visible'); obs.unobserve(el); }
+    el.classList.add('visible'); obs.unobserve(el);
   });
-});
+}, 200);
 
 // ── HELPERS ────────────────────────────────────────
 function norm(s){ return s.trim().toLowerCase().replace(/['']/g,"'"); }
