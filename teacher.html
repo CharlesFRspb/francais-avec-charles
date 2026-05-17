@@ -355,9 +355,13 @@ async function loadStudents() {
 
     list.innerHTML = '';
     for (const s of students) {
-      // Charger les notes privées depuis Firestore
-      const notesSnap = await getDoc(doc(db, 'teacher_notes', s.uid));
+      // Charger les notes privées + lastLoginAt depuis Firestore
+      const [notesSnap, profileSnap] = await Promise.all([
+        getDoc(doc(db, 'teacher_notes', s.uid)),
+        getDoc(doc(db, 'profiles', s.uid))
+      ]);
       const savedNotes = notesSnap.exists() ? notesSnap.data().notes || '' : '';
+      if (profileSnap.exists()) s.lastLoginAt = profileSnap.data().lastLoginAt ?? null;
 
       const row = document.createElement('div');
       row.className = 'student-row';
