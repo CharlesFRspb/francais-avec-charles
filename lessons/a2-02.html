@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'imparfait · Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29; --ink-soft: #3a3f52; --ink-faint: #6b7080;
+      --paper: #f4ecdc; --paper-warm: #ebe1cc; --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a; --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a; --ochre-deep: #8e6822;
+      --bleu: #1e3a5f; --olive: #4a5d23; --rouge: #a8321a;
+      --line: rgba(26,29,41,0.16); --line-strong: rgba(26,29,41,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(184,137,58,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(111,26,42,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Fraunces', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 17px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(111,26,42,0.03); }
+    .bilingual-col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(111,26,42,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Hanken Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 14px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(184,137,58,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-style: italic; }
+    .piege-mark { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(26,29,41,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(74,93,35,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(168,50,26,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(74,93,35,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(168,50,26,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Newsreader', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(111,26,42,0.04); }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(74,93,35,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(168,50,26,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Newsreader', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(111,26,42,0.04); }
+    .qcm-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(74,93,35,0.08); }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(168,50,26,0.08); }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(74,93,35,0.05); }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 16px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(111,26,42,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(74,93,35,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(168,50,26,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(244,236,220,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Newsreader', serif; font-style: italic; font-size: 21px; color: rgba(244,236,220,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(244,236,220,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(244,236,220,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">A2</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">¶</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>L'<em>imparfait</em></h1>
+    <p class="hero-subtitle">Как описывать прошлое — привычки, состояния и фон событий</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">A2</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">30 min</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION I — INTRODUCTION -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">Qu'est-ce que <em>l'imparfait</em> ?</h2>
+    <p class="section-subtitle reveal">Что такое имперфект?</p>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Français</div>
+        <p>L'imparfait est un temps du passé qui sert à décrire des situations, des états et des habitudes révolus. Contrairement au passé composé, qui exprime une action terminée et ponctuelle, l'imparfait peint un <em>décor</em> : il montre ce qui se passait en arrière-plan ou ce qui se répétait régulièrement.</p>
+        <p>On l'utilise pour décrire comment les choses étaient, ce qu'on faisait souvent, ou une action longue pendant laquelle une autre action s'est produite.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Русский</div>
+        <p>Имперфект — это прошедшее время, которое используется для описания ситуаций, состояний и повторявшихся действий. В отличие от <em>passé composé</em>, имперфект рисует «фон»: что происходило на заднем плане или что случалось регулярно.</p>
+        <p>В русском языке прямого аналога нет — мы передаём эти значения несовершенным видом или словами «обычно», «бывало», «в то время».</p>
+      </div>
+    </div>
+
+    <div class="nota-bene reveal">
+      <div class="nota-bene-label">Nota bene · Важно</div>
+      <p>L'imparfait n'est <strong>jamais</strong> utilisé seul pour raconter un événement précis et fini — c'est le rôle du passé composé. L'imparfait est le <em>contexte</em> ; le passé composé est l'<em>action principale</em>.</p>
+      <p>Имперфект никогда не используется для рассказа о конкретном завершённом событии. Это роль passé composé. Имперфект — это фон; passé composé — это действие.</p>
+    </div>
+
+    <div class="formula-visual reveal">
+      <span class="formula-pill accent">Imparfait</span>
+      <span class="formula-op">=</span>
+      <span class="formula-pill secondary">décor · état · habitude</span>
+      <span class="formula-op">≠</span>
+      <span class="formula-pill main">Passé composé</span>
+      <span class="formula-op">=</span>
+      <span class="formula-pill main">action ponctuelle terminée</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION II — FORMATION -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">Formation · Образование</span>
+    </div>
+    <h2 class="reveal">Comment <em>former</em> l'imparfait ?</h2>
+    <p class="section-subtitle reveal">Как образуется имперфект?</p>
+
+    <div class="formula-visual reveal">
+      <span class="formula-pill main">Radical « nous » au présent</span>
+      <span class="formula-op">−</span>
+      <span class="formula-pill main">-ons</span>
+      <span class="formula-op">+</span>
+      <span class="formula-pill accent">terminaison imparfait</span>
+    </div>
+
+    <table class="conj-table reveal">
+      <thead>
+        <tr>
+          <th>Pronom</th>
+          <th>Terminaison</th>
+          <th>Exemple — <em>parler</em></th>
+          <th>Traduction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>je / j'</td><td class="termi">-ais</td><td class="form">je parl<em>ais</em></td><td class="ru-tr">я говорил(а)</td></tr>
+        <tr><td>tu</td><td class="termi">-ais</td><td class="form">tu parl<em>ais</em></td><td class="ru-tr">ты говорил(а)</td></tr>
+        <tr><td>il / elle / on</td><td class="termi">-ait</td><td class="form">il parl<em>ait</em></td><td class="ru-tr">он говорил</td></tr>
+        <tr><td>nous</td><td class="termi">-ions</td><td class="form">nous parl<em>ions</em></td><td class="ru-tr">мы говорили</td></tr>
+        <tr><td>vous</td><td class="termi">-iez</td><td class="form">vous parl<em>iez</em></td><td class="ru-tr">вы говорили</td></tr>
+        <tr><td>ils / elles</td><td class="termi">-aient</td><td class="form">ils parl<em>aient</em></td><td class="ru-tr">они говорили</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Trouver le radical</div>
+        <p>Prenez la forme <em>nous</em> au présent et retirez <strong>-ons</strong> :</p>
+        <p style="margin-top:10px; font-style:italic; font-size:15px;">
+          nous parl<strong>ons</strong> → radical <strong>parl-</strong><br>
+          nous finiss<strong>ons</strong> → radical <strong>finiss-</strong><br>
+          nous pren<strong>ons</strong> → radical <strong>pren-</strong><br>
+          nous mange<strong>ons</strong> → radical <strong>mange-</strong>
+        </p>
+        <p style="margin-top:10px; font-size:15px;">Cette règle s'applique à presque tous les verbes, réguliers et irréguliers — sauf <em>être</em>.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Как найти основу</div>
+        <p>Возьмите форму <em>nous</em> в настоящем времени и уберите окончание <strong>-ons</strong> :</p>
+        <p style="margin-top:10px; font-style:italic; font-size:15px;">
+          nous parl<strong>ons</strong> → основа <strong>parl-</strong><br>
+          nous finiss<strong>ons</strong> → основа <strong>finiss-</strong><br>
+          nous pren<strong>ons</strong> → основа <strong>pren-</strong>
+        </p>
+        <p style="margin-top:10px; font-size:15px;">Правило работает почти для всех глаголов, включая неправильные — кроме <em>être</em>.</p>
+      </div>
+    </div>
+
+    <h3 class="reveal">Verbe irrégulier : <em>être</em></h3>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Exception</div>
+        <p><em>Être</em> est le seul verbe dont le radical à l'imparfait ne vient PAS de la forme <em>nous</em> au présent. Son radical est <strong>ét-</strong>.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Исключение</div>
+        <p><em>Être</em> — единственный глагол с нестандартной основой для имперфекта. Основа: <strong>ét-</strong> (а не <em>nous sommes</em>).</p>
+      </div>
+    </div>
+
+    <table class="conj-table reveal">
+      <thead>
+        <tr><th>Pronom</th><th>Être à l'imparfait</th><th>Traduction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>je</td><td class="form">j'<em>étais</em></td><td class="ru-tr">я был(а)</td></tr>
+        <tr><td>tu</td><td class="form">tu <em>étais</em></td><td class="ru-tr">ты был(а)</td></tr>
+        <tr><td>il / elle</td><td class="form">il <em>était</em></td><td class="ru-tr">он был</td></tr>
+        <tr><td>nous</td><td class="form">nous <em>étions</em></td><td class="ru-tr">мы были</td></tr>
+        <tr><td>vous</td><td class="form">vous <em>étiez</em></td><td class="ru-tr">вы были</td></tr>
+        <tr><td>ils</td><td class="form">ils <em>étaient</em></td><td class="ru-tr">они были</td></tr>
+      </tbody>
+    </table>
+
+    <div class="example reveal">Quand j'<strong>étais</strong> enfant, j'<strong>aimais</strong> le chocolat.
+      <span class="tr">Когда я был ребёнком, я любил шоколад.</span>
+    </div>
+    <div class="example reveal">La ville <strong>était</strong> calme ce matin-là.
+      <span class="tr">В то утро город был спокойным.</span>
+    </div>
+
+    <h3 class="reveal">Particularités orthographiques</h3>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Verbes en -ger et -cer</div>
+        <p>Verbes en <strong>-ger</strong> (manger, bouger) : on garde le <em>e</em> de confort devant -ais, -ait, -aient :</p>
+        <p style="font-style:italic; font-size:15px; margin-top:6px;">
+          je mange<strong>ais</strong> · il mange<strong>ait</strong> · ils mange<strong>aient</strong><br>
+          <em>mais :</em> nous mang<strong>ions</strong> (devant <em>i</em>, le -e disparaît)
+        </p>
+        <p style="margin-top:10px;">Verbes en <strong>-cer</strong> (commencer) : le <em>c</em> devient <em>ç</em> devant a/o :</p>
+        <p style="font-style:italic; font-size:15px; margin-top:6px;">
+          je commen<strong>çais</strong> · il commen<strong>çait</strong><br>
+          <em>mais :</em> nous commenc<strong>ions</strong> (le <em>ç</em> disparaît devant <em>i</em>)
+        </p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Орфографические особенности</div>
+        <p>Глаголы на <strong>-ger</strong>: сохраняют «е» перед окончаниями на «а»: -ais, -ait, -aient, чтобы сохранить звук [ʒ].</p>
+        <p style="font-style:italic; font-size:15px; margin-top:6px;">
+          je mange<strong>ais</strong>, il mange<strong>ait</strong><br>
+          <em>но:</em> nous mang<strong>ions</strong> (перед «i» «е» опускается)
+        </p>
+        <p style="margin-top:10px;">Глаголы на <strong>-cer</strong>: «с» → «ç» перед «а» для сохранения звука [s].</p>
+        <p style="font-style:italic; font-size:15px; margin-top:6px;">
+          je commen<strong>çais</strong>, il commen<strong>çait</strong><br>
+          <em>но:</em> nous commenc<strong>ions</strong> (перед «i» — обычный «с»)
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION III — CAS D'USAGE -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">III.</span>
+      <span class="section-label">Cas d'usage · Случаи употребления</span>
+    </div>
+    <h2 class="reveal">Quand <em>utiliser</em> l'imparfait ?</h2>
+    <p class="section-subtitle reveal">Когда использовать имперфект?</p>
+
+    <!-- Cas 1 -->
+    <h3 class="reveal">Cas 1 — Description du décor et des états passés</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Description — Français</div>
+        <p>On utilise l'imparfait pour décrire comment quelque chose ou quelqu'un <em>était</em> dans le passé : l'apparence, l'état émotionnel, les conditions météo, les caractéristiques d'un lieu. Ce sont des états sans début ni fin précis — une toile de fond.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Описание — Русский</div>
+        <p>Имперфект используется для описания того, каким кто-то или что-то было в прошлом: внешность, эмоциональное состояние, погода, характеристики места. Это фоновые состояния без чёткого начала и конца.</p>
+      </div>
+    </div>
+    <div class="example reveal">La rue <strong>était</strong> déserte et il <strong>faisait</strong> froid.
+      <span class="tr">Улица была пустынной, и было холодно.</span>
+    </div>
+    <div class="example reveal">Elle <strong>avait</strong> les cheveux longs et <strong>portait</strong> une robe bleue.
+      <span class="tr">У неё были длинные волосы, и она была в синем платье.</span>
+    </div>
+    <div class="example reveal">Nous <strong>étions</strong> fatigués après le voyage.
+      <span class="tr">Мы были уставшими после поездки.</span>
+    </div>
+
+    <!-- Cas 2 -->
+    <h3 class="reveal">Cas 2 — Habitudes et actions répétées dans le passé</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Habitude — Français</div>
+        <p>L'imparfait exprime ce qu'on faisait régulièrement ou habituellement dans le passé. Il s'accompagne souvent d'expressions comme <em>tous les jours, souvent, chaque matin, autrefois, d'habitude</em>.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Привычка — Русский</div>
+        <p>Имперфект выражает то, что делалось регулярно в прошлом. Часто сопровождается словами: <em>tous les jours</em> (каждый день), <em>souvent</em> (часто), <em>autrefois</em> (раньше), <em>d'habitude</em> (обычно).</p>
+      </div>
+    </div>
+    <div class="formula-visual reveal">
+      <span class="formula-pill secondary">tous les jours / souvent / autrefois…</span>
+      <span class="formula-op">+</span>
+      <span class="formula-pill accent">Imparfait</span>
+    </div>
+    <div class="example reveal">Quand j'<strong>étais</strong> petit, je <strong>lisais</strong> beaucoup.
+      <span class="tr">Когда я был маленьким, я много читал.</span>
+    </div>
+    <div class="example reveal">Tous les étés, nous <strong>allions</strong> à la mer.
+      <span class="tr">Каждое лето мы ездили на море.</span>
+    </div>
+    <div class="example reveal">Elle <strong>prenait</strong> toujours un café avant de partir.
+      <span class="tr">Она всегда пила кофе перед уходом.</span>
+    </div>
+
+    <!-- Cas 3 -->
+    <h3 class="reveal">Cas 3 — Action en cours interrompue par une action soudaine</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Interruption — Français</div>
+        <p>L'imparfait décrit l'action de <em>fond</em> (longue, en cours), tandis que le passé composé décrit l'action soudaine qui l'interrompt. C'est la combinaison la plus fréquente dans le récit.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Прерывание — Русский</div>
+        <p>Имперфект описывает фоновое (длительное, незавершённое) действие, а passé composé — внезапное действие, которое его прерывает. Это самое распространённое сочетание в рассказе.</p>
+      </div>
+    </div>
+    <div class="formula-visual reveal">
+      <span class="formula-pill accent">Imparfait</span>
+      <span class="formula-op">quand / lorsque</span>
+      <span class="formula-pill main">Passé composé</span>
+    </div>
+    <div class="example reveal">Je <strong>dormais</strong> quand le téléphone a sonné.
+      <span class="tr">Я спал, когда зазвонил телефон.</span>
+    </div>
+    <div class="example reveal">Ils <strong>mangeaient</strong> quand l'orage a éclaté.
+      <span class="tr">Они ели, когда началась гроза.</span>
+    </div>
+    <div class="example reveal">Elle <strong>travaillait</strong> sur son rapport lorsque son patron est entré.
+      <span class="tr">Она работала над докладом, когда вошёл её начальник.</span>
+    </div>
+
+    <!-- Cas 4 -->
+    <h3 class="reveal">Cas 4 — Hypothèse avec « si »</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Hypothèse — Français</div>
+        <p>Avec <em>si</em> + imparfait dans la proposition conditionnelle, on exprime une hypothèse peu probable ou irréelle dans le présent. La proposition principale est au conditionnel présent.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Гипотеза — Русский</div>
+        <p>После <em>si</em> + имперфект выражается маловероятное или нереальное условие в настоящем. В главном предложении — conditionnel présent (условное наклонение). <strong>Никогда не ставьте conditionnel после si !</strong></p>
+      </div>
+    </div>
+    <div class="formula-visual reveal">
+      <span class="formula-pill secondary">Si</span>
+      <span class="formula-op">+</span>
+      <span class="formula-pill accent">Imparfait</span>
+      <span class="formula-op">,</span>
+      <span class="formula-pill main">Conditionnel présent</span>
+    </div>
+    <div class="example reveal">Si j'<strong>avais</strong> plus de temps, je <strong>voyagerais</strong> davantage.
+      <span class="tr">Если бы у меня было больше времени, я бы путешествовал больше.</span>
+    </div>
+    <div class="example reveal">Si elle <strong>habitait</strong> à Paris, elle <strong>pourrait</strong> venir.
+      <span class="tr">Если бы она жила в Париже, она могла бы прийти.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION IV — PIÈGES ET EXCEPTIONS -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal"><em>Pièges</em> fréquents</h2>
+    <p class="section-subtitle reveal">Типичные ошибки русскоязычных учащихся</p>
+
+    <h3 class="reveal">Piège 1 — Confondre imparfait et passé composé</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Erreur fréquente</div>
+        <p>L'erreur la plus fréquente est d'utiliser l'imparfait pour une action terminée et ponctuelle.</p>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Hier, je travaillais jusqu'à minuit et après je dormais.</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Hier, j'ai travaillé jusqu'à minuit et après je me suis endormi.</em></span></div>
+        <div class="piege-rule"><strong>Règle :</strong> Si l'action a une fin précise ou est comptable (une fois, deux fois…), c'est le passé composé.</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Частая ошибка</div>
+        <p>Самая частая ошибка — использование имперфекта для обозначения завершённого, конкретного события.</p>
+        <div class="piege-rule" style="margin-top:10px;"><strong>Правило:</strong> Если действие имеет чёткий конец или произошло определённое количество раз — нужен passé composé.</div>
+      </div>
+    </div>
+
+    <h3 class="reveal">Piège 2 — Prendre le radical de « je » au lieu de « nous »</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Radical incorrect</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>je finis → je *finais</em> (radical de « je finis »)</span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>nous finissons → je <strong>finissais</strong></em> (radical : finiss-)</span></div>
+        <div class="piege-rule"><strong>Règle :</strong> Toujours partir de <em>nous</em> au présent pour trouver le radical.</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Неправильная основа</div>
+        <p>Некоторые ученики берут основу от 1-го лица единственного числа — это ошибка.</p>
+        <div class="piege-rule" style="margin-top:10px;"><strong>Правило:</strong> Всегда берём форму <em>nous</em> в настоящем и убираем -ons.</div>
+      </div>
+    </div>
+
+    <h3 class="reveal">Piège 3 — Oublier la cédille ou le « e » de confort</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Orthographe</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>je commencais, il mangeait sans modifications</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>je <strong>commençais</strong>, il <strong>mangeait</strong></em></span></div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>nous commençions, nous mangions avec modifications</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>nous <strong>commencions</strong>, nous <strong>mangions</strong></em> (devant -i : pas de ç ni de e)</span></div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Орфография</div>
+        <p>Для глаголов на -cer и -ger написание меняется для je/tu/il/ils, но <em>не</em> для nous/vous (перед окончанием на «i»).</p>
+      </div>
+    </div>
+
+    <h3 class="reveal">Piège 4 — « Si + conditionnel » au lieu de « si + imparfait »</h3>
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Erreur grave</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Si tu <strong>voudrais</strong> venir, appelle-moi.</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Si tu <strong>voulais</strong> venir, tu pourrais appeler.</em></span></div>
+        <div class="piege-rule"><strong>Règle absolue :</strong> Après <em>si</em> hypothétique → jamais le conditionnel !</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Грубая ошибка</div>
+        <p>После «si» гипотетического — <strong>никогда</strong> не ставится conditionnel! Только имперфект в придаточном, conditionnel — в главном.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION V — VIDÉO -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">V.</span>
+      <span class="section-label">Vidéo · Видео</span>
+    </div>
+    <h2 class="reveal">L'imparfait <em>en contexte</em></h2>
+    <p class="section-subtitle reveal">Имперфект в контексте — формирование и употребление</p>
+
+    <div class="bilingual-block reveal" style="margin-bottom:24px;">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">À propos de la vidéo</div>
+        <p>Cette vidéo complète la leçon en proposant des exemples oraux et des comparaisons avec le passé composé. Elle est particulièrement utile pour entendre la prononciation des terminaisons — notamment <em>-aient</em> = [ɛ], identique à <em>-ais</em> et <em>-ait</em>.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">О видео</div>
+        <p>Эта видеозапись дополняет урок устными примерами и сравнением с passé composé. Особенно полезна для восприятия на слух окончаний — в частности, -aient = [ɛ], звучит так же, как -ais и -ait.</p>
+      </div>
+    </div>
+
+    <div class="video-wrapper reveal">
+      <iframe src="https://www.youtube.com/embed/WYrEeQ_yXzw" allowfullscreen loading="lazy" title="L'imparfait — formation et emplois"></iframe>
+    </div>
+    <p class="video-caption reveal"><em>L'imparfait — formation et emplois · Имперфект — образование и употребление</em></p>
+  </div>
+</section>
+
+<!-- SECTION VI — EXERCICES -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">VI.</span>
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">Mettez en <em>pratique</em></h2>
+    <p class="section-subtitle reveal">Закрепите знания на практике</p>
+
+    <!-- EXERCICE A — CONJUGAISON -->
+    <div class="exercise-block reveal" id="ex-a">
+      <div class="exercise-header">
+        <span class="exercise-title">A — Conjugaison · Спряжение</span>
+        <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">
+        Conjuguez le verbe entre parenthèses à l'imparfait. · Проспрягайте глагол в скобках в форме имперфекта.
+      </div>
+      <div class="exercise-body">
+
+        <div class="exercise-item" id="item-a1">
+          <div class="ex-sentence">Quand j'<input type="text" class="ex-input" id="a1-1" placeholder="être…" autocomplete="off"> enfant, j'<input type="text" class="ex-input" id="a1-2" placeholder="habiter…" autocomplete="off"> à Lyon.</div>
+          <div class="ex-feedback" id="fb-a1"></div>
+        </div>
+
+        <div class="exercise-item" id="item-a2">
+          <div class="ex-sentence">Tous les soirs, ils <input type="text" class="ex-input" id="a2-1" placeholder="regarder…" autocomplete="off"> les informations ensemble.</div>
+          <div class="ex-feedback" id="fb-a2"></div>
+        </div>
+
+        <div class="exercise-item" id="item-a3">
+          <div class="ex-sentence">Le soleil <input type="text" class="ex-input" id="a3-1" placeholder="briller…" autocomplete="off"> et les oiseaux <input type="text" class="ex-input" id="a3-2" placeholder="chanter…" autocomplete="off"> dans le jardin.</div>
+          <div class="ex-feedback" id="fb-a3"></div>
+        </div>
+
+        <div class="exercise-item" id="item-a4">
+          <div class="ex-sentence">Nous <input type="text" class="ex-input" id="a4-1" placeholder="finir…" autocomplete="off"> toujours nos devoirs avant le dîner.</div>
+          <div class="ex-feedback" id="fb-a4"></div>
+        </div>
+
+        <div class="exercise-item" id="item-a5">
+          <div class="ex-sentence">Elle <input type="text" class="ex-input" id="a5-1" placeholder="prendre…" autocomplete="off"> le bus chaque matin pour aller au travail.</div>
+          <div class="ex-feedback" id="fb-a5"></div>
+        </div>
+
+        <div class="exercise-item" id="item-a6">
+          <div class="ex-sentence">Vous <input type="text" class="ex-input" id="a6-1" placeholder="commencer…" autocomplete="off"> la réunion à quelle heure, d'habitude ?</div>
+          <div class="ex-feedback" id="fb-a6"></div>
+        </div>
+
+        <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-a">
+          <div class="score-banner-text" id="banner-a-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE B — CHOIX BINAIRE -->
+    <div class="exercise-block reveal" id="ex-b">
+      <div class="exercise-header">
+        <span class="exercise-title">B — Imparfait ou passé composé ? · Имперфект или passé composé?</span>
+        <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">
+        Sélectionnez la bonne option. · Выберите правильный вариант.
+      </div>
+      <div class="exercise-body">
+
+        <div class="binary-item" id="item-b1">
+          <div class="binary-sentence">Hier soir, je <em>___</em> pendant une heure, puis je me suis couché.</div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b1', 'lisais', false, this)">lisais</button>
+            <button class="binary-btn" onclick="checkBinary('b1', 'ai lu', true, this)">ai lu</button>
+          </div>
+          <div class="ex-feedback" id="fb-b1"></div>
+        </div>
+
+        <div class="binary-item" id="item-b2">
+          <div class="binary-sentence">Quand il <em>___</em> jeune, il jouait de la guitare.</div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b2', 'était', true, this)">était</button>
+            <button class="binary-btn" onclick="checkBinary('b2', 'a été', false, this)">a été</button>
+          </div>
+          <div class="ex-feedback" id="fb-b2"></div>
+        </div>
+
+        <div class="binary-item" id="item-b3">
+          <div class="binary-sentence">Soudain, un chien <em>___</em> dans la rue.</div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b3', 'aboyait', false, this)">aboyait</button>
+            <button class="binary-btn" onclick="checkBinary('b3', 'a aboyé', true, this)">a aboyé</button>
+          </div>
+          <div class="ex-feedback" id="fb-b3"></div>
+        </div>
+
+        <div class="binary-item" id="item-b4">
+          <div class="binary-sentence">Nous <em>___</em> souvent ici quand nous habitions ce quartier.</div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b4', 'mangions', true, this)">mangions</button>
+            <button class="binary-btn" onclick="checkBinary('b4', 'avons mangé', false, this)">avons mangé</button>
+          </div>
+          <div class="ex-feedback" id="fb-b4"></div>
+        </div>
+
+        <div class="binary-item" id="item-b5">
+          <div class="binary-sentence">Elle <em>___</em> à sa mère quand je suis arrivé.</div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b5', 'téléphonait', true, this)">téléphonait</button>
+            <button class="binary-btn" onclick="checkBinary('b5', 'a téléphoné', false, this)">a téléphoné</button>
+          </div>
+          <div class="ex-feedback" id="fb-b5"></div>
+        </div>
+
+        <div class="score-banner" id="banner-b">
+          <div class="score-banner-text" id="banner-b-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE C — ORTHOGRAPHE -->
+    <div class="exercise-block reveal" id="ex-c">
+      <div class="exercise-header">
+        <span class="exercise-title">C — Particularités orthographiques · Орфографические особенности</span>
+        <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">
+        Donnez la forme correcte de l'imparfait — attention aux particularités orthographiques. · Вставьте правильную форму имперфекта, обратите внимание на орфографию.
+      </div>
+      <div class="exercise-body">
+
+        <div class="exercise-item" id="item-c1">
+          <div class="ex-sentence">Autrefois, nous <input type="text" class="ex-input" id="c1-1" placeholder="voyager…" autocomplete="off"> chaque été en Provence.</div>
+          <div class="ex-feedback" id="fb-c1"></div>
+        </div>
+
+        <div class="exercise-item" id="item-c2">
+          <div class="ex-sentence">Il <input type="text" class="ex-input" id="c2-1" placeholder="lancer…" autocomplete="off"> toujours son cartable sur le canapé en rentrant.</div>
+          <div class="ex-feedback" id="fb-c2"></div>
+        </div>
+
+        <div class="exercise-item" id="item-c3">
+          <div class="ex-sentence">Vous <input type="text" class="ex-input" id="c3-1" placeholder="nager…" autocomplete="off"> dans la mer tous les matins, n'est-ce pas ?</div>
+          <div class="ex-feedback" id="fb-c3"></div>
+        </div>
+
+        <div class="exercise-item" id="item-c4">
+          <div class="ex-sentence">Elles <input type="text" class="ex-input" id="c4-1" placeholder="vouloir…" autocomplete="off"> devenir actrices quand elles <input type="text" class="ex-input" id="c4-2" placeholder="être…" autocomplete="off"> adolescentes.</div>
+          <div class="ex-feedback" id="fb-c4"></div>
+        </div>
+
+        <div class="exercise-item" id="item-c5">
+          <div class="ex-sentence">Les enfants <input type="text" class="ex-input" id="c5-1" placeholder="manger…" autocomplete="off"> encore quand les parents sont arrivés.</div>
+          <div class="ex-feedback" id="fb-c5"></div>
+        </div>
+
+        <div class="exercise-item" id="item-c6">
+          <div class="ex-sentence">Tu <input type="text" class="ex-input" id="c6-1" placeholder="savoir…" autocomplete="off"> déjà parler anglais à l'âge de huit ans ?</div>
+          <div class="ex-feedback" id="fb-c6"></div>
+        </div>
+
+        <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-c">
+          <div class="score-banner-text" id="banner-c-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE D — QCM -->
+    <div class="exercise-block reveal" id="ex-d">
+      <div class="exercise-header">
+        <span class="exercise-title">D — QCM · Тест с вариантами</span>
+        <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">
+        Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.
+      </div>
+      <div class="exercise-body">
+
+        <div class="qcm-item" id="item-d1">
+          <div class="qcm-sentence">Quand Marie <em>___</em> petite, elle adorait la danse.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> a été</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'b', true, this)"><span class="qcm-letter">b.</span> était</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'c', false, this)"><span class="qcm-letter">c.</span> serait</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> est</button>
+          </div>
+          <div class="ex-feedback" id="fb-d1"></div>
+        </div>
+
+        <div class="qcm-item" id="item-d2">
+          <div class="qcm-sentence">Ils <em>___</em> au restaurant tous les vendredis soir.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d2', 'a', true, this)"><span class="qcm-letter">a.</span> allaient</button>
+            <button class="qcm-btn" onclick="checkQCM('d2', 'b', false, this)"><span class="qcm-letter">b.</span> sont allés</button>
+            <button class="qcm-btn" onclick="checkQCM('d2', 'c', false, this)"><span class="qcm-letter">c.</span> iraient</button>
+            <button class="qcm-btn" onclick="checkQCM('d2', 'd', false, this)"><span class="qcm-letter">d.</span> vont</button>
+          </div>
+          <div class="ex-feedback" id="fb-d2"></div>
+        </div>
+
+        <div class="qcm-item" id="item-d3">
+          <div class="qcm-sentence">Comment <em>___</em> le quartier dans les années 80 ?</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d3', 'a', true, this)"><span class="qcm-letter">a.</span> était</button>
+            <button class="qcm-btn" onclick="checkQCM('d3', 'b', false, this)"><span class="qcm-letter">b.</span> a été</button>
+            <button class="qcm-btn" onclick="checkQCM('d3', 'c', false, this)"><span class="qcm-letter">c.</span> sera</button>
+            <button class="qcm-btn" onclick="checkQCM('d3', 'd', false, this)"><span class="qcm-letter">d.</span> est</button>
+          </div>
+          <div class="ex-feedback" id="fb-d3"></div>
+        </div>
+
+        <div class="qcm-item" id="item-d4">
+          <div class="qcm-sentence">Si j'<em>___</em> plus d'argent, j'achèterais une maison.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d4', 'a', false, this)"><span class="qcm-letter">a.</span> ai</button>
+            <button class="qcm-btn" onclick="checkQCM('d4', 'b', false, this)"><span class="qcm-letter">b.</span> aurais</button>
+            <button class="qcm-btn" onclick="checkQCM('d4', 'c', true, this)"><span class="qcm-letter">c.</span> avais</button>
+            <button class="qcm-btn" onclick="checkQCM('d4', 'd', false, this)"><span class="qcm-letter">d.</span> aurai</button>
+          </div>
+          <div class="ex-feedback" id="fb-d4"></div>
+        </div>
+
+        <div class="qcm-item" id="item-d5">
+          <div class="qcm-sentence">Je (regarder) la télé quand elle est entrée. Quelle forme ?</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d5', 'a', true, this)"><span class="qcm-letter">a.</span> regardais</button>
+            <button class="qcm-btn" onclick="checkQCM('d5', 'b', false, this)"><span class="qcm-letter">b.</span> ai regardé</button>
+            <button class="qcm-btn" onclick="checkQCM('d5', 'c', false, this)"><span class="qcm-letter">c.</span> regardais été</button>
+            <button class="qcm-btn" onclick="checkQCM('d5', 'd', false, this)"><span class="qcm-letter">d.</span> regarderai</button>
+          </div>
+          <div class="ex-feedback" id="fb-d5"></div>
+        </div>
+
+        <div class="score-banner" id="banner-d">
+          <div class="score-banner-text" id="banner-d-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE E — TRADUCTION -->
+    <div class="exercise-block reveal" id="ex-e">
+      <div class="exercise-header">
+        <span class="exercise-title">E — Traduction RU → FR · Перевод</span>
+        <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">
+        Traduisez les phrases suivantes en français, en utilisant l'imparfait. · Переведите следующие предложения на французский, используя имперфект.
+      </div>
+      <div class="exercise-body">
+
+        <div class="translation-item" id="item-e1">
+          <div class="translation-source">Когда я был маленьким, я жил в маленькой деревне.</div>
+          <input type="text" class="tr-input" id="e1" placeholder="Votre traduction…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e1"></div>
+        </div>
+
+        <div class="translation-item" id="item-e2">
+          <div class="translation-source">Каждое утро она пила кофе и читала газету.</div>
+          <input type="text" class="tr-input" id="e2" placeholder="Votre traduction…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e2"></div>
+        </div>
+
+        <div class="translation-item" id="item-e3">
+          <div class="translation-source">Они разговаривали, когда вдруг погас свет.</div>
+          <input type="text" class="tr-input" id="e3" placeholder="Votre traduction…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e3"></div>
+        </div>
+
+        <div class="translation-item" id="item-e4">
+          <div class="translation-source">Раньше здесь был большой парк.</div>
+          <input type="text" class="tr-input" id="e4" placeholder="Votre traduction…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e4"></div>
+        </div>
+
+        <div class="translation-item" id="item-e5">
+          <div class="translation-source">Если бы я знал ответ, я бы тебе сказал.</div>
+          <input type="text" class="tr-input" id="e5" placeholder="Votre traduction…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e5"></div>
+        </div>
+
+        <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-e">
+          <div class="score-banner-text" id="banner-e-text"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉCAP FINAL -->
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+<script>
+// ── SCORES ──────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── HELPERS ─────────────────────────────────────────────────────────────────
+function norm(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['']/g,"'").trim();
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(exId, score, total) {
+  const el = document.getElementById('score-' + exId.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + total;
+}
+function bannerMessage(score, total, msgs) {
+  const pct = score / total;
+  if (pct >= 1) return msgs[0];
+  if (pct >= 0.83) return msgs[1];
+  if (pct >= 0.66) return msgs[2];
+  if (pct >= 0.33) return msgs[3];
+  return msgs[4];
+}
+
+// ── EXERCISE A ───────────────────────────────────────────────────────────────
+const aData = [
+  { id:'a1', inputs:['a1-1','a1-2'], answers:['etais','habitais'],
+    ok:"✓ <em>être</em> : radical irrégulier <strong>ét-</strong> → <span class='fb-correct-form'>j'étais</span> &nbsp;|&nbsp; <em>habiter</em> : radical <strong>habit-</strong> → <span class='fb-correct-form'>j'habitais</span>",
+    err:"✗ <em>être</em> : radical irrégulier <strong>ét-</strong> → <span class='fb-correct-form'>j'étais</span> &nbsp;|&nbsp; <em>habiter</em> : radical <strong>habit-</strong> → <span class='fb-correct-form'>j'habitais</span>"
+  },
+  { id:'a2', inputs:['a2-1'], answers:['regardaient'],
+    ok:"✓ <em>regarder</em> → nous regardons → radical <strong>regard-</strong> + -aient → <span class='fb-correct-form'>regardaient</span> (habitude passée)",
+    err:"✗ <em>regarder</em> → nous regardons → radical <strong>regard-</strong> → <span class='fb-correct-form'>regardaient</span>"
+  },
+  { id:'a3', inputs:['a3-1','a3-2'], answers:['brillait','chantaient'],
+    ok:"✓ <em>briller</em> → <span class='fb-correct-form'>brillait</span> &nbsp;|&nbsp; <em>chanter</em> → <span class='fb-correct-form'>chantaient</span> (description de décor)",
+    err:"✗ Description de décor : <em>briller</em> → <span class='fb-correct-form'>brillait</span> &nbsp;|&nbsp; <em>chanter</em> → <span class='fb-correct-form'>chantaient</span>"
+  },
+  { id:'a4', inputs:['a4-1'], answers:['finissions'],
+    ok:"✓ <em>finir</em> → nous finissons → radical <strong>finiss-</strong> + -ions → <span class='fb-correct-form'>finissions</span>",
+    err:"✗ <em>finir</em> → nous finissons → radical <strong>finiss-</strong> → <span class='fb-correct-form'>finissions</span>"
+  },
+  { id:'a5', inputs:['a5-1'], answers:['prenait'],
+    ok:"✓ <em>prendre</em> → nous prenons → radical <strong>pren-</strong> + -ait → <span class='fb-correct-form'>prenait</span> (habitude)",
+    err:"✗ <em>prendre</em> → nous prenons → radical <strong>pren-</strong> → <span class='fb-correct-form'>prenait</span>"
+  },
+  { id:'a6', inputs:['a6-1'], answers:['commenciez'],
+    ok:"✓ <em>commencer</em> → nous commençons → radical <strong>commenc-</strong> + -iez → <span class='fb-correct-form'>commenciez</span> ⚠️ Pas de ç devant -i !",
+    err:"✗ <em>commencer</em> → radical <strong>commenc-</strong> + -iez → <span class='fb-correct-form'>commenciez</span> ⚠️ Pas de ç devant -i !"
+  }
+];
+
+function verifyA() {
+  let score = 0;
+  aData.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      const val = norm(document.getElementById(inp).value);
+      markInput(inp, val === item.answers[i]);
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores.A = score; done.A = true;
+  updateScoreDisplay('A', score, 6);
+  const msgs = [
+    'Parfait ! Vous maîtrisez la formation. · Отлично! Вы освоили образование.',
+    'Très bien — revoyez l'exception manquée. · Очень хорошо — повторите пропущенное.',
+    'Bien — consolidez les radicaux. · Хорошо — закрепите основы.',
+    'À retravailler — relisez la section II. · Нужно повторить раздел II.',
+    'Recommencez depuis la formation. · Начните сначала с раздела II.'
+  ];
+  const b = document.getElementById('banner-a');
+  b.classList.add('visible');
+  document.getElementById('banner-a-text').textContent = score + '/6 — ' + bannerMessage(score, 6, msgs);
+  saveToLocalStorage(); updateTotalScore();
+}
+
+// ── EXERCISE B ───────────────────────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {
+  b1: { ok: "✓ Action terminée avec durée précise (une heure) + enchaînement → passé composé.", err: "✗ «Une heure» avec action finie → <span class='fb-correct-form'>ai lu</span> (passé composé)." },
+  b2: { ok: "✓ État continu dans le passé (jeunesse) = décor → imparfait.", err: "✗ La jeunesse = état de fond, pas un événement ponctuel → <span class='fb-correct-form'>était</span>." },
+  b3: { ok: "✓ «Soudain» signale une action ponctuelle, inattendue → passé composé.", err: "✗ «Soudain» = action ponctuelle → <span class='fb-correct-form'>a aboyé</span>." },
+  b4: { ok: "✓ «Souvent» + habitude passée → imparfait.", err: "✗ «Souvent» = répétition habituelle → <span class='fb-correct-form'>mangions</span>." },
+  b5: { ok: "✓ Action longue en cours (téléphoner) interrompue par une action soudaine → imparfait.", err: "✗ Action de fond interrompue → <span class='fb-correct-form'>téléphonait</span> (imparfait)." }
+};
+
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  const allBtns = container.querySelectorAll('.binary-btn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b === btn) {
+      b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    } else if (!isCorrect && b !== btn) {
+      b.classList.add('reveal-ok');
+    }
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  const answered = Object.keys(bAnswered).filter(k => k.startsWith('b')).length;
+  if (answered >= 5) {
+    done.B = true;
+    updateScoreDisplay('B', scores.B, 5);
+    const msgs = [
+      'Excellent sens du contexte ! · Отличное чувство контекста!',
+      'Très bien — une seule hésitation ! · Очень хорошо!',
+      'Correct — relisez les cas d'usage III. · Неплохо — перечитайте раздел III.',
+      'À consolider — distinguez fond / événement. · Закрепите раздел III.',
+      'Relisez les cas 1, 2 et 3 en section III. · Перечитайте случаи 1–3.'
+    ];
+    const b = document.getElementById('banner-b');
+    b.classList.add('visible');
+    document.getElementById('banner-b-text').textContent = scores.B + '/5 — ' + bannerMessage(scores.B, 5, msgs);
+    saveToLocalStorage(); updateTotalScore();
+  } else {
+    updateScoreDisplay('B', scores.B, 5);
+  }
+}
+
+// ── EXERCISE C ───────────────────────────────────────────────────────────────
+const cData = [
+  { id:'c1', inputs:['c1-1'], answers:['voyagions'],
+    ok:"✓ <em>voyager</em> → nous voyageons → radical <strong>voyage-</strong> + -ions → <span class='fb-correct-form'>voyagions</span> ⚠️ Le -e disparaît devant -ions.",
+    err:"✗ <em>voyager</em> → radical <strong>voyage-</strong> + -ions → <span class='fb-correct-form'>voyagions</span> ⚠️ Le -e disparaît devant -ions (commence par i)."
+  },
+  { id:'c2', inputs:['c2-1'], answers:['lancait'],
+    ok:"✓ <em>lancer</em> → nous lançons → radical <strong>lance-</strong> + -ait → <span class='fb-correct-form'>lançait</span> ⚠️ ç devant a.",
+    err:"✗ <em>lancer</em> → radical <strong>lance-</strong> + -ait → <span class='fb-correct-form'>lançait</span> ⚠️ ç devant a."
+  },
+  { id:'c3', inputs:['c3-1'], answers:['nagiez'],
+    ok:"✓ <em>nager</em> → nous nageons → radical <strong>nage-</strong> + -iez → <span class='fb-correct-form'>nagiez</span> ⚠️ Le -e disparaît devant -iez.",
+    err:"✗ <em>nager</em> → radical <strong>nage-</strong> + -iez → <span class='fb-correct-form'>nagiez</span> ⚠️ Le -e disparaît devant i."
+  },
+  { id:'c4', inputs:['c4-1','c4-2'], answers:['voulaient','etaient'],
+    ok:"✓ <em>vouloir</em> → nous voulons → radical <strong>voul-</strong> → <span class='fb-correct-form'>voulaient</span> &nbsp;|&nbsp; <em>être</em> → radical <strong>ét-</strong> → <span class='fb-correct-form'>étaient</span>",
+    err:"✗ <em>vouloir</em> → radical <strong>voul-</strong> → <span class='fb-correct-form'>voulaient</span> &nbsp;|&nbsp; <em>être</em> → radical irrégulier <strong>ét-</strong> → <span class='fb-correct-form'>étaient</span>"
+  },
+  { id:'c5', inputs:['c5-1'], answers:['mangeaient'],
+    ok:"✓ <em>manger</em> → ils + -aient → <span class='fb-correct-form'>mangeaient</span> ⚠️ Le -e se conserve devant -aient (commence par a).",
+    err:"✗ <em>manger</em> → ils + -aient → <span class='fb-correct-form'>mangeaient</span> ⚠️ Le -e reste devant a."
+  },
+  { id:'c6', inputs:['c6-1'], answers:['savais'],
+    ok:"✓ <em>savoir</em> → nous savons → radical <strong>sav-</strong> + -ais → <span class='fb-correct-form'>savais</span>",
+    err:"✗ <em>savoir</em> → nous savons → radical <strong>sav-</strong> → <span class='fb-correct-form'>savais</span>"
+  }
+];
+
+function verifyC() {
+  let score = 0;
+  cData.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      const val = norm(document.getElementById(inp).value);
+      markInput(inp, val === item.answers[i]);
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores.C = score; done.C = true;
+  updateScoreDisplay('C', score, 6);
+  const msgs = [
+    "Bravo, l'orthographe n'a plus de secrets ! · Браво, орфография вам больше не страшна!",
+    'Très bien — vérifiez le cas raté. · Очень хорошо — проверьте пропущенный случай.',
+    'Bien — les pièges orthographiques demandent de la pratique. · Хорошо — практика важна.',
+    'Relisez la section II (particularités). · Перечитайте раздел II (особенности написания).',
+    'Exercice à refaire après révision de la section II. · Повторите раздел II.'
+  ];
+  const b = document.getElementById('banner-c');
+  b.classList.add('visible');
+  document.getElementById('banner-c-text').textContent = score + '/6 — ' + bannerMessage(score, 6, msgs);
+  saveToLocalStorage(); updateTotalScore();
+}
+
+// ── EXERCISE D ───────────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {
+  d1: { ok:"✓ «Petite» = état de fond dans le passé → imparfait. (a) passé composé = événement ponctuel.", err:"✗ «Petite» = état de fond → imparfait → <span class='fb-correct-form'>était</span>." },
+  d2: { ok:"✓ «Tous les vendredis soir» = habitude passée → imparfait.", err:"✗ «Tous les vendredis» = habitude passée → <span class='fb-correct-form'>allaient</span>." },
+  d3: { ok:"✓ Description d'un état passé du quartier → imparfait.", err:"✗ Description d'état passé → <span class='fb-correct-form'>était</span>." },
+  d4: { ok:"✓ Si + imparfait = hypothèse irréelle au présent. Jamais le conditionnel après si !", err:"✗ Si hypothétique + imparfait (jamais conditionnel après si) → <span class='fb-correct-form'>avais</span>." },
+  d5: { ok:"✓ Action longue en cours + interruption → imparfait pour l'action de fond.", err:"✗ Action en cours + interruption → imparfait → <span class='fb-correct-form'>regardais</span>." }
+};
+
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  const answered = Object.keys(dAnswered).filter(k => k.startsWith('d')).length;
+  if (answered >= 5) {
+    done.D = true;
+    updateScoreDisplay('D', scores.D, 5);
+    const msgs = [
+      'Excellent ! Vous avez compris tous les cas. · Отлично! Вы освоили все случаи.',
+      'Très bien ! Un point à revoir. · Очень хорошо!',
+      'Correct — concentrez-vous sur les cas 3 et 4. · Обратите внимание на случаи 3 и 4.',
+      'À consolider. Relisez la section III. · Нужно закрепить. Перечитайте раздел III.',
+      'Reprenez depuis le début de la leçon. · Начните урок сначала.'
+    ];
+    const b = document.getElementById('banner-d');
+    b.classList.add('visible');
+    document.getElementById('banner-d-text').textContent = scores.D + '/5 — ' + bannerMessage(scores.D, 5, msgs);
+    saveToLocalStorage(); updateTotalScore();
+  } else {
+    updateScoreDisplay('D', scores.D, 5);
+  }
+}
+
+// ── EXERCISE E ───────────────────────────────────────────────────────────────
+const eChecks = [
+  { id:'e1', keys:[['etais'],['habitais','vivais']], correct:"Quand j'étais petit(e), j'habitais dans un petit village.",
+    hint:"Structure : <em>être</em> (irrégulier) + état de fond ; <em>habiter/vivre</em> + radical." },
+  { id:'e2', keys:[['buvait'],['lisait']], correct:"Chaque matin, elle buvait un café et lisait le journal.",
+    hint:"<em>boire</em> → nous buvons → radical buvait ; <em>lire</em> → nous lisons → lisait." },
+  { id:'e3', keys:[['parlaient','discutaient'],['eteinte','eteint','eteindre']], correct:"Ils parlaient quand la lumière s'est soudainement éteinte.",
+    hint:"Imparfait (fond) + passé composé (interruption) : <em>parler/discuter</em> + <em>s'éteindre</em>." },
+  { id:'e4', keys:[['avait'],['parc']], correct:"Avant, il y avait un grand parc ici.",
+    hint:"<em>avoir</em> → il y avait = description d'état passé. <em>avant / autrefois</em> accepté." },
+  { id:'e5', keys:[['savais'],['dirais']], correct:"Si je savais la réponse, je te la dirais.",
+    hint:"Si + imparfait (<em>savoir</em> → savais) + conditionnel présent (<em>dire</em> → dirais)." }
+];
+
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err'); el.classList.add(ok ? 'ok' : 'err'); el.disabled = true;
+    const fbHtml = ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`;
+    setFeedback(item.id, ok, fbHtml);
+  });
+  scores.E = score; done.E = true;
+  updateScoreDisplay('E', score, 5);
+  const msgs = [
+    'Traduction impeccable ! Vous pensez en français. · Безупречный перевод! Вы думаете по-французски.',
+    'Très bien — un seul point de grammaire à affiner. · Очень хорошо!',
+    'Bien — la structure si + imparfait et l'accord sont à revoir. · Повторите si + имперфект.',
+    'Des bases existent — relisez les cas d'usage. · Основа есть — перечитайте раздел III.',
+    'Reprenez toute la leçon avant de retenter. · Пройдите урок заново.'
+  ];
+  const b = document.getElementById('banner-e');
+  b.classList.add('visible');
+  document.getElementById('banner-e-text').textContent = score + '/5 — ' + bannerMessage(score, 5, msgs);
+  saveToLocalStorage(); updateTotalScore();
+}
+
+// ── TOTAL SCORE ───────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / 27;
+  const msgs = [
+    'Excellent ! · Превосходно !',
+    'Très bien ! · Очень хорошо !',
+    'Bien ! · Хорошо !',
+    'Continuez à pratiquer. · Продолжайте практиковать.',
+    'Recommencez la leçon. · Пройдите урок заново.'
+  ];
+  let msg;
+  if (pct >= 0.92) msg = msgs[0];
+  else if (pct >= 0.74) msg = msgs[1];
+  else if (pct >= 0.55) msg = msgs[2];
+  else if (pct >= 0.33) msg = msgs[3];
+  else msg = msgs[4];
+  document.getElementById('recap-message').innerHTML = `<strong>${msg}</strong><br><em>Score : ${total} / 27</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RESTART ──────────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem('lesson_progress_a2-imparfait');
+  location.reload();
+}
+
+// ── LOCAL STORAGE ────────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem('lesson_progress_a2-imparfait', JSON.stringify(data));
+  } catch(e) {}
+}
+
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem('lesson_progress_a2-imparfait');
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = localStorage.getItem('lesson_progress_a2-imparfait');
+    if (saved) document.getElementById('nav-resume-badge').style.display = 'inline-block';
+  } catch(e) {}
+});
+
+// ── INTERSECTION OBSERVER ─────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── AUTO-SAVE ON INPUT ────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'a2-imparfait'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+</script>
+
+</body>
+</html>
