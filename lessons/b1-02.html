@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'accord des adjectifs qualificatifs - Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px);
+      letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 24px;
+    }
+    h2 {
+      font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 32px;
+    }
+    h3 {
+      font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--burgundy);
+    }
+    .subtitle-ru {
+      font-family: 'Newsreader', serif; font-style: italic; font-weight: 300;
+      color: var(--ink-soft); font-size: 22px; margin-bottom: 40px;
+    }
+
+    .container { max-width: 1080px; padding: 0 32px; margin: 0 auto; position: relative; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(244,236,220,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line); padding: 16px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-brand { font-family: 'Fraunces', serif; font-size: 18px; color: var(--ink); }
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--burgundy); margin-right: 10px;
+    }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .nav-back { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); text-decoration: none; }
+    #nav-save-status {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--olive); opacity: 0; transition: opacity 0.4s;
+    }
+
+    .hero { position: relative; padding: 100px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; top: -200px; left: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -150px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-ornament {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+      font-size: 200px; opacity: 0.08; color: var(--burgundy);
+      pointer-events: none; user-select: none;
+    }
+
+    .meta-bar {
+      border-top: 1px solid var(--line); padding-top: 24px; margin-top: 40px;
+      display: flex; gap: 40px;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
+    .meta-val { font-family: 'Newsreader', serif; font-size: 18px; color: var(--ink); }
+
+    .section-label { margin-bottom: 40px; display: flex; align-items: baseline; gap: 16px; }
+    .section-num { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 24px; }
+    .section-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep); }
+
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
+    .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.03); padding: 16px 20px; }
+    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 12px; }
+
+    .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin: 16px 0; }
+    .example em { font-style: italic; color: var(--ink); display: block; margin-bottom: 4px; }
+    .example-trans { color: var(--ink-soft); font-size: 16px; }
+    .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; }
+    
+    .strikethrough { text-decoration: line-through; color: var(--rouge); opacity: 0.8; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin-bottom: 40px; }
+    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ochre-deep); padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { font-family: 'Newsreader', serif; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+
+    .formula {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--paper-warm); padding: 16px 24px; margin-bottom: 32px;
+      border: 1px solid var(--line);
+    }
+    .pill {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 0.1em; padding: 6px 12px; background: var(--paper); border: 1px solid var(--line);
+    }
+    .pill-subject { border-color: var(--bleu); color: var(--bleu); }
+    .pill-verb { border-color: var(--burgundy); color: var(--burgundy); background: rgba(111,26,42,0.05); }
+    .pill-aux { border-color: var(--ochre); color: var(--ochre-deep); }
+    .pill-op { font-family: 'Fraunces', serif; font-size: 20px; color: var(--ink-faint); }
+
+    .video-container {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+      margin-bottom: 24px; border: 1px solid var(--line);
+    }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+    .exercise-block {
+      border-left: 3px solid var(--burgundy); padding-left: 32px; margin-bottom: 64px;
+    }
+    .exercise-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .exercise-instructions { font-style: italic; color: var(--ink-soft); margin-bottom: 32px; }
+    .exercise-actions { margin-top: 32px; }
+
+    .fill-item, .binary-item, .qcm-item, .translation-item { margin-bottom: 24px; }
+    
+    .fill-input {
+      font-family: 'Newsreader', serif; font-style: italic; font-size: 17px;
+      border: none; border-bottom: 1px solid var(--line-strong);
+      background: transparent; color: var(--ink);
+      padding: 2px 4px; min-width: 120px; border-radius: 0;
+    }
+    .fill-input:focus { outline: none; border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.06); }
+    
+    .binary-options, .qcm-options { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .binary-options { flex-direction: row; }
+    .btn-option, .qcm-opt {
+      font-family: 'Newsreader', serif; font-size: 16px;
+      background: var(--paper-warm); border: 1px solid var(--line);
+      padding: 10px 20px; cursor: pointer; text-align: left; transition: all 0.2s;
+      border-radius: 2px;
+    }
+    .btn-option:hover, .qcm-opt:hover { background: var(--paper-deep); }
+    .btn-option.selected, .qcm-opt.selected { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); }
+    .btn-option.selected .opt-letter, .qcm-opt.selected .opt-letter { color: var(--paper); }
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 12px; }
+
+    .translation-input {
+      font-family: 'Newsreader', serif; font-size: 17px; width: 100%;
+      border: 1px solid var(--line-strong); background: var(--paper-warm);
+      padding: 12px; margin-top: 8px; border-radius: 2px;
+    }
+    .translation-input:focus { outline: none; border-color: var(--burgundy); }
+
+    .feedback { margin-top: 8px; font-size: 16px; }
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 8px 12px; display: block; border-radius: 2px; }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 8px 12px; display: block; border-radius: 2px; }
+
+    .btn-primary {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      background: var(--burgundy); color: var(--paper);
+      padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s;
+      border-radius: 2px;
+    }
+    .btn-primary:hover { background: var(--burgundy-soft); }
+    .btn-primary:disabled { background: var(--ink-faint); cursor: not-allowed; }
+
+    .score-banner { margin-top: 24px; padding: 16px; text-align: center; font-weight: bold; border-radius: 2px; }
+
+    .recap { background: var(--ink); color: var(--paper); text-align: center; padding: 100px 0; }
+    .total-score { margin: 40px 0; }
+    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; }
+    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-size: 24px; font-style: italic; margin-bottom: 40px; color: var(--paper); }
+    .recap-actions { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .btn-restart {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      background: transparent; color: var(--paper); border: 1px solid var(--paper);
+      padding: 14px 28px; cursor: pointer; transition: all 0.2s; border-radius: 2px;
+    }
+    .btn-restart:hover { background: var(--paper); color: var(--ink); }
+    .btn-dashboard {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      background: var(--ochre); color: var(--ink); border: none;
+      padding: 14px 28px; cursor: pointer; text-decoration: none; transition: background 0.2s; border-radius: 2px;
+      display: inline-flex; align-items: center;
+    }
+    .btn-dashboard:hover { background: var(--ochre-deep); color: var(--paper); }
+
+    .footer { text-align: center; padding: 60px 20px; border-top: 1px solid var(--line); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-ornament { display: none; }
+      .meta-bar { flex-direction: column; gap: 16px; }
+      .exercise-block { padding-left: 16px; border-left-width: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="dot"></span>Français <em style="color:var(--burgundy)">avec</em> Charles
+    </div>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span class="nav-level">Niveau B1</span>
+      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="hero-ornament">❦</span>
+    <div class="container reveal">
+      <div class="eyebrow">Grammaire · Грамматика</div>
+      <h1>L'accord des <em style="color:var(--burgundy)">adjectifs</em> qualificatifs</h1>
+      <p class="subtitle-ru">Как правильно согласовывать прилагательные в роде и числе</p>
+      
+      <div class="meta-bar">
+        <div class="meta-item">
+          <span class="meta-label">Niveau · Уровень</span>
+          <span class="meta-val">B1</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Durée · Продолжительность</span>
+          <span class="meta-val">25 min</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Exercices · Упражнения</span>
+          <span class="meta-val">5 exercices</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Format</span>
+          <span class="meta-val">Leçon + Pratique</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="section-1">
+    <div class="container reveal">
+      <div class="section-label">
+        <span class="section-num">I.</span>
+        <span class="section-title">INTRODUCTION · ВВЕДЕНИЕ</span>
+      </div>
+      
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p class="col-label">Français</p>
+          <p>En français, l'adjectif qualificatif s'accorde toujours en genre (masculin ou féminin) et en nombre (singulier ou pluriel) avec le nom ou le pronom qu'il qualifie. Cet accord reflète la connexion grammaticale intime entre les mots d'une même phrase. En règle générale, on forme le féminin en ajoutant un "-e" et le pluriel en ajoutant un "-s" à l'adjectif masculin singulier.</p>
+        </div>
+        <div class="col-ru">
+          <p class="col-label">Русский</p>
+          <p>Во французском языке качественное прилагательное всегда согласуется в роде (мужской или женский) и числе (единственное или множественное) с существительным или местоимением, к которому оно относится. Это согласование отражает тесную грамматическую связь между словами в предложении. Как правило, женский род образуется добавлением "-e", а множественное число — добавлением "-s" к прилагательному мужского рода единственного числа.</p>
+        </div>
+      </div>
+      <p style="padding: 16px; background: var(--paper-warm); border-left: 2px solid var(--bleu);">
+        <strong>Nota bene :</strong> Tout comme en russe, l'adjectif français s'accorde avec le nom. Cependant, contrairement au russe où les terminaisons varient selon les cas (nominatif, génitif, etc.), le français n'a pas de déclinaisons. La difficulté réside dans les nombreuses terminaisons irrégulières au féminin et les exceptions liées aux couleurs.
+      </p>
+    </div>
+  </section>
+
+  <section id="section-2">
+    <div class="container reveal">
+      <div class="section-label">
+        <span class="section-num">II.</span>
+        <span class="section-title">FORMATION · ОБРАЗОВАНИЕ</span>
+      </div>
+
+      <div class="formula">
+        <span class="pill pill-subject">[ADJECTIF MASC. SING.]</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-verb">[-e] (féminin)</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-verb">[-s] (pluriel)</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Forme</th>
+            <th>Exemple FR</th>
+            <th>Traduction RU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Masculin singulier</td>
+            <td>Un grand jardin</td>
+            <td>Большой сад</td>
+          </tr>
+          <tr>
+            <td>Féminin singulier</td>
+            <td>Une grande maison</td>
+            <td>Большая дом</td>
+          </tr>
+          <tr>
+            <td>Masculin pluriel</td>
+            <td>De grands jardins</td>
+            <td>Большие сады</td>
+          </tr>
+          <tr>
+            <td>Féminin pluriel</td>
+            <td>De grandes maisons</td>
+            <td>Большие дома</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top: 48px;">1. Les terminaisons régulières et semi-régulières · Регулярные и полурегулярные окончания</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Si l'adjectif masculin se termine déjà par un "-e", il ne change pas au féminin. S'il se termine par "-s" ou "-x", il ne change pas au masculin pluriel.</p>
+        </div>
+        <div class="col-ru">
+          <p>Если прилагательное мужского рода уже оканчивается на "-e", в женском роде оно не меняется. Если оно оканчивается на "-s" или "-x", оно не меняется в мужском роде множественного числа.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Un homme <strong class="verb-target">jeune</strong> et des garçons <strong class="verb-target">heureux</strong>.</em>
+        <span class="example-trans">Молодой мужчина и счастливые мальчики.</span>
+      </div>
+      <div class="example">
+        <em>Une femme <strong class="verb-target">jeune</strong> et des filles <strong class="verb-target">heureuses</strong>.</em>
+        <span class="example-trans">Молодая женщина и счастливые девочки.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">2. Les transformations au féminin (Niveau B1) · Изменения в женском роде</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Beaucoup d'adjectifs transforment leur consonne finale au féminin.</p>
+        </div>
+        <div class="col-ru">
+          <p>Многие прилагательные изменяют свою конечную согласную в женском роде.</p>
+        </div>
+      </div>
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><strong>-eux → -euse :</strong> Il est courageux, elle est courageuse. (Он смелый, она смелая.)</li>
+        <li><strong>-if → -ive :</strong> Un sport actif, une vie active. (Активный спорт, активная жизнь.)</li>
+        <li><strong>-el, -en, -on → -elle, -enne, -onne :</strong> Un plat traditionnel, une danse traditionnelle.</li>
+        <li><strong>-er → -ère :</strong> Le premier jour, la première nuit.</li>
+      </ul>
+
+      <h3 style="margin-top: 48px;">3. Les adjectifs à double forme masculine · Прилагательные с двойной формой мужского рода</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>"Beau", "nouveau" et "vieux" deviennent "bel", "nouvel" et "vieil" devant un nom masculin commençant par une voyelle ou un "h" muet.</p>
+        </div>
+        <div class="col-ru">
+          <p>"Beau", "nouveau" и "vieux" превращаются в "bel", "nouvel" и "vieil" перед существительным мужского рода, начинающимся с гласной или немой "h".</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>C'est un <strong class="verb-target">bel</strong> arbre.</em>
+        <span class="example-trans">Это красивое дерево.</span>
+      </div>
+      <div class="example">
+        <em>Il habite dans un <strong class="verb-target">vieil</strong> appartement.</em>
+        <span class="example-trans">Он живет в старой квартире.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-3">
+    <div class="container reveal">
+      <div class="section-label">
+        <span class="section-num">III.</span>
+        <span class="section-title">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+      </div>
+
+      <h3>Cas 1 — Accord avec un seul nom · Согласование с одним существительным</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>L'adjectif prend le genre et le nombre du nom qu'il qualifie, qu'il soit placé avant ou après le nom, ou qu'il soit attribut du sujet (après le verbe être).</p>
+        </div>
+        <div class="col-ru">
+          <p>Прилагательное принимает род и число существительного, к которому оно относится, независимо от того, стоит ли оно до или после существительного, или является именной частью сказуемого.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>La <strong class="verb-target">nouvelle</strong> voiture est très <strong class="verb-target">rapide</strong>.</em>
+        <span class="example-trans">Новая машина очень быстрая.</span>
+      </div>
+      <div class="example">
+        <em>Ces romans sont <strong class="verb-target">passionnants</strong>.</em>
+        <span class="example-trans">Эти романы увлекательны.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 2 — Accord avec plusieurs noms de même genre · Согласование с несколькими существительными одного рода</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Si l'adjectif qualifie plusieurs noms du même genre, il se met au pluriel et garde ce genre.</p>
+        </div>
+        <div class="col-ru">
+          <p>Если прилагательное относится к нескольким существительным одного рода, оно ставится во множественное число и сохраняет этот род.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>La pomme et la fraise sont <strong class="verb-target">délicieuses</strong>.</em>
+        <span class="example-trans">Яблоко и клубника вкусные. (Féminin pluriel)</span>
+      </div>
+      <div class="example">
+        <em>Le chat et le chien sont <strong class="verb-target">fatigués</strong>.</em>
+        <span class="example-trans">Кот и собака устали. (Masculin pluriel)</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 3 — Le masculin l'emporte · Мужской род преобладает</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Si l'adjectif qualifie plusieurs noms de genres différents (masculin + féminin), l'adjectif se met toujours au masculin pluriel.</p>
+        </div>
+        <div class="col-ru">
+          <p>Если прилагательное относится к нескольким существительным разного рода (мужской + женский), прилагательное всегда ставится в мужском роде множественного числа.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Le frère et la sœur sont <strong class="verb-target">grands</strong>.</em>
+        <span class="example-trans">Брат и сестра высокие.</span>
+      </div>
+      <div class="example">
+        <em>Une chemise et un pantalon <strong class="verb-target">noirs</strong>.</em>
+        <span class="example-trans">Черные рубашка и брюки.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 4 — Les adjectifs de couleur simples · Простые прилагательные цвета</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Les adjectifs de couleur composés d'un seul mot s'accordent normalement en genre et en nombre.</p>
+        </div>
+        <div class="col-ru">
+          <p>Прилагательные цвета, состоящие из одного слова, согласуются по общим правилам в роде и числе.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Elle porte des chaussures <strong class="verb-target">vertes</strong>.</em>
+        <span class="example-trans">Она носит зеленые туфли.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-4">
+    <div class="container reveal">
+      <div class="section-label">
+        <span class="section-num">IV.</span>
+        <span class="section-title">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+      </div>
+
+      <h3>Piège 1 — Les couleurs dérivées de noms · Цвета, образованные от существительных</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Si l'adjectif de couleur est aussi un nom de chose (fruit, fleur, pierre : orange, marron, cerise, or...), il est invariable (il ne prend ni "e" ni "s").</p>
+        </div>
+        <div class="col-ru">
+          <p>Если прилагательное цвета также является названием предмета (фрукт, цветок, камень), оно неизменяемо (не принимает ни "e", ни "s").</p>
+        </div>
+      </div>
+      <div class="example">
+        <em class="strikethrough">Des robes oranges.</em>
+        <em>→ Des robes <strong class="verb-target">orange</strong>.</em>
+        <span class="example-trans">Оранжевые платья.</span>
+      </div>
+      <div class="example">
+        <em class="strikethrough">Des chaussures marrons.</em>
+        <em>→ Des chaussures <strong class="verb-target">marron</strong>.</em>
+        <span class="example-trans">Коричневые туфли.</span>
+      </div>
+      <p style="margin-top: 16px; font-style: italic;">Règle à retenir : Orange et marron ne prennent jamais de "s".</p>
+
+      <h3 style="margin-top: 48px;">Piège 2 — Les couleurs composées · Сложные цвета</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Si la couleur est précisée par un autre mot (clair, foncé, marine), l'ensemble reste invariable.</p>
+        </div>
+        <div class="col-ru">
+          <p>Если цвет уточняется другим словом (светлый, темный, морской), вся конструкция остается неизменяемой.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em class="strikethrough">Des yeux bleus clairs.</em>
+        <em>→ Des yeux <strong class="verb-target">bleu clair</strong>.</em>
+        <span class="example-trans">Светло-синие глаза.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Piège 3 — Nu et Demi · Слова Nu и Demi</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Placés devant le nom, nu et demi sont invariables et reliés par un trait d'union. Placés après le nom, ils s'accordent (seulement en genre pour demi).</p>
+        </div>
+        <div class="col-ru">
+          <p>Стоя перед существительным, nu (голый) и demi (половина) неизменяемы и пишутся через дефис. Стоя после существительного, они согласуются (demi — только в роде).</p>
+        </div>
+      </div>
+      <div class="example">
+        <em class="strikethrough">Elle marche pieds nus.</em>
+        <em>→ Elle marche <strong class="verb-target">nu-pieds</strong>. OU Elle marche les pieds <strong class="verb-target">nus</strong>.</em>
+        <span class="example-trans">Она ходит босиком / с босыми ногами.</span>
+      </div>
+      <div class="example">
+        <em>Une <strong class="verb-target">demi-heure</strong> / Deux heures et <strong class="verb-target">demie</strong>.</em>
+        <span class="example-trans">Полчаса / Два с половиной часа.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-5">
+    <div class="container reveal">
+      <div class="section-label">
+        <span class="section-num">V.</span>
+        <span class="section-title">VIDÉO · ВИДЕО</span>
+      </div>
+      
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/nTdt1C9_4QU" title="L'accord des adjectifs de couleur" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p style="text-align: center; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ochre-deep); margin-bottom: 24px;">
+        Maîtrisez enfin les pièges des adjectifs de couleur ! · Наконец-то освойте ловушки прилагательных цвета!
+      </p>
+
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Cette vidéo complète parfaitement la leçon en se concentrant sur les nuances des adjectifs de couleur. Charles y explique visuellement pourquoi "des yeux bleu clair" reste invariable.</p>
+        </div>
+        <div class="col-ru">
+          <p>Это видео отлично дополняет урок, концентрируясь на нюансах прилагательных цвета. Шарль наглядно объясняет, почему "des yeux bleu clair" остается неизменным.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-6">
+    <div class="container reveal">
+      <div class="section-label">
+        <span class="section-num">VI.</span>
+        <span class="section-title">EXERCICES · УПРАЖНЕНИЯ</span>
+      </div>
+
+      <!-- EXERCICE A -->
+      <div class="exercise-block" id="exA">
+        <div class="exercise-header">
+          <h3>Exercice A — Complétion</h3>
+          <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Complétez avec la bonne forme de l'adjectif entre parenthèses. · Вставьте правильную форму прилагательного в скобках.</p>
+        
+        <div class="fill-item">
+          <span class="fill-sentence">1. Marie a acheté une robe très <input type="text" class="fill-input" id="qA1" placeholder="(beau)">.</span>
+          <div class="feedback" id="fb_A1"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">2. Ces chaises sont vraiment <input type="text" class="fill-input" id="qA2" placeholder="(vieux)">.</span>
+          <div class="feedback" id="fb_A2"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">3. Mon frère et ma sœur sont très <input type="text" class="fill-input" id="qA3" placeholder="(sportif)">.</span>
+          <div class="feedback" id="fb_A3"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">4. J'ai rencontré de <input type="text" class="fill-input" id="qA4" placeholder="(nouveau)"> amies à l'université.</span>
+          <div class="feedback" id="fb_A4"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">5. Elle a des idées très <input type="text" class="fill-input" id="qA5" placeholder="(original)">.</span>
+          <div class="feedback" id="fb_A5"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">6. Il a acheté des cravates <input type="text" class="fill-input" id="qA6" placeholder="(marron)">.</span>
+          <div class="feedback" id="fb_A6"></div>
+        </div>
+        
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btnA" onclick="checkExA()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerA" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE B -->
+      <div class="exercise-block" id="exB">
+        <div class="exercise-header">
+          <h3>Exercice B — Choix binaire</h3>
+          <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Sélectionnez la bonne option. · Выберите правильный вариант.</p>
+        
+        <div class="binary-item">
+          <p class="binary-sentence">1. Ses chaussures sont ___.</p>
+          <div class="binary-options" id="optB1">
+            <button class="btn-option" onclick="selectBinary('B1', this, 'blanches', 'blanches', 'blanche - chaussures est fém. pluriel.', 'Non : il y a plusieurs chaussures, il faut le s du pluriel.')">blanches</button>
+            <button class="btn-option" onclick="selectBinary('B1', this, 'blanche', 'blanches', 'blanche - chaussures est fém. pluriel.', 'Non : il y a plusieurs chaussures, il faut le s du pluriel.')">blanche</button>
+          </div>
+          <div class="feedback" id="fb_B1"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">2. Il a mis une chemise bleu ___.</p>
+          <div class="binary-options" id="optB2">
+            <button class="btn-option" onclick="selectBinary('B2', this, 'clair', 'clair', 'clair - adjectif de couleur composé = invariable.', 'Non : les couleurs précisées par un autre mot ne s\'accordent pas.')">clair</button>
+            <button class="btn-option" onclick="selectBinary('B2', this, 'claire', 'clair', 'clair - adjectif de couleur composé = invariable.', 'Non : les couleurs précisées par un autre mot ne s\'accordent pas.')">claire</button>
+          </div>
+          <div class="feedback" id="fb_B2"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">3. C'est un ___ appartement.</p>
+          <div class="binary-options" id="optB3">
+            <button class="btn-option" onclick="selectBinary('B3', this, 'beau', 'bel', 'bel - appartement est masculin mais commence par une voyelle.', 'Non : devant une voyelle, beau devient bel.')">beau</button>
+            <button class="btn-option" onclick="selectBinary('B3', this, 'bel', 'bel', 'bel - appartement est masculin mais commence par une voyelle.', 'Non : devant une voyelle, beau devient bel.')">bel</button>
+          </div>
+          <div class="feedback" id="fb_B3"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">4. Mes tantes sont très ___.</p>
+          <div class="binary-options" id="optB4">
+            <button class="btn-option" onclick="selectBinary('B4', this, 'généreux', 'généreuses', 'généreuses - tantes est fém. pluriel, -eux devient -euses.', 'Non : tantes est féminin, la terminaison est -euses.')">généreux</button>
+            <button class="btn-option" onclick="selectBinary('B4', this, 'généreuses', 'généreuses', 'généreuses - tantes est fém. pluriel, -eux devient -euses.', 'Non : tantes est féminin, la terminaison est -euses.')">généreuses</button>
+          </div>
+          <div class="feedback" id="fb_B4"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">5. Elle est restée une ___ heure.</p>
+          <div class="binary-options" id="optB5">
+            <button class="btn-option" onclick="selectBinary('B5', this, 'demi', 'demi', 'demi - devant le nom, demi est invariable.', 'Non : devant le nom, demi ne s\'accorde jamais.')">demi</button>
+            <button class="btn-option" onclick="selectBinary('B5', this, 'demie', 'demi', 'demi - devant le nom, demi est invariable.', 'Non : devant le nom, demi ne s\'accorde jamais.')">demie</button>
+          </div>
+          <div class="feedback" id="fb_B5"></div>
+        </div>
+      </div>
+
+      <!-- EXERCICE C -->
+      <div class="exercise-block" id="exC">
+        <div class="exercise-header">
+          <h3>Exercice C — Complétion avec accord complexe</h3>
+          <span class="score-display">Score : <span id="scoreC">0</span> / 8</span>
+        </div>
+        <p class="exercise-instructions">Donnez la bonne forme de l'adjectif ou du participe passé. · Вставьте правильную форму прилагательного или причастия.</p>
+        
+        <div class="fill-item">
+          <span class="fill-sentence">1. Ces montagnes, je les trouve <input type="text" class="fill-input" id="qC1" placeholder="(magnifique)">.</span>
+          <div class="feedback" id="fb_C1"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">2. Des pommes ? J'en ai mangé de très <input type="text" class="fill-input" id="qC2" placeholder="(bon)">.</span>
+          <div class="feedback" id="fb_C2"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">3. Les lettres qu'il a <input type="text" class="fill-input" id="qC3a" placeholder="(écrire)"> sont <input type="text" class="fill-input" id="qC3b" placeholder="(long)">.</span>
+          <div class="feedback" id="fb_C3"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">4. Elle adore ses nouvelles jupes <input type="text" class="fill-input" id="qC4" placeholder="(orange)">.</span>
+          <div class="feedback" id="fb_C4"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">5. Combien de fleurs a-t-elle <input type="text" class="fill-input" id="qC5a" placeholder="(acheter)"> ? Elles sont si <input type="text" class="fill-input" id="qC5b" placeholder="(frais)">.</span>
+          <div class="feedback" id="fb_C5"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">6. Elle marchait les pieds <input type="text" class="fill-input" id="qC6" placeholder="(nu)"> dans le sable.</span>
+          <div class="feedback" id="fb_C6"></div>
+        </div>
+        
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btnC" onclick="checkExC()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerC" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE D -->
+      <div class="exercise-block" id="exD">
+        <div class="exercise-header">
+          <h3>Exercice D — QCM</h3>
+          <span class="score-display">Score : <span id="scoreD">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
+
+        <div class="qcm-item" id="qcmD1">
+          <p class="qcm-question"><strong>1.</strong> Mon père et ma mère sont...</p>
+          <div class="qcm-options">
+            <button class="qcm-opt" onclick="selectQCM('D1', this, false, 'Homme et femme = accord au masculin pluriel.')"><em class="opt-letter">A.</em> grand</button>
+            <button class="qcm-opt" onclick="selectQCM('D1', this, false, 'Homme et femme = accord au masculin pluriel.')"><em class="opt-letter">B.</em> grandes</button>
+            <button class="qcm-opt" onclick="selectQCM('D1', this, true, 'Un homme et une femme (masculin + féminin) = accord au masculin pluriel.')"><em class="opt-letter">C.</em> grands</button>
+            <button class="qcm-opt" onclick="selectQCM('D1', this, false, 'Homme et femme = accord au masculin pluriel.')"><em class="opt-letter">D.</em> grande</button>
+          </div>
+          <div class="feedback" id="fb_D1"></div>
+        </div>
+
+        <div class="qcm-item" id="qcmD2">
+          <p class="qcm-question"><strong>2.</strong> Elle a acheté des vestes...</p>
+          <div class="qcm-options">
+            <button class="qcm-opt" onclick="selectQCM('D2', this, false, 'Les couleurs composées sont invariables.')"><em class="opt-letter">A.</em> vert foncées</button>
+            <button class="qcm-opt" onclick="selectQCM('D2', this, false, 'Les couleurs composées sont invariables.')"><em class="opt-letter">B.</em> vertes foncées</button>
+            <button class="qcm-opt" onclick="selectQCM('D2', this, false, 'Les couleurs composées sont invariables.')"><em class="opt-letter">C.</em> vertes foncé</button>
+            <button class="qcm-opt" onclick="selectQCM('D2', this, true, 'Les couleurs composées de deux mots sont totalement invariables.')"><em class="opt-letter">D.</em> vert foncé</button>
+          </div>
+          <div class="feedback" id="fb_D2"></div>
+        </div>
+
+        <div class="qcm-item" id="qcmD3">
+          <p class="qcm-question"><strong>3.</strong> C'est une ___ histoire.</p>
+          <div class="qcm-options">
+            <button class="qcm-opt" onclick="selectQCM('D3', this, false, 'Histoire est féminin singulier.')"><em class="opt-letter">A.</em> vieil</button>
+            <button class="qcm-opt" onclick="selectQCM('D3', this, true, 'Histoire est féminin singulier. Vieille est la forme correcte.')"><em class="opt-letter">B.</em> vieille</button>
+            <button class="qcm-opt" onclick="selectQCM('D3', this, false, 'Histoire est féminin singulier.')"><em class="opt-letter">C.</em> vieux</button>
+            <button class="qcm-opt" onclick="selectQCM('D3', this, false, 'Attention à l\'orthographe : vieille.')"><em class="opt-letter">D.</em> vielle</button>
+          </div>
+          <div class="feedback" id="fb_D3"></div>
+        </div>
+
+        <div class="qcm-item" id="qcmD4">
+          <p class="qcm-question"><strong>4.</strong> Il est midi et...</p>
+          <div class="qcm-options">
+            <button class="qcm-opt" onclick="selectQCM('D4', this, true, 'Midi est masculin. Donc demi reste au masculin.')"><em class="opt-letter">A.</em> demi</button>
+            <button class="qcm-opt" onclick="selectQCM('D4', this, false, 'Midi est masculin, pas féminin.')"><em class="opt-letter">B.</em> demie</button>
+            <button class="qcm-opt" onclick="selectQCM('D4', this, false, 'On ne met pas au pluriel ici.')"><em class="opt-letter">C.</em> demis</button>
+            <button class="qcm-opt" onclick="selectQCM('D4', this, false, 'On ne met pas au pluriel ici.')"><em class="opt-letter">D.</em> demies</button>
+          </div>
+          <div class="feedback" id="fb_D4"></div>
+        </div>
+
+        <div class="qcm-item" id="qcmD5">
+          <p class="qcm-question"><strong>5.</strong> Des chaussures ___ et des chaussettes ___.</p>
+          <div class="qcm-options">
+            <button class="qcm-opt" onclick="selectQCM('D5', this, false, 'Chaussures et chaussettes sont fém pluriel.')"><em class="opt-letter">A.</em> noires / blanc</button>
+            <button class="qcm-opt" onclick="selectQCM('D5', this, true, 'Chaussures et chaussettes sont des mots féminins au pluriel.')"><em class="opt-letter">B.</em> noires / blanches</button>
+            <button class="qcm-opt" onclick="selectQCM('D5', this, false, 'Chaussures et chaussettes sont fém pluriel.')"><em class="opt-letter">C.</em> noirs / blanches</button>
+            <button class="qcm-opt" onclick="selectQCM('D5', this, false, 'Chaussures et chaussettes sont fém pluriel.')"><em class="opt-letter">D.</em> noir / blanc</button>
+          </div>
+          <div class="feedback" id="fb_D5"></div>
+        </div>
+      </div>
+
+      <!-- EXERCICE E -->
+      <div class="exercise-block" id="exE">
+        <div class="exercise-header">
+          <h3>Exercice E — Traduction RU → FR</h3>
+          <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Traduisez en français. · Переведите на французский.</p>
+        
+        <div class="translation-item">
+          <p class="ru-source">1. У нее голубые глаза.</p>
+          <input type="text" class="translation-input" id="tr1" placeholder="Votre traduction...">
+          <div class="feedback" id="fb_tr1"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">2. Это старый отель.</p>
+          <input type="text" class="translation-input" id="tr2" placeholder="Votre traduction...">
+          <div class="feedback" id="fb_tr2"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">3. Мои новые ботинки коричневые.</p>
+          <input type="text" class="translation-input" id="tr3" placeholder="Votre traduction...">
+          <div class="feedback" id="fb_tr3"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">4. Жаклин и Пьер очень умные (умны).</p>
+          <input type="text" class="translation-input" id="tr4" placeholder="Votre traduction...">
+          <div class="feedback" id="fb_tr4"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">5. Она ждала полтора часа.</p>
+          <input type="text" class="translation-input" id="tr5" placeholder="Votre traduction...">
+          <div class="feedback" id="fb_tr5"></div>
+        </div>
+        
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btnE" onclick="checkExE()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerE" style="display:none"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="recap">
+    <div class="container reveal">
+      <div class="eyebrow" style="color: var(--ochre); justify-content: center;">
+        Résultat · Результат
+      </div>
+      <div class="total-score">
+        <span class="score-num" id="totalNum">0</span>
+        <span class="score-den"> / <span id="totalDen">29</span></span>
+      </div>
+      <p class="recap-message" id="recapMessage">Complétez les exercices pour voir votre score. · Выполните упражнения, чтобы увидеть результат.</p>
+      <div class="recap-actions">
+        <button class="btn-restart" onclick="location.reload()">Recommencer · Начать заново</button>
+        <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <em style="font-family:'Fraunces', serif; color:var(--burgundy); font-size: 20px; display: block; margin-bottom: 8px;">
+      Français avec Charles
+    </em>
+    <span style="font-family:'Hanken Grotesk', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-faint);">
+      — Toujours apprendre · Всегда учиться —
+    </span>
+  </footer>
+
+  <script>
+    // Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Utils
+    function normalize(s) { return s.toLowerCase().replace(/[.,!?;:'"‑\-]/g, '').trim(); }
+    
+    function getScoreMessage(pct) {
+      if (pct === 1)   return { fr: "Parfait !", ru: "Превосходно !", color: "var(--olive)" };
+      if (pct >= 0.8)  return { fr: "Très bien !", ru: "Очень хорошо !", color: "var(--olive)" };
+      if (pct >= 0.6)  return { fr: "Bien !", ru: "Хорошо !", color: "var(--ochre)" };
+      if (pct >= 0.4)  return { fr: "Continuez !", ru: "Продолжайте !", color: "var(--ochre-deep)" };
+      return           { fr: "À revoir.", ru: "Нужно повторить.", color: "var(--rouge)" };
+    }
+
+    // Scores
+    const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    const maxScores = { A: 6, B: 5, C: 8, D: 5, E: 5 };
+    const exDone = { A: false, B: false, C: false, D: false, E: false };
+
+    function updateTotalScore() {
+      const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+      const max = maxScores.A + maxScores.B + maxScores.C + maxScores.D + maxScores.E;
+      const pct = total / max;
+      
+      document.getElementById('totalNum').textContent = total;
+      
+      let allDone = Object.values(exDone).every(v => v);
+      if (allDone) {
+        const msg = getScoreMessage(pct);
+        document.getElementById('recapMessage').textContent = `${msg.fr} · ${msg.ru}`;
+        document.getElementById('totalNum').style.color = msg.color;
+        
+        if (typeof window.saveProgressToFirebase === 'function') {
+          window.saveProgressToFirebase(Math.round(pct * 100));
+        }
+      }
+    }
+
+    // Ex A
+    function checkExA() {
+      if(exDone.A) return;
+      const answers = ["belle", "vieilles", "sportifs", "nouvelles", "originales", "marron"];
+      const reasons = [
+        "robe est féminin singulier.",
+        "chaises est féminin pluriel.",
+        "masculin + féminin = masculin pluriel.",
+        "amies est féminin pluriel.",
+        "idées est féminin pluriel.",
+        "marron vient d'un nom, il est invariable."
+      ];
+      let score = 0;
+      for(let i=1; i<=6; i++) {
+        let input = document.getElementById('qA'+i);
+        let fb = document.getElementById('fb_A'+i);
+        let val = normalize(input.value);
+        input.disabled = true;
+        if(val === answers[i-1]) {
+          score++;
+          input.style.borderBottomColor = 'var(--olive)';
+          fb.innerHTML = `<span class="correct">✓ <em>${answers[i-1]}</em> — ${reasons[i-1]}</span>`;
+        } else {
+          input.style.borderBottomColor = 'var(--rouge)';
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est <em><strong>${answers[i-1]}</strong></em>. ${reasons[i-1]}</span>`;
+        }
+      }
+      scores.A = score;
+      document.getElementById('scoreA').textContent = score;
+      exDone.A = true;
+      document.getElementById('btnA').disabled = true;
+      updateTotalScore();
+    }
+
+    // Ex B
+    const bState = {};
+    function selectBinary(id, btn, val, correct, fbCor, fbInc) {
+      if(bState[id]) return;
+      bState[id] = true;
+      
+      let container = document.getElementById('opt'+id);
+      let btns = container.querySelectorAll('.btn-option');
+      btns.forEach(b => b.disabled = true);
+      btn.classList.add('selected');
+      
+      let fb = document.getElementById('fb_'+id);
+      if(val === correct) {
+        scores.B++;
+        fb.innerHTML = `<span class="correct">✓ <em>${correct}</em> : ${fbCor}</span>`;
+      } else {
+        fb.innerHTML = `<span class="incorrect">✗ ${fbInc}</span>`;
+      }
+      document.getElementById('scoreB').textContent = scores.B;
+      
+      if(Object.keys(bState).length === 5) {
+        exDone.B = true;
+        updateTotalScore();
+      }
+    }
+
+    // Ex C
+    function checkExC() {
+      if(exDone.C) return;
+      const data = [
+        { ids: ['qC1'], ans: ['magnifiques'], res: ["montagnes est fém. pluriel."] },
+        { ids: ['qC2'], ans: ['bonnes'], res: ["'en' remplace 'pommes' (fém. pluriel)."] },
+        { ids: ['qC3a', 'qC3b'], ans: ['écrites', 'longues'], res: ["le COD (que=lettres) est avant le verbe ; lettres est fém. pluriel."] },
+        { ids: ['qC4'], ans: ['orange'], res: ["couleur dérivée d'un nom = invariable."] },
+        { ids: ['qC5a', 'qC5b'], ans: ['achetées', 'fraîches'], res: ["COD fém. plur. avant le verbe ; frais -> fraîches."] },
+        { ids: ['qC6'], ans: ['nus'], res: ["placé après le nom 'pieds' (masc. plur.), 'nu' s'accorde."] }
+      ];
+      
+      let score = 0;
+      data.forEach((item, idx) => {
+        let allCorrect = true;
+        let fb = document.getElementById('fb_C'+(idx+1));
+        
+        item.ids.forEach((id, i) => {
+          let input = document.getElementById(id);
+          input.disabled = true;
+          if(normalize(input.value) === item.ans[i]) {
+            input.style.borderBottomColor = 'var(--olive)';
+            score++;
+          } else {
+            input.style.borderBottomColor = 'var(--rouge)';
+            allCorrect = false;
+          }
+        });
+        
+        if(allCorrect) {
+          fb.innerHTML = `<span class="correct">✓ Correct. ${item.res[0]}</span>`;
+        } else {
+          fb.innerHTML = `<span class="incorrect">✗ Forme(s) correcte(s) : <em><strong>${item.ans.join(' ... ')}</strong></em>. ${item.res[0]}</span>`;
+        }
+      });
+      
+      scores.C = score;
+      document.getElementById('scoreC').textContent = score;
+      exDone.C = true;
+      document.getElementById('btnC').disabled = true;
+      updateTotalScore();
+    }
+
+    // Ex D
+    const dState = {};
+    function selectQCM(id, btn, isCorrect, exp) {
+      if(dState[id]) return;
+      dState[id] = true;
+      
+      let container = document.getElementById('qcm'+id);
+      let btns = container.querySelectorAll('.qcm-opt');
+      btns.forEach(b => b.disabled = true);
+      btn.classList.add('selected');
+      
+      let fb = document.getElementById('fb_'+id);
+      if(isCorrect) {
+        scores.D++;
+        fb.innerHTML = `<span class="correct">✓ Correct ! ${exp}</span>`;
+      } else {
+        fb.innerHTML = `<span class="incorrect">✗ Incorrect. ${exp}</span>`;
+      }
+      document.getElementById('scoreD').textContent = scores.D;
+      
+      if(Object.keys(dState).length === 5) {
+        exDone.D = true;
+        updateTotalScore();
+      }
+    }
+
+    // Ex E
+    function checkExE() {
+      if(exDone.E) return;
+      const ans = [
+        ['elle a les yeux bleus'],
+        ['c est un vieil hôtel', 'cest un vieil hotel', "c'est un vieil hôtel"],
+        ['mes nouvelles chaussures sont marron'],
+        ['jacqueline et pierre sont très intelligents', 'jacqueline et pierre sont tres intelligents'],
+        ['elle a attendu une heure et demie']
+      ];
+      const refs = [
+        "Elle a les yeux bleus.",
+        "C'est un vieil hôtel.",
+        "Mes nouvelles chaussures sont marron.",
+        "Jacqueline et Pierre sont très intelligents.",
+        "Elle a attendu une heure et demie."
+      ];
+      
+      let score = 0;
+      for(let i=1; i<=5; i++) {
+        let input = document.getElementById('tr'+i);
+        let fb = document.getElementById('fb_tr'+i);
+        let val = normalize(input.value);
+        input.disabled = true;
+        
+        if(ans[i-1].includes(val)) {
+          score++;
+          input.style.borderColor = 'var(--olive)';
+          fb.innerHTML = `<span class="correct">✓ Excellent !</span>`;
+        } else {
+          input.style.borderColor = 'var(--rouge)';
+          fb.innerHTML = `<span class="incorrect">✗ Correction : <em><strong>${refs[i-1]}</strong></em></span>`;
+        }
+      }
+      
+      scores.E = score;
+      document.getElementById('scoreE').textContent = score;
+      exDone.E = true;
+      document.getElementById('btnE').disabled = true;
+      updateTotalScore();
+    }
+  </script>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+      authDomain: "francais-avec-charles.firebaseapp.com",
+      projectId: "francais-avec-charles",
+      storageBucket: "francais-avec-charles.firebasestorage.app",
+      messagingSenderId: "782000189020",
+      appId: "1:782000189020:web:910e722b7e4f2524778099"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    window.saveProgressToFirebase = async function(scorePct) {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await setDoc(doc(db, 'users', user.uid, 'progress', 'b1-accord-adjectifs'), {
+          completed: true,
+          score: scorePct,
+          completedAt: new Date().toISOString()
+        });
+        const status = document.getElementById('nav-save-status');
+        if (status) {
+          status.style.opacity = '1';
+          setTimeout(() => status.style.opacity = '0', 3000);
+        }
+      } catch(e) {
+        console.error('Erreur sauvegarde:', e);
+      }
+    };
+
+    onAuthStateChanged(auth, user => {
+      // Pour les tests en local sans co, on désactive la redirection
+      // if (!user) window.location.href = '../login.html';
+      if (!user) console.warn("Utilisateur non connecté - Mode test");
+    });
+  </script>
+</body>
+</html>
