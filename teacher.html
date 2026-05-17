@@ -114,6 +114,14 @@
   .prog-bar{height:100%;background:var(--olive);transition:width 0.5s;}
   .prog-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--ink-faint);margin-top:4px;}
 
+  /* NOTES PRIVÉES */
+  .notes-block{background:rgba(30,58,95,0.04);border:1px solid rgba(30,58,95,0.15);padding:20px;margin-top:16px;}
+  .notes-block .detail-block-title{color:var(--bleu);}
+  .notes-block textarea{width:100%;border:1px solid rgba(30,58,95,0.2);background:var(--paper);padding:10px 14px;font-family:'Newsreader',serif;font-size:15px;color:var(--ink);outline:none;resize:vertical;min-height:100px;transition:border-color 0.2s;}
+  .notes-block textarea:focus{border-color:var(--bleu);}
+  .notes-saved{font-family:'Hanken Grotesk',sans-serif;font-size:10px;color:var(--olive);text-transform:uppercase;letter-spacing:0.18em;margin-top:6px;opacity:0;transition:opacity 0.3s;}
+  .notes-saved.show{opacity:1;}
+
   /* EMPTY STATE */
   .empty{text-align:center;padding:64px 32px;font-family:'Newsreader',serif;font-style:italic;color:var(--ink-faint);font-size:18px;}
 
@@ -163,7 +171,7 @@
         <div class="section-title">Mes <em>étudiants</em></div>
         <div class="section-sub" id="students-count">Chargement…</div>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="loadStudents()">↺ Actualiser</button>
+      <button class="btn btn-primary btn-sm" id="btn-refresh">↺ Actualiser</button>
     </div>
     <div class="students-list" id="students-list">
       <div class="empty">Chargement des étudiants…</div>
@@ -204,7 +212,7 @@
           </select>
         </div>
       </div>
-      <button class="btn btn-primary" onclick="createStudent()">Créer le compte</button>
+      <button class="btn btn-primary" id="btn-create-student">Créer le compte</button>
       <div class="form-msg" id="create-msg"></div>
     </div>
   </div>
@@ -215,7 +223,7 @@
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -229,15 +237,21 @@ const firebaseConfig = {
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db   = getFirestore(app);
-
 const BASE = 'https://us-central1-francais-avec-charles.cloudfunctions.net';
 
 async function getToken() {
   return await auth.currentUser.getIdToken();
 }
 
-window.getToken = getToken;
+function showMsg(id, text, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = `form-msg show ${ok ? 'ok' : 'err'}`;
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
 
+// AUTH
 onAuthStateChanged(auth, async user => {
   if (!user) { window.location.href = 'login.html'; return; }
   const snap = await getDoc(doc(db, 'profiles', user.uid));
@@ -245,7 +259,6 @@ onAuthStateChanged(auth, async user => {
     window.location.href = 'dashboard.html'; return;
   }
   document.getElementById('loading-screen').classList.add('hidden');
-  window._auth = auth;
   loadStudents();
 });
 
@@ -264,8 +277,48 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-// CHARGER LES ÉTUDIANTS
-window.loadStudents = async function() {
+// CRÉER ÉTUDIANT
+document.getElementById('btn-create-student').addEventListener('click', async () => {
+  const name     = document.getElementById('new-name').value.trim();
+  const email    = document.getElementById('new-email').value.trim();
+  const password = document.getElementById('new-password').value;
+  const level    = document.getElementById('new-level').value;
+
+  if (!name || !email || !password) {
+    showMsg('create-msg', 'Veuillez remplir tous les champs.', false); return;
+  }
+
+  const btn = document.getElementById('btn-create-student');
+  btn.disabled = true; btn.textContent = 'Création…';
+
+  try {
+    const token = await getToken();
+    const res = await fetch(`${BASE}/createStudent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ displayName: name, email, password, level })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      showMsg('create-msg', `Compte créé ! ${name} · ${email} · Niveau ${level}`, true);
+      document.getElementById('new-name').value = '';
+      document.getElementById('new-email').value = '';
+      document.getElementById('new-password').value = '';
+    } else {
+      showMsg('create-msg', data.error || 'Erreur inconnue', false);
+    }
+  } catch(e) {
+    showMsg('create-msg', 'Erreur réseau : ' + e.message, false);
+  }
+
+  btn.disabled = false; btn.textContent = 'Créer le compte';
+});
+
+// ACTUALISER
+document.getElementById('btn-refresh').addEventListener('click', loadStudents);
+
+// CHARGER ÉTUDIANTS
+async function loadStudents() {
   const list = document.getElementById('students-list');
   list.innerHTML = '<div class="empty">Chargement…</div>';
   try {
@@ -276,26 +329,30 @@ window.loadStudents = async function() {
     const data = await res.json();
     const students = data.students || [];
     document.getElementById('students-count').textContent =
-      `${students.length} étudiant${students.length > 1 ? 's' : ''} inscrit${students.length > 1 ? 's' : ''}`;
+      `${students.length} étudiant${students.length !== 1 ? 's' : ''} inscrit${students.length !== 1 ? 's' : ''}`;
 
     if (students.length === 0) {
-      list.innerHTML = '<div class="empty">Aucun étudiant pour l\'instant. Créez-en un dans l\'onglet "Créer un étudiant".</div>';
+      list.innerHTML = '<div class="empty">Aucun étudiant. Créez-en un dans l\'onglet "Créer un étudiant".</div>';
       return;
     }
 
     list.innerHTML = '';
-    students.forEach(s => {
+    for (const s of students) {
+      // Charger les notes privées depuis Firestore
+      const notesSnap = await getDoc(doc(db, 'teacher_notes', s.uid));
+      const savedNotes = notesSnap.exists() ? notesSnap.data().notes || '' : '';
+
       const row = document.createElement('div');
       row.className = 'student-row';
       const hwDate = s.homework_date ? new Date(s.homework_date._seconds * 1000).toLocaleDateString('fr-FR') : '';
       row.innerHTML = `
-        <div class="student-main" onclick="toggleDetail('${s.uid}')">
+        <div class="student-main" data-uid="${s.uid}">
           <div>
             <div class="student-name">${s.display_name}</div>
             <div class="student-email">${s.email}</div>
           </div>
           <span class="level-badge">${s.level}</span>
-          <div class="progress-info"><strong>${s.completed}</strong> leçon${s.completed > 1 ? 's' : ''}<br>${s.avgScore !== null ? s.avgScore + '% moy.' : '—'}</div>
+          <div class="progress-info"><strong>${s.completed}</strong> leçon${s.completed !== 1 ? 's' : ''}<br>${s.avgScore !== null ? s.avgScore + '% moy.' : '—'}</div>
           <div class="progress-info">${s.homework ? '📋 Devoir en cours' : '<span style="opacity:0.4">Pas de devoir</span>'}</div>
           <span class="chevron" id="chev-${s.uid}">›</span>
         </div>
@@ -310,13 +367,21 @@ window.loadStudents = async function() {
                 <option value="B2" ${s.level==='B2'?'selected':''}>B2 — Avancé</option>
               </select>
               <div class="detail-actions">
-                <button class="btn btn-primary btn-sm" onclick="updateLevel('${s.uid}')">Mettre à jour</button>
+                <button class="btn btn-primary btn-sm" data-action="update-level" data-uid="${s.uid}">Mettre à jour</button>
               </div>
               <div style="margin-top:20px;">
                 <div class="detail-block-title">Progression · Прогресс</div>
                 <div style="font-size:32px;font-family:'Fraunces',serif;font-weight:300;color:var(--olive)">${s.completed}</div>
-                <div class="prog-label">leçon${s.completed>1?'s':''} complétée${s.completed>1?'s':''}</div>
+                <div class="prog-label">leçon${s.completed!==1?'s':''} complétée${s.completed!==1?'s':''}</div>
                 ${s.avgScore !== null ? `<div class="prog-bar-wrap"><div class="prog-bar" style="width:${s.avgScore}%"></div></div><div class="prog-label">Score moyen : ${s.avgScore}%</div>` : ''}
+              </div>
+              <div class="notes-block">
+                <div class="detail-block-title">Notes privées · Личные заметки</div>
+                <textarea id="notes-${s.uid}" placeholder="Nom, prénom, hobbies, points faibles, observations…">${savedNotes}</textarea>
+                <div class="detail-actions">
+                  <button class="btn btn-primary btn-sm" data-action="save-notes" data-uid="${s.uid}">Sauvegarder</button>
+                </div>
+                <div class="notes-saved" id="notes-saved-${s.uid}">Sauvegardé ✓</div>
               </div>
             </div>
             <div class="detail-block">
@@ -326,91 +391,87 @@ window.loadStudents = async function() {
               <div class="detail-block-title" style="margin-top:16px;">Objectif en cours · Цель</div>
               <textarea id="obj-${s.uid}" placeholder="Ex: Maîtriser le passé composé" style="min-height:56px;">${s.objective || ''}</textarea>
               <div class="detail-actions">
-                <button class="btn btn-ochre btn-sm" onclick="sendHomework('${s.uid}')">Envoyer le devoir</button>
-                <button class="btn btn-danger btn-sm" onclick="clearHomework('${s.uid}')">Effacer</button>
+                <button class="btn btn-ochre btn-sm" data-action="send-hw" data-uid="${s.uid}">Envoyer le devoir</button>
+                <button class="btn btn-danger btn-sm" data-action="clear-hw" data-uid="${s.uid}">Effacer</button>
               </div>
               <div class="form-msg" id="hw-msg-${s.uid}"></div>
             </div>
           </div>
         </div>`;
       list.appendChild(row);
+    }
+
+    // Event listeners sur les lignes
+    list.querySelectorAll('.student-main').forEach(el => {
+      el.addEventListener('click', () => {
+        const uid = el.dataset.uid;
+        document.getElementById('detail-' + uid).classList.toggle('open');
+        document.getElementById('chev-' + uid).classList.toggle('open');
+      });
     });
+
+    list.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const uid = btn.dataset.uid;
+        const action = btn.dataset.action;
+        if (action === 'update-level') updateLevel(uid);
+        if (action === 'send-hw')      sendHomework(uid);
+        if (action === 'clear-hw')     clearHomework(uid);
+        if (action === 'save-notes')   saveNotes(uid);
+      });
+    });
+
   } catch(e) {
     list.innerHTML = `<div class="empty">Erreur : ${e.message}</div>`;
   }
-};
+}
 
-window.toggleDetail = function(uid) {
-  const det = document.getElementById('detail-' + uid);
-  const chev = document.getElementById('chev-' + uid);
-  det.classList.toggle('open');
-  chev.classList.toggle('open');
-};
+async function updateLevel(uid) {
+  try {
+    const level = document.getElementById('level-' + uid).value;
+    const token = await getToken();
+    const res = await fetch(`${BASE}/updateStudentLevel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ uid, level })
+    });
+    const data = await res.json();
+    showMsg('hw-msg-' + uid, res.ok ? 'Niveau mis à jour ✓' : data.error, res.ok);
+  } catch(e) { showMsg('hw-msg-' + uid, 'Erreur : ' + e.message, false); }
+}
 
-window.updateLevel = async function(uid) {
-  const level = document.getElementById('level-' + uid).value;
-  const token = await getToken();
-  const res = await fetch(`${BASE}/updateStudentLevel`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-    body: JSON.stringify({ uid, level })
-  });
-  const data = await res.json();
-  showMsg('hw-msg-' + uid, res.ok ? 'Niveau mis à jour ✓' : data.error, res.ok);
-};
+async function sendHomework(uid) {
+  try {
+    const homework  = document.getElementById('hw-' + uid).value.trim();
+    const objective = document.getElementById('obj-' + uid).value.trim();
+    const token = await getToken();
+    const res = await fetch(`${BASE}/setHomework`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ uid, homework, objective })
+    });
+    const data = await res.json();
+    showMsg('hw-msg-' + uid, res.ok ? 'Devoir envoyé ✓' : data.error, res.ok);
+  } catch(e) { showMsg('hw-msg-' + uid, 'Erreur : ' + e.message, false); }
+}
 
-window.sendHomework = async function(uid) {
-  const homework = document.getElementById('hw-' + uid).value.trim();
-  const objective = document.getElementById('obj-' + uid).value.trim();
-  const token = await getToken();
-  const res = await fetch(`${BASE}/setHomework`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-    body: JSON.stringify({ uid, homework, objective })
-  });
-  const data = await res.json();
-  showMsg('hw-msg-' + uid, res.ok ? 'Devoir envoyé ✓' : data.error, res.ok);
-};
-
-window.clearHomework = async function(uid) {
+async function clearHomework(uid) {
   document.getElementById('hw-' + uid).value = '';
   document.getElementById('obj-' + uid).value = '';
-  await window.sendHomework(uid);
-};
+  await sendHomework(uid);
+}
 
-window.createStudent = async function() {
-  const name = document.getElementById('new-name').value.trim();
-  const email = document.getElementById('new-email').value.trim();
-  const password = document.getElementById('new-password').value;
-  const level = document.getElementById('new-level').value;
-  const msg = document.getElementById('create-msg');
-
-  if (!name || !email || !password) {
-    showMsg('create-msg', 'Veuillez remplir tous les champs.', false); return;
+async function saveNotes(uid) {
+  try {
+    const notes = document.getElementById('notes-' + uid).value;
+    await setDoc(doc(db, 'teacher_notes', uid), { notes }, { merge: true });
+    const saved = document.getElementById('notes-saved-' + uid);
+    saved.classList.add('show');
+    setTimeout(() => saved.classList.remove('show'), 2000);
+  } catch(e) {
+    alert('Erreur sauvegarde notes : ' + e.message);
   }
-
-  const token = await getToken();
-  const res = await fetch(`${BASE}/createStudent`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-    body: JSON.stringify({ displayName: name, email, password, level })
-  });
-  const data = await res.json();
-  if (res.ok) {
-    showMsg('create-msg', `Compte créé ! Email : ${email} · Niveau : ${level}`, true);
-    document.getElementById('new-name').value = '';
-    document.getElementById('new-email').value = '';
-    document.getElementById('new-password').value = '';
-  } else {
-    showMsg('create-msg', data.error || 'Erreur inconnue', false);
-  }
-};
-
-function showMsg(id, text, ok) {
-  const el = document.getElementById(id);
-  el.textContent = text;
-  el.className = `form-msg show ${ok ? 'ok' : 'err'}`;
-  setTimeout(() => el.classList.remove('show'), 5000);
 }
 </script>
 </body>
