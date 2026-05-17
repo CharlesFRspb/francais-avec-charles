@@ -119,6 +119,24 @@ exports.getStudents = onRequest({ cors: true }, async (req, res) => {
   }
 });
 
+// Supprime un compte étudiant
+exports.deleteStudent = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireTeacher(req, res)) return;
+
+  const { uid } = req.body;
+  if (!uid) return res.status(400).json({ error: "UID manquant." });
+
+  try {
+    await getAuth().deleteUser(uid);
+    await db.collection("profiles").doc(uid).delete();
+    await db.collection("teacher_notes").doc(uid).delete();
+    res.json({ message: "Compte supprimé." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 // Chat Mistral
 exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");

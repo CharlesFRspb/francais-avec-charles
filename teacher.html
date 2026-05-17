@@ -392,6 +392,9 @@ async function loadStudents() {
                 <button class="btn btn-danger btn-sm" data-action="clear-hw" data-uid="${s.uid}">Effacer</button>
               </div>
               <div class="form-msg" id="hw-msg-${s.uid}"></div>
+              <div style="margin-top:32px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
+                <button class="btn btn-danger btn-sm" data-action="delete-student" data-uid="${s.uid}" data-name="${s.display_name}">Supprimer ce compte</button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -412,10 +415,11 @@ async function loadStudents() {
         e.stopPropagation();
         const uid = btn.dataset.uid;
         const action = btn.dataset.action;
-        if (action === 'update-level') updateLevel(uid);
-        if (action === 'send-hw')      sendHomework(uid);
-        if (action === 'clear-hw')     clearHomework(uid);
-        if (action === 'save-notes')   saveNotes(uid);
+        if (action === 'update-level')   updateLevel(uid);
+        if (action === 'send-hw')        sendHomework(uid);
+        if (action === 'clear-hw')       clearHomework(uid);
+        if (action === 'save-notes')     saveNotes(uid);
+        if (action === 'delete-student') deleteStudent(uid, btn.dataset.name);
       });
     });
 
@@ -468,6 +472,26 @@ async function saveNotes(uid) {
     setTimeout(() => saved.classList.remove('show'), 2000);
   } catch(e) {
     alert('Erreur sauvegarde notes : ' + e.message);
+  }
+}
+
+async function deleteStudent(uid, name) {
+  if (!confirm(`Supprimer définitivement le compte de ${name} ? Cette action est irréversible.`)) return;
+  try {
+    const token = await getToken();
+    const res = await fetch(`${BASE}/deleteStudent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ uid })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      loadStudents();
+    } else {
+      alert('Erreur : ' + (data.error || 'Inconnue'));
+    }
+  } catch(e) {
+    alert('Erreur réseau : ' + e.message);
   }
 }
 </script>

@@ -1,4 +1,4 @@
-part1 = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -209,9 +209,7 @@ part1 = """<!DOCTYPE html>
   </div>
   <span class="hero-ornament">❦</span>
 </header>
-"""
 
-part2 = """
 <section class="container reveal">
   <div class="section-label">
     <span class="section-num">I.</span>
@@ -382,9 +380,7 @@ part2 = """
     <iframe src="https://www.youtube.com/embed/rKCThfzjwx4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
 </section>
-"""
 
-part3 = """
 <section class="container reveal">
   <div class="section-label">
     <span class="section-num">VI.</span>
@@ -840,11 +836,3 @@ part3 = """
 
 </body>
 </html>
-"""
-
-content = part1 + part2 + part3
-
-with open('/mnt/user-data/outputs/a2-futur-proche.html', 'w', encoding='utf-8') as f:
-    f.write(content)
-
-print(f"Généré : {len(content)} caractères, {content.count(chr(10))} lignes")
