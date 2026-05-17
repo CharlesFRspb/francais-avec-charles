@@ -198,8 +198,9 @@
     .footer-sig { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; color: var(--burgundy); }
 
     /* REVEAL */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
     .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
 
     /* MOBILE */
     @media (max-width: 768px) {

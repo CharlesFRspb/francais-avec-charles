@@ -235,8 +235,9 @@
     .footer em { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 18px; margin-right: 12px; }
     .footer span { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
