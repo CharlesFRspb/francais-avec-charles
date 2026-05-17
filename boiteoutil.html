@@ -82,6 +82,17 @@ tr:hover td{background:var(--paper-warm);}
 .astuce-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);margin-bottom:6px;}
 .astuce p{font-size:16px;color:var(--ink-soft);font-style:italic;margin:0;}
 
+/* ATELIERS */
+.atelier-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px;}
+.atelier-card{display:flex;align-items:center;gap:16px;background:var(--paper);padding:16px 20px;text-decoration:none;color:var(--ink);transition:background .2s;}
+.atelier-card:hover{background:var(--paper-warm);}
+.atelier-num{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--ochre);opacity:.6;flex-shrink:0;width:28px;text-align:center;}
+.atelier-info{flex:1;}
+.atelier-title{display:block;font-family:'Newsreader',serif;font-size:17px;color:var(--ink);margin-bottom:3px;}
+.atelier-sub{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);}
+.atelier-arrow{font-family:'Newsreader',serif;font-size:20px;color:var(--ochre);flex-shrink:0;transition:transform .2s;}
+.atelier-card:hover .atelier-arrow{transform:translateX(4px);}
+
 footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-index:1;}
 .footer-sig{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:18px;color:var(--ochre);}
 
@@ -136,11 +147,11 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         <span class="tool-nav-label">Conjugaison</span>
         <span class="tool-nav-desc">Bientôt · Скоро</span>
       </div>
-      <div class="tool-nav-item coming">
+      <a href="#vocabulaire" class="tool-nav-item">
         <span class="tool-nav-icon">IV.</span>
         <span class="tool-nav-label">Vocabulaire</span>
-        <span class="tool-nav-desc">Bientôt · Скоро</span>
-      </div>
+        <span class="tool-nav-desc">Ateliers thématiques</span>
+      </a>
     </div>
   </div>
 </div>
@@ -245,6 +256,38 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
             <tr><td><strong>vous</strong></td><td>vous</td><td><em>Je vous invite.</em></td></tr>
             <tr><td><strong>les</strong></td><td>eux / elles</td><td><em>Tu les vois ?</em></td></tr>
           </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION IV : VOCABULAIRE THÉMATIQUE -->
+<section class="tool-section" id="vocabulaire">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Vocabulaire thématique · Тематическая лексика</span>
+    </div>
+    <h2 class="reveal">Ateliers de <em>vocabulaire.</em></h2>
+    <p class="intro-text reveal">Des leçons complètes organisées par thème — exercices interactifs, traductions et expressions à retenir. <em>Тематические занятия с упражнениями.</em></p>
+
+    <div class="fiche reveal">
+      <div class="fiche-header">
+        <span class="fiche-num">1</span>
+        <span class="fiche-title">Thème — <em>Paris</em></span>
+      </div>
+      <div class="fiche-body">
+        <p>Argot, verlan, géographie et expressions du quotidien parisien. Tout pour comprendre et parler comme un vrai Parisien.</p>
+        <div class="atelier-list">
+          <a href="lessons/tools-vocabulaire-parisien.html" class="atelier-card">
+            <span class="atelier-num">1</span>
+            <div class="atelier-info">
+              <span class="atelier-title">Le vocabulaire parisien et ses expressions</span>
+              <span class="atelier-sub">Argot · Verlan · Géographie · Expressions — Tous niveaux · 5 exercices</span>
+            </div>
+            <span class="atelier-arrow">→</span>
+          </a>
         </div>
       </div>
     </div>

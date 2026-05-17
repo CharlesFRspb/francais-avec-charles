@@ -1,0 +1,1072 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le vocabulaire parisien et ses expressions — Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 16px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 5vw, 52px); margin-bottom: 24px; }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px; margin-bottom: 16px; }
+
+    .eyebrow { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy); margin-bottom: 16px; }
+    .subtitle-ru { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; color: var(--ink-soft); font-size: 22px; margin-bottom: 40px; }
+
+    .container { max-width: 1080px; padding: 0 32px; margin: 0 auto; position: relative; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(244,236,220,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { font-family: 'Newsreader', serif; font-size: 18px; color: var(--ink); }
+    .nav-brand em { color: var(--burgundy); font-family: 'Fraunces', serif; font-style: italic; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); margin-right: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
+    .nav-back { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+    .nav-back:hover { border-color: var(--ink); }
+    #nav-save-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; border-radius: 2px; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* Hero */
+    .hero { position: relative; padding: 100px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%); pointer-events: none; }
+    .hero-ornament { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; opacity: 0.08; color: var(--burgundy); pointer-events: none; user-select: none; }
+    .meta-bar { display: flex; gap: 32px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 40px; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-faint); }
+    
+    /* Content Blocks */
+    .section-label { display: flex; align-items: center; margin-bottom: 40px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); margin-right: 16px; }
+    .section-num { font-family: 'Fraunces', serif; font-style: italic; font-size: 24px; color: var(--burgundy); margin-right: 12px; }
+    .section-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep); }
+
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
+    .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.03); padding: 16px 20px; }
+    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 12px; }
+
+    .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin: 24px 0; }
+    .example em { font-size: 20px; color: var(--ink); display: block; margin-bottom: 4px; }
+    .example-trans { font-size: 16px; color: var(--ink-soft); font-style: italic; display: block; }
+    .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; border-radius: 2px; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin: 32px 0; }
+    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ochre-deep); padding: 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { font-family: 'Newsreader', serif; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    td:first-child { font-weight: 600; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+
+    .nota-bene { background: rgba(184,137,58,0.1); border-left: 3px solid var(--ochre); padding: 20px; margin: 32px 0; font-size: 16px; }
+    .nota-bene strong { font-family: 'Hanken Grotesk', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; color: var(--ochre-deep); display: block; margin-bottom: 8px; }
+
+    /* Exercises */
+    .exercise-block { border-left: 3px solid var(--burgundy); padding-left: 24px; margin: 48px 0; position: relative; }
+    .exercise-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); }
+    .exercise-instructions { font-style: italic; color: var(--ink-soft); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+    
+    .fill-item, .binary-item, .qcm-item, .translation-item { margin-bottom: 24px; }
+    .fill-sentence { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .fill-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; border: none; border-bottom: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 4px 8px; min-width: 140px; text-align: center; }
+    .fill-input:focus { outline: none; border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.06); }
+    
+    .binary-sentence { margin-bottom: 12px; }
+    .binary-options { display: flex; gap: 12px; margin-bottom: 8px; }
+    .btn-option { font-family: 'Newsreader', serif; font-size: 16px; background: var(--paper-warm); border: 1px solid var(--line); padding: 6px 16px; cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .btn-option:hover:not(:disabled) { background: var(--paper-deep); }
+    .btn-option:disabled { cursor: default; opacity: 0.6; }
+    
+    .qcm-question { margin-bottom: 12px; }
+    .qcm-options { display: flex; flex-direction: column; gap: 8px; }
+    .qcm-opt { font-family: 'Newsreader', serif; font-size: 16px; text-align: left; background: var(--paper-warm); border: 1px solid var(--line); padding: 12px 16px; cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .qcm-opt:hover:not(:disabled) { background: var(--paper-deep); }
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 12px; font-weight: 600; }
+    
+    .ru-source { color: var(--ink-soft); font-style: italic; margin-bottom: 12px; }
+    .translation-input { width: 100%; font-family: 'Newsreader', serif; font-size: 18px; border: 1px solid var(--line-strong); background: var(--paper-warm); padding: 12px 16px; border-radius: 2px; color: var(--ink); }
+    .translation-input:focus { outline: none; border-color: var(--burgundy); background: var(--paper); }
+
+    .feedback { margin-top: 8px; font-size: 15px; }
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 6px 12px; display: inline-block; border-radius: 2px; }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 6px 12px; display: inline-block; border-radius: 2px; }
+    
+    .exercise-actions { margin-top: 32px; }
+    .btn-primary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: var(--burgundy); color: var(--paper); padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; border-radius: 2px; }
+    .btn-primary:hover { background: var(--burgundy-soft); }
+    .btn-secondary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 13px 28px; cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    /* Recap */
+    .recap { background: var(--ink); text-align: center; border-bottom: none; }
+    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; }
+    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-size: 22px; margin: 24px 0 48px; }
+    .recap-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--paper); border: 1px solid var(--paper); padding: 14px 28px; cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .btn-restart:hover { background: var(--paper); color: var(--ink); }
+    .btn-dashboard { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: var(--ochre); color: var(--ink); padding: 14px 28px; text-decoration: none; transition: background 0.2s; border-radius: 2px; display: inline-block; }
+    .btn-dashboard:hover { background: var(--ochre-deep); color: var(--paper); }
+
+    /* Footer */
+    .footer { padding: 48px 32px; text-align: center; border-top: 1px solid var(--line); background: var(--paper-warm); }
+
+    /* Utilities */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .hero-ornament { display: none; }
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+      .meta-bar { flex-wrap: wrap; gap: 16px; }
+      .nav { padding: 16px 20px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(111,26,42,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(26,29,41,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Hanken Grotesk', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Newsreader', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(168,50,26,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="dot"></span>Français <em>avec</em> Charles
+  </div>
+  <div class="nav-right">
+    <span id="nav-save-status">✓ Sauvegardé</span>
+    <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+    <span class="nav-level">Boîte à outils</span>
+    <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Vocabulaire · Лексика</div>
+    <h1>Le vocabulaire <em style="color:var(--burgundy)">parisien</em> et ses expressions</h1>
+    <p class="subtitle-ru">Как понимать настоящих парижан</p>
+    
+    <div class="meta-bar">
+      <span>Tous Niveaux · Уровни</span>
+      <span>20 min · Продолжительность</span>
+      <span>5 Exercices · Упражнения</span>
+      <span>Lecture + Pratique</span>
+    </div>
+    
+    <span class="hero-ornament">❦</span>
+  </div>
+</header>
+
+<section id="intro" class="reveal">
+  <div class="container">
+    <div class="section-label">
+      <div class="eyebrow-line"></div>
+      <span class="section-num">I.</span>
+      <span class="section-title">INTRODUCTION · ВВЕДЕНИЕ</span>
+    </div>
+
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p class="col-label">Français</p>
+        <p>Paris possède son propre écosystème linguistique. Au-delà du français standard, les Parisiens utilisent au quotidien un mélange d'argot ancien, de verlan (mots à l'envers) et d'expressions liées à la géographie de la ville. Maîtriser ce vocabulaire n'est pas qu'une question de mode : c'est essentiel pour comprendre une conversation informelle, une série télévisée ou pour s'intégrer lors d'un séjour dans la capitale.</p>
+      </div>
+      <div class="col-ru">
+        <p class="col-label">Русский</p>
+        <p>В Париже существует своя собственная лингвистическая экосистема. Помимо стандартного французского, парижане ежедневно используют смесь старого сленга (арго), верлана (слов наоборот) и выражений, связанных с географией города. Владение этой лексикой — не просто дань моде: это необходимо для понимания неформальной беседы, телесериала или для адаптации во время пребывания в столице. Это похоже на разницу между литературным русским и живой московской разговорной речью.</p>
+      </div>
+    </div>
+
+    <div class="nota-bene">
+      <strong>Nota bene</strong>
+      Ce vocabulaire s'utilise principalement à l'oral et dans un contexte informel. Ne l'utilisez pas dans une lettre administrative ou professionnelle !
+    </div>
+  </div>
+</section>
+
+<section id="incontournables" class="reveal">
+  <div class="container">
+    <div class="section-label">
+      <div class="eyebrow-line"></div>
+      <span class="section-num">II.</span>
+      <span class="section-title">LES INCONTOURNABLES · ОСНОВНЫЕ СЛОВА</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Mot / Expression</th>
+          <th>Exemple FR</th>
+          <th>Traduction RU</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Paname (n.m.)</td>
+          <td>Bienvenue à Paname !</td>
+          <td>Париж (ласковое сленговое название)</td>
+        </tr>
+        <tr>
+          <td>Le taf (n.m.)</td>
+          <td>J'ai trop de taf pour l'Éducation Nationale.</td>
+          <td>Работа, "пахота"</td>
+        </tr>
+        <tr>
+          <td>Le périph (n.m.)</td>
+          <td>Mon Peugeot Boxer roule super bien sur le périph.</td>
+          <td>Периферик (парижская кольцевая автодорога)</td>
+        </tr>
+        <tr>
+          <td>Un troquet (n.m.)</td>
+          <td>On se retrouve dans un petit troquet au coin de la rue.</td>
+          <td>Типичное маленькое парижское кафе/бар</td>
+        </tr>
+        <tr>
+          <td>Grave (adv.)</td>
+          <td>C'est grave bien ce morceau de Vivaldi.</td>
+          <td>Очень, жестко (усилитель, аналог "реально")</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top: 48px;">Le cas de l'adverbe "Grave"</h3>
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p>À l'origine, "grave" signifie sérieux ou dangereux. À Paris, il s'utilise pour dire "très" ou pour confirmer ce que dit l'autre personne ("C'est clair !").</p>
+      </div>
+      <div class="col-ru">
+        <p>Изначально "grave" означает серьезный или опасный. В Париже он используется в значении "очень" или для подтверждения слов собеседника ("Это точно! / Сто пудов!").</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usage" class="reveal">
+  <div class="container">
+    <div class="section-label">
+      <div class="eyebrow-line"></div>
+      <span class="section-num">III.</span>
+      <span class="section-title">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+    </div>
+
+    <h3>Cas 1 — S'orienter dans la ville</h3>
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p>Les Parisiens divisent la ville en deux grâce à la Seine, et font une distinction stricte entre la ville même et ce qui l'entoure.</p>
+      </div>
+      <div class="col-ru">
+        <p>Парижане делят город на две части благодаря Сене и делают строгое различие между самим городом и тем, что его окружает.</p>
+      </div>
+    </div>
+    <div class="example">
+      <em>La <strong class="verb-target">Rive Droite</strong> est plus animée, mais la <strong class="verb-target">Rive Gauche</strong> est très chic.</em>
+      <span class="example-trans">Правый берег более оживленный, но Левый берег очень шикарный.</span>
+    </div>
+    <div class="example">
+      <em>J'habite <strong class="verb-target">intra-muros</strong> dans le 11e arrondissement.</em>
+      <span class="example-trans">Я живу в пределах города (внутри кольцевой) в 11-м округе.</span>
+    </div>
+
+    <h3 style="margin-top: 48px;">Cas 2 — Le rythme de vie</h3>
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p>Pour décrire la routine épuisante de la vie parisienne, on utilise souvent un trio de mots célèbre. Quand on veut se détendre, on utilise l'adjectif "posé".</p>
+      </div>
+      <div class="col-ru">
+        <p>Чтобы описать изнурительную рутину парижской жизни, часто используют знаменитую тройку слов. Когда хотят расслабиться, используют прилагательное "posé" (на чиле, спокойно).</p>
+      </div>
+    </div>
+    <div class="example">
+      <em>En ce moment, c'est <strong class="verb-target">métro-boulot-dodo</strong>.</em>
+      <span class="example-trans">Сейчас у меня сплошная рутина: метро-работа-сон.</span>
+    </div>
+    <div class="example">
+      <em>Dimanche après-midi, j'étais <strong class="verb-target">posé</strong> avec mon chien César.</em>
+      <span class="example-trans">В воскресенье днем я отдыхал (чиллил) со своей собакой Сезаром.</span>
+    </div>
+
+    <h3 style="margin-top: 48px;">Cas 3 — Exprimer son mécontentement</h3>
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p>Les Parisiens sont réputés pour se plaindre. Pour exprimer l'agacement, la frustration ou l'injustice, l'expression "avoir le seum" (venue de l'arabe) est incontournable.</p>
+      </div>
+      <div class="col-ru">
+        <p>Парижане славятся тем, что любят жаловаться. Чтобы выразить раздражение, разочарование или несправедливость, обязательно используется выражение "avoir le seum" (пришло из арабского).</p>
+      </div>
+    </div>
+    <div class="example">
+      <em>Charles n'a pas pu venir, j'ai grave <strong class="verb-target">le seum</strong>.</em>
+      <span class="example-trans">Шарль не смог приехать, мне жутко обидно.</span>
+    </div>
+    <div class="example">
+      <em>Il pleut encore sur Ailly-sur-Somme, on a <strong class="verb-target">le seum</strong>.</em>
+      <span class="example-trans">В Айи-сюр-Сомм опять идет дождь, бесит.</span>
+    </div>
+  </div>
+</section>
+
+<section id="pieges" class="reveal">
+  <div class="container">
+    <div class="section-label">
+      <div class="eyebrow-line"></div>
+      <span class="section-num">IV.</span>
+      <span class="section-title">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+    </div>
+
+    <h3>Piège 1 — "Banlieue" vs "Province"</h3>
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p>Attention ! Pour un Parisien, la "banlieue" c'est la zone urbaine qui touche directement Paris (souvent accessible en métro ou RER). Le reste de la France (même de très grandes villes comme Lyon ou de petits villages de Picardie) est appelé la "province".</p>
+      </div>
+      <div class="col-ru">
+        <p>Внимание! Для парижанина "banlieue" (пригород) — это городская зона, непосредственно прилегающая к Парижу. Остальная часть Франции называется "province" (провинция).</p>
+      </div>
+    </div>
+    <div class="example">
+      <em style="color:var(--rouge); text-decoration:line-through;">Il va dans sa datcha en banlieue à 300 km.</em>
+      <em style="color:var(--olive);">Il va dans sa maison de campagne en province.</em>
+      <span class="example-trans">Он едет в свой загородный дом в провинцию.</span>
+    </div>
+    <div class="nota-bene" style="margin-top: 16px;">
+      <strong>Règle à retenir</strong>
+      Tout ce qui n'est pas Paris ou sa proche banlieue est la "province".
+    </div>
+
+    <h3 style="margin-top: 48px;">Piège 2 — Les tics de langage : "Du coup" et "Genre"</h3>
+    <div class="bilingual-grid">
+      <div class="col-fr">
+        <p>Les russophones traduisent souvent mot à mot pour faire des liens logiques. Les Parisiens remplissent leurs phrases avec "du coup" (donc / alors) et "genre" (comme / par exemple).</p>
+      </div>
+      <div class="col-ru">
+        <p>Русскоговорящие часто переводят дословно, чтобы создать логические связи. Парижане заполняют свои предложения словами "du coup" (в итоге / значит / короче) и "genre" (типа / вроде того).</p>
+      </div>
+    </div>
+    <div class="example">
+      <em style="color:var(--rouge); text-decoration:line-through;">Je n'avais pas d'argent, alors j'ai fait comme ça.</em>
+      <em style="color:var(--olive);"><strong class="verb-target">Du coup</strong>, j'ai fait <strong class="verb-target">genre</strong> j'avais oublié mon portefeuille.</em>
+      <span class="example-trans">Короче, я сделал вид, типа забыл кошелек.</span>
+    </div>
+  </div>
+</section>
+
+<section id="exercices" class="reveal">
+  <div class="container">
+    <div class="section-label">
+      <div class="eyebrow-line"></div>
+      <span class="section-num">V.</span>
+      <span class="section-title">EXERCICES · УПРАЖНЕНИЯ</span>
+    </div>
+
+    <!-- Exercice A -->
+    <div class="exercise-block">
+      <div class="exercise-header">
+        <h3>Exercice A — Complétion libre</h3>
+        <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+      </div>
+      <p class="exercise-instructions">Complétez avec le mot parisien qui convient au contexte (taf, périph, Paname, troquet, seum, posé). · Вставьте парижское слово, подходящее по контексту.</p>
+
+      <div class="fill-item">
+        <span class="fill-sentence">1. Je suis coincé dans les bouchons sur le <input type="text" class="fill-input" id="a1" placeholder="...">, j'arriverai en retard.</span>
+        <div class="feedback" id="fb_a1"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">2. J'adore me promener dans les rues de <input type="text" class="fill-input" id="a2" placeholder="..."> le dimanche.</span>
+        <div class="feedback" id="fb_a2"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">3. Nikita n'a pas validé son code en Python, il a grave le <input type="text" class="fill-input" id="a3" placeholder="...">.</span>
+        <div class="feedback" id="fb_a3"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">4. Le soir, on aime bien boire un café dans ce petit <input type="text" class="fill-input" id="a4" placeholder="..."> de quartier pour débattre de la philosophie de Kant.</span>
+        <div class="feedback" id="fb_a4"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">5. Après une longue journée, je suis enfin <input type="text" class="fill-input" id="a5" placeholder="..."> sur mon canapé.</span>
+        <div class="feedback" id="fb_a5"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">6. J'ai trop de <input type="text" class="fill-input" id="a6" placeholder="..."> en ce moment avec l'Éducation Nationale.</span>
+        <div class="feedback" id="fb_a6"></div>
+      </div>
+
+      <div class="exercise-actions">
+        <button class="btn-primary" onclick="verifyA()">Vérifier · Проверить</button>
+      </div>
+    </div>
+
+    <!-- Exercice B -->
+    <div class="exercise-block">
+      <div class="exercise-header">
+        <h3>Exercice B — Choix binaire</h3>
+        <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+      </div>
+      <p class="exercise-instructions">Sélectionnez le bon mot d'argot/vocabulaire. · Выберите правильное сленговое/разговорное слово.</p>
+
+      <div class="binary-item">
+        <p class="binary-sentence">1. Il habite dans le centre, vraiment ___.</p>
+        <div class="binary-options">
+          <button class="btn-option" onclick="checkBinary(this, 'province', 'intra-muros', 'fb_b1', 'b1')">en province</button>
+          <button class="btn-option" onclick="checkBinary(this, 'intra-muros', 'intra-muros', 'fb_b1', 'b1')">intra-muros</button>
+        </div>
+        <div class="feedback" id="fb_b1"></div>
+      </div>
+      <div class="binary-item">
+        <p class="binary-sentence">2. Ce gâteau fait avec le Magimix est ___ bon !</p>
+        <div class="binary-options">
+          <button class="btn-option" onclick="checkBinary(this, 'grave', 'grave', 'fb_b2', 'b2')">grave</button>
+          <button class="btn-option" onclick="checkBinary(this, 'genre', 'grave', 'fb_b2', 'b2')">genre</button>
+        </div>
+        <div class="feedback" id="fb_b2"></div>
+      </div>
+      <div class="binary-item">
+        <p class="binary-sentence">3. Mon Peugeot Boxer de 173 000 km, c'est ma ___. (voiture en argot)</p>
+        <div class="binary-options">
+          <button class="btn-option" onclick="checkBinary(this, 'caisse', 'caisse', 'fb_b3', 'b3')">caisse</button>
+          <button class="btn-option" onclick="checkBinary(this, 'Rive Gauche', 'caisse', 'fb_b3', 'b3')">Rive Gauche</button>
+        </div>
+        <div class="feedback" id="fb_b3"></div>
+      </div>
+      <div class="binary-item">
+        <p class="binary-sentence">4. Je suis fatigué, c'est la routine : métro-___-dodo.</p>
+        <div class="binary-options">
+          <button class="btn-option" onclick="checkBinary(this, 'taf', 'boulot', 'fb_b4', 'b4')">taf</button>
+          <button class="btn-option" onclick="checkBinary(this, 'boulot', 'boulot', 'fb_b4', 'b4')">boulot</button>
+        </div>
+        <div class="feedback" id="fb_b4"></div>
+      </div>
+      <div class="binary-item">
+        <p class="binary-sentence">5. Il fait semblant, il fait ___ de ne pas m'entendre.</p>
+        <div class="binary-options">
+          <button class="btn-option" onclick="checkBinary(this, 'genre', 'genre', 'fb_b5', 'b5')">genre</button>
+          <button class="btn-option" onclick="checkBinary(this, 'du coup', 'genre', 'fb_b5', 'b5')">du coup</button>
+        </div>
+        <div class="feedback" id="fb_b5"></div>
+      </div>
+    </div>
+
+    <!-- Exercice C -->
+    <div class="exercise-block">
+      <div class="exercise-header">
+        <h3>Exercice C — Identifier l'expression</h3>
+        <span class="score-display">Score : <span id="scoreC">0</span> / 6</span>
+      </div>
+      <p class="exercise-instructions">Remplacez les mots entre parenthèses par l'équivalent parisien correct. · Замените слова в скобках на правильный парижский эквивалент.</p>
+
+      <div class="fill-item">
+        <span class="fill-sentence">1. Cet appartement sur la Rive <input type="text" class="fill-input" id="c1" placeholder="(sud)"> de la Seine est magnifique.</span>
+        <div class="feedback" id="fb_c1"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">2. J'ai vraiment <input type="text" class="fill-input" id="c2" placeholder="(la frustration)"> d'avoir perdu mes clés.</span>
+        <div class="feedback" id="fb_c2"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">3. Il habite en <input type="text" class="fill-input" id="c3" placeholder="(périphérie directe)">.</span>
+        <div class="feedback" id="fb_c3"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">4. C'est <input type="text" class="fill-input" id="c4" placeholder="(extrêmement)"> difficile de comprendre Gödel.</span>
+        <div class="feedback" id="fb_c4"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">5. On se boit un verre dans le <input type="text" class="fill-input" id="c5" placeholder="(bistrot)"> en bas ?</span>
+        <div class="feedback" id="fb_c5"></div>
+      </div>
+      <div class="fill-item">
+        <span class="fill-sentence">6. Il pleut, <input type="text" class="fill-input" id="c6" placeholder="(en conséquence)"> je reste chez moi.</span>
+        <div class="feedback" id="fb_c6"></div>
+      </div>
+
+      <div class="exercise-actions">
+        <button class="btn-primary" onclick="verifyC()">Vérifier · Проверить</button>
+      </div>
+    </div>
+
+    <!-- Exercice D -->
+    <div class="exercise-block">
+      <div class="exercise-header">
+        <h3>Exercice D — QCM</h3>
+        <span class="score-display">Score : <span id="scoreD">0</span> / 5</span>
+      </div>
+      <p class="exercise-instructions">Choisissez la seule réponse correcte selon le vocabulaire parisien. · Выберите единственный правильный ответ.</p>
+
+      <div class="qcm-item">
+        <p class="qcm-question"><strong>1.</strong> Que signifie l'expression "Je suis au bout de ma vie" ?</p>
+        <div class="qcm-options">
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d1', 'd1')"><em class="opt-letter">A.</em> Je vais mourir.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, true, 'fb_d1', 'd1')"><em class="opt-letter">B.</em> Je suis extrêmement fatigué(e) ou désespéré(e).</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d1', 'd1')"><em class="opt-letter">C.</em> Je déménage.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d1', 'd1')"><em class="opt-letter">D.</em> Je suis très vieux.</button>
+        </div>
+        <div class="feedback" id="fb_d1"></div>
+      </div>
+
+      <div class="qcm-item">
+        <p class="qcm-question"><strong>2.</strong> Si quelqu'un vous dit "C'est chanmé", qu'en pense-t-il ?</p>
+        <div class="qcm-options">
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d2', 'd2')"><em class="opt-letter">A.</em> C'est méchant.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d2', 'd2')"><em class="opt-letter">B.</em> C'est ennuyeux.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, true, 'fb_d2', 'd2')"><em class="opt-letter">C.</em> C'est génial/impressionnant.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d2', 'd2')"><em class="opt-letter">D.</em> C'est dangereux.</button>
+        </div>
+        <div class="feedback" id="fb_d2"></div>
+      </div>
+
+      <div class="qcm-item">
+        <p class="qcm-question"><strong>3.</strong> "Mon pote habite de l'autre côté du périph." Où habite-t-il ?</p>
+        <div class="qcm-options">
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d3', 'd3')"><em class="opt-letter">A.</em> Sur la Rive Gauche.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, true, 'fb_d3', 'd3')"><em class="opt-letter">B.</em> En banlieue.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d3', 'd3')"><em class="opt-letter">C.</em> À Paname.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d3', 'd3')"><em class="opt-letter">D.</em> Dans le 1er arrondissement.</button>
+        </div>
+        <div class="feedback" id="fb_d3"></div>
+      </div>
+
+      <div class="qcm-item">
+        <p class="qcm-question"><strong>4.</strong> Charles et Nikita vont au "taf". Où vont-ils ?</p>
+        <div class="qcm-options">
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d4', 'd4')"><em class="opt-letter">A.</em> Au théâtre.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d4', 'd4')"><em class="opt-letter">B.</em> Au café.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, true, 'fb_d4', 'd4')"><em class="opt-letter">C.</em> Au travail.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d4', 'd4')"><em class="opt-letter">D.</em> À l'université.</button>
+        </div>
+        <div class="feedback" id="fb_d4"></div>
+      </div>
+
+      <div class="qcm-item">
+        <p class="qcm-question"><strong>5.</strong> Un "Bobo" parisien, c'est quoi ?</p>
+        <div class="qcm-options">
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d5', 'd5')"><em class="opt-letter">A.</em> Une petite blessure.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, true, 'fb_d5', 'd5')"><em class="opt-letter">B.</em> Un Bourgeois-Bohème.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d5', 'd5')"><em class="opt-letter">C.</em> Un chien de race.</button>
+          <button class="qcm-opt" onclick="checkQCM(this, false, 'fb_d5', 'd5')"><em class="opt-letter">D.</em> Un ticket de métro.</button>
+        </div>
+        <div class="feedback" id="fb_d5"></div>
+      </div>
+    </div>
+
+    <!-- Exercice E -->
+    <div class="exercise-block">
+      <div class="exercise-header">
+        <h3>Exercice E — Traduction</h3>
+        <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+      </div>
+      <p class="exercise-instructions">Traduisez en français en utilisant le vocabulaire ou les expressions de la leçon. · Переведите на французский, используя лексику или выражения из урока.</p>
+
+      <div class="translation-item">
+        <p class="ru-source">1. Я выгуливаю Сезара (César) на Левом берегу.</p>
+        <input type="text" class="translation-input" id="e1" placeholder="Écrivez votre traduction...">
+        <div class="feedback" id="fb_e1"></div>
+      </div>
+      <div class="translation-item">
+        <p class="ru-source">2. Короче (В итоге), я остался дома.</p>
+        <input type="text" class="translation-input" id="e2" placeholder="Écrivez votre traduction...">
+        <div class="feedback" id="fb_e2"></div>
+      </div>
+      <div class="translation-item">
+        <p class="ru-source">3. Это реально очень вкусно!</p>
+        <input type="text" class="translation-input" id="e3" placeholder="Écrivez votre traduction...">
+        <div class="feedback" id="fb_e3"></div>
+      </div>
+      <div class="translation-item">
+        <p class="ru-source">4. У меня полно работы на этой неделе.</p>
+        <input type="text" class="translation-input" id="e4" placeholder="Écrivez votre traduction...">
+        <div class="feedback" id="fb_e4"></div>
+      </div>
+      <div class="translation-item">
+        <p class="ru-source">5. Париж — красивый город.</p>
+        <input type="text" class="translation-input" id="e5" placeholder="Écrivez votre traduction...">
+        <div class="feedback" id="fb_e5"></div>
+      </div>
+
+      <div class="exercise-actions">
+        <button class="btn-primary" onclick="verifyE()">Vérifier · Проверить</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="recap" id="recap-section">
+  <div class="container">
+    <div class="eyebrow" style="color: var(--ochre);">Résultat · Результат</div>
+    <div class="total-score">
+      <span class="score-num" id="totalNum">0</span>
+      <span class="score-den"> / <span id="totalDen">27</span></span>
+    </div>
+    <p class="recap-message" id="recapMessage" style="color: var(--paper);">Terminez tous les exercices pour voir votre résultat.</p>
+    <div class="recap-actions">
+      <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
+      <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <em style="font-family:'Fraunces', serif; color:var(--burgundy);">Français avec Charles</em><br>
+  <span style="font-family:'Hanken Grotesk', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-faint); margin-top: 8px; display: inline-block;">
+    — Toujours apprendre · Всегда учиться
+  </span>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // State
+  const STORAGE_KEY = "lesson_progress_tools-vocab-parisien";
+  let scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+  let done = { A: false, B: false, C: false, D: false, E: false };
+
+  // Utility
+  function normalize(s) {
+    return s.toLowerCase().replace(/[.,!?;:'"\-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  // Exercice A
+  const ansA = [
+    ["periph", "périph", "peripherique", "périphérique"],
+    ["paname"],
+    ["seum"],
+    ["troquet"],
+    ["pose", "posé", "posee", "posée"],
+    ["taf"]
+  ];
+  const fbTextA = [
+    "périph — autoroute autour de Paris.",
+    "Paname — surnom de Paris.",
+    "seum — frustration, énervement.",
+    "troquet — bistrot / petit café.",
+    "posé — détendu, relax.",
+    "taf — travail."
+  ];
+
+  function verifyA() {
+    let score = 0;
+    for (let i = 1; i <= 6; i++) {
+      const input = document.getElementById("a" + i);
+      const val = normalize(input.value);
+      const fb = document.getElementById("fb_a" + i);
+      
+      let isCorrect = false;
+      for (const accepted of ansA[i-1]) {
+        if (val === normalize(accepted)) { isCorrect = true; break; }
+      }
+
+      if (isCorrect) {
+        input.style.borderBottomColor = "var(--olive)";
+        fb.innerHTML = "<span class=\"correct\">✓ <em>" + ansA[i-1][0] + "</em> — " + fbTextA[i-1] + "</span>";
+        score++;
+      } else {
+        input.style.borderBottomColor = "var(--rouge)";
+        fb.innerHTML = "<span class=\"incorrect\">✗ La forme correcte est <em><strong>" + ansA[i-1][0] + "</strong></em>.</span>";
+      }
+    }
+    document.getElementById("scoreA").textContent = score;
+    scores.A = score; done.A = true;
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+
+  // Exercice B
+  const feedbackB_data = {
+    "b1": { c: "Intra-muros s'oppose à la banlieue.", i: "Non, le centre de Paris, c'est intra-muros." },
+    "b2": { c: "Grave s'utilise ici comme adverbe d'intensité.", i: "Genre s'utilise pour donner un exemple ou dire "comme"." },
+    "b3": { c: "Une caisse est le mot d'argot pour une voiture.", i: "La Rive Gauche est un quartier, pas un véhicule !" },
+    "b4": { c: "L'expression consacrée est toujours "métro-boulot-dodo", on ne dit pas métro-taf-dodo.", i: "Même si taf signifie travail, l'expression figée utilise "boulot"." },
+    "b5": { c: "Faire genre = faire semblant.", i: "Du coup exprime la conséquence, pas la simulation." }
+  };
+  let binaryAns = { b1: false, b2: false, b3: false, b4: false, b5: false };
+
+  function checkBinary(btn, selected, correct, fbId, qId) {
+    if (done.B && binaryAns[qId] !== undefined) return;
+    const container = btn.parentElement;
+    const buttons = container.querySelectorAll(".btn-option");
+    buttons.forEach(b => b.disabled = true);
+    
+    const fb = document.getElementById(fbId);
+    if (selected === correct) {
+      btn.style.background = "rgba(74,93,35,0.1)";
+      btn.style.borderColor = "var(--olive)";
+      btn.style.color = "var(--olive)";
+      fb.innerHTML = "<span class=\"correct\">✓ " + feedbackB_data[qId].c + "</span>";
+      binaryAns[qId] = true;
+    } else {
+      btn.style.background = "rgba(168,50,26,0.1)";
+      btn.style.borderColor = "var(--rouge)";
+      btn.style.color = "var(--rouge)";
+      fb.innerHTML = "<span class=\"incorrect\">✗ " + feedbackB_data[qId].i + "</span>";
+      binaryAns[qId] = false;
+    }
+    
+    let s = 0;
+    for (let k in binaryAns) { if(binaryAns[k] === true) s++; }
+    document.getElementById("scoreB").textContent = s;
+    scores.B = s;
+    
+    let allAnswered = true;
+    for(let i=1; i<=5; i++) { if(document.getElementById("fb_b"+i).innerHTML === "") allAnswered = false; }
+    if(allAnswered) { done.B = true; saveToLocalStorage(); updateTotalScore(); }
+  }
+
+  // Exercice C
+  const ansC = [
+    ["gauche"],
+    ["le seum", "seum"],
+    ["banlieue", "la banlieue"],
+    ["grave", "trop"],
+    ["troquet"],
+    ["du coup"]
+  ];
+  const fbTextC = [
+    "Gauche — à Paris, on ne dit pas Rive Sud, mais Rive Gauche.",
+    "le seum — l'expression pour la frustration.",
+    "banlieue — la périphérie directe de Paris.",
+    "grave — pour dire extrêmement.",
+    "troquet — mot parisien pour bistrot.",
+    "du coup — tic de langage très courant pour la conséquence."
+  ];
+
+  function verifyC() {
+    let score = 0;
+    for (let i = 1; i <= 6; i++) {
+      const input = document.getElementById("c" + i);
+      const val = normalize(input.value);
+      const fb = document.getElementById("fb_c" + i);
+      
+      let isCorrect = false;
+      for (const accepted of ansC[i-1]) {
+        if (val === normalize(accepted)) { isCorrect = true; break; }
+      }
+
+      if (isCorrect) {
+        input.style.borderBottomColor = "var(--olive)";
+        fb.innerHTML = "<span class=\"correct\">✓ <em>" + ansC[i-1][0] + "</em> — " + fbTextC[i-1] + "</span>";
+        score++;
+      } else {
+        input.style.borderBottomColor = "var(--rouge)";
+        fb.innerHTML = "<span class=\"incorrect\">✗ La forme correcte est <em><strong>" + ansC[i-1][0] + "</strong></em>.</span>";
+      }
+    }
+    document.getElementById("scoreC").textContent = score;
+    scores.C = score; done.C = true;
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+
+  // Exercice D (QCM)
+  const feedbackD_data = {
+    "d1": "Expression dramatique très utilisée pour dire qu'on est épuisé ou qu'on n'en peut plus.",
+    "d2": ""Chanmé" est le verlan de "méchant", mais il est utilisé positivement pour dire "génial".",
+    "d3": "Le périphérique sépare Paris intra-muros de la banlieue.",
+    "d4": "Taf = Travail (Travail À Faire).",
+    "d5": "Bobo (Bourgeois-Bohème) désigne les parisiens aisés qui ont un mode de vie alternatif."
+  };
+  let qcmAns = { d1: false, d2: false, d3: false, d4: false, d5: false };
+
+  function checkQCM(btn, isCorrect, fbId, qId) {
+    const container = btn.parentElement;
+    const buttons = container.querySelectorAll(".qcm-opt");
+    buttons.forEach(b => b.disabled = true);
+    
+    const fb = document.getElementById(fbId);
+    if (isCorrect) {
+      btn.style.background = "rgba(74,93,35,0.1)";
+      btn.style.borderColor = "var(--olive)";
+      fb.innerHTML = "<span class=\"correct\">✓ Correct. " + feedbackD_data[qId] + "</span>";
+      qcmAns[qId] = true;
+    } else {
+      btn.style.background = "rgba(168,50,26,0.1)";
+      btn.style.borderColor = "var(--rouge)";
+      fb.innerHTML = "<span class=\"incorrect\">✗ Incorrect. " + feedbackD_data[qId] + "</span>";
+      qcmAns[qId] = false;
+    }
+    
+    let s = 0;
+    for (let k in qcmAns) { if(qcmAns[k] === true) s++; }
+    document.getElementById("scoreD").textContent = s;
+    scores.D = s;
+    
+    let allAnswered = true;
+    for(let i=1; i<=5; i++) { if(document.getElementById("fb_d"+i).innerHTML === "") allAnswered = false; }
+    if(allAnswered) { done.D = true; saveToLocalStorage(); updateTotalScore(); }
+  }
+
+  // Exercice E
+  const ansE = [
+    ["je promene cesar sur la rive gauche", "je promene le chien sur la rive gauche"],
+    ["du coup je suis reste a la maison", "du coup je suis restee a la maison", "du coup je suis reste chez moi", "du coup je suis restee chez moi"],
+    ["c est grave bon", "ca c est grave bon", "c est vraiment grave bon"],
+    ["j ai plein de taf cette semaine", "j ai trop de taf cette semaine", "j ai beaucoup de taf cette semaine"],
+    ["paname est une belle ville", "c est une belle ville paname", "paris est une belle ville"]
+  ];
+  const fbTextE = [
+    "Je promène César sur la Rive Gauche.",
+    "Du coup, je suis resté(e) à la maison / chez moi.",
+    "C'est grave bon !",
+    "J'ai plein de taf cette semaine. / J'ai trop de taf cette semaine.",
+    "Paname est une belle ville."
+  ];
+
+  function verifyE() {
+    let score = 0;
+    for (let i = 1; i <= 5; i++) {
+      const input = document.getElementById("e" + i);
+      const val = normalize(input.value);
+      const fb = document.getElementById("fb_e" + i);
+      
+      let isCorrect = false;
+      for (const accepted of ansE[i-1]) {
+        if (val === normalize(accepted)) { isCorrect = true; break; }
+      }
+
+      if (isCorrect) {
+        input.style.borderColor = "var(--olive)";
+        fb.innerHTML = "<span class=\"correct\">✓ <em>" + fbTextE[i-1] + "</em></span>";
+        score++;
+      } else {
+        input.style.borderColor = "var(--rouge)";
+        fb.innerHTML = "<span class=\"incorrect\">✗ Réponses possibles : <em><strong>" + fbTextE[i-1] + "</strong></em></span>";
+      }
+    }
+    document.getElementById("scoreE").textContent = score;
+    scores.E = score; done.E = true;
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+
+  // Score global et LocalStorage
+  function getScoreMessage(pct) {
+    if (pct === 1)   return { fr: "Parfait !", ru: "Превосходно !", color: "var(--olive)" };
+    if (pct >= 0.8)  return { fr: "Très bien !", ru: "Очень хорошо !", color: "var(--olive)" };
+    if (pct >= 0.6)  return { fr: "Bien !", ru: "Хорошо !", color: "var(--ochre)" };
+    if (pct >= 0.4)  return { fr: "Continuez !", ru: "Продолжайте !", color: "var(--ochre-deep)" };
+    return           { fr: "À revoir.", ru: "Нужно повторить.", color: "var(--rouge)" };
+  }
+
+  function updateTotalScore() {
+    const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+    const max = 27; // 6 + 5 + 6 + 5 + 5
+    const pct = total / max;
+
+    document.getElementById("totalNum").textContent = total;
+
+    if (done.A && done.B && done.C && done.D && done.E) {
+      const msg = getScoreMessage(pct);
+      document.getElementById("recapMessage").innerHTML = msg.fr + " · " + msg.ru;
+      document.getElementById("totalNum").style.color = msg.color;
+      
+      if (typeof saveProgressToFirebase === "function") {
+        saveProgressToFirebase(Math.round(pct * 100));
+      }
+    }
+  }
+
+  function saveToLocalStorage() {
+    try {
+      const data = {};
+      document.querySelectorAll(".fill-input, .translation-input").forEach(inp => { data[inp.id] = inp.value; });
+      data["scores"] = scores;
+      data["done"] = done;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function restoreProgress() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      document.querySelectorAll(".fill-input, .translation-input").forEach(inp => {
+        if (data[inp.id] !== undefined) inp.value = data[inp.id];
+      });
+      document.getElementById("nav-resume-badge").style.display = "none";
+    } catch(e) {}
+  }
+
+  function restartLesson() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+
+  let saveTimer;
+  document.addEventListener("input", e => {
+    if (e.target.matches(".fill-input, .translation-input")) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveToLocalStorage, 800);
+    }
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) document.getElementById("nav-resume-badge").style.display = "inline-block";
+    } catch(e) {}
+  });
+
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+    authDomain: "francais-avec-charles.firebaseapp.com",
+    projectId: "francais-avec-charles",
+    storageBucket: "francais-avec-charles.firebasestorage.app",
+    messagingSenderId: "782000189020",
+    appId: "1:782000189020:web:910e722b7e4f2524778099"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.saveProgressToFirebase = async function(scorePct) {
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      await setDoc(doc(db, "users", user.uid, "progress", "tools-vocab-parisien"), {
+        completed: true,
+        score: scorePct,
+        completedAt: new Date().toISOString()
+      });
+      const status = document.getElementById("nav-save-status");
+      if (status) {
+        status.style.opacity = "1";
+        setTimeout(() => status.style.opacity = "0", 3000);
+      }
+    } catch(e) {
+      console.error("Erreur sauvegarde:", e);
+    }
+  };
+
+  onAuthStateChanged(auth, user => {
+    if (!user) window.location.href = "../login.html";
+  });
+</script>
+
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pedagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pedagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">20 messages/jour</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question... / Ваш вопрос..." rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+<script>
+  const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 20;
+  document.getElementById('chat-toggle').addEventListener('click', () => { document.getElementById('chat-panel').classList.toggle('open'); });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ messages: chatHistory }) });
+      const data = await res.json();
+      if (!res.ok) { addChatMessage(data.error || 'Erreur serveur', 'error'); }
+      else { addChatMessage(data.reply, 'bot'); chatHistory.push({ role: 'assistant', content: data.reply }); chatRemaining = data.remaining; document.getElementById('chat-limit-label').textContent = chatRemaining + ' message' + (chatRemaining > 1 ? 's' : '') + ' restant' + (chatRemaining > 1 ? 's' : ''); }
+    } catch(e) { addChatMessage('Erreur de connexion / Ошибка подключения', 'error'); }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>
+
