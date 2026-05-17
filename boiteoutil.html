@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boîte à outils · Français avec Charles</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1d29;--ink-soft:#3a3f52;--ink-faint:#6b7080;--paper:#f4ecdc;--paper-warm:#ebe1cc;--paper-deep:#e2d6b9;--burgundy:#6f1a2a;--burgundy-soft:#8b2c3e;--ochre:#b8893a;--ochre-deep:#8e6822;--olive:#4a5d23;--rouge:#a8321a;--line:rgba(26,29,41,0.16);--line-strong:rgba(26,29,41,0.4);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--paper);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.65;font-weight:380;position:relative;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(184,137,58,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(111,26,42,.06) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.container{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-brand{font-family:'Fraunces',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
+.nav-brand em{color:var(--burgundy);font-style:italic;}
+.nav-back{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--ochre-deep);}
+
+.hero{padding:80px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+.hero-ornament{position:absolute;right:-20px;top:-20px;font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:200px;color:var(--ink);opacity:.04;line-height:1;user-select:none;pointer-events:none;}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.eyebrow-line{width:32px;height:1px;background:var(--ochre);}
+.eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ochre-deep);}
+h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(42px,7vw,80px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:16px;}
+h1 em{color:var(--ochre-deep);font-style:italic;}
+.hero-subtitle{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ink-soft);margin-bottom:32px;max-width:580px;}
+
+.tools-nav{padding:40px 0 48px;border-bottom:1px solid var(--line);}
+.tools-nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.tool-nav-item{background:var(--paper);padding:20px 22px;text-decoration:none;color:var(--ink);transition:background .2s;display:flex;flex-direction:column;gap:6px;}
+.tool-nav-item:hover{background:var(--paper-warm);}
+.tool-nav-item.active{border-top:2px solid var(--ochre);background:rgba(184,137,58,.06);}
+.tool-nav-icon{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--ochre);line-height:1;}
+.tool-nav-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ochre-deep);}
+.tool-nav-desc{font-family:'Newsreader',serif;font-style:italic;font-size:13px;color:var(--ink-faint);}
+.tool-nav-item.coming .tool-nav-label{color:var(--ink-faint);}
+.tool-nav-item.coming .tool-nav-icon{opacity:.3;}
+
+.tool-section{padding:64px 0;border-bottom:1px solid var(--line);}
+.section-header{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
+.section-numeral{font-family:'Fraunces',serif;font-style:italic;font-size:20px;font-weight:400;color:var(--ochre);flex-shrink:0;}
+.section-label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ochre-deep);}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(26px,3.5vw,40px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin-bottom:12px;}
+h2 em{color:var(--ochre-deep);font-style:italic;}
+h3{font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--ink);margin-bottom:8px;}
+
+.intro-text{font-size:18px;color:var(--ink-soft);font-style:italic;max-width:640px;margin-bottom:48px;line-height:1.75;}
+.intro-text em{color:var(--ochre-deep);font-style:italic;}
+
+/* FICHE */
+.fiche{border:1px solid var(--line);margin-bottom:32px;}
+.fiche-header{padding:18px 24px;background:rgba(184,137,58,.07);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;}
+.fiche-num{font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:28px;color:var(--ochre);opacity:.5;line-height:1;flex-shrink:0;}
+.fiche-title{font-family:'Fraunces',serif;font-weight:500;font-size:19px;color:var(--ink);}
+.fiche-title em{color:var(--ochre-deep);font-style:italic;}
+.fiche-body{padding:24px;}
+.fiche-body p{color:var(--ink-soft);font-style:italic;font-size:17px;line-height:1.7;margin-bottom:16px;}
+.fiche-body p:last-child{margin-bottom:0;}
+.fiche-body em{color:var(--ochre-deep);font-style:italic;}
+
+/* EXEMPLES */
+.exemple{border-left:2px solid var(--ochre);padding:6px 0 6px 18px;margin:10px 0;font-style:italic;color:var(--ink-soft);font-size:17px;}
+.exemple strong{font-style:normal;font-weight:600;background:rgba(184,137,58,.12);padding:1px 4px;}
+.exemple .ru{display:block;font-size:14px;color:var(--ink-faint);margin-top:4px;}
+
+/* TABLEAU */
+.table-wrap{overflow-x:auto;margin:20px 0;}
+table{width:100%;border-collapse:collapse;font-size:16px;}
+th{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--ochre-deep);padding:10px 16px;text-align:left;border-bottom:2px solid var(--line);background:rgba(184,137,58,.05);}
+td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink-soft);font-style:italic;}
+td strong{font-style:normal;color:var(--ink);}
+tr:hover td{background:var(--paper-warm);}
+
+/* ASTUCE */
+.astuce{background:rgba(184,137,58,.07);border-left:3px solid var(--ochre);padding:16px 20px;margin:20px 0;}
+.astuce-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);margin-bottom:6px;}
+.astuce p{font-size:16px;color:var(--ink-soft);font-style:italic;margin:0;}
+
+footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-index:1;}
+.footer-sig{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:18px;color:var(--ochre);}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  .container{padding:0 20px;}
+  .tools-nav-grid{grid-template-columns:1fr 1fr;}
+  h1{font-size:clamp(36px,10vw,56px);}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+      <a href="dashboard.html" class="nav-back">← Mon espace</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament">⚙</div>
+  <div class="container">
+    <div class="eyebrow reveal">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Ressources · Инструменты</span>
+    </div>
+    <h1 class="reveal">Boîte à <em>outils.</em></h1>
+    <p class="hero-subtitle reveal">Fiches pratiques, tableaux et astuces pour tous les niveaux — à consulter à tout moment, sans contrainte.<br><span style="font-size:16px;color:var(--ink-faint)">Практические материалы для всех уровней.</span></p>
+  </div>
+</section>
+
+<div class="tools-nav">
+  <div class="container">
+    <div class="tools-nav-grid reveal">
+      <a href="#accords" class="tool-nav-item active">
+        <span class="tool-nav-icon">I.</span>
+        <span class="tool-nav-label">Accords</span>
+        <span class="tool-nav-desc">Genre & nombre</span>
+      </a>
+      <a href="#pronoms" class="tool-nav-item">
+        <span class="tool-nav-icon">II.</span>
+        <span class="tool-nav-label">Pronoms</span>
+        <span class="tool-nav-desc">Sujets & COD/COI</span>
+      </a>
+      <div class="tool-nav-item coming">
+        <span class="tool-nav-icon">III.</span>
+        <span class="tool-nav-label">Conjugaison</span>
+        <span class="tool-nav-desc">Bientôt · Скоро</span>
+      </div>
+      <div class="tool-nav-item coming">
+        <span class="tool-nav-icon">IV.</span>
+        <span class="tool-nav-label">Vocabulaire</span>
+        <span class="tool-nav-desc">Bientôt · Скоро</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION I : ACCORDS -->
+<section class="tool-section" id="accords">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Accords · Согласование</span>
+    </div>
+    <h2 class="reveal">Genre & <em>nombre.</em></h2>
+    <p class="intro-text reveal">En français, les noms, adjectifs et articles s'accordent en <em>genre</em> (masculin/féminin) et en <em>nombre</em> (singulier/pluriel). Voici les règles essentielles.</p>
+
+    <div class="fiche reveal">
+      <div class="fiche-header">
+        <span class="fiche-num">1</span>
+        <span class="fiche-title">Les articles <em>définis</em></span>
+      </div>
+      <div class="fiche-body">
+        <div class="table-wrap">
+          <table>
+            <tr><th></th><th>Masculin singulier</th><th>Féminin singulier</th><th>Pluriel (m/f)</th></tr>
+            <tr><td><strong>Article</strong></td><td>le / l'</td><td>la / l'</td><td>les</td></tr>
+            <tr><td><strong>Exemple</strong></td><td><em>le garçon, l'homme</em></td><td><em>la fille, l'école</em></td><td><em>les enfants</em></td></tr>
+            <tr><td><strong>Russe</strong></td><td>мальчик, мужчина</td><td>девочка, школа</td><td>дети</td></tr>
+          </table>
+        </div>
+        <div class="astuce">
+          <div class="astuce-label">Astuce · Совет</div>
+          <p>Devant une voyelle ou un <em>h</em> muet, <strong>le</strong> et <strong>la</strong> deviennent <strong>l'</strong> : <em>l'ami, l'heure</em>. · Перед гласной или немым <em>h</em> артикль сокращается.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fiche reveal">
+      <div class="fiche-header">
+        <span class="fiche-num">2</span>
+        <span class="fiche-title">Accord de <em>l'adjectif</em></span>
+      </div>
+      <div class="fiche-body">
+        <p>L'adjectif s'accorde toujours avec le nom qu'il qualifie. En règle générale : on ajoute <em>-e</em> au féminin et <em>-s</em> au pluriel.</p>
+        <div class="exemple"><strong>grand</strong> → <strong>grande</strong> → <strong>grands</strong> → <strong>grandes</strong><span class="ru">большой → большая → большие</span></div>
+        <div class="exemple">Un homme <strong>intelligent</strong> / Une femme <strong>intelligente</strong><span class="ru">Умный мужчина / Умная женщина</span></div>
+        <div class="astuce">
+          <div class="astuce-label">Attention · Внимание</div>
+          <p>Si l'adjectif termine déjà par <em>-e</em> au masculin, le féminin ne change pas : <em>un homme <strong>sympathique</strong> / une femme <strong>sympathique</strong></em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION II : PRONOMS -->
+<section class="tool-section" id="pronoms">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">Pronoms · Местоимения</span>
+    </div>
+    <h2 class="reveal">Pronoms <em>essentiels.</em></h2>
+    <p class="intro-text reveal">Les pronoms remplacent un nom pour éviter les répétitions. Voici les pronoms <em>sujets</em> et <em>compléments</em> indispensables.</p>
+
+    <div class="fiche reveal">
+      <div class="fiche-header">
+        <span class="fiche-num">1</span>
+        <span class="fiche-title">Pronoms <em>sujets</em></span>
+      </div>
+      <div class="fiche-body">
+        <div class="table-wrap">
+          <table>
+            <tr><th>Pronom</th><th>Russe</th><th>Exemple</th></tr>
+            <tr><td><strong>je / j'</strong></td><td>я</td><td><em>Je parle français.</em></td></tr>
+            <tr><td><strong>tu</strong></td><td>ты</td><td><em>Tu aimes la musique ?</em></td></tr>
+            <tr><td><strong>il / elle</strong></td><td>он / она</td><td><em>Elle est étudiante.</em></td></tr>
+            <tr><td><strong>nous</strong></td><td>мы</td><td><em>Nous apprenons le français.</em></td></tr>
+            <tr><td><strong>vous</strong></td><td>вы / Вы</td><td><em>Vous comprenez ?</em></td></tr>
+            <tr><td><strong>ils / elles</strong></td><td>они</td><td><em>Ils habitent à Paris.</em></td></tr>
+          </table>
+        </div>
+        <div class="astuce">
+          <div class="astuce-label">Vous de politesse · Вежливое «вы»</div>
+          <p><strong>Vous</strong> s'utilise aussi pour s'adresser à une seule personne de façon formelle — comme le «Вы» russe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fiche reveal">
+      <div class="fiche-header">
+        <span class="fiche-num">2</span>
+        <span class="fiche-title">Pronoms <em>COD</em> — Complément d'objet direct</span>
+      </div>
+      <div class="fiche-body">
+        <p>Le pronom COD remplace un nom <em>sans préposition</em> : je vois <strong>Marie</strong> → je <strong>la</strong> vois.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Pronom</th><th>Remplace</th><th>Exemple</th></tr>
+            <tr><td><strong>me / m'</strong></td><td>moi</td><td><em>Il me regarde.</em></td></tr>
+            <tr><td><strong>te / t'</strong></td><td>toi</td><td><em>Je t'entends.</em></td></tr>
+            <tr><td><strong>le / la / l'</strong></td><td>lui / elle</td><td><em>Je la connais.</em></td></tr>
+            <tr><td><strong>nous</strong></td><td>nous</td><td><em>Il nous appelle.</em></td></tr>
+            <tr><td><strong>vous</strong></td><td>vous</td><td><em>Je vous invite.</em></td></tr>
+            <tr><td><strong>les</strong></td><td>eux / elles</td><td><em>Tu les vois ?</em></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-sig">Boîte à outils · Français avec Charles</div></footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
