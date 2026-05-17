@@ -18,6 +18,12 @@ service cloud.firestore {
       allow create: if isOwner(uid);
     }
 
+    // Leçons — lecture publique pour tout utilisateur connecté
+    match /lessons/{lessonId} {
+      allow read: if request.auth != null;
+      allow write: if isTeacher();
+    }
+
     // Progression des étudiants
     match /users/{uid}/progress/{lessonId} {
       allow read, write: if isOwner(uid);
