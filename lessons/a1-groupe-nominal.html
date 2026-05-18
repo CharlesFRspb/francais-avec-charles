@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Français avec Charles — Le groupe nominal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 20px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 5vw, 52px); margin-bottom: 24px; color: var(--ink); }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px; margin-bottom: 16px; }
+    
+    .container { max-width: 1080px; padding: 0 32px; margin: 0 auto; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); position: relative; }
+    
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(244,236,220,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { font-family: 'Newsreader', serif; font-size: 18px; color: var(--ink); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); margin-right: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    #nav-save-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+    .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; color: var(--ink-faint); text-transform: uppercase; }
+    .nav-back { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--burgundy); }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 120px 0 80px; border-bottom: 1px solid var(--line); }
+    .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%); pointer-events: none; }
+    .hero-ornament { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; opacity: 0.08; color: var(--burgundy); pointer-events: none; user-select: none; }
+    .eyebrow { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy); margin-bottom: 24px; }
+    .subtitle-ru { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 24px; color: var(--ink-soft); margin-bottom: 48px; max-width: 800px; }
+    .meta-bar { display: flex; gap: 48px; padding-top: 32px; border-top: 1px solid var(--line); font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
+    .meta-item { display: flex; flex-direction: column; gap: 8px; }
+    .meta-value { color: var(--ink); font-weight: 600; font-size: 13px; }
+
+    /* Sections */
+    .section-label { margin-bottom: 40px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); margin-bottom: 16px; }
+    .section-num { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 24px; margin-right: 12px; }
+    .section-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep); }
+    
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
+    .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.03); padding: 16px 20px; }
+    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 12px; }
+    
+    p { margin-bottom: 16px; }
+    .nota-bene { font-size: 16px; color: var(--ink-soft); font-style: italic; background: var(--paper-warm); padding: 16px 24px; border-left: 2px solid var(--ochre); margin: 24px 0; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin: 32px 0; }
+    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ochre-deep); padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { font-family: 'Newsreader', serif; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+
+    .formula { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 32px 0; padding: 24px; background: rgba(255,255,255,0.4); border: 1px solid var(--line); justify-content: center; }
+    .pill { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 16px; background: var(--paper); border: 1px solid var(--line-strong); }
+    .pill-op { font-family: 'Fraunces', serif; font-size: 20px; color: var(--burgundy); }
+    .pill-det { background: rgba(184,137,58,0.1); color: var(--ochre-deep); border-color: rgba(184,137,58,0.3); }
+    .pill-nom { background: rgba(111,26,42,0.1); color: var(--burgundy); border-color: rgba(111,26,42,0.3); }
+    .pill-adj { background: rgba(30,58,95,0.1); color: var(--bleu); border-color: rgba(30,58,95,0.3); }
+
+    .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin-bottom: 16px; }
+    .example em { display: block; font-style: italic; color: var(--ink); font-size: 20px; margin-bottom: 4px; }
+    .example-trans { display: block; font-size: 16px; color: var(--ink-soft); }
+    .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; }
+    
+    .trap-block { background: rgba(168,50,26,0.03); border: 1px solid rgba(168,50,26,0.1); padding: 24px; margin-bottom: 24px; }
+    .trap-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--rouge); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .trap-title::before { content: '!'; display: inline-block; width: 20px; height: 20px; background: var(--rouge); color: white; border-radius: 50%; text-align: center; line-height: 20px; font-size: 14px; font-weight: bold; }
+    .strike { text-decoration: line-through; color: var(--rouge); margin-right: 12px; }
+
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: var(--ink); margin: 32px 0; border: 1px solid var(--line); }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .video-caption { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; letter-spacing: 0.05em; color: var(--ink-faint); text-align: center; margin-bottom: 32px; }
+
+    /* Exercices */
+    .exercise-block { border-left: 3px solid var(--burgundy); padding-left: 24px; margin-bottom: 64px; background: var(--paper); }
+    .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-faint); }
+    .exercise-instructions { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; font-style: italic; }
+    .exercise-actions { margin-top: 24px; }
+    
+    .btn-primary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: var(--burgundy); color: var(--paper); padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; border-radius: 2px; }
+    .btn-primary:hover { background: var(--burgundy-soft); }
+    .btn-primary:disabled { background: var(--ink-faint); cursor: not-allowed; }
+    .btn-secondary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 13px 28px; cursor: pointer; transition: background 0.2s, color 0.2s; border-radius: 2px; }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    /* Fill in the blanks */
+    .fill-item { margin-bottom: 20px; }
+    .fill-sentence { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 18px; }
+    .fill-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; border: none; border-bottom: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 2px 4px; min-width: 140px; border-radius: 0; }
+    .fill-input:focus { outline: none; border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.06); }
+
+    /* Binary & QCM */
+    .binary-item, .qcm-item { margin-bottom: 24px; }
+    .binary-sentence, .qcm-question { margin-bottom: 12px; font-weight: 500; }
+    .binary-options { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-option, .qcm-opt { font-family: 'Newsreader', serif; font-size: 17px; background: var(--paper-warm); border: 1px solid var(--line); padding: 8px 16px; cursor: pointer; transition: all 0.2s; border-radius: 2px; text-align: left; }
+    .btn-option:hover, .qcm-opt:hover { background: var(--paper-deep); }
+    .btn-option.selected, .qcm-opt.selected { background: var(--ochre); color: var(--paper); border-color: var(--ochre-deep); }
+    .btn-option:disabled, .qcm-opt:disabled { cursor: not-allowed; opacity: 0.7; }
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 8px; }
+    .qcm-options { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Translation */
+    .translation-item { margin-bottom: 24px; }
+    .ru-source { font-style: italic; color: var(--ink-soft); margin-bottom: 8px; font-size: 16px; border-left: 2px solid var(--line); padding-left: 12px; }
+    .translation-input { width: 100%; font-family: 'Newsreader', serif; font-size: 18px; border: 1px solid var(--line-strong); background: var(--paper-warm); color: var(--ink); padding: 12px 16px; border-radius: 2px; }
+    .translation-input:focus { outline: none; border-color: var(--burgundy); background: var(--paper); }
+
+    /* Feedback */
+    .feedback { margin-top: 8px; font-size: 15px; min-height: 24px; }
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 8px 12px; display: block; border-left: 2px solid var(--olive); }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 8px 12px; display: block; border-left: 2px solid var(--rouge); }
+    .score-banner { margin-top: 24px; padding: 16px; font-weight: 500; border-radius: 2px; }
+
+    /* Recap */
+    .recap { text-align: center; color: var(--paper); padding: 100px 0; }
+    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; line-height: 1; }
+    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-size: 22px; margin: 24px 0 48px; }
+    .recap-actions { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: var(--ochre); color: var(--ink); padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; font-weight: 600; border-radius: 2px; }
+    .btn-restart:hover { background: var(--paper); }
+    .btn-dashboard { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--paper); border: 1px solid var(--paper); padding: 13px 28px; cursor: pointer; transition: background 0.2s, color 0.2s; text-decoration: none; border-radius: 2px; }
+    .btn-dashboard:hover { background: var(--paper); color: var(--ink); }
+
+    /* Footer */
+    .footer { text-align: center; padding: 60px 32px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+      .nav { padding: 16px 20px; }
+      .meta-bar { flex-wrap: wrap; gap: 24px; }
+      .hero-ornament { display: none; }
+      section { padding: 60px 0; }
+      .fill-input { width: 100%; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </div>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <span class="nav-level">Niveau A1</span>
+      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Grammaire · Грамматика</div>
+      <h1>Le <em style="color:var(--burgundy)">groupe nominal</em></h1>
+      <p class="subtitle-ru">Как правильно строить фразы с существительными и прилагательными</p>
+      
+      <div class="meta-bar">
+        <div class="meta-item">
+          <span>Niveau · Уровень</span>
+          <span class="meta-value">A1</span>
+        </div>
+        <div class="meta-item">
+          <span>Durée · Время</span>
+          <span class="meta-value">20 min</span>
+        </div>
+        <div class="meta-item">
+          <span>Exercices · Упражнения</span>
+          <span class="meta-value">5 blocs</span>
+        </div>
+        <div class="meta-item">
+          <span>Format · Формат</span>
+          <span class="meta-value">Leçon + Pratique</span>
+        </div>
+      </div>
+      <span class="hero-ornament">❦</span>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">I.</span>
+        <span class="section-title">INTRODUCTION · ВВЕДЕНИЕ</span>
+      </div>
+      
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p class="col-label">Français</p>
+          <p>En français, le groupe nominal (GN) est un groupe de mots formé autour d'un nom. C'est l'un des éléments de base de la phrase.</p>
+          <p>Au minimum, il est composé d'un déterminant (comme un article) et d'un nom. Très souvent, on y ajoute un ou plusieurs adjectifs pour donner plus de détails. Comprendre comment organiser ces mots est essentiel pour faire des phrases correctes.</p>
+        </div>
+        <div class="col-ru">
+          <p class="col-label">Русский</p>
+          <p>Во французском языке именная группа (groupe nominal) — это группа слов, образованная вокруг существительного. Это один из базовых элементов предложения.</p>
+          <p>Как минимум, она состоит из детерминатива (например, артикля) и существительного. Очень часто к ней добавляют одно или несколько прилагательных, чтобы дать больше деталей. Понимание того, как организовать эти слова, необходимо для построения правильных предложений.</p>
+        </div>
+      </div>
+
+      <div class="nota-bene">
+        <strong>Nota bene :</strong> En russe, on peut dire simplement <em>"Книга интересная"</em> (Livre intéressant). En français, le mot ne vient presque jamais seul. Il a toujours besoin de son "compagnon" : le déterminant (<em style="color:var(--burgundy)">le</em> livre, <em style="color:var(--burgundy)">un</em> livre, <em style="color:var(--burgundy)">mon</em> livre).
+      </div>
+    </div>
+  </section>
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">II.</span>
+        <span class="section-title">FORMATION · ОБРАЗОВАНИЕ</span>
+      </div>
+
+      <p>La structure de base la plus courante est la suivante :</p>
+      
+      <div class="formula">
+        <span class="pill pill-det">Déterminant</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-nom">Nom</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-adj" style="opacity:0.7">(Adjectif)</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Structure</th>
+            <th>Exemple FR</th>
+            <th>Traduction RU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Déterminant + Nom</td>
+            <td><strong>Un livre</strong></td>
+            <td>Книга (какая-то)</td>
+          </tr>
+          <tr>
+            <td>Déterminant + Nom</td>
+            <td><strong>La maison</strong></td>
+            <td>Дом (этот)</td>
+          </tr>
+          <tr>
+            <td>Déterminant + Nom + Adjectif</td>
+            <td><strong>Une voiture rouge</strong></td>
+            <td>Красная машина</td>
+          </tr>
+          <tr>
+            <td>Déterminant + Adjectif + Nom</td>
+            <td><strong>Un petit chat</strong></td>
+            <td>Маленький кот</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top: 48px;">1. Le noyau obligatoire · Обязательное ядро</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Le nom est le "chef" du groupe. Le déterminant (un, la, mon, ce...) s'accorde en genre (masculin/féminin) et en nombre (singulier/pluriel) avec ce nom.</p>
+        </div>
+        <div class="col-ru">
+          <p>Существительное — это "главное слово" группы. Детерминатив (артикль, притяжательное местоимение и т.д.) согласуется в роде (мужской/женский) и числе (единственное/множественное) с этим существительным.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em><strong class="verb-target">Le</strong> garçon.</em>
+        <span class="example-trans">Мальчик. (Masculin singulier)</span>
+      </div>
+      <div class="example">
+        <em><strong class="verb-target">Les</strong> filles.</em>
+        <span class="example-trans">Девочки. (Féminin pluriel)</span>
+      </div>
+
+      <h3 style="margin-top: 40px;">2. L'ajout d'un adjectif · Добавление прилагательного</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>L'adjectif donne une information supplémentaire. Lui aussi s'accorde en genre et en nombre avec le nom. Attention, sa place change selon les mots !</p>
+        </div>
+        <div class="col-ru">
+          <p>Прилагательное дает дополнительную информацию. Оно также согласуется в роде и числе с существительным. Внимание, его место меняется в зависимости от слов!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">III.</span>
+        <span class="section-title">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+      </div>
+
+      <h3>Cas 1 — Le groupe nominal minimal · Минимальная именная группа</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>On l'utilise pour désigner simplement une personne, un animal ou une chose, sans donner de description détaillée.</p>
+        </div>
+        <div class="col-ru">
+          <p>Используется для простого обозначения человека, животного или вещи, без детального описания.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Je vois <strong class="verb-target">le train</strong>.</em>
+        <span class="example-trans">Я вижу поезд.</span>
+      </div>
+      <div class="example">
+        <em>Elle a <strong class="verb-target">un frère</strong>.</em>
+        <span class="example-trans">У нее есть брат.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 2 — L'adjectif placé APRÈS le nom · Прилагательное ПОСЛЕ существительного</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>C'est la règle générale en français. La grande majorité des adjectifs (couleurs, nationalités, formes) se placent <strong style="color:var(--burgundy)">après</strong> le nom.</p>
+        </div>
+        <div class="col-ru">
+          <p>Это общее правило во французском языке. Подавляющее большинство прилагательных (цвета, национальности, формы) ставятся после существительного.</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>J'ai acheté une robe <strong class="verb-target">bleue</strong>.</em>
+        <span class="example-trans">Я купила синее платье. (Couleur)</span>
+      </div>
+      <div class="example">
+        <em>C'est un étudiant <strong class="verb-target">russe</strong>.</em>
+        <span class="example-trans">Это русский студент. (Nationalité)</span>
+      </div>
+      <div class="example">
+        <em>Il lit un livre <strong class="verb-target">intéressant</strong>.</em>
+        <span class="example-trans">Он читает интересную книгу.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 3 — L'adjectif placé AVANT le nom · Прилагательное ДО существительного</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Certains adjectifs courts et très fréquents se placent <strong style="color:var(--burgundy)">avant</strong> le nom. Les plus importants à retenir (niveau A1) sont : <em>petit, grand, beau, bon, mauvais, jeune, vieux, nouveau</em>.</p>
+        </div>
+        <div class="col-ru">
+          <p>Некоторые короткие и очень частотные прилагательные ставятся до существительного. Самые важные для запоминания (уровень A1): petit (маленький), grand (большой), beau (красивый), bon (хороший), mauvais (плохой), jeune (молодой), vieux (старый), nouveau (новый).</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Ils habitent dans une <strong class="verb-target">grande</strong> maison.</em>
+        <span class="example-trans">Они живут в большом доме.</span>
+      </div>
+      <div class="example">
+        <em>C'est un <strong class="verb-target">bon</strong> ami.</em>
+        <span class="example-trans">Это хороший друг.</span>
+      </div>
+      <div class="example">
+        <em>Elle a un <strong class="verb-target">petit</strong> chat.</em>
+        <span class="example-trans">У нее есть маленький кот.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">IV.</span>
+        <span class="section-title">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+      </div>
+
+      <div class="trap-block">
+        <div class="trap-title">Piège 1 — L'oubli du déterminant · Пропуск детерминатива</div>
+        <div class="bilingual-grid" style="margin-bottom: 16px;">
+          <div class="col-fr" style="border:none; padding:0;">
+            <p>Comme les articles n'existent pas en russe, l'erreur classique est d'écrire le nom tout seul.</p>
+          </div>
+          <div class="col-ru" style="border:none; background:transparent; padding:0;">
+            <p>Так как в русском языке артиклей нет, классическая ошибка — писать существительное само по себе.</p>
+          </div>
+        </div>
+        <p><span class="strike">Je regarde film.</span> → <em>Je regarde <strong style="color:var(--burgundy)">un</strong> film.</em> (Я смотрю фильм.)</p>
+        <p style="font-style:italic; margin-top:8px; color:var(--ink-soft);">Règle à retenir : Un nom français sort toujours accompagné de son petit déterminant !</p>
+      </div>
+
+      <div class="trap-block">
+        <div class="trap-title">Piège 2 — La place de l'adjectif (Influence du russe)</div>
+        <div class="bilingual-grid" style="margin-bottom: 16px;">
+          <div class="col-fr" style="border:none; padding:0;">
+            <p>En russe, l'adjectif est presque toujours placé avant le nom. En français, c'est généralement l'inverse !</p>
+          </div>
+          <div class="col-ru" style="border:none; background:transparent; padding:0;">
+            <p>В русском прилагательное почти всегда стоит перед существительным. Во французском обычно наоборот!</p>
+          </div>
+        </div>
+        <p><span class="strike">Une rouge pomme.</span> → <em>Une pomme <strong style="color:var(--burgundy)">rouge</strong>.</em> (Красное яблоко.)</p>
+        <p style="font-style:italic; margin-top:8px; color:var(--ink-soft);">Запомните, что во французском существительное — это база, а описание (цвет, форма) идет как дополнение после него. Исключение — только короткие частые слова.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">V.</span>
+        <span class="section-title">VIDÉO · ВИДЕО</span>
+      </div>
+      
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/HfjW_qlf2Yo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="video-caption">Ne vous trompez plus sur la place des mots ! · Больше не ошибайтесь с местом слов!</p>
+      
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Cette vidéo montre visuellement la structure du groupe nominal et vous donne des astuces pour vous souvenir quels adjectifs se placent avant le nom.</p>
+        </div>
+        <div class="col-ru">
+          <p>Это видео наглядно показывает структуру именной группы и дает советы, как запомнить, какие прилагательные ставятся перед существительным.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">VI.</span>
+        <span class="section-title">EXERCICES · УПРАЖНЕНИЯ</span>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice A — L'accord et la place</h3>
+          <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Complétez avec la forme correcte de l'adjectif entre parenthèses. Attention à la place ! · Вставьте правильную форму прилагательного в скобках. Внимание на место!</p>
+        
+        <div class="fill-item">
+          <span class="fill-sentence">1. C'est une voiture (noir). → C'est une voiture <input type="text" class="fill-input ex-input" id="q_a1" autocomplete="off">.</span>
+          <div class="feedback" id="fb_a1"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">2. Il a un (grand) appartement. → Il a un <input type="text" class="fill-input ex-input" id="q_a2" autocomplete="off"> appartement.</span>
+          <div class="feedback" id="fb_a2"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">3. J'aime les pommes (vert). → J'aime les pommes <input type="text" class="fill-input ex-input" id="q_a3" autocomplete="off">.</span>
+          <div class="feedback" id="fb_a3"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">4. C'est un (beau) garçon. → C'est un <input type="text" class="fill-input ex-input" id="q_a4" autocomplete="off"> garçon.</span>
+          <div class="feedback" id="fb_a4"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">5. Elle porte des chaussures (nouveau). → Elle porte des chaussures <input type="text" class="fill-input ex-input" id="q_a5" autocomplete="off">.</span>
+          <div class="feedback" id="fb_a5"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">6. Nous regardons un film (français). → Nous regardons un film <input type="text" class="fill-input ex-input" id="q_a6" autocomplete="off">.</span>
+          <div class="feedback" id="fb_a6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btn_verifyA" onclick="verifyA()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerA" style="display:none"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice B — Le bon ordre</h3>
+          <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Sélectionnez la bonne option pour former un groupe nominal correct. · Выберите правильный вариант.</p>
+        
+        <div class="binary-item">
+          <p class="binary-sentence">1. Je voudrais un ___.</p>
+          <div class="binary-options">
+            <button class="btn-option" id="btn_b1_1" onclick="checkBinary(this, 'b1', true)">café chaud</button>
+            <button class="btn-option" id="btn_b1_2" onclick="checkBinary(this, 'b1', false)">chaud café</button>
+          </div>
+          <div class="feedback" id="fb_b1"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">2. Ils ont acheté une ___ maison.</p>
+          <div class="binary-options">
+            <button class="btn-option" id="btn_b2_1" onclick="checkBinary(this, 'b2', true)">grande</button>
+            <button class="btn-option" id="btn_b2_2" onclick="checkBinary(this, 'b2', false)">grande d'</button>
+          </div>
+          <div class="feedback" id="fb_b2"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">3. Marie est une ___.</p>
+          <div class="binary-options">
+            <button class="btn-option" id="btn_b3_1" onclick="checkBinary(this, 'b3', false)">amie bonne</button>
+            <button class="btn-option" id="btn_b3_2" onclick="checkBinary(this, 'b3', true)">bonne amie</button>
+          </div>
+          <div class="feedback" id="fb_b3"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">4. Je regarde les ___ nuages.</p>
+          <div class="binary-options">
+            <button class="btn-option" id="btn_b4_1" onclick="checkBinary(this, 'b4', false)">gris</button>
+            <button class="btn-option" id="btn_b4_2" onclick="checkBinary(this, 'b4', true)">petits</button>
+          </div>
+          <div class="feedback" id="fb_b4"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">5. C'est un livre ___.</p>
+          <div class="binary-options">
+            <button class="btn-option" id="btn_b5_1" onclick="checkBinary(this, 'b5', true)">intéressant</button>
+            <button class="btn-option" id="btn_b5_2" onclick="checkBinary(this, 'b5', false)">bon</button>
+          </div>
+          <div class="feedback" id="fb_b5"></div>
+        </div>
+        <div class="score-banner" id="bannerB" style="display:none"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice C — Forme précise</h3>
+          <span class="score-display">Score : <span id="scoreC">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Donnez la bonne forme du nom ou de l'adjectif. · Вставьте правильную форму существительного или прилагательного.</p>
+        
+        <div class="fill-item">
+          <span class="fill-sentence">1. Une fille (intelligent) → Une fille <input type="text" class="fill-input ex-input" id="q_c1" autocomplete="off">.</span>
+          <div class="feedback" id="fb_c1"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">2. Des (nouveau) ordinateurs → De <input type="text" class="fill-input ex-input" id="q_c2" autocomplete="off"> ordinateurs.</span>
+          <div class="feedback" id="fb_c2"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">3. Les yeux (bleu) → Les yeux <input type="text" class="fill-input ex-input" id="q_c3" autocomplete="off">.</span>
+          <div class="feedback" id="fb_c3"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">4. Un (vieux) homme → Un <input type="text" class="fill-input ex-input" id="q_c4" autocomplete="off"> homme.</span>
+          <div class="feedback" id="fb_c4"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">5. Beaucoup de (pomme) rouges → Beaucoup de <input type="text" class="fill-input ex-input" id="q_c5" autocomplete="off"> rouges.</span>
+          <div class="feedback" id="fb_c5"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">6. La (premier) classe → La <input type="text" class="fill-input ex-input" id="q_c6" autocomplete="off"> classe.</span>
+          <div class="feedback" id="fb_c6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btn_verifyC" onclick="verifyC()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerC" style="display:none"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice D — QCM</h3>
+          <span class="score-display">Score : <span id="scoreD">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
+        
+        <div class="qcm-item">
+          <p class="qcm-question">1. Quelle phrase est correcte ?</p>
+          <div class="qcm-options" id="grp_d1">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', false, 'Le déterminant et le nom ne peuvent pas être séparés par un adjectif de couleur.')"><em class="opt-letter">A.</em> J'ai un noir chien.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', false, 'Il manque le déterminant (un).')"><em class="opt-letter">B.</em> J'ai chien noir.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', true, 'Correct. Déterminant + Nom + Couleur.')"><em class="opt-letter">C.</em> J'ai un chien noir.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', false, 'Ordre incorrect.')"><em class="opt-letter">D.</em> J'ai le noir chien.</button>
+          </div>
+          <div class="feedback" id="fb_d1"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">2. Le pluriel de "un bel oiseau" est :</p>
+          <div class="qcm-options" id="grp_d2">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', false, 'Le pluriel de beau est beaux.')"><em class="opt-letter">A.</em> des beaus oiseaux</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', true, 'Correct. \'Un\' devient \'de\' devant un adjectif pluriel.')"><em class="opt-letter">B.</em> de beaux oiseaux</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', false, 'Devant un adjectif au pluriel, \'des\' devient généralement \'de\'.')"><em class="opt-letter">C.</em> des beaux oiseaux</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', false, 'On passe de \'un\' (indéfini) à \'les\' (défini) ce qui change le sens.')"><em class="opt-letter">D.</em> les beaux oiseaux</button>
+          </div>
+          <div class="feedback" id="fb_d2"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">3. "La table est petite et ronde." Choisissez le bon groupe nominal :</p>
+          <div class="qcm-options" id="grp_d3">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', false, 'La forme (ronde) se place après le nom.')"><em class="opt-letter">A.</em> La petite ronde table</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', false, 'Ordre incorrect.')"><em class="opt-letter">B.</em> La ronde petite table</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', false, 'Petit doit être avant le nom.')"><em class="opt-letter">C.</em> La table petite ronde</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', true, 'Correct. Petit avant, rond après.')"><em class="opt-letter">D.</em> La petite table ronde</button>
+          </div>
+          <div class="feedback" id="fb_d3"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">4. Choisissez la forme correcte :</p>
+          <div class="qcm-options" id="grp_d4">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', false, 'Vieil se place avant le nom.')"><em class="opt-letter">A.</em> C'est un ami vieil.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', true, 'Correct. Vieux devient vieil devant une voyelle, placé avant le nom.')"><em class="opt-letter">B.</em> C'est un vieil ami.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', false, 'Devant une voyelle masculine, vieux devient vieil.')"><em class="opt-letter">C.</em> C'est un vieux ami.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', false, 'Ami est masculin (un).')"><em class="opt-letter">D.</em> C'est une vieil ami.</button>
+          </div>
+          <div class="feedback" id="fb_d4"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">5. Où place-t-on l'adjectif "russe" ?</p>
+          <div class="qcm-options" id="grp_d5">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', false, 'La nationalité se place toujours après le nom.')"><em class="opt-letter">A.</em> Un russe étudiant.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', true, 'Correct. Les nationalités se placent après le nom.')"><em class="opt-letter">B.</em> Un étudiant russe.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', false, 'Ordre incorrect.')"><em class="opt-letter">C.</em> Le russe étudiant.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', false, 'Cela signifie \'A student of Russian language\'.')"><em class="opt-letter">D.</em> Un étudiant de russe.</button>
+          </div>
+          <div class="feedback" id="fb_d5"></div>
+        </div>
+        <div class="score-banner" id="bannerD" style="display:none"></div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice E — Traduction</h3>
+          <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Traduisez en français. Attention aux déterminants et à la place des adjectifs. · Переведите на французский. Обратите внимание на детерминативы и место прилагательных.</p>
+        
+        <div class="translation-item">
+          <p class="ru-source">1. У меня есть белая кошка.</p>
+          <input type="text" class="translation-input ex-input" id="tr_e1" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e1"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">2. Он живет в большом городе.</p>
+          <input type="text" class="translation-input ex-input" id="tr_e2" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e2"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">3. Это старая машина.</p>
+          <input type="text" class="translation-input ex-input" id="tr_e3" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e3"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">4. Я покупаю свежие овощи (légumes frais).</p>
+          <input type="text" class="translation-input ex-input" id="tr_e4" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e4"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">5. Мы смотрим хороший фильм.</p>
+          <input type="text" class="translation-input ex-input" id="tr_e5" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e5"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btn_verifyE" onclick="verifyE()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerE" style="display:none"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="recap" style="background: var(--ink);">
+    <div class="container">
+      <div class="eyebrow" style="color: var(--ochre);">Résultat · Результат</div>
+      <div class="total-score">
+        <span class="score-num" id="totalNum">0</span>
+        <span class="score-den"> / <span id="totalDen">27</span></span>
+      </div>
+      <p class="recap-message" id="recapMessage" style="color: var(--paper);">Terminez tous les exercices pour voir votre résultat final.</p>
+      <div class="recap-actions">
+        <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
+        <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <em style="font-family:'Fraunces', serif; color:var(--burgundy); font-size:20px;">
+      Français avec Charles
+    </em>
+    <span style="font-family:'Hanken Grotesk', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-faint);">
+      — Toujours apprendre · Всегда учиться
+    </span>
+  </footer>
+
+  <script>
+    const PROGRESS_ID = "a1-groupe-nominal";
+    const STORAGE_KEY = "lesson_progress_" + PROGRESS_ID;
+    
+    let scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    let done = { A: false, B: false, C: false, D: false, E: false };
+    const maxScores = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+    function normalize(s) {
+      return s.toLowerCase().replace(/[.,!?;:'"\-]/g, '').trim();
+    }
+
+    function getScoreMessage(pct) {
+      if (pct === 1)   return { fr: "Parfait ! L'ordre des mots est naturel pour vous.", ru: "Идеально! Порядок слов для вас естественен.", color: "var(--olive)" };
+      if (pct >= 0.8)  return { fr: "Très bien, vous maîtrisez les règles de base.", ru: "Очень хорошо, вы владеете базовыми правилами.", color: "var(--olive)" };
+      if (pct >= 0.6)  return { fr: "Bien, mais attention aux exceptions (petit, grand).", ru: "Хорошо, но будьте осторожны с исключениями (petit, grand).", color: "var(--ochre)" };
+      if (pct >= 0.4)  return { fr: "C'est un début. Révisez la liste des adjectifs placés avant le nom.", ru: "Это начало. Повторите список прилагательных, стоящих перед существительным.", color: "var(--ochre-deep)" };
+      return           { fr: "Ne vous découragez pas, cette structure demande de l'entraînement.", ru: "Не отчаивайтесь, эта структура требует тренировки.", color: "var(--rouge)" };
+    }
+
+    function displayBanner(id, score, max) {
+      const banner = document.getElementById("banner" + id);
+      const msg = getScoreMessage(score / max);
+      banner.style.display = "block";
+      banner.style.background = `rgba(${msg.color === 'var(--olive)' ? '74,93,35' : msg.color === 'var(--rouge)' ? '168,50,26' : '184,137,58'}, 0.1)`;
+      banner.style.color = msg.color;
+      banner.innerHTML = `${msg.fr}<br><span style="font-size:0.9em; opacity:0.8">${msg.ru}</span>`;
+    }
+
+    // EXERCICE A
+    function verifyA() {
+      const answers = ["noire", "grand", "vertes", "beau", "nouvelles", "français"];
+      scores.A = 0;
+      for(let i=1; i<=6; i++) {
+        const inp = document.getElementById("q_a" + i);
+        const fb = document.getElementById("fb_a" + i);
+        const val = normalize(inp.value);
+        if(val === answers[i-1]) {
+          inp.style.borderBottomColor = "var(--olive)";
+          fb.innerHTML = `<span class="correct">✓ <em>${answers[i-1]}</em> — correct</span>`;
+          scores.A++;
+        } else {
+          inp.style.borderBottomColor = "var(--rouge)";
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est <em><strong>${answers[i-1]}</strong></em>.</span>`;
+        }
+      }
+      document.getElementById("scoreA").textContent = scores.A;
+      document.getElementById("btn_verifyA").disabled = true;
+      done.A = true;
+      displayBanner("A", scores.A, maxScores.A);
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    // EXERCICE B
+    const fbTextsB = {
+      b1: { t: "café chaud — la température se place après le nom.", f: "Non : l'adjectif "chaud" se met toujours après le nom." },
+      b2: { t: "grande maison — pas besoin de préposition entre l'adjectif et le nom.", f: "Non : l'adjectif se lie directement au nom." },
+      b3: { t: "bonne amie — "bon/bonne" est un adjectif fréquent qui se place avant.", f: "Non : "bon" fait partie de la liste des adjectifs placés avant le nom." },
+      b4: { t: "les petits nuages — "petit" se place avant le nom. "Gris" se place après.", f: "Non : une couleur (gris) doit se placer après le nom." },
+      b5: { t: "livre intéressant — l'adjectif long se place après. "Bon" devrait être avant (un bon livre).", f: "Non : "bon" doit être placé avant le nom." }
+    };
+
+    function checkBinary(btn, qId, isCorrect) {
+      if(done.B && btn.parentElement.querySelector(".selected")) return;
+      
+      const parent = btn.parentElement;
+      const fb = document.getElementById("fb_" + qId);
+      
+      parent.querySelectorAll(".btn-option").forEach(b => {
+        b.disabled = true;
+        b.classList.remove("selected");
+      });
+      btn.classList.add("selected");
+
+      if(isCorrect) {
+        fb.innerHTML = `<span class="correct">✓ ${fbTextsB[qId].t}</span>`;
+        scores.B++;
+      } else {
+        fb.innerHTML = `<span class="incorrect">✗ ${fbTextsB[qId].f}</span>`;
+      }
+      
+      document.getElementById("scoreB").textContent = scores.B;
+      
+      const answeredB = document.querySelectorAll(".binary-options .selected").length;
+      if(answeredB === maxScores.B) {
+        done.B = true;
+        displayBanner("B", scores.B, maxScores.B);
+        saveToLocalStorage();
+        updateTotalScore();
+      } else {
+        saveToLocalStorage();
+      }
+    }
+
+    // EXERCICE C
+    function verifyC() {
+      const answers = ["intelligente", "nouveaux", "bleus", "vieil", "pommes", "première"];
+      scores.C = 0;
+      for(let i=1; i<=6; i++) {
+        const inp = document.getElementById("q_c" + i);
+        const fb = document.getElementById("fb_c" + i);
+        const val = normalize(inp.value);
+        if(val === answers[i-1]) {
+          inp.style.borderBottomColor = "var(--olive)";
+          fb.innerHTML = `<span class="correct">✓ <em>${answers[i-1]}</em> — correct</span>`;
+          scores.C++;
+        } else {
+          inp.style.borderBottomColor = "var(--rouge)";
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est <em><strong>${answers[i-1]}</strong></em>.</span>`;
+        }
+      }
+      document.getElementById("scoreC").textContent = scores.C;
+      document.getElementById("btn_verifyC").disabled = true;
+      done.C = true;
+      displayBanner("C", scores.C, maxScores.C);
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    // EXERCICE D
+    function checkQCM(btn, qId, isCorrect, explication) {
+      const parent = document.getElementById("grp_" + qId);
+      if(parent.querySelector(".selected")) return;
+
+      parent.querySelectorAll(".qcm-opt").forEach(b => b.disabled = true);
+      btn.classList.add("selected");
+      const fb = document.getElementById("fb_" + qId);
+
+      if(isCorrect) {
+        fb.innerHTML = `<span class="correct">✓ ${explication}</span>`;
+        scores.D++;
+      } else {
+        fb.innerHTML = `<span class="incorrect">✗ ${explication}</span>`;
+      }
+      
+      document.getElementById("scoreD").textContent = scores.D;
+      
+      const answeredD = document.querySelectorAll(".qcm-options .selected").length;
+      if(answeredD === maxScores.D) {
+        done.D = true;
+        displayBanner("D", scores.D, maxScores.D);
+        saveToLocalStorage();
+        updateTotalScore();
+      } else {
+        saveToLocalStorage();
+      }
+    }
+
+    // EXERCICE E
+    function verifyE() {
+      const correctAnswers = [
+        ["jai un chat blanc", "jai une chatte blanche"],
+        ["il habite dans une grande ville"],
+        ["cest une vieille voiture"],
+        ["jachete des legumes frais"],
+        ["nous regardons un bon film"]
+      ];
+      
+      const feedbackCorrect = [
+        "J'ai un chat blanc. / J'ai une chatte blanche. (Couleur après le nom)",
+        "Il habite dans une grande ville. ("Grand" avant le nom)",
+        "C'est une vieille voiture. ("Vieux/vieille" avant le nom)",
+        "J'achète des légumes frais. (N'oubliez pas l'article "des")",
+        "Nous regardons un bon film. ("Bon" se place avant le nom)"
+      ];
+
+      scores.E = 0;
+      for(let i=1; i<=5; i++) {
+        const inp = document.getElementById("tr_e" + i);
+        const fb = document.getElementById("fb_e" + i);
+        const val = normalize(inp.value);
+        // Retirer les accents pour comparer plus souplement
+        const valSansAccents = val.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        
+        let isOk = false;
+        for(let ans of correctAnswers[i-1]) {
+          if(valSansAccents === ans.replace(/[\'\-]/g, '')) isOk = true;
+        }
+
+        if(isOk) {
+          inp.style.borderColor = "var(--olive)";
+          fb.innerHTML = `<span class="correct">✓ Très bien !</span>`;
+          scores.E++;
+        } else {
+          inp.style.borderColor = "var(--rouge)";
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est : <em><strong>${feedbackCorrect[i-1]}</strong></em></span>`;
+        }
+      }
+      
+      document.getElementById("scoreE").textContent = scores.E;
+      document.getElementById("btn_verifyE").disabled = true;
+      done.E = true;
+      displayBanner("E", scores.E, maxScores.E);
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    // RECAP & SYSTEME
+    function updateTotalScore() {
+      const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+      const max = maxScores.A + maxScores.B + maxScores.C + maxScores.D + maxScores.E;
+      const pct = total / max;
+
+      document.getElementById("totalNum").textContent = total;
+      
+      if(done.A && done.B && done.C && done.D && done.E) {
+        const msg = getScoreMessage(pct);
+        document.getElementById("recapMessage").innerHTML = `${msg.fr}<br><span style="font-size:0.8em; opacity:0.8">${msg.ru}</span>`;
+        document.getElementById("totalNum").style.color = msg.color;
+        
+        if (typeof saveProgressToFirebase === "function") {
+          saveProgressToFirebase(Math.round(pct * 100));
+        }
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        const data = {};
+        document.querySelectorAll(".ex-input, .fill-input, .translation-input").forEach(inp => { 
+          data[inp.id] = inp.value; 
+        });
+        data["scores"] = scores;
+        data["done"] = done;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch(e) {}
+    }
+
+    function restoreProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        document.querySelectorAll(".ex-input, .fill-input, .translation-input").forEach(inp => { 
+          if (data[inp.id] !== undefined) inp.value = data[inp.id]; 
+        });
+        document.getElementById("nav-resume-badge").style.display = "none";
+      } catch(e) {}
+    }
+
+    function restartLesson() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    let saveTimer;
+    document.addEventListener("input", e => {
+      if (e.target.matches(".ex-input, .fill-input, .translation-input")) {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveToLocalStorage, 800);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) document.getElementById("nav-resume-badge").style.display = "inline-block";
+      } catch(e) {}
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+      authDomain: "francais-avec-charles.firebaseapp.com",
+      projectId: "francais-avec-charles",
+      storageBucket: "francais-avec-charles.firebasestorage.app",
+      messagingSenderId: "782000189020",
+      appId: "1:782000189020:web:910e722b7e4f2524778099"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    window.saveProgressToFirebase = async function(scorePct) {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await setDoc(doc(db, "users", user.uid, "progress", "a1-groupe-nominal"), {
+          completed: true,
+          score: scorePct,
+          completedAt: new Date().toISOString()
+        });
+        const status = document.getElementById("nav-save-status");
+        if (status) {
+          status.style.opacity = "1";
+          setTimeout(() => status.style.opacity = "0", 3000);
+        }
+      } catch(e) {
+        console.error("Erreur sauvegarde:", e);
+      }
+    };
+
+    onAuthStateChanged(auth, user => {
+      if (!user) window.location.href = "../login.html";
+    });
+  </script>
+</body>
+</html>
