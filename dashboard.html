@@ -104,19 +104,18 @@
   .coming-soon { border: 1px dashed rgba(26,29,41,0.2); padding: 32px; text-align: center; font-family: 'Newsreader', serif; font-style: italic; color: var(--ink-faint); font-size: 16px; }
 
   /* BOÎTE À OUTILS */
-  .tools-section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-  .tools-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .tool-card { background: var(--paper); padding: 32px 28px; position: relative; text-decoration: none; color: var(--ink); display: block; transition: background 0.2s, transform 0.2s; }
-  .tool-card:hover { background: var(--paper-warm); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,29,41,0.07); z-index: 2; }
-  .tool-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--ochre); transition: height 0.3s ease; }
-  .tool-card:hover::before { height: 100%; }
-  .tool-card.coming { opacity: 0.45; cursor: default; pointer-events: none; }
-  .tool-icon { font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 36px; color: var(--ochre); line-height: 1; margin-bottom: 16px; }
-  .tool-card h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; margin-bottom: 6px; }
-  .tool-card h3 em { color: var(--ochre-deep); font-style: italic; }
-  .tool-card p { font-size: 14px; color: var(--ink-soft); font-style: italic; line-height: 1.55; }
-  .tool-badge { display: inline-block; font-family: 'Hanken Grotesk', sans-serif; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; padding: 2px 8px; background: rgba(184,137,58,0.12); color: var(--ochre-deep); margin-bottom: 12px; }
-  @media (max-width: 768px) { .tools-grid { grid-template-columns: 1fr; } }
+  .tools-section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .tools-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .tool-strip-item { background: var(--paper); padding: 18px 22px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); transition: background .2s; position: relative; overflow: hidden; }
+  .tool-strip-item::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--ochre); transition: width .25s ease; }
+  .tool-strip-item:hover { background: var(--paper-warm); }
+  .tool-strip-item:hover::before { width: 100%; }
+  .strip-icon { font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 22px; color: var(--ochre); line-height: 1; flex-shrink: 0; }
+  .strip-label { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--ink); flex: 1; line-height: 1.25; }
+  .strip-label em { color: var(--ochre-deep); font-style: italic; }
+  .strip-arrow { font-size: 16px; color: var(--ochre); flex-shrink: 0; transition: transform .2s; }
+  .tool-strip-item:hover .strip-arrow { transform: translateX(3px); }
+  @media (max-width: 768px) { .tools-strip { grid-template-columns: 1fr 1fr; } }
 
   .all-lessons-section { padding: 48px 0; border-top: 1px solid var(--line); }
   .all-lessons-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
@@ -257,30 +256,26 @@
     <div class="section-header reveal"><span class="section-numeral">II.</span><span class="section-label">Boîte à outils · Инструменты</span></div>
     <h2 class="reveal">Ressources pour <em>tous les niveaux.</em></h2>
     <p class="section-subtitle reveal">Des mini-leçons thématiques accessibles à tous — conjugaison, vocabulaire, culture, astuces.</p>
-    <div class="tools-grid reveal">
-      <a href="boiteoutil.html" class="tool-card">
-        <span class="tool-badge">Tous niveaux</span>
-        <div class="tool-icon">⚙</div>
-        <h3>Boîte à <em>outils</em></h3>
-        <p>Fiches pratiques, rappels de grammaire et astuces disponibles à tout moment, quel que soit votre niveau.</p>
+    <div class="tools-strip reveal">
+      <a href="boiteoutil.html" class="tool-strip-item">
+        <span class="strip-icon">⚙</span>
+        <span class="strip-label">Boîte à <em>outils</em></span>
+        <span class="strip-arrow">→</span>
       </a>
-      <a href="conjugaison.html" class="tool-card">
-        <span class="tool-badge">Tous niveaux</span>
-        <div class="tool-icon">§</div>
-        <h3>Conjugaison <em>express</em></h3>
-        <p>Un verbe, un temps — la conjugaison complète en un instant grâce à l'IA.</p>
+      <a href="conjugaison.html" class="tool-strip-item">
+        <span class="strip-icon">§</span>
+        <span class="strip-label">Conjugaison <em>express</em></span>
+        <span class="strip-arrow">→</span>
       </a>
-      <a href="vocabulaire.html" class="tool-card">
-        <span class="tool-badge">Tous niveaux</span>
-        <div class="tool-icon">¶</div>
-        <h3>Vocabulaire <em>thématique</em></h3>
-        <p>Ateliers de vocabulaire organisés par thème avec exercices bilingues.</p>
+      <a href="vocabulaire.html" class="tool-strip-item">
+        <span class="strip-icon">¶</span>
+        <span class="strip-label">Vocabulaire <em>thématique</em></span>
+        <span class="strip-arrow">→</span>
       </a>
-      <a href="exercice.html" class="tool-card">
-        <span class="tool-badge">Tous niveaux</span>
-        <div class="tool-icon">⁂</div>
-        <h3>Exercice <em>express</em></h3>
-        <p>QCM, texte à trou, remise en ordre — un exercice sur mesure généré par l'IA en un clic.</p>
+      <a href="exercice.html" class="tool-strip-item">
+        <span class="strip-icon">⁂</span>
+        <span class="strip-label">Exercice <em>express</em></span>
+        <span class="strip-arrow">→</span>
       </a>
     </div>
   </div>
