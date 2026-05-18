@@ -77,8 +77,10 @@
   .form-msg.show{display:block;}
 
   .teachers-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);}
-  .teacher-row{background:var(--paper);display:grid;grid-template-columns:2fr 2fr 1fr auto;align-items:center;gap:16px;padding:22px 24px;transition:background 0.2s;}
+  .teacher-row{background:var(--paper);display:grid;grid-template-columns:2fr 2fr 1fr auto auto;align-items:center;gap:16px;padding:22px 24px;transition:background 0.2s;}
   .teacher-row:hover{background:var(--paper-warm);}
+  .btn-migrate{background:none;border:1px solid var(--ochre);color:var(--ochre-deep);font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;padding:7px 14px;cursor:pointer;transition:background 0.2s,color 0.2s;white-space:nowrap;}
+  .btn-migrate:hover{background:var(--ochre);color:var(--paper);}
   .teacher-name{font-family:'Fraunces',serif;font-weight:500;font-size:18px;}
   .teacher-email{font-family:'Newsreader',serif;font-style:italic;font-size:13px;color:var(--ink-faint);margin-top:2px;}
   .teacher-meta{font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.12em;}
@@ -278,11 +280,16 @@ async function loadTeachers() {
         </div>
         <div class="teacher-meta">Créé le <strong>${formatDate(t.created_at)}</strong></div>
         <div class="teacher-meta">Dernière connexion<br><strong>${formatActivity(t.lastLoginAt)}</strong></div>
-        <button class="btn btn-danger btn-sm" data-uid="${t.uid}" data-name="${t.display_name}">Supprimer</button>
+        <button class="btn-migrate" data-action="migrate" data-uid="${t.uid}" data-name="${t.display_name}">Attribuer élèves sans prof →</button>
+        <button class="btn btn-danger btn-sm" data-action="delete" data-uid="${t.uid}" data-name="${t.display_name}">Supprimer</button>
       `;
-      row.querySelector('[data-uid]').addEventListener('click', e => {
+      row.querySelector('[data-action="delete"]').addEventListener('click', e => {
         e.stopPropagation();
         deleteTeacher(t.uid, t.display_name);
+      });
+      row.querySelector('[data-action="migrate"]').addEventListener('click', e => {
+        e.stopPropagation();
+        migrateStudents(t.uid, t.display_name);
       });
       list.appendChild(row);
     }
@@ -326,6 +333,27 @@ document.getElementById('btn-create-teacher').addEventListener('click', async ()
 
   btn.disabled = false; btn.textContent = 'Créer le compte';
 });
+
+// MIGRER ÉLÈVES SANS PROF
+async function migrateStudents(uid, name) {
+  if (!confirm(`Attribuer tous les élèves sans professeur à ${name} ?`)) return;
+  try {
+    const token = await getToken();
+    const res = await fetch(`${BASE}/assignUnattachedStudents`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ teacherUid: uid })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      alert(data.message);
+    } else {
+      alert('Erreur : ' + (data.error || 'Inconnue'));
+    }
+  } catch(e) {
+    alert('Erreur réseau : ' + e.message);
+  }
+}
 
 // SUPPRIMER PROFESSEUR
 async function deleteTeacher(uid, name) {

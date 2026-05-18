@@ -113,11 +113,7 @@ exports.getStudents = onRequest({ cors: true }, async (req, res) => {
 
   try {
     const snap = await db.collection("profiles").where("role", "==", "student").get();
-    // Inclut les étudiants de ce prof ET les anciens étudiants sans teacher_uid (période de transition)
-    const docs = snap.docs.filter(d => {
-      const tu = d.data().teacher_uid;
-      return tu === teacherUid || !tu;
-    });
+    const docs = snap.docs.filter(d => d.data().teacher_uid === teacherUid);
     const students = [];
     for (const doc of docs) {
       const data = doc.data();
@@ -160,6 +156,28 @@ exports.deleteStudent = onRequest({ cors: true }, async (req, res) => {
     await db.collection("profiles").doc(uid).delete();
     await db.collection("teacher_notes").doc(uid).delete();
     res.json({ message: "Compte supprimé." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Attribue tous les étudiants sans teacher_uid à un prof donné (admin, migration one-shot)
+exports.assignUnattachedStudents = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireAdmin(req, res)) return;
+
+  const { teacherUid } = req.body;
+  if (!teacherUid) return res.status(400).json({ error: "teacherUid manquant." });
+
+  try {
+    const snap = await db.collection("profiles").where("role", "==", "student").get();
+    const unattached = snap.docs.filter(d => !d.data().teacher_uid);
+    if (unattached.length === 0) return res.json({ count: 0, message: "Aucun élève à migrer." });
+
+    const batch = db.batch();
+    unattached.forEach(d => batch.update(d.ref, { teacher_uid: teacherUid }));
+    await batch.commit();
+    res.json({ count: unattached.length, message: `${unattached.length} élève(s) attribué(s).` });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
