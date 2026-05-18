@@ -189,6 +189,12 @@
   .hw-card-body { font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; color: var(--ink); line-height: 1.55; }
   .hw-card-date { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.16em; margin-top: 12px; }
   @media (max-width: 768px) { .hw-grid { grid-template-columns: 1fr; } }
+  .suggest-banner { display: flex; align-items: center; gap: 14px; padding: 13px 20px; background: rgba(74,93,35,.06); border-left: 3px solid var(--olive); margin-top: 1px; transition: opacity .3s ease; }
+  .suggest-lbl { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .22em; color: var(--olive); flex-shrink: 0; }
+  .suggest-link { font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; color: var(--ink); text-decoration: none; flex: 1; transition: color .15s; }
+  .suggest-link:hover { color: var(--ochre-deep); }
+  .suggest-dismiss { background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 20px; line-height: 1; padding: 0 4px; transition: color .15s; flex-shrink: 0; }
+  .suggest-dismiss:hover { color: var(--rouge); }
 
   @media (max-width: 768px) {
     .container { padding: 0 20px; } nav { padding: 0 20px; }
@@ -414,6 +420,17 @@
   const MISTRAL_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
   const WOTD_PROMPT = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
 
+  window.dismissSuggestion = async function() {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    try {
+      await updateDoc(doc(db, 'profiles', uid), { suggested_lesson: null });
+      const banner = document.getElementById('suggest-banner');
+      if (banner) banner.style.opacity = '0';
+      setTimeout(() => { const b = document.getElementById('suggest-banner'); if (b) b.remove(); }, 300);
+    } catch(e) {}
+  };
+
   let _wotdCalling = false;
 
   async function loadWordOfDay(uid) {
@@ -537,31 +554,51 @@
     const level = profile.level || 'A1';
     const levelIdx = LEVEL_ORDER.indexOf(level);
 
-    // Devoir & objectif
-    const hasHomework  = profile.homework  && profile.homework.trim();
-    const hasObjective = profile.objective && profile.objective.trim();
-    if (hasHomework || hasObjective) {
+    // Devoir, objectif & leçon suggérée
+    const hasHomework   = profile.homework  && profile.homework.trim();
+    const hasObjective  = profile.objective && profile.objective.trim();
+    const hasSuggestion = profile.suggested_lesson && profile.suggested_lesson.title;
+
+    if (hasHomework || hasObjective || hasSuggestion) {
       document.getElementById('homework-section').style.display = '';
       const grid = document.getElementById('hw-grid');
       grid.innerHTML = '';
-      const dateStr = profile.homework_date?.toDate
-        ? profile.homework_date.toDate().toLocaleDateString('fr-FR', { day:'numeric', month:'long' })
-        : '';
-      if (hasHomework) {
-        grid.innerHTML += `<div class="hw-card">
-          <div class="hw-card-label">Devoir · Домашнее задание</div>
-          <div class="hw-card-body">${profile.homework}</div>
-          ${dateStr ? `<div class="hw-card-date">Assigné le ${dateStr}</div>` : ''}
-        </div>`;
+
+      if (hasHomework || hasObjective) {
+        const dateStr = profile.homework_date?.toDate
+          ? profile.homework_date.toDate().toLocaleDateString('fr-FR', { day:'numeric', month:'long' })
+          : '';
+        if (hasHomework) {
+          grid.innerHTML += `<div class="hw-card">
+            <div class="hw-card-label">Devoir · Домашнее задание</div>
+            <div class="hw-card-body">${profile.homework}</div>
+            ${dateStr ? `<div class="hw-card-date">Assigné le ${dateStr}</div>` : ''}
+          </div>`;
+        }
+        if (hasObjective) {
+          grid.innerHTML += `<div class="hw-card">
+            <div class="hw-card-label">Objectif · Цель</div>
+            <div class="hw-card-body">${profile.objective}</div>
+          </div>`;
+        }
+        if (!hasHomework || !hasObjective) grid.style.gridTemplateColumns = '1fr';
+      } else {
+        grid.style.display = 'none';
       }
-      if (hasObjective) {
-        grid.innerHTML += `<div class="hw-card">
-          <div class="hw-card-label">Objectif · Цель</div>
-          <div class="hw-card-body">${profile.objective}</div>
-        </div>`;
-      }
-      if (!hasHomework || !hasObjective) {
-        grid.style.gridTemplateColumns = '1fr';
+
+      // Leçon suggérée par Charles
+      const existingBanner = document.getElementById('suggest-banner');
+      if (existingBanner) existingBanner.remove();
+      if (hasSuggestion) {
+        const banner = document.createElement('div');
+        banner.className = 'suggest-banner';
+        banner.id = 'suggest-banner';
+        banner.innerHTML = `
+          <span class="suggest-lbl">Charles conseille</span>
+          <a href="${profile.suggested_lesson.file_path}" class="suggest-link">${profile.suggested_lesson.title} →</a>
+          <button class="suggest-dismiss" onclick="window.dismissSuggestion()" title="Ignorer">×</button>
+        `;
+        document.getElementById('hw-grid').insertAdjacentElement('afterend', banner);
       }
     }
 

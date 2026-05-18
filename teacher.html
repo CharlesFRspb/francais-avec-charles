@@ -224,7 +224,7 @@
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, updateDoc, getDocs, collection } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -253,6 +253,23 @@ function showMsg(id, text, ok) {
 }
 
 // AUTH
+let _lessons = [];
+
+async function loadAllLessons() {
+  try {
+    const snap = await getDocs(collection(db, 'lessons'));
+    const list = [];
+    snap.forEach(d => { const data = d.data(); if (data.active !== false) list.push(data); });
+    const LO = { A1:1, A2:2, B1:3, B2:4, C1:5, C2:6 };
+    list.sort((a, b) => {
+      const la = LO[a.level]||99, lb = LO[b.level]||99;
+      if (la !== lb) return la - lb;
+      return (a.order_num||a.order||0) - (b.order_num||b.order||0);
+    });
+    _lessons = list;
+  } catch(e) {}
+}
+
 onAuthStateChanged(auth, async user => {
   if (!user) { window.location.href = 'login.html'; return; }
   const snap = await getDoc(doc(db, 'profiles', user.uid));
@@ -260,6 +277,7 @@ onAuthStateChanged(auth, async user => {
     window.location.href = 'dashboard.html'; return;
   }
   document.getElementById('loading-screen').classList.add('hidden');
+  loadAllLessons();
   loadStudents();
 });
 
@@ -414,7 +432,19 @@ async function loadStudents() {
                 <button class="btn btn-danger btn-sm" data-action="clear-hw" data-uid="${s.uid}">Effacer</button>
               </div>
               <div class="form-msg" id="hw-msg-${s.uid}"></div>
-              <div style="margin-top:32px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
+              <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
+                <div class="detail-block-title">Suggérer une leçon · Рекомендовать</div>
+                ${s.suggested_lesson ? `<div style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;color:var(--olive);margin:6px 0;">✓ En cours : ${s.suggested_lesson.title}</div>` : ''}
+                <select class="level-select" id="suggest-${s.uid}" style="margin-top:6px;">
+                  <option value="">— Choisir une leçon</option>
+                </select>
+                <div class="detail-actions" style="margin-top:8px;">
+                  <button class="btn btn-primary btn-sm" data-action="suggest-lesson" data-uid="${s.uid}">Suggérer →</button>
+                  ${s.suggested_lesson ? `<button class="btn btn-danger btn-sm" data-action="clear-suggestion" data-uid="${s.uid}">Retirer</button>` : ''}
+                </div>
+                <div class="form-msg" id="suggest-msg-${s.uid}"></div>
+              </div>
+              <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
                 <button class="btn btn-danger btn-sm" data-action="delete-student" data-uid="${s.uid}" data-name="${s.display_name}">Supprimer ce compte</button>
               </div>
             </div>
@@ -422,6 +452,16 @@ async function loadStudents() {
         </div>`;
       list.appendChild(row);
     }
+
+    // Peupler les selects de leçons
+    list.querySelectorAll('select[id^="suggest-"]').forEach(sel => {
+      _lessons.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = JSON.stringify({ title: l.title_fr, file_path: l.file_path });
+        opt.textContent = `${l.level} — ${l.title_fr}`;
+        sel.appendChild(opt);
+      });
+    });
 
     // Event listeners sur les lignes
     list.querySelectorAll('.student-main').forEach(el => {
@@ -442,6 +482,8 @@ async function loadStudents() {
         if (action === 'clear-hw')       clearHomework(uid);
         if (action === 'save-notes')     saveNotes(uid);
         if (action === 'delete-student') deleteStudent(uid, btn.dataset.name);
+        if (action === 'suggest-lesson') suggestLesson(uid);
+        if (action === 'clear-suggestion') clearSuggestion(uid);
       });
     });
 
@@ -483,6 +525,28 @@ async function clearHomework(uid) {
   document.getElementById('hw-' + uid).value = '';
   document.getElementById('obj-' + uid).value = '';
   await sendHomework(uid);
+}
+
+async function suggestLesson(uid) {
+  const sel = document.getElementById(`suggest-${uid}`);
+  if (!sel || !sel.value) return;
+  try {
+    const lesson = JSON.parse(sel.value);
+    await updateDoc(doc(db, 'profiles', uid), { suggested_lesson: lesson });
+    showMsg(`suggest-msg-${uid}`, `Leçon suggérée : ${lesson.title} ✓`, true);
+  } catch(e) {
+    showMsg(`suggest-msg-${uid}`, 'Erreur : ' + e.message, false);
+  }
+}
+
+async function clearSuggestion(uid) {
+  try {
+    await updateDoc(doc(db, 'profiles', uid), { suggested_lesson: null });
+    showMsg(`suggest-msg-${uid}`, 'Suggestion retirée', true);
+    setTimeout(() => loadStudents(), 1200);
+  } catch(e) {
+    showMsg(`suggest-msg-${uid}`, 'Erreur : ' + e.message, false);
+  }
 }
 
 async function saveNotes(uid) {
