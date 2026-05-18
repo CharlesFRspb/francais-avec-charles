@@ -191,24 +191,8 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       <div class="exo-form reveal" id="exo-form">
         <div class="select-wrap">
           <span class="exo-label">Thème · Тема</span>
-          <select id="theme-select" class="exo-select">
-            <optgroup label="── A1 ──────────────────────">
-              <option value="Le Présent de l'indicatif">Le Présent</option>
-            </optgroup>
-            <optgroup label="── A2 ──────────────────────">
-              <option value="Le Passé Composé">Le Passé Composé</option>
-              <option value="L'Imparfait">L'Imparfait</option>
-              <option value="Le Futur Proche">Le Futur Proche</option>
-            </optgroup>
-            <optgroup label="── B1 ──────────────────────">
-              <option value="Le Passé Simple">Le Passé Simple</option>
-              <option value="L'Accord des Adjectifs">L'Accord des Adjectifs</option>
-              <option value="Les Verbes Transitifs et Intransitifs">Transitifs / Intransitifs</option>
-            </optgroup>
-            <optgroup label="── B2 ──────────────────────">
-              <option value="Le Subjonctif Passé">Le Subjonctif Passé</option>
-              <option value="Le Futur Antérieur">Le Futur Antérieur</option>
-            </optgroup>
+          <select id="theme-select" class="exo-select" disabled>
+            <option>Chargement…</option>
           </select>
           <span class="select-arrow">▾</span>
         </div>
@@ -264,6 +248,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+  import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -276,6 +261,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   const app  = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const db   = getFirestore(app);
   const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
 
   let currentUser  = null;
@@ -290,8 +276,51 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     if (!user) {
       document.getElementById('auth-gate').style.display = 'block';
       document.getElementById('tool-content').style.display = 'none';
+    } else {
+      loadLessons();
     }
   });
+
+  const LEVEL_ORDER = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+
+  async function loadLessons() {
+    const select = document.getElementById('theme-select');
+    try {
+      const snap = await getDocs(collection(db, 'lessons'));
+      const lessons = [];
+      snap.forEach(d => {
+        const data = d.data();
+        if (data.active !== false) lessons.push(data);
+      });
+
+      lessons.sort((a, b) => {
+        const la = LEVEL_ORDER[a.level] || 99;
+        const lb = LEVEL_ORDER[b.level] || 99;
+        if (la !== lb) return la - lb;
+        return (a.order_num || a.order || 0) - (b.order_num || b.order || 0);
+      });
+
+      select.innerHTML = '';
+      let currentLevel = null;
+      let group = null;
+      lessons.forEach(lesson => {
+        if (lesson.level !== currentLevel) {
+          currentLevel = lesson.level;
+          group = document.createElement('optgroup');
+          group.label = `── ${lesson.level} ──────────────────────`;
+          select.appendChild(group);
+        }
+        const opt = document.createElement('option');
+        opt.value = lesson.title_fr;
+        opt.textContent = lesson.title_fr;
+        group.appendChild(opt);
+      });
+
+      select.disabled = false;
+    } catch(e) {
+      select.innerHTML = '<option>Erreur de chargement</option>';
+    }
+  }
 
   // ── PROMPTS ───────────────────────────────────────────────────────
 
