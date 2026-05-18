@@ -115,6 +115,7 @@
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+  import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -127,6 +128,15 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  async function redirectByRole(user) {
+    const snap = await getDoc(doc(db, 'profiles', user.uid));
+    const role = snap.exists() ? snap.data().role : null;
+    if (role === 'teacher') window.location.href = 'teacher.html';
+    else if (role === 'admin') window.location.href = 'admin.html';
+    else window.location.href = 'dashboard.html';
+  }
 
   // Reveals
   document.querySelectorAll('.reveal').forEach((el, i) => {
@@ -135,7 +145,7 @@
 
   // Si déjà connecté → redirect
   onAuthStateChanged(auth, user => {
-    if (user) window.location.href = 'dashboard.html';
+    if (user) redirectByRole(user);
   });
 
   async function handleLogin() {
@@ -162,9 +172,9 @@
     const email = loginVal.includes('@') ? loginVal : `${loginVal.toLowerCase().replace(/\s+/g, '')}@francaisaveccharles.pro`;
 
     try {
-      await signInWithEmailAndPassword(auth, email, passVal);
+      const cred = await signInWithEmailAndPassword(auth, email, passVal);
       document.getElementById('success-banner').classList.add('visible');
-      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+      setTimeout(() => redirectByRole(cred.user), 1000);
     } catch (error) {
       document.getElementById('error-banner').classList.add('visible');
       document.getElementById('input-password').value = '';
