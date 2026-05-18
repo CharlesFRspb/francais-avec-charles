@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le futur simple · Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 16px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 5vw, 52px); margin-bottom: 24px; color: var(--ink); }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px; margin-bottom: 16px; }
+
+    .eyebrow {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy);
+      display: flex; align-items: center; margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--burgundy); margin-right: 12px; }
+
+    .subtitle-ru {
+      font-family: 'Newsreader', serif; font-style: italic; font-weight: 300;
+      color: var(--ink-soft); font-size: 22px; margin-bottom: 40px;
+    }
+
+    .container { max-width: 1080px; padding: 0 32px; margin: 0 auto; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); position: relative; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(244,236,220,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line); padding: 16px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-brand { font-family: 'Newsreader', serif; font-size: 18px; }
+    .nav-brand em { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); margin-right: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 24px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .nav-level { color: var(--ink-faint); }
+    .nav-back { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--burgundy); }
+    #nav-save-status { color: var(--olive); opacity: 0; transition: opacity 0.4s; letter-spacing: 0.2em; }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; border-radius: 2px; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { position: relative; padding: 120px 0 80px; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%); pointer-events: none; }
+    .hero-ornament { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; opacity: 0.08; color: var(--burgundy); pointer-events: none; user-select: none; }
+    .hero-meta { display: flex; gap: 40px; border-top: 1px solid var(--line); padding-top: 24px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .meta-item span { display: block; font-family: 'Newsreader', serif; font-size: 16px; text-transform: none; letter-spacing: normal; color: var(--ink); font-style: italic; margin-top: 4px; }
+
+    /* SECTIONS */
+    .section-label { margin-bottom: 40px; }
+    .section-num { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 24px; margin-right: 12px; }
+    .section-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep); }
+
+    /* BILINGUAL */
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
+    .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.03); padding: 16px 20px; }
+    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 12px; }
+    p { margin-bottom: 16px; }
+
+    /* ELEMENTS */
+    .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin: 20px 0; }
+    .example em { font-size: 20px; color: var(--ink); display: block; margin-bottom: 4px; }
+    .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; border-radius: 2px; }
+    .example-trans { color: var(--ink-soft); font-size: 16px; display: block; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin: 32px 0; }
+    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ochre-deep); padding: 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+
+    .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0; background: var(--paper-warm); padding: 20px; border: 1px solid var(--line); }
+    .pill { padding: 6px 14px; background: var(--paper); border: 1px solid var(--line-strong); font-family: 'Newsreader', serif; font-size: 16px; }
+    .pill-op { font-family: 'Hanken Grotesk', sans-serif; color: var(--ochre-deep); }
+    .pill-verb { border-color: var(--burgundy); background: rgba(111,26,42,0.05); color: var(--burgundy); font-weight: 600; }
+    .pill-term { border-color: var(--ochre); background: rgba(184,137,58,0.08); color: var(--ochre-deep); font-weight: 600; }
+
+    .nota-bene { font-size: 16px; color: var(--ink-soft); font-style: italic; background: var(--paper-warm); padding: 16px 24px; border-left: 2px solid var(--ochre); margin: 24px 0; }
+
+    .trap-block { background: rgba(168,50,26,0.04); border: 1px solid rgba(168,50,26,0.18); padding: 24px; margin-bottom: 28px; }
+    .trap-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--rouge); margin-bottom: 12px; }
+    .strike { text-decoration: line-through; color: var(--rouge); opacity: 0.8; }
+    .rule-remember { background: var(--paper-warm); border-left: 2px solid var(--ochre); padding: 10px 16px; font-size: 15px; margin-top: 12px; }
+
+    /* VIDEO */
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 1px solid var(--line); margin: 32px 0; border-radius: 2px; }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .video-caption { font-style: italic; color: var(--ink-faint); font-size: 15px; margin-top: 12px; text-align: center; }
+
+    /* EXERCISES */
+    .exercise-block { border-left: 3px solid var(--burgundy); padding-left: 24px; margin-bottom: 60px; }
+    .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); background: var(--paper-warm); padding: 6px 12px; }
+    .exercise-instructions { font-style: italic; color: var(--ink-faint); margin-bottom: 32px; }
+    .fill-item, .binary-item, .qcm-item, .translation-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--line); }
+    .fill-sentence { line-height: 2; }
+
+    .fill-input, .ex-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; border: none; border-bottom: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 2px 6px; min-width: 140px; }
+    .fill-input:focus, .ex-input:focus { outline: none; border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.06); }
+
+    .binary-options { display: flex; gap: 12px; margin-top: 12px; }
+    .btn-option { font-family: 'Newsreader', serif; font-size: 16px; background: var(--paper-warm); border: 1px solid var(--line); padding: 10px 20px; cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .btn-option:hover:not(:disabled) { background: var(--paper-deep); }
+
+    .qcm-question { font-size: 18px; margin-bottom: 12px; }
+    .qcm-options { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .qcm-opt { font-family: 'Newsreader', serif; font-size: 16px; background: var(--paper-warm); border: 1px solid var(--line); padding: 10px 16px; cursor: pointer; transition: all 0.2s; text-align: left; border-radius: 2px; }
+    .qcm-opt:hover:not(:disabled) { background: var(--paper-deep); }
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 12px; }
+
+    .translation-input { width: 100%; font-family: 'Newsreader', serif; font-size: 18px; padding: 12px 16px; background: transparent; border: 1px solid var(--line-strong); margin-top: 12px; border-radius: 2px; }
+    .translation-input:focus { outline: none; border-color: var(--burgundy); background: var(--paper-warm); }
+    .ru-source { font-style: italic; color: var(--ink-soft); margin-bottom: 4px; }
+
+    .feedback { margin-top: 12px; font-size: 16px; min-height: 8px; }
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 8px 12px; display: inline-block; border-radius: 2px; }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 8px 12px; display: inline-block; border-radius: 2px; }
+
+    .btn-primary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: var(--burgundy); color: var(--paper); padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; border-radius: 2px; margin-top: 24px; }
+    .btn-primary:hover:not(:disabled) { background: var(--burgundy-soft); }
+    .btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+    .score-banner { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; padding: 12px 0; margin-top: 16px; display: none; }
+
+    /* RECAP */
+    .recap { text-align: center; color: var(--paper); padding: 80px 0; }
+    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; }
+    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-size: 20px; margin-top: 16px; }
+    .recap-actions { margin-top: 40px; display: flex; justify-content: center; gap: 24px; align-items: center; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--paper); padding: 12px 24px; border: 1px solid rgba(244,236,220,0.4); cursor: pointer; transition: all 0.2s; border-radius: 2px; }
+    .btn-restart:hover { border-color: var(--paper); }
+    .btn-dashboard { color: var(--paper); text-decoration: none; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid rgba(244,236,220,0.3); padding-bottom: 4px; transition: border-color 0.2s; }
+    .btn-dashboard:hover { border-color: var(--paper); }
+
+    .footer { padding: 40px 32px; text-align: center; border-top: 1px solid var(--line); background: var(--paper-warm); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* CHAT */
+    .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(111,26,42,0.3); transition: transform 0.2s, background 0.2s; border-radius: 0; }
+    .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+    .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+    .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(26,29,41,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+    .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+    .chat-header-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; }
+    .chat-header-title em { color: var(--burgundy); font-style: italic; }
+    .chat-limit { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+    .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Hanken Grotesk', sans-serif; }
+    .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Newsreader', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+    .chat-msg.error { background: rgba(168,50,26,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; }
+    .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+    .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+    .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: background 0.2s; }
+    .chat-send:hover { background: var(--burgundy-soft); }
+    .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-ornament { display: none; }
+      .hero-meta { flex-direction: column; gap: 16px; }
+      .nav { padding: 12px 20px; flex-wrap: wrap; gap: 8px; }
+      .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
+      .chat-btn { right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</div>
+  <div class="nav-right">
+    <span id="nav-save-status">✓ SAUVEGARDÉ</span>
+    <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+    <span class="nav-level">Niveau A2</span>
+    <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Grammaire · Грамматика</div>
+    <h1>Le <em style="font-family:'Fraunces',serif; font-style:italic; color:var(--burgundy);">futur simple</em></h1>
+    <p class="subtitle-ru">Как говорить о будущем на французском языке</p>
+    <div class="hero-meta">
+      <div class="meta-item">Niveau · Уровень<span>A2</span></div>
+      <div class="meta-item">Durée · Продолжительность<span>20 minutes</span></div>
+      <div class="meta-item">Exercices · Упражнения<span>5 modules</span></div>
+      <div class="meta-item">Format<span>Lecture + Pratique</span></div>
+    </div>
+  </div>
+  <span class="hero-ornament">❦</span>
+</header>
+
+<!-- I. INTRODUCTION -->
+<section class="container reveal">
+  <div class="section-label">
+    <span class="section-num">I.</span>
+    <span class="section-title">INTRODUCTION · ВВЕДЕНИЕ</span>
+  </div>
+
+  <div class="bilingual-grid">
+    <div class="col-fr">
+      <p class="col-label">Français</p>
+      <p>Le <em>futur simple</em> est un temps utilisé pour exprimer une action qui s'accomplira dans l'avenir. On l'emploie pour faire des prédictions, annoncer des projets ou exprimer des promesses. Sa construction est très logique : elle se base sur l'infinitif du verbe auquel on ajoute des terminaisons spécifiques, le tout en un seul mot.</p>
+    </div>
+    <div class="col-ru">
+      <p class="col-label">Русский</p>
+      <p><em>Futur simple</em> (простое будущее время) используется для выражения действия, которое совершится в будущем. Оно служит для прогнозов, рассказа о планах и обещаниях. Образуется одним словом — это ключевое отличие от futur proche, где нужен вспомогательный глагол.</p>
+    </div>
+  </div>
+
+  <p class="nota-bene">
+    <strong>Nota bene :</strong> En français, le futur simple se construit en un seul mot. Pour un russophone, il se traduit le plus naturellement par le futur perfectif (<em>я сделаю, я смогу, я прочитаю</em>), contrairement au futur proche qui correspond plutôt à l'imperfectif (<em>я буду делать, я буду читать</em>).
+  </p>
+</section>
+
+<!-- II. FORMATION -->
+<section class="container reveal">
+  <div class="section-label">
+    <span class="section-num">II.</span>
+    <span class="section-title">FORMATION · ОБРАЗОВАНИЕ</span>
+  </div>
+
+  <div class="bilingual-grid">
+    <div class="col-fr">
+      <p class="col-label">Français</p>
+      <p>Pour la majorité des verbes, la formation est directe : on prend l'infinitif et on y ajoute les terminaisons. Les terminaisons sont toujours les mêmes pour tous les verbes : <strong>-ai, -as, -a, -ons, -ez, -ont</strong>.</p>
+    </div>
+    <div class="col-ru">
+      <p class="col-label">Русский</p>
+      <p>Для большинства глаголов образование прямое: берём инфинитив и добавляем окончания. Окончания одинаковы для всех глаголов: <strong>-ai, -as, -a, -ons, -ez, -ont</strong>.</p>
+    </div>
+  </div>
+
+  <div class="formula">
+    <span class="pill">Infinitif</span>
+    <span class="pill-op">+</span>
+    <span class="pill pill-term">-ai / -as / -a / -ons / -ez / -ont</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Construction</th>
+        <th>Exemple (trouver)</th>
+        <th>Traduction RU</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Je + infinitif + <strong>ai</strong></td><td><em>Je <strong class="verb-target">trouverai</strong></em></td><td>Я найду</td></tr>
+      <tr><td>Tu + infinitif + <strong>as</strong></td><td><em>Tu <strong class="verb-target">trouveras</strong></em></td><td>Ты найдёшь</td></tr>
+      <tr><td>Il/Elle + infinitif + <strong>a</strong></td><td><em>Il <strong class="verb-target">trouvera</strong></em></td><td>Он найдёт</td></tr>
+      <tr><td>Nous + infinitif + <strong>ons</strong></td><td><em>Nous <strong class="verb-target">trouverons</strong></em></td><td>Мы найдём</td></tr>
+      <tr><td>Vous + infinitif + <strong>ez</strong></td><td><em>Vous <strong class="verb-target">trouverez</strong></em></td><td>Вы найдёте</td></tr>
+      <tr><td>Ils/Elles + infinitif + <strong>ont</strong></td><td><em>Ils <strong class="verb-target">trouveront</strong></em></td><td>Они найдут</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- III. CAS D'USAGE -->
+<section class="container reveal">
+  <div class="section-label">
+    <span class="section-num">III.</span>
+    <span class="section-title">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+  </div>
+
+  <h3>Cas 1 — Les projets d'avenir · Планы на будущее</h3>
+  <div class="bilingual-grid">
+    <div class="col-fr">
+      <p>On utilise le futur simple pour parler de ce qu'on a prévu d'accomplir dans l'avenir, surtout quand on précise un moment futur (l'année prochaine, demain, la semaine prochaine).</p>
+    </div>
+    <div class="col-ru">
+      <p>Futur simple используется для рассказа о запланированных действиях в будущем, особенно когда указан конкретный момент (в следующем году, завтра, на следующей неделе).</p>
+    </div>
+  </div>
+  <div class="example">
+    <em>L'année prochaine, Marie <strong class="verb-target">visitera</strong> Paris.</em>
+    <span class="example-trans">В следующем году Мари посетит Париж.</span>
+  </div>
+  <div class="example">
+    <em>Paul <strong class="verb-target">achètera</strong> une nouvelle voiture.</em>
+    <span class="example-trans">Поль купит новую машину.</span>
+  </div>
+
+  <h3 style="margin-top: 48px;">Cas 2 — Les prédictions et résultats · Предсказания и результаты</h3>
+  <div class="bilingual-grid">
+    <div class="col-fr">
+      <p>Le futur simple sert à faire des prévisions sur un événement futur ou à annoncer un résultat précis. C'est le temps des météorologues, des prophètes et des analyses.</p>
+    </div>
+    <div class="col-ru">
+      <p>Futur simple используется для прогнозирования будущих событий или объявления точного результата. Это время синоптиков, аналитиков и предсказателей.</p>
+    </div>
+  </div>
+  <div class="example">
+    <em>Demain, le train <strong class="verb-target">arrivera</strong> à l'heure.</em>
+    <span class="example-trans">Завтра поезд прибудет вовремя.</span>
+  </div>
+  <div class="example">
+    <em>Ce livre te <strong class="verb-target">plaira</strong> beaucoup.</em>
+    <span class="example-trans">Эта книга тебе очень понравится.</span>
+  </div>
+
+  <h3 style="margin-top: 48px;">Cas 3 — Les promesses et capacités · Обещания и возможности</h3>
+  <div class="bilingual-grid">
+    <div class="col-fr">
+      <p>On emploie le futur simple pour promettre quelque chose ou affirmer une capacité future. Il donne un caractère ferme et décidé à l'énoncé.</p>
+    </div>
+    <div class="col-ru">
+      <p>Futur simple используется для обещаний или утверждения будущей возможности. Он придаёт высказыванию твёрдый и решительный характер.</p>
+    </div>
+  </div>
+  <div class="example">
+    <em>Je <strong class="verb-target">préparerai</strong> le dîner ce soir.</em>
+    <span class="example-trans">Я приготовлю ужин сегодня вечером.</span>
+  </div>
+  <div class="example">
+    <em>Nous <strong class="verb-target">pourrons</strong> vous aider demain.</em>
+    <span class="example-trans">Мы сможем вам помочь завтра.</span>
+  </div>
+</section>
+
+<!-- IV. PIÈGES ET EXCEPTIONS -->
+<section class="container reveal">
+  <div class="section-label">
+    <span class="section-num">IV.</span>
+    <span class="section-title">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+  </div>
+
+  <div class="trap-block">
+    <div class="trap-title">Piège 1 — Les verbes en -re</div>
+    <div class="bilingual-grid" style="margin-bottom: 16px;">
+      <div class="col-fr" style="border:none; padding:0;">
+        <p>Pour les verbes qui se terminent par <strong>-re</strong> à l'infinitif (<em>prendre, lire, boire</em>), il faut obligatoirement retirer le <strong>-e</strong> final avant d'ajouter les terminaisons.</p>
+      </div>
+      <div class="col-ru" style="border:none; background:transparent; padding:0;">
+        <p>Для глаголов на <strong>-re</strong> в инфинитиве (prendre, lire, boire) обязательно нужно убрать конечное <strong>-e</strong> перед добавлением окончаний.</p>
+      </div>
+    </div>
+    <p><span class="strike">Je prendreai un café.</span> → <em>Je <strong class="verb-target">prendrai</strong> un café.</em> (Я выпью кофе).</p>
+    <div class="rule-remember">Règle à retenir : Infinitif sans le « e » final + terminaisons du futur.</div>
+  </div>
+
+  <div class="trap-block">
+    <div class="trap-title">Piège 2 — Les racines irrégulières</div>
+    <div class="bilingual-grid" style="margin-bottom: 16px;">
+      <div class="col-fr" style="border:none; padding:0;">
+        <p>Certains verbes très fréquents ne gardent pas leur infinitif comme base. Ils ont une racine irrégulière qu'il faut apprendre par cœur. Mais <strong>les terminaisons restent toujours les mêmes</strong>.</p>
+      </div>
+      <div class="col-ru" style="border:none; background:transparent; padding:0;">
+        <p>Некоторые очень частые глаголы меняют корень. Их нужно выучить наизусть, но <strong>окончания всегда остаются стандартными</strong>.</p>
+      </div>
+    </div>
+    <table style="margin: 16px 0;">
+      <thead><tr><th>Infinitif</th><th>Racine futur</th><th>Exemple</th><th>Traduction</th></tr></thead>
+      <tbody>
+        <tr><td>être</td><td><strong>ser-</strong></td><td><em>je <strong class="verb-target">serai</strong></em></td><td>я буду</td></tr>
+        <tr><td>avoir</td><td><strong>aur-</strong></td><td><em>j'<strong class="verb-target">aurai</strong></em></td><td>у меня будет</td></tr>
+        <tr><td>aller</td><td><strong>ir-</strong></td><td><em>j'<strong class="verb-target">irai</strong></em></td><td>я пойду</td></tr>
+        <tr><td>faire</td><td><strong>fer-</strong></td><td><em>je <strong class="verb-target">ferai</strong></em></td><td>я сделаю</td></tr>
+        <tr><td>voir</td><td><strong>verr-</strong></td><td><em>je <strong class="verb-target">verrai</strong></em></td><td>я увижу</td></tr>
+        <tr><td>pouvoir</td><td><strong>pourr-</strong></td><td><em>je <strong class="verb-target">pourrai</strong></em></td><td>я смогу</td></tr>
+        <tr><td>venir</td><td><strong>viendr-</strong></td><td><em>je <strong class="verb-target">viendrai</strong></em></td><td>я приду</td></tr>
+      </tbody>
+    </table>
+    <p><span class="strike">J'allerai au marché.</span> → <em>J'<strong class="verb-target">irai</strong> au marché.</em> (Я схожу на рынок).</p>
+    <div class="rule-remember">Règle à retenir : Il faut mémoriser la racine spécifique de chaque verbe irrégulier — mais les terminaisons, elles, ne changent jamais.</div>
+  </div>
+</section>
+
+<!-- V. VIDÉO -->
+<section class="container reveal">
+  <div class="section-label">
+    <span class="section-num">V.</span>
+    <span class="section-title">VIDÉO · ВИДЕО</span>
+  </div>
+
+  <div class="bilingual-grid">
+    <div class="col-fr">
+      <p>Cette vidéo propose un rappel clair et visuel sur la formation du futur simple. Elle aide à bien mémoriser la distinction entre la base des verbes réguliers (l'infinitif) et les exceptions irrégulières.</p>
+    </div>
+    <div class="col-ru">
+      <p>Это видео предлагает чёткое и наглядное объяснение futur simple. Оно помогает запомнить разницу между основой правильных глаголов (инфинитив) и неправильными исключениями.</p>
+    </div>
+  </div>
+
+  <div class="video-container">
+    <iframe src="https://www.youtube.com/embed/RR9cev0qIck" title="Le futur simple" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="video-caption">Révise ta grammaire : le futur simple · Повтори грамматику: простое будущее время</p>
+</section>
+
+<!-- VI. EXERCICES -->
+<section class="container reveal">
+  <div class="section-label">
+    <span class="section-num">VI.</span>
+    <span class="section-title">EXERCICES · УПРАЖНЕНИЯ</span>
+  </div>
+
+  <!-- A -->
+  <div class="exercise-block">
+    <div class="exercise-header">
+      <h3>Exercice A — Conjugaison libre</h3>
+      <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+    </div>
+    <p class="exercise-instructions">Conjuguez avec la bonne forme du futur simple. · Проспрягайте в форме futur simple.</p>
+
+    <div class="fill-item">
+      <span class="fill-sentence">A1. Demain, Marie (trouver) <input type="text" class="fill-input ex-input" id="q_a1" autocomplete="off"> une solution.</span>
+      <div class="feedback" id="fb_a1"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">A2. Nous (aller) <input type="text" class="fill-input ex-input" id="q_a2" autocomplete="off"> à la montagne cet hiver.</span>
+      <div class="feedback" id="fb_a2"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">A3. Tu (manger) <input type="text" class="fill-input ex-input" id="q_a3" autocomplete="off"> ce gâteau délicieux.</span>
+      <div class="feedback" id="fb_a3"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">A4. Sophie et Thomas (partir) <input type="text" class="fill-input ex-input" id="q_a4" autocomplete="off"> en voyage.</span>
+      <div class="feedback" id="fb_a4"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">A5. Vous (prendre) <input type="text" class="fill-input ex-input" id="q_a5" autocomplete="off"> le train pour Bordeaux.</span>
+      <div class="feedback" id="fb_a5"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">A6. Je (faire) <input type="text" class="fill-input ex-input" id="q_a6" autocomplete="off"> le dîner ce soir.</span>
+      <div class="feedback" id="fb_a6"></div>
+    </div>
+
+    <button class="btn-primary" id="btn_verifyA" onclick="verifyA()">Vérifier · Проверить</button>
+    <div class="score-banner" id="bannerA"></div>
+  </div>
+
+  <!-- B -->
+  <div class="exercise-block">
+    <div class="exercise-header">
+      <h3>Exercice B — Choix binaire</h3>
+      <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+    </div>
+    <p class="exercise-instructions">Sélectionnez la bonne option. · Выберите правильный вариант.</p>
+
+    <div class="binary-item">
+      <p>B1. Demain, je ___ ce livre.</p>
+      <div class="binary-options">
+        <button class="btn-option" onclick="checkBinary(this,'b1',true,'lirai — on enlève le e de lire avant d\'ajouter la terminaison.')">lirai</button>
+        <button class="btn-option" onclick="checkBinary(this,'b1',false,'Non — pour les verbes en -re, il faut retirer le e final de l\'infinitif.')">lireai</button>
+      </div>
+      <div class="feedback" id="fb_b1"></div>
+    </div>
+    <div class="binary-item">
+      <p>B2. Léa et Pierre ___ au marché ensemble.</p>
+      <div class="binary-options">
+        <button class="btn-option" onclick="checkBinary(this,'b2',false,'Non — aller est irrégulier, sa base au futur est ir-.')">alleront</button>
+        <button class="btn-option" onclick="checkBinary(this,'b2',true,'iront — la base de aller au futur est ir-.')">iront</button>
+      </div>
+      <div class="feedback" id="fb_b2"></div>
+    </div>
+    <div class="binary-item">
+      <p>B3. Nous ___ un café sur la terrasse.</p>
+      <div class="binary-options">
+        <button class="btn-option" onclick="checkBinary(this,'b3',true,'boirons — la terminaison pour nous est -ons.')">boirons</button>
+        <button class="btn-option" onclick="checkBinary(this,'b3',false,'Non — la terminaison -ont est réservée à ils/elles.')">boiront</button>
+      </div>
+      <div class="feedback" id="fb_b3"></div>
+    </div>
+    <div class="binary-item">
+      <p>B4. Vous ___ une réponse demain.</p>
+      <div class="binary-options">
+        <button class="btn-option" onclick="checkBinary(this,'b4',false,'Non — avoir est complètement irrégulier, sa base est aur-.')">averez</button>
+        <button class="btn-option" onclick="checkBinary(this,'b4',true,'aurez — la base de avoir au futur est aur-.')">aurez</button>
+      </div>
+      <div class="feedback" id="fb_b4"></div>
+    </div>
+    <div class="binary-item">
+      <p>B5. Ce téléphone ___ très utile.</p>
+      <div class="binary-options">
+        <button class="btn-option" onclick="checkBinary(this,'b5',true,'sera — la base de être est ser- avec un seul r.')">sera</button>
+        <button class="btn-option" onclick="checkBinary(this,'b5',false,'Non — il n\'y a qu\'un seul r pour le futur de être.')">serra</button>
+      </div>
+      <div class="feedback" id="fb_b5"></div>
+    </div>
+    <div class="score-banner" id="bannerB"></div>
+  </div>
+
+  <!-- C -->
+  <div class="exercise-block">
+    <div class="exercise-header">
+      <h3>Exercice C — Accord / forme précise</h3>
+      <span class="score-display">Score : <span id="scoreC">0</span> / 6</span>
+    </div>
+    <p class="exercise-instructions">Donnez la bonne forme. · Вставьте правильную форму.</p>
+
+    <div class="fill-item">
+      <span class="fill-sentence">C1. Je (avoir) <input type="text" class="fill-input ex-input" id="q_c1" autocomplete="off"> besoin de ce document.</span>
+      <div class="feedback" id="fb_c1"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">C2. Pierre (être) <input type="text" class="fill-input ex-input" id="q_c2" autocomplete="off"> très content de ce résultat.</span>
+      <div class="feedback" id="fb_c2"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">C3. Tu le (lire) <input type="text" class="fill-input ex-input" id="q_c3" autocomplete="off"> demain matin.</span>
+      <div class="feedback" id="fb_c3"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">C4. Nous les (étudier) <input type="text" class="fill-input ex-input" id="q_c4" autocomplete="off"> à la bibliothèque.</span>
+      <div class="feedback" id="fb_c4"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">C5. Vous (pouvoir) <input type="text" class="fill-input ex-input" id="q_c5" autocomplete="off"> partir en voyage la semaine prochaine.</span>
+      <div class="feedback" id="fb_c5"></div>
+    </div>
+    <div class="fill-item">
+      <span class="fill-sentence">C6. Elles (venir) <input type="text" class="fill-input ex-input" id="q_c6" autocomplete="off"> à Lyon en train.</span>
+      <div class="feedback" id="fb_c6"></div>
+    </div>
+
+    <button class="btn-primary" id="btn_verifyC" onclick="verifyC()">Vérifier · Проверить</button>
+    <div class="score-banner" id="bannerC"></div>
+  </div>
+
+  <!-- D -->
+  <div class="exercise-block">
+    <div class="exercise-header">
+      <h3>Exercice D — QCM (4 options)</h3>
+      <span class="score-display">Score : <span id="scoreD">0</span> / 5</span>
+    </div>
+    <p class="exercise-instructions">Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
+
+    <div class="qcm-item">
+      <p class="qcm-question">D1. Demain, Marie ___ une nouvelle voiture.</p>
+      <div class="qcm-options" id="grp_d1">
+        <button class="qcm-opt" onclick="checkQCM(this,'d1',false,'Il manque l\'accent grave sur le premier e.')"><em class="opt-letter">A.</em> achetera</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d1',true,'achètera — accent grave sur le e de la racine pour obtenir le son è.')"><em class="opt-letter">B.</em> achètera</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d1',false,'Ce n\'est pas le bon verbe.')"><em class="opt-letter">C.</em> ajettera</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d1',false,'Il n\'y a qu\'un seul t dans achètera.')"><em class="opt-letter">D.</em> achèttera</button>
+      </div>
+      <div class="feedback" id="fb_d1"></div>
+    </div>
+
+    <div class="qcm-item">
+      <p class="qcm-question">D2. Nous ___ au marché pour préparer le dîner.</p>
+      <div class="qcm-options" id="grp_d2">
+        <button class="qcm-opt" onclick="checkQCM(this,'d2',false,'Allons est le présent de l\'indicatif.')"><em class="opt-letter">A.</em> allons</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d2',false,'Allions est de l\'imparfait.')"><em class="opt-letter">B.</em> allions</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d2',false,'La terminaison -ont correspond à ils/elles.')"><em class="opt-letter">C.</em> iront</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d2',true,'irons — base irrégulière ir- + terminaison -ons pour nous.')"><em class="opt-letter">D.</em> irons</button>
+      </div>
+      <div class="feedback" id="fb_d2"></div>
+    </div>
+
+    <div class="qcm-item">
+      <p class="qcm-question">D3. Paul et Léa ___ travailler plus tard.</p>
+      <div class="qcm-options" id="grp_d3">
+        <button class="qcm-opt" onclick="checkQCM(this,'d3',true,'devront — la base irrégulière de devoir est devr-.')"><em class="opt-letter">A.</em> devront</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d3',false,'Il ne faut pas de e au milieu de la racine devr-.')"><em class="opt-letter">B.</em> deveront</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d3',false,'La terminaison -ions est pour le conditionnel ou l\'imparfait.')"><em class="opt-letter">C.</em> devrions</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d3',false,'La base de devoir au futur est devr-, pas doivr-.')"><em class="opt-letter">D.</em> doivront</button>
+      </div>
+      <div class="feedback" id="fb_d3"></div>
+    </div>
+
+    <div class="qcm-item">
+      <p class="qcm-question">D4. Je ___ ce billet de train avec attention.</p>
+      <div class="qcm-options" id="grp_d4">
+        <button class="qcm-opt" onclick="checkQCM(this,'d4',false,'La terminaison -a correspond à il/elle/on.')"><em class="opt-letter">A.</em> regardera</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d4',true,'regarderai — au futur avec je, la terminaison correcte est -ai.')"><em class="opt-letter">B.</em> regarderai</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d4',false,'C\'est du conditionnel pour il/elle/on.')"><em class="opt-letter">C.</em> regarderait</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d4',false,'C\'est du conditionnel pour je/tu.')"><em class="opt-letter">D.</em> regarderais</button>
+      </div>
+      <div class="feedback" id="fb_d4"></div>
+    </div>
+
+    <div class="qcm-item">
+      <p class="qcm-question">D5. Vous ___ voir la montagne depuis la fenêtre.</p>
+      <div class="qcm-options" id="grp_d5">
+        <button class="qcm-opt" onclick="checkQCM(this,'d5',false,'Il faut deux r à la base de pouvoir au futur.')"><em class="opt-letter">A.</em> pourez</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d5',false,'La terminaison -ons est réservée au pronom nous.')"><em class="opt-letter">B.</em> pourrons</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d5',true,'pourrez — base irrégulière pourr- + terminaison -ez.')"><em class="opt-letter">C.</em> pourrez</button>
+        <button class="qcm-opt" onclick="checkQCM(this,'d5',false,'La base de pouvoir au futur est pourr-, pas pouvr-.')"><em class="opt-letter">D.</em> pouvrez</button>
+      </div>
+      <div class="feedback" id="fb_d5"></div>
+    </div>
+    <div class="score-banner" id="bannerD"></div>
+  </div>
+
+  <!-- E -->
+  <div class="exercise-block">
+    <div class="exercise-header">
+      <h3>Exercice E — Traduction RU → FR</h3>
+      <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+    </div>
+    <p class="exercise-instructions">Traduisez en français. · Переведите на французский.</p>
+
+    <div class="translation-item">
+      <p class="ru-source">E1. Я смогу тебе помочь.</p>
+      <input type="text" class="translation-input ex-input" id="q_e1" autocomplete="off">
+      <div class="feedback" id="fb_e1"></div>
+    </div>
+    <div class="translation-item">
+      <p class="ru-source">E2. Мы отправимся в путешествие.</p>
+      <input type="text" class="translation-input ex-input" id="q_e2" autocomplete="off">
+      <div class="feedback" id="fb_e2"></div>
+    </div>
+    <div class="translation-item">
+      <p class="ru-source">E3. Софи купит книгу.</p>
+      <input type="text" class="translation-input ex-input" id="q_e3" autocomplete="off">
+      <div class="feedback" id="fb_e3"></div>
+    </div>
+    <div class="translation-item">
+      <p class="ru-source">E4. Вы приготовите ужин.</p>
+      <input type="text" class="translation-input ex-input" id="q_e4" autocomplete="off">
+      <div class="feedback" id="fb_e4"></div>
+    </div>
+    <div class="translation-item">
+      <p class="ru-source">E5. Пьер посетит Париж.</p>
+      <input type="text" class="translation-input ex-input" id="q_e5" autocomplete="off">
+      <div class="feedback" id="fb_e5"></div>
+    </div>
+
+    <button class="btn-primary" id="btn_verifyE" onclick="verifyE()">Vérifier · Проверить</button>
+    <div class="score-banner" id="bannerE"></div>
+  </div>
+
+</section>
+
+<!-- RECAP -->
+<section class="recap" style="background: var(--ink);">
+  <div class="container">
+    <div class="eyebrow" style="color: var(--ochre); justify-content: center;">Résultat · Результат</div>
+    <div>
+      <span class="score-num" id="totalNum">0</span>
+      <span class="score-den"> / <span id="totalDen">27</span></span>
+    </div>
+    <p class="recap-message" id="recapMessage" style="color: var(--paper);">Terminez tous les exercices pour voir votre résultat final.</p>
+    <div class="recap-actions">
+      <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
+      <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <em style="font-family:'Fraunces',serif; color:var(--burgundy); font-size:20px;">Français avec Charles</em><br>
+  <span style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-faint); display:inline-block; margin-top:8px;">— Toujours apprendre · Всегда учиться</span>
+</footer>
+
+<script>
+  // IntersectionObserver reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('visible'); observer.unobserve(el); });
+  }, 200);
+
+  // State
+  const scores = { A:0, B:0, C:0, D:0, E:0 };
+  const done   = { A:false, B:false, C:false, D:false, E:false };
+  let bAnswered = 0, dAnswered = 0;
+
+  function normalize(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['']/g,'').replace(/[.,!?]/g,'').trim();
+  }
+
+  function getScoreMsg(pct) {
+    if (pct === 1)   return { fr: 'Parfait ! Vous maîtrisez le futur simple.', ru: 'Превосходно! Вы отлично знаете futur simple.', color: 'var(--olive)' };
+    if (pct >= 0.8)  return { fr: 'Très bien ! Encore quelques détails à revoir.', ru: 'Очень хорошо! Осталось повторить пару деталей.', color: 'var(--olive)' };
+    if (pct >= 0.6)  return { fr: 'Bien ! Continuez à pratiquer.', ru: 'Хорошо! Продолжайте практиковать.', color: 'var(--ochre)' };
+    if (pct >= 0.4)  return { fr: 'Courage ! Relisez bien la leçon.', ru: 'Смелее! Внимательно перечитайте урок.', color: 'var(--ochre-deep)' };
+    return             { fr: 'Ne vous découragez pas, revoyez les bases.', ru: 'Не расстраивайтесь, повторите основы.', color: 'var(--rouge)' };
+  }
+
+  function showBanner(exId, score, total) {
+    const pct = score / total;
+    const msg = getScoreMsg(pct);
+    const b = document.getElementById('banner' + exId);
+    b.innerHTML = score + ' / ' + total + ' — ' + msg.fr + ' · ' + msg.ru;
+    b.style.display = 'block'; b.style.color = msg.color;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const t = scores.A + scores.B + scores.C + scores.D + scores.E;
+    document.getElementById('totalNum').textContent = t;
+    if (done.A && done.B && done.C && done.D && done.E) {
+      const pct = t / 27;
+      const msg = getScoreMsg(pct);
+      document.getElementById('recapMessage').innerHTML = msg.fr + '<br><span style="font-size:0.8em;opacity:0.8">' + msg.ru + '</span>';
+      if (window.saveProgressToFirebase) window.saveProgressToFirebase(Math.round(pct * 100));
+      try { localStorage.removeItem('fac-a2-futur-simple'); } catch(e) {}
+    }
+  }
+
+  // EXERCISE A
+  const answersA = ['trouvera','irons','mangeras','partiront','prendrez','ferai'];
+  const expsA = [
+    'trouver + a (3e personne du singulier).',
+    'aller (irrégulier ir-) + ons.',
+    'manger + as.',
+    'partir + ont (ils au pluriel).',
+    "prendre sans le e final + ez.",
+    'faire (irrégulier fer-) + ai.'
+  ];
+  function verifyA() {
+    let score = 0;
+    for (let i = 1; i <= 6; i++) {
+      const val = normalize(document.getElementById('q_a' + i).value);
+      const correct = normalize(answersA[i-1]);
+      const fb = document.getElementById('fb_a' + i);
+      if (val === correct) {
+        score++;
+        fb.innerHTML = '<span class="correct">✓ ' + answersA[i-1] + ' — ' + expsA[i-1] + '</span>';
+      } else {
+        fb.innerHTML = '<span class="incorrect">✗ Réponse : <em>' + answersA[i-1] + '</em> — ' + expsA[i-1] + '</span>';
+      }
+    }
+    scores.A = score; done.A = true;
+    document.getElementById('scoreA').textContent = score;
+    showBanner('A', score, 6);
+    document.getElementById('btn_verifyA').disabled = true;
+  }
+
+  // EXERCISE B
+  function checkBinary(btn, qId, isCorrect, msg) {
+    const item = btn.closest('.binary-item');
+    if (item.dataset.done) return;
+    item.dataset.done = '1';
+    item.querySelectorAll('.btn-option').forEach(b => { b.disabled = true; b.style.opacity = '0.6'; });
+    btn.style.opacity = '1';
+    const fb = document.getElementById('fb_' + qId);
+    if (isCorrect) {
+      btn.style.borderColor = 'var(--olive)'; btn.style.background = 'rgba(74,93,35,0.08)';
+      fb.innerHTML = '<span class="correct">✓ ' + msg + '</span>';
+      scores.B++; document.getElementById('scoreB').textContent = scores.B;
+    } else {
+      btn.style.borderColor = 'var(--rouge)'; btn.style.background = 'rgba(168,50,26,0.08)';
+      fb.innerHTML = '<span class="incorrect">✗ ' + msg + '</span>';
+    }
+    bAnswered++;
+    if (bAnswered === 5) { done.B = true; showBanner('B', scores.B, 5); }
+  }
+
+  // EXERCISE C
+  const answersC = [
+    { main:'aurai', alts:["j'aurai"], exp:'avoir (irrégulier aur-) + ai.' },
+    { main:'sera',  alts:[], exp:'être (irrégulier ser-) + a.' },
+    { main:'liras', alts:[], exp:"lire sans le e final + as." },
+    { main:'étudierons', alts:[], exp:'étudier + ons.' },
+    { main:'pourrez', alts:[], exp:'pouvoir (irrégulier pourr-) + ez.' },
+    { main:'viendront', alts:[], exp:'venir (irrégulier viendr-) + ont.' }
+  ];
+  function verifyC() {
+    let score = 0;
+    for (let i = 1; i <= 6; i++) {
+      const val = normalize(document.getElementById('q_c' + i).value);
+      const a = answersC[i-1];
+      const allAns = [normalize(a.main), ...a.alts.map(normalize)];
+      const correct = allAns.includes(val);
+      const fb = document.getElementById('fb_c' + i);
+      if (correct) {
+        score++;
+        fb.innerHTML = '<span class="correct">✓ ' + a.main + ' — ' + a.exp + '</span>';
+      } else {
+        fb.innerHTML = '<span class="incorrect">✗ Réponse : <em>' + a.main + '</em> — ' + a.exp + '</span>';
+      }
+    }
+    scores.C = score; done.C = true;
+    document.getElementById('scoreC').textContent = score;
+    showBanner('C', score, 6);
+    document.getElementById('btn_verifyC').disabled = true;
+  }
+
+  // EXERCISE D
+  function checkQCM(btn, qId, isCorrect, msg) {
+    const grp = document.getElementById('grp_' + qId);
+    if (grp.dataset.done) return;
+    grp.dataset.done = '1';
+    grp.querySelectorAll('.qcm-opt').forEach(b => { b.disabled = true; b.style.opacity = '0.6'; });
+    btn.style.opacity = '1';
+    const fb = document.getElementById('fb_' + qId);
+    if (isCorrect) {
+      btn.style.borderColor = 'var(--olive)'; btn.style.background = 'rgba(74,93,35,0.08)';
+      fb.innerHTML = '<span class="correct">✓ ' + msg + '</span>';
+      scores.D++; document.getElementById('scoreD').textContent = scores.D;
+    } else {
+      btn.style.borderColor = 'var(--rouge)'; btn.style.background = 'rgba(168,50,26,0.08)';
+      fb.innerHTML = '<span class="incorrect">✗ ' + msg + '</span>';
+    }
+    dAnswered++;
+    if (dAnswered === 5) { done.D = true; showBanner('D', scores.D, 5); }
+  }
+
+  // EXERCISE E
+  const answersE = [
+    { ans:['je pourrai t aider','je pourrai vous aider'], exp:"pouvoir (pourr-) + ai — capacité future." },
+    { ans:['nous partirons en voyage','on partira en voyage'], exp:'partir + ons (ou a pour on).' },
+    { ans:['sophie achetera un livre'], exp:"acheter au futur prend un accent grave sur le premier e." },
+    { ans:['vous preparerez le diner'], exp:'préparer régulier + ez.' },
+    { ans:['pierre visitera paris'], exp:'visiter régulier + a.' }
+  ];
+  function verifyE() {
+    let score = 0;
+    for (let i = 1; i <= 5; i++) {
+      const val = normalize(document.getElementById('q_e' + i).value);
+      const a = answersE[i-1];
+      const correct = a.ans.map(normalize).includes(val);
+      const fb = document.getElementById('fb_e' + i);
+      if (correct) {
+        score++;
+        fb.innerHTML = '<span class="correct">✓ ' + a.ans[0] + ' — ' + a.exp + '</span>';
+      } else {
+        fb.innerHTML = '<span class="incorrect">✗ Réponse principale : <em>' + a.ans[0] + '</em> — ' + a.exp + '</span>';
+      }
+    }
+    scores.E = score; done.E = true;
+    document.getElementById('scoreE').textContent = score;
+    showBanner('E', score, 5);
+    document.getElementById('btn_verifyE').disabled = true;
+  }
+
+  function restartLesson() { location.reload(); }
+
+  // LocalStorage progress
+  const STORAGE_KEY = 'fac-a2-futur-simple';
+  function restoreProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved) return;
+      // restore inputs
+      (saved.inputs || []).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    } catch(e) {}
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  }
+  window.addEventListener('beforeunload', () => {
+    try {
+      const inputs = [];
+      document.querySelectorAll('.ex-input').forEach(el => { if (el.value) inputs.push([el.id, el.value]); });
+      if (inputs.length) localStorage.setItem(STORAGE_KEY, JSON.stringify({ inputs }));
+    } catch(e) {}
+  });
+  window.addEventListener('DOMContentLoaded', () => {
+    try { if (localStorage.getItem(STORAGE_KEY)) document.getElementById('nav-resume-badge').style.display = 'inline-block'; } catch(e) {}
+  });
+</script>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+  import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+    authDomain: "francais-avec-charles.firebaseapp.com",
+    projectId: "francais-avec-charles",
+    storageBucket: "francais-avec-charles.firebasestorage.app",
+    messagingSenderId: "782000189020",
+    appId: "1:782000189020:web:910e722b7e4f2524778099"
+  };
+
+  const app  = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db   = getFirestore(app);
+
+  window.saveProgressToFirebase = async function(scorePct) {
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      await setDoc(doc(db, 'users', user.uid, 'progress', 'a2-futur-simple'), {
+        completed: true,
+        score: scorePct,
+        completedAt: new Date().toISOString()
+      });
+      const status = document.getElementById('nav-save-status');
+      if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+    } catch(e) { console.error('Erreur sauvegarde:', e); }
+  };
+
+  onAuthStateChanged(auth, user => {
+    if (!user) window.location.href = '../login.html';
+  });
+</script>
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">20 messages/jour</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Bonjour ! Je suis votre assistant pour cette leçon sur le futur simple. Comment puis-je vous aider ?<br><br><em>Здравствуйте! Я ваш ассистент по уроку futur simple. Чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+  const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 20;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+
+  document.getElementById('chat-send').addEventListener('click', sendChat);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+  });
+
+  async function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg || chatRemaining <= 0) return;
+    input.value = '';
+    appendMsg('user', msg);
+    chatHistory.push({ role:'user', content: msg });
+    chatRemaining--;
+    document.getElementById('chat-limit-label').textContent = chatRemaining + ' messages/jour';
+    document.getElementById('chat-send').disabled = true;
+    try {
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: chatHistory, lessonContext: 'Le futur simple (A2)' })
+      });
+      const data = await res.json();
+      const reply = data.reply || 'Désolé, je n\'ai pas pu répondre.';
+      appendMsg('bot', reply);
+      chatHistory.push({ role:'assistant', content: reply });
+    } catch(e) {
+      appendMsg('error', 'Erreur de connexion.');
+    }
+    document.getElementById('chat-send').disabled = false;
+  }
+
+  function appendMsg(type, text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
