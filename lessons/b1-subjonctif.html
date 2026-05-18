@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Français avec Charles — Le subjonctif présent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 20px; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 5vw, 52px); margin-bottom: 24px; color: var(--ink); }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px; margin-bottom: 16px; }
+    
+    .container { max-width: 1080px; padding: 0 32px; margin: 0 auto; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); position: relative; }
+    
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(244,236,220,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { font-family: 'Newsreader', serif; font-size: 18px; color: var(--ink); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); margin-right: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    #nav-save-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+    .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; color: var(--ink-faint); text-transform: uppercase; }
+    .nav-back { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--burgundy); }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 120px 0 80px; border-bottom: 1px solid var(--line); }
+    .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%); pointer-events: none; }
+    .hero-ornament { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; opacity: 0.08; color: var(--burgundy); pointer-events: none; user-select: none; }
+    .eyebrow { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy); margin-bottom: 24px; }
+    .subtitle-ru { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 24px; color: var(--ink-soft); margin-bottom: 48px; max-width: 800px; }
+    .meta-bar { display: flex; gap: 48px; padding-top: 32px; border-top: 1px solid var(--line); font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); }
+    .meta-item { display: flex; flex-direction: column; gap: 8px; }
+    .meta-value { color: var(--ink); font-weight: 600; font-size: 13px; }
+
+    /* Sections */
+    .section-label { margin-bottom: 40px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); margin-bottom: 16px; }
+    .section-num { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 24px; margin-right: 12px; }
+    .section-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep); }
+    
+    .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
+    .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.03); padding: 16px 20px; }
+    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint); margin-bottom: 12px; }
+    
+    p { margin-bottom: 16px; }
+    .nota-bene { font-size: 16px; color: var(--ink-soft); font-style: italic; background: var(--paper-warm); padding: 16px 24px; border-left: 2px solid var(--ochre); margin: 24px 0; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin: 32px 0; }
+    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ochre-deep); padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { font-family: 'Newsreader', serif; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+
+    .formula { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 32px 0; padding: 24px; background: rgba(255,255,255,0.4); border: 1px solid var(--line); justify-content: center; }
+    .pill { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 16px; background: var(--paper); border: 1px solid var(--line-strong); }
+    .pill-op { font-family: 'Fraunces', serif; font-size: 20px; color: var(--burgundy); }
+    .pill-det { background: rgba(184,137,58,0.1); color: var(--ochre-deep); border-color: rgba(184,137,58,0.3); }
+    .pill-nom { background: rgba(111,26,42,0.1); color: var(--burgundy); border-color: rgba(111,26,42,0.3); }
+    .pill-adj { background: rgba(30,58,95,0.1); color: var(--bleu); border-color: rgba(30,58,95,0.3); }
+
+    .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin-bottom: 16px; }
+    .example em { display: block; font-style: italic; color: var(--ink); font-size: 20px; margin-bottom: 4px; }
+    .example-trans { display: block; font-size: 16px; color: var(--ink-soft); }
+    .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; }
+    
+    .trap-block { background: rgba(168,50,26,0.03); border: 1px solid rgba(168,50,26,0.1); padding: 24px; margin-bottom: 24px; }
+    .trap-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--rouge); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .trap-title::before { content: '!'; display: inline-block; width: 20px; height: 20px; background: var(--rouge); color: white; border-radius: 50%; text-align: center; line-height: 20px; font-size: 14px; font-weight: bold; }
+    .strike { text-decoration: line-through; color: var(--rouge); margin-right: 12px; }
+
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: var(--ink); margin: 32px 0; border: 1px solid var(--line); }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .video-caption { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; letter-spacing: 0.05em; color: var(--ink-faint); text-align: center; margin-bottom: 32px; }
+
+    /* Exercices */
+    .exercise-block { border-left: 3px solid var(--burgundy); padding-left: 24px; margin-bottom: 64px; background: var(--paper); }
+    .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: var(--ink-faint); }
+    .exercise-instructions { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; font-style: italic; }
+    .exercise-actions { margin-top: 24px; }
+    
+    .btn-primary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; background: var(--burgundy); color: var(--paper); padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; border-radius: 2px; }
+    .btn-primary:hover { background: var(--burgundy-soft); }
+    .btn-primary:disabled { background: var(--ink-faint); cursor: not-allowed; }
+    .btn-secondary { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 13px 28px; cursor: pointer; transition: background 0.2s, color 0.2s; border-radius: 2px; }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+    /* Fill in the blanks */
+    .fill-item { margin-bottom: 20px; }
+    .fill-sentence { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 18px; }
+    .fill-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; border: none; border-bottom: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 2px 4px; min-width: 140px; border-radius: 0; }
+    .fill-input:focus { outline: none; border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.06); }
+
+    /* Binary & QCM */
+    .binary-item, .qcm-item { margin-bottom: 24px; }
+    .binary-sentence, .qcm-question { margin-bottom: 12px; font-weight: 500; }
+    .binary-options { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-option, .qcm-opt { font-family: 'Newsreader', serif; font-size: 17px; background: var(--paper-warm); border: 1px solid var(--line); padding: 8px 16px; cursor: pointer; transition: all 0.2s; border-radius: 2px; text-align: left; }
+    .btn-option:hover, .qcm-opt:hover { background: var(--paper-deep); }
+    .btn-option.selected, .qcm-opt.selected { background: var(--ochre); color: var(--paper); border-color: var(--ochre-deep); }
+    .btn-option:disabled, .qcm-opt:disabled { cursor: not-allowed; opacity: 0.7; }
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 8px; }
+    .qcm-options { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Translation */
+    .translation-item { margin-bottom: 24px; }
+    .ru-source { font-style: italic; color: var(--ink-soft); margin-bottom: 8px; font-size: 16px; border-left: 2px solid var(--line); padding-left: 12px; }
+    .translation-input { width: 100%; font-family: 'Newsreader', serif; font-size: 18px; border: 1px solid var(--line-strong); background: var(--paper-warm); color: var(--ink); padding: 12px 16px; border-radius: 2px; }
+    .translation-input:focus { outline: none; border-color: var(--burgundy); background: var(--paper); }
+
+    /* Feedback */
+    .feedback { margin-top: 8px; font-size: 15px; min-height: 24px; }
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 8px 12px; display: block; border-left: 2px solid var(--olive); }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 8px 12px; display: block; border-left: 2px solid var(--rouge); }
+    .score-banner { margin-top: 24px; padding: 16px; font-weight: 500; border-radius: 2px; }
+
+    /* Recap */
+    .recap { text-align: center; color: var(--paper); padding: 100px 0; }
+    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; line-height: 1; }
+    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-size: 22px; margin: 24px 0 48px; }
+    .recap-actions { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: var(--ochre); color: var(--ink); padding: 14px 28px; border: none; cursor: pointer; transition: background 0.2s; font-weight: 600; border-radius: 2px; }
+    .btn-restart:hover { background: var(--paper); }
+    .btn-dashboard { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; background: transparent; color: var(--paper); border: 1px solid var(--paper); padding: 13px 28px; cursor: pointer; transition: background 0.2s, color 0.2s; text-decoration: none; border-radius: 2px; }
+    .btn-dashboard:hover { background: var(--paper); color: var(--ink); }
+
+    /* Footer */
+    .footer { text-align: center; padding: 60px 32px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+      .nav { padding: 16px 20px; }
+      .meta-bar { flex-wrap: wrap; gap: 24px; }
+      .hero-ornament { display: none; }
+      section { padding: 60px 0; }
+      .fill-input { width: 100%; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </div>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <span class="nav-level">Niveau B1</span>
+      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Grammaire · Грамматика</div>
+      <h1>Le <em style="color:var(--burgundy)">subjonctif présent</em></h1>
+      <p class="subtitle-ru">Как выразить сомнение, желание и эмоции</p>
+      
+      <div class="meta-bar">
+        <div class="meta-item">
+          <span>Niveau · Уровень</span>
+          <span class="meta-value">B1</span>
+        </div>
+        <div class="meta-item">
+          <span>Durée · Время</span>
+          <span class="meta-value">30 min</span>
+        </div>
+        <div class="meta-item">
+          <span>Exercices · Упражнения</span>
+          <span class="meta-value">5 blocs</span>
+        </div>
+        <div class="meta-item">
+          <span>Format · Формат</span>
+          <span class="meta-value">Leçon + Pratique</span>
+        </div>
+      </div>
+      <span class="hero-ornament">❦</span>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">I.</span>
+        <span class="section-title">INTRODUCTION · ВВЕДЕНИЕ</span>
+      </div>
+      
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p class="col-label">Français</p>
+          <p>Le subjonctif n'est pas un temps, mais un mode verbal. Contrairement à l'indicatif qui exprime des faits réels et certains, le subjonctif exprime la subjectivité, le doute, le désir, la nécessité ou l'émotion.</p>
+          <p>Il s'emploie presque toujours dans une proposition subordonnée, introduite par la conjonction "que".</p>
+        </div>
+        <div class="col-ru">
+          <p class="col-label">Русский</p>
+          <p>Subjonctif (сослагательное наклонение) — это не время, а наклонение глагола. В отличие от изъявительного наклонения, выражающего реальные и достоверные факты, subjonctif выражает субъективность, сомнение, желание, необходимость или эмоции.</p>
+          <p>Оно почти всегда используется в придаточном предложении, вводимом союзом "que" (что / чтобы).</p>
+        </div>
+      </div>
+
+      <div class="nota-bene">
+        <strong>Nota bene :</strong> En russe, on utilise souvent "чтобы" + прошедшее время (прочитал, сделал) для выражения подобных идей. Во французском для этого существует специальная форма глагола! Et attention : le mot "que" n'entraîne pas toujours le subjonctif.
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">II.</span>
+        <span class="section-title">FORMATION · ОБРАЗОВАНИЕ</span>
+      </div>
+
+      <div class="formula">
+        <span class="pill pill-det">QUE</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-nom">SUJET</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-adj">RADICAL de "ILS" (présent)</span>
+        <span class="pill-op">+</span>
+        <span class="pill pill-adj" style="opacity:0.8">-e, -es, -e, -ions, -iez, -ent</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">1. La règle générale · Общее правило</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>On prend le verbe à la 3ème personne du pluriel ("ils") au présent de l'indicatif. On enlève "-ent", et on ajoute les terminaisons du subjonctif.</p>
+        </div>
+        <div class="col-ru">
+          <p>Берем глагол в форме 3-го лица множественного числа ("ils") в настоящем времени. Убираем окончание "-ent" и добавляем окончания subjonctif.</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Forme</th>
+            <th>Exemple (Parler -> ils parl-ent)</th>
+            <th>Traduction RU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Je</td>
+            <td><strong>que je parl<span style="color:var(--burgundy)">e</span></strong></td>
+            <td>чтобы я говорил</td>
+          </tr>
+          <tr>
+            <td>Tu</td>
+            <td><strong>que tu parl<span style="color:var(--burgundy)">es</span></strong></td>
+            <td>чтобы ты говорил</td>
+          </tr>
+          <tr>
+            <td>Il/Elle/On</td>
+            <td><strong>qu'il parl<span style="color:var(--burgundy)">e</span></strong></td>
+            <td>чтобы он говорил</td>
+          </tr>
+          <tr>
+            <td>Nous</td>
+            <td><strong>que nous parl<span style="color:var(--burgundy)">ions</span></strong></td>
+            <td>чтобы мы говорили</td>
+          </tr>
+          <tr>
+            <td>Vous</td>
+            <td><strong>que vous parl<span style="color:var(--burgundy)">iez</span></strong></td>
+            <td>чтобы вы говорили</td>
+          </tr>
+          <tr>
+            <td>Ils/Elles</td>
+            <td><strong>qu'ils parl<span style="color:var(--burgundy)">ent</span></strong></td>
+            <td>чтобы они говорили</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="example">
+        <em>Il faut que tu <strong class="verb-target">lises</strong> le discours de la méthode de Descartes.</em>
+        <span class="example-trans">Нужно, чтобы ты прочитал «Рассуждение о методе» Декарта.</span>
+      </div>
+
+      <h3 style="margin-top: 40px;">2. Les verbes irréguliers (Les indispensables) · Неправильные глаголы (Самые важные)</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Sept verbes très courants ont un radical totalement irrégulier qu'il faut mémoriser par cœur.</p>
+        </div>
+        <div class="col-ru">
+          <p>Семь очень распространенных глаголов имеют совершенно неправильную основу, которую нужно выучить наизусть.</p>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Être</strong> : que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient</li>
+        <li><strong>Avoir</strong> : que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient</li>
+        <li><strong>Aller</strong> : que j'aille, tu ailles, il aille, nous allions, vous alliez, ils aillent</li>
+        <li><strong>Faire</strong> : que je fasse, tu fasses, il fasse...</li>
+        <li><strong>Pouvoir</strong> : que je puisse, tu puisses, il puisse...</li>
+        <li><strong>Savoir</strong> : que je sache, tu saches, il sache...</li>
+        <li><strong>Vouloir</strong> : que je veuille (nous voulions, vous vouliez)</li>
+      </ul>
+
+      <div class="example" style="margin-top:24px;">
+        <em>Je veux que tu <strong class="verb-target">sois</strong> prudent en conduisant.</em>
+        <span class="example-trans">Я хочу, чтобы ты был осторожен за рулем.</span>
+      </div>
+      <div class="example">
+        <em>Il est important qu'il <strong class="verb-target">fasse</strong> attention à son chien.</em>
+        <span class="example-trans">Важно, чтобы он следил за своей собакой.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">III.</span>
+        <span class="section-title">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+      </div>
+
+      <h3>Cas 1 — L'obligation et la nécessité · Обязательство и необходимость</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>C'est l'usage le plus fréquent, généralement introduit par des structures impersonnelles comme <em>il faut que</em>, <em>il est nécessaire que</em>, <em>il est important que</em>.</p>
+        </div>
+        <div class="col-ru">
+          <p>Это самое частое использование, обычно вводимое безличными конструкциями, такими как il faut que (нужно, чтобы), il est nécessaire que (необходимо, чтобы), il est important que (важно, чтобы).</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Il faut que nous <strong class="verb-target">retirions</strong> le conduit de cheminée aujourd'hui.</em>
+        <span class="example-trans">Нам нужно убрать дымоход сегодня.</span>
+      </div>
+      <div class="example">
+        <em>Il est essentiel qu'elle <strong class="verb-target">aille</strong> à Saint-Pétersbourg en mai.</em>
+        <span class="example-trans">Очень важно, чтобы она поехала в Санкт-Петербург в мае.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 2 — La volonté, le désir et l'ordre · Воля, желание и приказ</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Après les verbes exprimant une volonté forte ou un souhait (<em>vouloir que, aimer que, souhaiter que, exiger que</em>).</p>
+        </div>
+        <div class="col-ru">
+          <p>После глаголов, выражающих сильную волю или желание (vouloir que - хотеть чтобы, aimer que - любить чтобы, souhaiter que - желать чтобы).</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>J'aimerais que tu <strong class="verb-target">joues</strong> ce concerto de Vivaldi.</em>
+        <span class="example-trans">Я бы хотел(а), чтобы ты сыграл этот концерт Вивальди.</span>
+      </div>
+      <div class="example">
+        <em>Lucien exige que l'administration <strong class="verb-target">réponde</strong> à sa lettre.</em>
+        <span class="example-trans">Люсьен требует, чтобы администрация ответила на его письмо.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 3 — Les sentiments et émotions · Чувства и эмоции</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Après les verbes exprimant la peur, la joie, la tristesse, le regret (<em>être content que, avoir peur que, regretter que, être triste que</em>).</p>
+        </div>
+        <div class="col-ru">
+          <p>После глаголов, выражающих страх, радость, грусть, сожаление (être content que - рад что, avoir peur que - боюсь что, regretter que - жалеть что).</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Je suis ravi que ton colis Mondial Relay <strong class="verb-target">soit</strong> enfin arrivé.</em>
+        <span class="example-trans">Я в восторге от того, что твоя посылка Mondial Relay наконец-то пришла.</span>
+      </div>
+      <div class="example">
+        <em>Elle a peur que son chihuahua <strong class="verb-target">soit</strong> malade.</em>
+        <span class="example-trans">Она боится, что ее чихуахуа заболеет.</span>
+      </div>
+
+      <h3 style="margin-top: 48px;">Cas 4 — Le doute et la possibilité · Сомнение и возможность</h3>
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Quand on n'est pas sûr à 100% qu'une chose va se produire (<em>douter que, il est possible que, il se peut que</em>).</p>
+        </div>
+        <div class="col-ru">
+          <p>Когда мы не уверены на 100%, что что-то произойдет (douter que - сомневаться что, il est possible que - возможно что).</p>
+        </div>
+      </div>
+      <div class="example">
+        <em>Je doute qu'ils <strong class="verb-target">puissent</strong> réparer ce Neiman facilement.</em>
+        <span class="example-trans">Я сомневаюсь, что они смогут легко починить этот замок зажигания.</span>
+      </div>
+      <div class="example">
+        <em>Il se peut que nous <strong class="verb-target">ayons</strong> un problème de connexion.</em>
+        <span class="example-trans">Возможно, у нас проблема с подключением.</span>
+      </div>
+      
+      <div class="example" style="margin-top:24px;">
+        <em>« Je veux qu'on <strong class="verb-target">soit</strong> sincère... » (Molière, Le Misanthrope)</em>
+        <span class="example-trans">Я хочу, чтобы люди были искренни... (Литературный пример)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">IV.</span>
+        <span class="section-title">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+      </div>
+
+      <div class="trap-block">
+        <div class="trap-title">Piège 1 — "Penser que" et "Croire que" (Le grand piège !)</div>
+        <div class="bilingual-grid" style="margin-bottom: 16px;">
+          <div class="col-fr" style="border:none; padding:0;">
+            <p>À la forme affirmative, ces verbes expriment une certitude pour le locuteur : ils prennent l'indicatif. À la forme négative ou interrogative, ils expriment un doute : ils prennent le subjonctif.</p>
+          </div>
+          <div class="col-ru" style="border:none; background:transparent; padding:0;">
+            <p>В утвердительной форме эти глаголы выражают уверенность: они требуют indicatif (изъявительного наклонения). В отрицательной или вопросительной форме они выражают сомнение: они требуют subjonctif.</p>
+          </div>
+        </div>
+        <p><span class="strike">Je ne pense pas que ce barillet est cassé.</span> → <em>Je ne pense pas que ce barillet <strong style="color:var(--burgundy)">soit</strong> cassé.</em> (Я не думаю, что эта личинка замка сломана.)</p>
+        <p style="font-style:italic; margin-top:8px; color:var(--ink-soft);">Règle à retenir : Je pense qu'il est là (Indicatif) VS Je ne pense pas qu'il soit là (Subjonctif).</p>
+      </div>
+
+      <div class="trap-block">
+        <div class="trap-title">Piège 2 — "Espérer que"</div>
+        <div class="bilingual-grid" style="margin-bottom: 16px;">
+          <div class="col-fr" style="border:none; padding:0;">
+            <p>Bien que l'espoir soit un sentiment, "espérer que" est la grande exception : il est suivi de l'indicatif (très souvent au futur).</p>
+          </div>
+          <div class="col-ru" style="border:none; background:transparent; padding:0;">
+            <p>Хотя надежда — это чувство, "espérer que" (надеяться, что) — большое исключение: за ним следует indicatif (очень часто в будущем времени).</p>
+          </div>
+        </div>
+        <p><span class="strike">J'espère que tu puisses venir en Russie.</span> → <em>J'espère que tu <strong style="color:var(--burgundy)">pourras</strong> venir en Russie.</em> (Я надеюсь, что ты сможешь приехать в Россию.)</p>
+      </div>
+
+      <div class="trap-block">
+        <div class="trap-title">Piège 3 — Le même sujet dans les deux propositions</div>
+        <div class="bilingual-grid" style="margin-bottom: 16px;">
+          <div class="col-fr" style="border:none; padding:0;">
+            <p>Si le sujet de la volonté/émotion est le même que celui de l'action, on n'utilise pas "que + subjonctif", mais la préposition "de" (ou rien) + infinitif.</p>
+          </div>
+          <div class="col-ru" style="border:none; background:transparent; padding:0;">
+            <p>Если субъект воли/эмоции совпадает с субъектом действия, используется не "que + subjonctif", а предлог "de" (или ничего) + инфинитив. В русском мы делаем то же самое!</p>
+          </div>
+        </div>
+        <p><span class="strike">Je veux que je lise Sartre.</span> → <em>Je veux <strong style="color:var(--burgundy)">lire</strong> Sartre.</em> (Я хочу почитать Сартра.)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">V.</span>
+        <span class="section-title">VIDÉO · ВИДЕО</span>
+      </div>
+      
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/Cf0Ch0dSXD8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="video-caption">L'indicatif pour la tête, le subjonctif pour le cœur. · Изъявительное наклонение для разума, сослагательное — для сердца.</p>
+      
+      <div class="bilingual-grid">
+        <div class="col-fr">
+          <p>Cette vidéo de Charles est indispensable pour visualiser la différence entre une certitude (indicatif) et une émotion ou une obligation (subjonctif). Une approche très concrète pour ne plus jamais hésiter.</p>
+        </div>
+        <div class="col-ru">
+          <p>Это видео Шарля незаменимо для того, чтобы наглядно представить разницу между уверенностью (indicatif) и эмоцией или обязательством (subjonctif). Очень практичный подход, чтобы больше никогда не сомневаться.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="container">
+      <div class="section-label">
+        <div class="eyebrow-line"></div>
+        <span class="section-num">VI.</span>
+        <span class="section-title">EXERCICES · УПРАЖНЕНИЯ</span>
+      </div>
+
+      <!-- EXERCICE A -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice A — Conjugaison / Complétion libre</h3>
+          <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Conjuguez avec la bonne forme au subjonctif présent. · Проспрягайте в правильной форме subjonctif présent.</p>
+        
+        <div class="fill-item">
+          <span class="fill-sentence">1. Il faut que nous (finir) la rénovation de cette chambre avant l'été. → <input type="text" class="fill-input ex-input" id="q_a1" autocomplete="off"></span>
+          <div class="feedback" id="fb_a1"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">2. Je veux que tu (faire) tes valises pour le voyage via Gdansk. → <input type="text" class="fill-input ex-input" id="q_a2" autocomplete="off"></span>
+          <div class="feedback" id="fb_a2"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">3. Il est important qu'elle (être) à l'heure à l'université HSE. → <input type="text" class="fill-input ex-input" id="q_a3" autocomplete="off"></span>
+          <div class="feedback" id="fb_a3"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">4. J'aimerais que vous (lire) les Méditations Métaphysiques. → <input type="text" class="fill-input ex-input" id="q_a4" autocomplete="off"></span>
+          <div class="feedback" id="fb_a4"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">5. Bien qu'il (avoir) un smartphone A17, il préfère son vieil ordinateur. → <input type="text" class="fill-input ex-input" id="q_a5" autocomplete="off"></span>
+          <div class="feedback" id="fb_a5"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">6. Je doute qu'ils (pouvoir) résoudre ce litige administratif rapidement. → <input type="text" class="fill-input ex-input" id="q_a6" autocomplete="off"></span>
+          <div class="feedback" id="fb_a6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btn_verifyA" onclick="verifyA()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerA" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE B -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice B — Choix binaire</h3>
+          <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Sélectionnez la bonne option (Indicatif ou Subjonctif). · Выберите правильный вариант (Indicatif или Subjonctif).</p>
+        
+        <div class="binary-item">
+          <p class="binary-sentence">1. Je pense que le colis Vinted ___ arrivé.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="checkBinary(this, 'b1', true)">est</button>
+            <button class="btn-option" onclick="checkBinary(this, 'b1', false)">soit</button>
+          </div>
+          <div class="feedback" id="fb_b1"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">2. Je ne pense pas que ce ___ une bonne idée d'utiliser des connecteurs Wago ici.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="checkBinary(this, 'b2', false)">est</button>
+            <button class="btn-option" onclick="checkBinary(this, 'b2', true)">soit</button>
+          </div>
+          <div class="feedback" id="fb_b2"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">3. J'espère que tu ___ une bonne note en philosophie.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="checkBinary(this, 'b3', true)">auras</button>
+            <button class="btn-option" onclick="checkBinary(this, 'b3', false)">aies</button>
+          </div>
+          <div class="feedback" id="fb_b3"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">4. Il est nécessaire ___ tout de suite.</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="checkBinary(this, 'b4', false)">de partir</button>
+            <button class="btn-option" onclick="checkBinary(this, 'b4', true)">qu'on parte</button>
+          </div>
+          <div class="feedback" id="fb_b4"></div>
+        </div>
+        <div class="binary-item">
+          <p class="binary-sentence">5. Je veux ___ ma propre voiture, elle a 173 000 km !</p>
+          <div class="binary-options">
+            <button class="btn-option" onclick="checkBinary(this, 'b5', true)">conduire</button>
+            <button class="btn-option" onclick="checkBinary(this, 'b5', false)">que je conduise</button>
+          </div>
+          <div class="feedback" id="fb_b5"></div>
+        </div>
+        <div class="score-banner" id="bannerB" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE C -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice C — Complétion avec forme précise (Accords & Pronoms)</h3>
+          <span class="score-display">Score : <span id="scoreC">0</span> / 6</span>
+        </div>
+        <p class="exercise-instructions">Donnez la bonne forme du verbe au subjonctif. Attention aux pronoms imbriqués ! · Вставьте правильную форму глагола в subjonctif. Внимание на встроенные местоимения!</p>
+        
+        <div class="fill-item">
+          <span class="fill-sentence">1. Cette sonate de Bach ? Je doute qu'il la (jouer) ce soir. → <input type="text" class="fill-input ex-input" id="q_c1" autocomplete="off"></span>
+          <div class="feedback" id="fb_c1"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">2. Des pommes ? Il faut absolument que tu en (acheter) au marché. → <input type="text" class="fill-input ex-input" id="q_c2" autocomplete="off"></span>
+          <div class="feedback" id="fb_c2"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">3. Combien de briques faut-il que je (casser) pour ce mur ? → <input type="text" class="fill-input ex-input" id="q_c3" autocomplete="off"></span>
+          <div class="feedback" id="fb_c3"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">4. C'est le meilleur article sur Sartre que j' (avoir) jamais lu. → <input type="text" class="fill-input ex-input" id="q_c4" autocomplete="off"></span>
+          <div class="feedback" id="fb_c4"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">5. Ces vieux câbles électriques ? Il est préférable que vous les (remplacer). → <input type="text" class="fill-input ex-input" id="q_c5" autocomplete="off"></span>
+          <div class="feedback" id="fb_c5"></div>
+        </div>
+        <div class="fill-item">
+          <span class="fill-sentence">6. Je veux que Nikita l'(écouter) attentivement. → <input type="text" class="fill-input ex-input" id="q_c6" autocomplete="off"></span>
+          <div class="feedback" id="fb_c6"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btn_verifyC" onclick="verifyC()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerC" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE D -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice D — QCM</h3>
+          <span class="score-display">Score : <span id="scoreD">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
+        
+        <div class="qcm-item">
+          <p class="qcm-question">1. "Je regrette que tu..." Forme correcte ?</p>
+          <div class="qcm-options" id="grp_d1">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', false, 'Le regret est une émotion, donc subjonctif. La terminaison avec tu est -es.')"><em class="opt-letter">A.</em> pars</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', true, 'Correct. Le regret est une émotion, donc subjonctif. Avec tu, la terminaison est -es.')"><em class="opt-letter">B.</em> partes</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', false, 'Attention à la terminaison avec tu.')"><em class="opt-letter">C.</em> part</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd1', false, 'La terminaison -ons correspond à nous.')"><em class="opt-letter">D.</em> partons</button>
+          </div>
+          <div class="feedback" id="fb_d1"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">2. Laquelle de ces phrases utilise correctement le subjonctif ?</p>
+          <div class="qcm-options" id="grp_d2">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', false, 'Je crois que (affirmatif) prend l\'indicatif.')"><em class="opt-letter">A.</em> Je crois qu'elle vienne.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', false, 'Je veux que (volonté) exige le subjonctif.')"><em class="opt-letter">B.</em> Je veux qu'il est là.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', true, 'Correct. Le doute déclenche le subjonctif, et soient est la bonne forme de être.')"><em class="opt-letter">C.</em> Je doute qu'ils soient prêts.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd2', false, 'Il faut que exige le subjonctif (tu ailles).')"><em class="opt-letter">D.</em> Il faut que tu va.</button>
+          </div>
+          <div class="feedback" id="fb_d2"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">3. "Lucien voudrait que nous ___ demain."</p>
+          <div class="qcm-options" id="grp_d3">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', true, 'Correct. La volonté déclenche le subjonctif. Radical ven- + ions.')"><em class="opt-letter">A.</em> venions</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', false, 'Il faut utiliser le subjonctif ici (venions).')"><em class="opt-letter">B.</em> venons</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', false, 'Pas de futur après vouloir que.')"><em class="opt-letter">C.</em> viendrons</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd3', false, 'La terminaison doit correspondre au sujet nous.')"><em class="opt-letter">D.</em> viennent</button>
+          </div>
+          <div class="feedback" id="fb_d3"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">4. "Il faut que j'___ au garage chercher le barillet."</p>
+          <div class="qcm-options" id="grp_d4">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', true, 'Correct. Il faut que + subjonctif. Aller avec je = aille.')"><em class="opt-letter">A.</em> aille</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', false, 'Pas d\'infinitif après il faut que je.')"><em class="opt-letter">B.</em> aller</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', false, 'Il faut que exige le subjonctif.')"><em class="opt-letter">C.</em> vais</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd4', false, 'Terminaison en -es pour tu, pas pour je.')"><em class="opt-letter">D.</em> ailles</button>
+          </div>
+          <div class="feedback" id="fb_d4"></div>
+        </div>
+
+        <div class="qcm-item">
+          <p class="qcm-question">5. Quelle proposition avec "espérer" est grammaticalement juste ?</p>
+          <div class="qcm-options" id="grp_d5">
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', false, 'Espérer que prend l\'indicatif.')"><em class="opt-letter">A.</em> J'espère qu'elle soit heureuse.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', true, 'Correct. Espérer que prend l\'indicatif, c\'est l\'exception majeure à retenir.')"><em class="opt-letter">B.</em> J'espère qu'elle est heureuse.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', false, 'Structure incorrecte.')"><em class="opt-letter">C.</em> Je ne espère pas qu'elle soit.</button>
+            <button class="qcm-opt" onclick="checkQCM(this, 'd5', false, 'Fasse est au subjonctif. Il faut l\'indicatif après espérer que.')"><em class="opt-letter">D.</em> J'espère qu'elle fasse ça.</button>
+          </div>
+          <div class="feedback" id="fb_d5"></div>
+        </div>
+        <div class="score-banner" id="bannerD" style="display:none"></div>
+      </div>
+
+      <!-- EXERCICE E -->
+      <div class="exercise-block">
+        <div class="exercise-header">
+          <h3>Exercice E — Traduction RU → FR</h3>
+          <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+        </div>
+        <p class="exercise-instructions">Traduisez en français. Utilisez le subjonctif là où c'est nécessaire. · Переведите на французский. Используйте subjonctif там, где это необходимо.</p>
+        
+        <div class="translation-item">
+          <p class="ru-source">1. Я хочу, чтобы ты прочитал эту книгу. (lire)</p>
+          <input type="text" class="translation-input ex-input" id="tr_e1" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e1"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">2. Нужно, чтобы мы поехали в Париж. (aller)</p>
+          <input type="text" class="translation-input ex-input" id="tr_e2" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e2"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">3. Я боюсь, что он болен. (être)</p>
+          <input type="text" class="translation-input ex-input" id="tr_e3" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e3"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">4. Я думаю, что он прав. (avoir raison) - Attention au piège !</p>
+          <input type="text" class="translation-input ex-input" id="tr_e4" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e4"></div>
+        </div>
+        <div class="translation-item">
+          <p class="ru-source">5. Важно, чтобы вы сделали это упражнение. (faire)</p>
+          <input type="text" class="translation-input ex-input" id="tr_e5" placeholder="Votre traduction..." autocomplete="off">
+          <div class="feedback" id="fb_e5"></div>
+        </div>
+
+        <div class="exercise-actions">
+          <button class="btn-primary" id="btn_verifyE" onclick="verifyE()">Vérifier · Проверить</button>
+        </div>
+        <div class="score-banner" id="bannerE" style="display:none"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RECAP FINAL -->
+  <section class="recap" style="background: var(--ink);">
+    <div class="container">
+      <div class="eyebrow" style="color: var(--ochre);">Résultat · Результат</div>
+      <div class="total-score">
+        <span class="score-num" id="totalNum">0</span>
+        <span class="score-den"> / <span id="totalDen">27</span></span>
+      </div>
+      <p class="recap-message" id="recapMessage" style="color: var(--paper);">Terminez tous les exercices pour voir votre résultat final.</p>
+      <div class="recap-actions">
+        <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
+        <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <em style="font-family:'Fraunces', serif; color:var(--burgundy); font-size:20px;">
+      Français avec Charles
+    </em>
+    <span style="font-family:'Hanken Grotesk', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.2em; color:var(--ink-faint);">
+      — Toujours apprendre · Всегда учиться
+    </span>
+  </footer>
+
+  <!-- SCRIPT LOGIQUE LOCALE -->
+  <script>
+    const PROGRESS_ID = "b1-subjonctif";
+    const STORAGE_KEY = "lesson_progress_" + PROGRESS_ID;
+    
+    let scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    let done = { A: false, B: false, C: false, D: false, E: false };
+    const maxScores = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+    function normalize(s) {
+      return s.toLowerCase().replace(/[.,!?;:'"\\-]/g, '').trim();
+    }
+
+    function getScoreMessage(pct) {
+      if (pct === 1)   return { fr: "Parfait ! Le subjonctif coule dans vos veines.", ru: "Идеально! Subjonctif течет в ваших венах.", color: "var(--olive)" };
+      if (pct >= 0.8)  return { fr: "Très bien, vous maîtrisez les verbes irréguliers.", ru: "Очень хорошо, вы отлично усвоили неправильные глаголы.", color: "var(--olive)" };
+      if (pct >= 0.6)  return { fr: "Bien, mais faites attention aux radicaux.", ru: "Хорошо, но будьте внимательны с основами.", color: "var(--ochre)" };
+      if (pct >= 0.4)  return { fr: "Vous avez compris la base, mais une révision des exceptions s'impose.", ru: "База понятна, но нужно повторить исключения.", color: "var(--ochre-deep)" };
+      return           { fr: "Ne vous découragez pas, refaites l'exercice avec le tableau sous les yeux.", ru: "Не отчаивайтесь, сделайте упражнение еще раз, глядя в таблицу.", color: "var(--rouge)" };
+    }
+
+    function displayBanner(id, score, max) {
+      const banner = document.getElementById("banner" + id);
+      const msg = getScoreMessage(score / max);
+      banner.style.display = "block";
+      banner.style.background = `rgba(${msg.color === 'var(--olive)' ? '74,93,35' : msg.color === 'var(--rouge)' ? '168,50,26' : '184,137,58'}, 0.1)`;
+      banner.style.color = msg.color;
+      banner.innerHTML = `${msg.fr}<br><span style="font-size:0.9em; opacity:0.8">${msg.ru}</span>`;
+    }
+
+    // EXERCICE A
+    function verifyA() {
+      const answers = ["finissions", "fasses", "soit", "lisiez", "ait", "puissent"];
+      scores.A = 0;
+      for(let i=1; i<=6; i++) {
+        const inp = document.getElementById("q_a" + i);
+        const fb = document.getElementById("fb_a" + i);
+        const val = normalize(inp.value);
+        if(val === answers[i-1]) {
+          inp.style.borderBottomColor = "var(--olive)";
+          fb.innerHTML = `<span class="correct">✓ <em>${answers[i-1]}</em> — correct</span>`;
+          scores.A++;
+        } else {
+          inp.style.borderBottomColor = "var(--rouge)";
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est <em><strong>${answers[i-1]}</strong></em>.</span>`;
+        }
+      }
+      document.getElementById("scoreA").textContent = scores.A;
+      document.getElementById("btn_verifyA").disabled = true;
+      done.A = true;
+      displayBanner("A", scores.A, maxScores.A);
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    // EXERCICE B
+    const fbTextsB = {
+      b1: { t: "Penser que (affirmatif) = Indicatif.", f: "Non : \"Penser que\" à la forme affirmative prend toujours l'indicatif." },
+      b2: { t: "Ne pas penser que (négatif) = Subjonctif.", f: "Non : À la forme négative, le verbe penser exprime un doute." },
+      b3: { t: "\"Espérer que\" est la grande exception, il prend l'indicatif (futur).", f: "Non : Piège ! \"Espérer que\" ne prend jamais le subjonctif." },
+      b4: { t: "\"Il est nécessaire que\" + sujet différent = subjonctif.", f: "Non : \"de partir\" s'utilise sans sujet précis (Il est nécessaire de partir)." },
+      b5: { t: "Le sujet est le même (Je veux / Je conduis), donc on utilise l'infinitif.", f: "Non : On ne dit jamais \"Je veux que je\". On utilise l'infinitif." }
+    };
+
+    function checkBinary(btn, qId, isCorrect) {
+      if(done.B && btn.parentElement.querySelector(".selected")) return;
+      
+      const parent = btn.parentElement;
+      const fb = document.getElementById("fb_" + qId);
+      
+      parent.querySelectorAll(".btn-option").forEach(b => {
+        b.disabled = true;
+        b.classList.remove("selected");
+      });
+      btn.classList.add("selected");
+
+      if(isCorrect) {
+        fb.innerHTML = `<span class="correct">✓ ${fbTextsB[qId].t}</span>`;
+        scores.B++;
+      } else {
+        fb.innerHTML = `<span class="incorrect">✗ ${fbTextsB[qId].f}</span>`;
+      }
+      
+      document.getElementById("scoreB").textContent = scores.B;
+      
+      const answeredB = document.querySelectorAll(".binary-options .selected").length;
+      if(answeredB === maxScores.B) {
+        done.B = true;
+        displayBanner("B", scores.B, maxScores.B);
+        saveToLocalStorage();
+        updateTotalScore();
+      } else {
+        saveToLocalStorage();
+      }
+    }
+
+    // EXERCICE C
+    function verifyC() {
+      const answers = ["joue", "achètes", "casse", "aie", "remplaciez", "écoute"];
+      scores.C = 0;
+      for(let i=1; i<=6; i++) {
+        const inp = document.getElementById("q_c" + i);
+        const fb = document.getElementById("fb_c" + i);
+        const val = normalize(inp.value);
+        // Special case for 'achètes' to ignore minor accent typos if desired, but we check exact form.
+        const valSansAccents = val.normalize("NFD").replace(/[̀-ͯ]/g, "");
+        const ansSansAccents = answers[i-1].normalize("NFD").replace(/[̀-ͯ]/g, "");
+        
+        if(val === answers[i-1] || valSansAccents === ansSansAccents) {
+          inp.style.borderBottomColor = "var(--olive)";
+          fb.innerHTML = `<span class="correct">✓ <em>${answers[i-1]}</em> — correct</span>`;
+          scores.C++;
+        } else {
+          inp.style.borderBottomColor = "var(--rouge)";
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est <em><strong>${answers[i-1]}</strong></em>.</span>`;
+        }
+      }
+      document.getElementById("scoreC").textContent = scores.C;
+      document.getElementById("btn_verifyC").disabled = true;
+      done.C = true;
+      displayBanner("C", scores.C, maxScores.C);
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    // EXERCICE D
+    function checkQCM(btn, qId, isCorrect, explication) {
+      const parent = document.getElementById("grp_" + qId);
+      if(parent.querySelector(".selected")) return;
+
+      parent.querySelectorAll(".qcm-opt").forEach(b => b.disabled = true);
+      btn.classList.add("selected");
+      const fb = document.getElementById("fb_" + qId);
+
+      if(isCorrect) {
+        fb.innerHTML = `<span class="correct">✓ ${explication}</span>`;
+        scores.D++;
+      } else {
+        fb.innerHTML = `<span class="incorrect">✗ ${explication}</span>`;
+      }
+      
+      document.getElementById("scoreD").textContent = scores.D;
+      
+      const answeredD = document.querySelectorAll(".qcm-options .selected").length;
+      if(answeredD === maxScores.D) {
+        done.D = true;
+        displayBanner("D", scores.D, maxScores.D);
+        saveToLocalStorage();
+        updateTotalScore();
+      } else {
+        saveToLocalStorage();
+      }
+    }
+
+    // EXERCICE E
+    function verifyE() {
+      const correctAnswers = [
+        ["je veux que tu lises ce livre"],
+        ["il faut que nous allions a paris"],
+        ["jai peur quil soit malade"],
+        ["je pense quil a raison"],
+        ["il est important que vous fassiez cet exercice"]
+      ];
+      
+      const feedbackCorrect = [
+        "Je veux que tu lises ce livre. (Volonté = Subjonctif)",
+        "Il faut que nous allions à Paris. (Obligation = Subjonctif)",
+        "J'ai peur qu'il soit malade. (Peur = Subjonctif)",
+        "Je pense qu'il a raison. (\"Penser que\" affirmatif = Indicatif)",
+        "Il est important que vous fassiez cet exercice. (Nécessité = Subjonctif)"
+      ];
+
+      scores.E = 0;
+      for(let i=1; i<=5; i++) {
+        const inp = document.getElementById("tr_e" + i);
+        const fb = document.getElementById("fb_e" + i);
+        const val = normalize(inp.value);
+        const valSansAccents = val.normalize("NFD").replace(/[̀-ͯ]/g, "");
+        
+        let isOk = false;
+        for(let ans of correctAnswers[i-1]) {
+          if(valSansAccents === ans.replace(/[\\'\\-]/g, '')) isOk = true;
+        }
+
+        if(isOk) {
+          inp.style.borderColor = "var(--olive)";
+          fb.innerHTML = `<span class="correct">✓ Très bien !</span>`;
+          scores.E++;
+        } else {
+          inp.style.borderColor = "var(--rouge)";
+          fb.innerHTML = `<span class="incorrect">✗ La forme correcte est : <em><strong>${feedbackCorrect[i-1]}</strong></em></span>`;
+        }
+      }
+      
+      document.getElementById("scoreE").textContent = scores.E;
+      document.getElementById("btn_verifyE").disabled = true;
+      done.E = true;
+      displayBanner("E", scores.E, maxScores.E);
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    // RECAP & SYSTEME
+    function updateTotalScore() {
+      const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+      const max = maxScores.A + maxScores.B + maxScores.C + maxScores.D + maxScores.E;
+      const pct = total / max;
+
+      document.getElementById("totalNum").textContent = total;
+      
+      if(done.A && done.B && done.C && done.D && done.E) {
+        const msg = getScoreMessage(pct);
+        document.getElementById("recapMessage").innerHTML = `${msg.fr}<br><span style="font-size:0.8em; opacity:0.8">${msg.ru}</span>`;
+        document.getElementById("totalNum").style.color = msg.color;
+        
+        if (typeof saveProgressToFirebase === "function") {
+          saveProgressToFirebase(Math.round(pct * 100));
+        }
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        const data = {};
+        document.querySelectorAll(".ex-input, .fill-input, .translation-input").forEach(inp => { 
+          data[inp.id] = inp.value; 
+        });
+        data["scores"] = scores;
+        data["done"] = done;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch(e) {}
+    }
+
+    function restoreProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        document.querySelectorAll(".ex-input, .fill-input, .translation-input").forEach(inp => { 
+          if (data[inp.id] !== undefined) inp.value = data[inp.id]; 
+        });
+        document.getElementById("nav-resume-badge").style.display = "none";
+      } catch(e) {}
+    }
+
+    function restartLesson() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    let saveTimer;
+    document.addEventListener("input", e => {
+      if (e.target.matches(".ex-input, .fill-input, .translation-input")) {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveToLocalStorage, 800);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) document.getElementById("nav-resume-badge").style.display = "inline-block";
+      } catch(e) {}
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+
+  <!-- FIREBASE (MODULE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+      authDomain: "francais-avec-charles.firebaseapp.com",
+      projectId: "francais-avec-charles",
+      storageBucket: "francais-avec-charles.firebasestorage.app",
+      messagingSenderId: "782000189020",
+      appId: "1:782000189020:web:910e722b7e4f2524778099"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    window.saveProgressToFirebase = async function(scorePct) {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await setDoc(doc(db, "users", user.uid, "progress", "b1-subjonctif"), {
+          completed: true,
+          score: scorePct,
+          completedAt: new Date().toISOString()
+        });
+        const status = document.getElementById("nav-save-status");
+        if (status) {
+          status.style.opacity = "1";
+          setTimeout(() => status.style.opacity = "0", 3000);
+        }
+      } catch(e) {
+        console.error("Erreur sauvegarde:", e);
+      }
+    };
+
+    onAuthStateChanged(auth, user => {
+      if (!user) window.location.href = "../login.html";
+    });
+  </script>
+</body>
+</html>
