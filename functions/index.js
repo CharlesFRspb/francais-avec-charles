@@ -26,10 +26,28 @@ async function requireTeacher(req, res) {
   }
 }
 
+// Vérifie que l'appelant est un admin
+async function requireAdmin(req, res) {
+  const token = (req.headers.authorization || "").replace("Bearer ", "");
+  try {
+    const decoded = await getAuth().verifyIdToken(token);
+    const snap = await db.collection("profiles").doc(decoded.uid).get();
+    if (!snap.exists || snap.data().role !== "admin") {
+      res.status(403).json({ error: "Accès réservé aux administrateurs." });
+      return null;
+    }
+    return decoded.uid;
+  } catch {
+    res.status(401).json({ error: "Non autorisé." });
+    return null;
+  }
+}
+
 // Crée un compte étudiant
 exports.createStudent = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
-  if (!await requireTeacher(req, res)) return;
+  const teacherUid = await requireTeacher(req, res);
+  if (!teacherUid) return;
 
   const { email, password, displayName, level } = req.body;
   if (!email || !password || !displayName || !level)
@@ -42,6 +60,7 @@ exports.createStudent = onRequest({ cors: true }, async (req, res) => {
       email,
       level,
       role: "student",
+      teacher_uid: teacherUid,
       created_at: FieldValue.serverTimestamp()
     });
     res.json({ uid: user.uid, message: "Étudiant créé avec succès." });
@@ -86,15 +105,21 @@ exports.setHomework = onRequest({ cors: true }, async (req, res) => {
   }
 });
 
-// Récupère tous les étudiants avec leur progression
+// Récupère les étudiants du professeur connecté
 exports.getStudents = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "GET") return res.status(405).send("Method Not Allowed");
-  if (!await requireTeacher(req, res)) return;
+  const teacherUid = await requireTeacher(req, res);
+  if (!teacherUid) return;
 
   try {
     const snap = await db.collection("profiles").where("role", "==", "student").get();
+    // Inclut les étudiants de ce prof ET les anciens étudiants sans teacher_uid (période de transition)
+    const docs = snap.docs.filter(d => {
+      const tu = d.data().teacher_uid;
+      return tu === teacherUid || !tu;
+    });
     const students = [];
-    for (const doc of snap.docs) {
+    for (const doc of docs) {
       const data = doc.data();
       const progressSnap = await db.collection("users").doc(doc.id).collection("progress").get();
       const completed = progressSnap.size;
@@ -135,6 +160,69 @@ exports.deleteStudent = onRequest({ cors: true }, async (req, res) => {
     await db.collection("profiles").doc(uid).delete();
     await db.collection("teacher_notes").doc(uid).delete();
     res.json({ message: "Compte supprimé." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Récupère tous les professeurs (admin seulement)
+exports.getTeachers = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "GET") return res.status(405).send("Method Not Allowed");
+  if (!await requireAdmin(req, res)) return;
+
+  try {
+    const snap = await db.collection("profiles").where("role", "==", "teacher").get();
+    const teachers = snap.docs.map(d => {
+      const data = d.data();
+      return {
+        uid: d.id,
+        display_name: data.display_name,
+        email: data.email,
+        created_at: data.created_at || null,
+        lastLoginAt: data.lastLoginAt || null
+      };
+    });
+    res.json({ teachers });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Crée un compte professeur (admin seulement)
+exports.createTeacher = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireAdmin(req, res)) return;
+
+  const { email, password, displayName } = req.body;
+  if (!email || !password || !displayName)
+    return res.status(400).json({ error: "Champs manquants." });
+
+  try {
+    const user = await getAuth().createUser({ email, password, displayName });
+    await db.collection("profiles").doc(user.uid).set({
+      display_name: displayName,
+      email,
+      role: "teacher",
+      created_at: FieldValue.serverTimestamp()
+    });
+    res.json({ uid: user.uid, message: "Professeur créé avec succès." });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Supprime un compte professeur (admin seulement)
+exports.deleteTeacher = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+  if (!await requireAdmin(req, res)) return;
+
+  const { uid } = req.body;
+  if (!uid) return res.status(400).json({ error: "UID manquant." });
+
+  try {
+    await getAuth().deleteUser(uid);
+    await db.collection("profiles").doc(uid).delete();
+    res.json({ message: "Professeur supprimé." });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

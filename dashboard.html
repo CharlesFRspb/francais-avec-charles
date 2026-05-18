@@ -426,6 +426,7 @@
     }
     const profile = profileSnap.data();
     if (profile.role === 'teacher') { window.location.href = 'teacher.html'; return; }
+    if (profile.role === 'admin') { window.location.href = 'admin.html'; return; }
 
     // Enregistre la dernière connexion (non-bloquant)
     updateDoc(doc(db, 'profiles', user.uid), { lastLoginAt: serverTimestamp() }).catch(() => {});

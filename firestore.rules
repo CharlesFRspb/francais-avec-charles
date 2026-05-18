@@ -7,14 +7,19 @@ service cloud.firestore {
         get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == "teacher";
     }
 
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == "admin";
+    }
+
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
 
     // Profils
     match /profiles/{uid} {
-      allow read: if isOwner(uid) || isTeacher();
-      allow write: if isTeacher();
+      allow read: if isOwner(uid) || isTeacher() || isAdmin();
+      allow write: if isTeacher() || isAdmin();
       allow create: if isOwner(uid);
       allow update: if isOwner(uid) &&
         request.resource.data.diff(resource.data)
@@ -24,18 +29,18 @@ service cloud.firestore {
     // Leçons — lecture publique pour tout utilisateur connecté
     match /lessons/{lessonId} {
       allow read: if request.auth != null;
-      allow write: if isTeacher();
+      allow write: if isTeacher() || isAdmin();
     }
 
     // Progression des étudiants
     match /users/{uid}/progress/{lessonId} {
       allow read, write: if isOwner(uid);
-      allow read: if isTeacher();
+      allow read: if isTeacher() || isAdmin();
     }
 
     // Notes privées du professeur sur les étudiants
     match /teacher_notes/{uid} {
-      allow read, write: if isTeacher();
+      allow read, write: if isTeacher() || isAdmin();
     }
 
     // Limites de chat
