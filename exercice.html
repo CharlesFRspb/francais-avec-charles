@@ -187,7 +187,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     <div id="tool-content">
 
       <!-- FORM -->
-      <div class="exo-form reveal">
+      <div class="exo-form reveal" id="exo-form">
         <div class="select-wrap">
           <span class="exo-label">Thème · Тема</span>
           <select id="theme-select" class="exo-select">
@@ -653,7 +653,14 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   document.getElementById('gen-btn').addEventListener('click',    () => generate(false));
   document.getElementById('submit-btn').addEventListener('click', submitExercise);
-  document.getElementById('retry-btn').addEventListener('click',  () => generate(true));
+  document.getElementById('retry-btn').addEventListener('click', () => {
+    if (_cacheKey) { try { localStorage.removeItem(_cacheKey); } catch(e) {} }
+    document.getElementById('score-area').style.display  = 'none';
+    document.getElementById('exo-area').style.display    = 'none';
+    document.getElementById('error-area').style.display  = 'none';
+    document.getElementById('exo-questions').innerHTML   = '';
+    document.getElementById('exo-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 </script>
 
 <script>
