@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice express · Français avec Charles</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1d29;--ink-soft:#3a3f52;--ink-faint:#6b7080;--paper:#f4ecdc;--paper-warm:#ebe1cc;--paper-deep:#e2d6b9;--burgundy:#6f1a2a;--burgundy-soft:#8b2c3e;--ochre:#b8893a;--ochre-deep:#8e6822;--olive:#4a5d23;--rouge:#a8321a;--line:rgba(26,29,41,0.16);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--paper);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.65;position:relative;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(184,137,58,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(111,26,42,.06) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.container{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-brand{font-family:'Fraunces',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
+.nav-brand em{color:var(--burgundy);font-style:italic;}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-back{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--ochre-deep);}
+
+/* HERO */
+.hero{padding:72px 0 52px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+.hero-ornament{position:absolute;right:-20px;top:-20px;font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:200px;color:var(--ink);opacity:.04;line-height:1;user-select:none;pointer-events:none;}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.eyebrow-line{width:32px;height:1px;background:var(--ochre);}
+.eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ochre-deep);}
+h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(42px,7vw,80px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:16px;}
+h1 em{color:var(--ochre-deep);font-style:italic;}
+.hero-subtitle{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ink-soft);max-width:580px;}
+
+/* TOOL SECTION */
+.tool-section{padding:64px 0 80px;}
+
+/* FORM */
+.exo-form{display:grid;grid-template-columns:1fr 1fr auto;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:48px;}
+.select-wrap{position:relative;background:var(--paper);}
+.exo-label{position:absolute;top:14px;left:20px;font-family:'Hanken Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);pointer-events:none;}
+.exo-select{width:100%;padding:38px 44px 16px 20px;font-family:'Newsreader',serif;font-size:18px;color:var(--ink);background:transparent;border:none;outline:none;appearance:none;cursor:pointer;line-height:1.3;}
+.exo-select option{font-family:sans-serif;font-size:14px;}
+.exo-select optgroup{font-family:sans-serif;font-size:12px;font-weight:700;color:var(--ink-faint);}
+.select-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ochre);font-size:18px;pointer-events:none;}
+.exo-btn{background:var(--burgundy);border:none;color:var(--paper);padding:0 36px;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;transition:background .2s;white-space:nowrap;}
+.exo-btn:hover{background:var(--burgundy-soft);}
+.exo-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* LOADING */
+.loading-state{display:none;padding:48px;text-align:center;}
+.loading-dots{display:inline-flex;gap:6px;}
+.loading-dots span{width:8px;height:8px;background:var(--ochre);border-radius:50%;animation:pulse 1.2s infinite ease-in-out;}
+.loading-dots span:nth-child(2){animation-delay:.2s;}
+.loading-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(.8);}50%{opacity:1;transform:scale(1);}}
+
+/* EXERCISE AREA */
+.exo-area{display:none;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.exo-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.exo-type-badge{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);padding:4px 12px;background:rgba(184,137,58,.1);white-space:nowrap;}
+.exo-title-h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(20px,3vw,30px);letter-spacing:-.02em;color:var(--ink);}
+.exo-instructions-text{font-family:'Newsreader',serif;font-style:italic;color:var(--ink-soft);margin-bottom:28px;font-size:17px;}
+.q-num{font-family:'Hanken Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);margin-bottom:10px;}
+
+/* QCM */
+.qcm-block{padding:24px 0;border-bottom:1px solid var(--line);}
+.qcm-block:last-child{border-bottom:none;}
+.qcm-q{font-family:'Newsreader',serif;font-size:19px;color:var(--ink);margin-bottom:16px;line-height:1.5;}
+.qcm-choices{display:flex;flex-direction:column;gap:8px;}
+.qcm-choice{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);cursor:pointer;background:var(--paper);transition:border-color .15s,background .15s;font-family:'Newsreader',serif;font-size:17px;user-select:none;}
+.qcm-choice:hover:not(.locked){border-color:var(--ochre);background:rgba(184,137,58,.04);}
+.qcm-choice input[type=radio]{accent-color:var(--burgundy);width:16px;height:16px;flex-shrink:0;cursor:pointer;}
+.qcm-choice.correct{background:rgba(74,93,35,.08);border-color:var(--olive);}
+.qcm-choice.wrong{background:rgba(168,50,26,.06);border-color:var(--rouge);}
+.qcm-choice.missed{background:rgba(74,93,35,.05);border-color:var(--olive);opacity:.75;}
+.qcm-explanation{font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:var(--ink-faint);margin-top:12px;padding:10px 14px;background:rgba(26,29,41,.03);border-left:2px solid var(--ochre);display:none;line-height:1.5;}
+
+/* TROUS */
+.trous-block{padding:22px 0;border-bottom:1px solid var(--line);}
+.trous-block:last-child{border-bottom:none;}
+.trous-sentence{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:'Newsreader',serif;font-size:19px;color:var(--ink);line-height:2;}
+.trous-input{font-family:'Fraunces',serif;font-style:italic;font-size:20px;border:none;border-bottom:2px solid var(--ochre);background:transparent;color:var(--ink);text-align:center;outline:none;padding:2px 8px;min-width:80px;transition:border-color .2s,color .2s;}
+.trous-input:focus{border-color:var(--ochre-deep);}
+.trous-input.correct{border-color:var(--olive);color:var(--olive);}
+.trous-input.wrong{border-color:var(--rouge);color:var(--rouge);}
+.trous-hint{font-size:13px;color:var(--ink-faint);font-style:italic;margin-left:4px;}
+.trous-answer-reveal{font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:var(--olive);margin-left:8px;display:none;font-weight:500;}
+
+/* ORDRE */
+.ordre-block{padding:24px 0;border-bottom:1px solid var(--line);}
+.ordre-block:last-child{border-bottom:none;}
+.ordre-translation{font-family:'Newsreader',serif;font-style:italic;font-size:16px;color:var(--ink-faint);margin-bottom:16px;}
+.zone-label{font-family:'Hanken Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);margin-bottom:6px;}
+.word-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;border:1px dashed rgba(26,29,41,.2);padding:10px;margin-bottom:12px;}
+.word-builder{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;border:2px solid var(--ochre);padding:10px;background:rgba(184,137,58,.03);transition:border-color .2s,background .2s;}
+.word-builder.correct-state{border-color:var(--olive);background:rgba(74,93,35,.06);}
+.word-builder.wrong-state{border-color:var(--rouge);background:rgba(168,50,26,.04);}
+.word-chip{font-family:'Fraunces',serif;font-style:italic;font-size:19px;padding:6px 14px;background:var(--paper-warm);border:1px solid var(--line);cursor:pointer;transition:all .15s;user-select:none;}
+.word-chip:hover:not(.locked){border-color:var(--ochre);background:var(--paper-deep);}
+.word-chip.locked{cursor:default;}
+.ordre-result-text{font-family:'Hanken Grotesk',sans-serif;font-size:13px;margin-top:10px;display:none;font-weight:500;}
+.ordre-result-text.correct{color:var(--olive);}
+.ordre-result-text.wrong{color:var(--rouge);}
+
+/* SUBMIT */
+.submit-wrap{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);}
+.submit-btn{background:var(--burgundy);border:none;color:var(--paper);padding:16px 40px;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;transition:background .2s;}
+.submit-btn:hover{background:var(--burgundy-soft);}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* SCORE */
+.score-area{display:none;padding:48px 40px;text-align:center;border:1px solid var(--line);margin-top:32px;animation:fadeIn .4s ease;}
+.score-number{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(60px,10vw,96px);letter-spacing:-.04em;line-height:1;}
+.score-number.great{color:var(--olive);}
+.score-number.ok{color:var(--ochre-deep);}
+.score-number.poor{color:var(--rouge);}
+.score-denom{font-size:.45em;color:var(--ink-faint);vertical-align:middle;}
+.score-label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);margin-top:12px;}
+.score-msg{font-family:'Newsreader',serif;font-style:italic;color:var(--ink-soft);margin-top:16px;font-size:18px;}
+.score-actions{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap;}
+.btn-retry{background:var(--burgundy);border:none;color:var(--paper);padding:14px 32px;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;transition:background .2s;}
+.btn-retry:hover{background:var(--burgundy-soft);}
+
+/* AUTH GATE */
+.auth-gate{padding:48px;text-align:center;border:1px solid var(--line);}
+.auth-gate p{font-family:'Newsreader',serif;font-style:italic;color:var(--ink-faint);margin-bottom:20px;}
+.auth-gate a{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--paper);background:var(--burgundy);padding:10px 24px;text-decoration:none;display:inline-block;transition:background .2s;}
+.auth-gate a:hover{background:var(--burgundy-soft);}
+
+/* ERROR */
+.result-error{padding:24px;background:rgba(168,50,26,.06);border-left:3px solid var(--rouge);font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--rouge);}
+
+footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-index:1;}
+.footer-sig{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:18px;color:var(--ochre);}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  .container{padding:0 20px;}
+  h1{font-size:clamp(36px,10vw,56px);}
+  .exo-form{grid-template-columns:1fr;grid-template-rows:auto auto auto;}
+  .exo-btn{padding:20px;text-align:center;}
+  .score-area{padding:32px 20px;}
+  .word-chip{font-size:16px;padding:5px 10px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+      <div class="nav-right">
+        <a href="boiteoutil.html" class="nav-back">← Boîte à outils</a>
+        <a href="dashboard.html" class="nav-back">Mon espace</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament">⁂</div>
+  <div class="container">
+    <div class="eyebrow reveal">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Pratique · Практика</span>
+    </div>
+    <h1 class="reveal">Exercice <em>express.</em></h1>
+    <p class="hero-subtitle reveal">Un thème, un type — Mistral génère l'exercice, tu t'entraînes, tu te corriges en un clic.<br><span style="font-size:16px;color:var(--ink-faint);">Выбери тему и тип упражнения — и тренируйся.</span></p>
+  </div>
+</section>
+
+<div class="tool-section">
+  <div class="container">
+
+    <div id="auth-gate" class="auth-gate reveal" style="display:none">
+      <p>Connectez-vous pour utiliser cet outil.</p>
+      <a href="login.html">Se connecter · Войти</a>
+    </div>
+
+    <div id="tool-content">
+
+      <!-- FORM -->
+      <div class="exo-form reveal">
+        <div class="select-wrap">
+          <span class="exo-label">Thème · Тема</span>
+          <select id="theme-select" class="exo-select">
+            <optgroup label="── A1 ──────────────────────">
+              <option value="Le Présent de l'indicatif">Le Présent</option>
+            </optgroup>
+            <optgroup label="── A2 ──────────────────────">
+              <option value="Le Passé Composé">Le Passé Composé</option>
+              <option value="L'Imparfait">L'Imparfait</option>
+              <option value="Le Futur Proche">Le Futur Proche</option>
+            </optgroup>
+            <optgroup label="── B1 ──────────────────────">
+              <option value="Le Passé Simple">Le Passé Simple</option>
+              <option value="L'Accord des Adjectifs">L'Accord des Adjectifs</option>
+              <option value="Les Verbes Transitifs et Intransitifs">Transitifs / Intransitifs</option>
+            </optgroup>
+            <optgroup label="── B2 ──────────────────────">
+              <option value="Le Subjonctif Passé">Le Subjonctif Passé</option>
+              <option value="Le Futur Antérieur">Le Futur Antérieur</option>
+            </optgroup>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+        <div class="select-wrap">
+          <span class="exo-label">Type d'exercice · Тип</span>
+          <select id="type-select" class="exo-select">
+            <option value="qcm">QCM — Choix multiples</option>
+            <option value="trous">Texte à trou</option>
+            <option value="ordre">Remise en ordre</option>
+          </select>
+          <span class="select-arrow">▾</span>
+        </div>
+        <button id="gen-btn" class="exo-btn">Générer →</button>
+      </div>
+
+      <!-- LOADING -->
+      <div id="loading-state" class="loading-state">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- ERROR -->
+      <div id="error-area" style="display:none"></div>
+
+      <!-- EXERCISE AREA -->
+      <div id="exo-area" class="exo-area">
+        <div class="exo-header">
+          <span class="exo-type-badge" id="exo-type-badge"></span>
+          <h2 class="exo-title-h2" id="exo-title"></h2>
+        </div>
+        <div id="exo-instructions" class="exo-instructions-text"></div>
+        <div id="exo-questions"></div>
+        <div class="submit-wrap">
+          <button id="submit-btn" class="submit-btn">Corriger →</button>
+        </div>
+      </div>
+
+      <!-- SCORE -->
+      <div id="score-area" class="score-area">
+        <div class="score-number" id="score-number"></div>
+        <div class="score-label" id="score-label"></div>
+        <div class="score-msg" id="score-msg"></div>
+        <div class="score-actions">
+          <button id="retry-btn" class="btn-retry">Nouvel exercice →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer><div class="footer-sig">Exercice express · Français avec Charles</div></footer>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+    authDomain: "francais-avec-charles.firebaseapp.com",
+    projectId: "francais-avec-charles",
+    storageBucket: "francais-avec-charles.firebasestorage.app",
+    messagingSenderId: "782000189020",
+    appId: "1:782000189020:web:910e722b7e4f2524778099"
+  };
+
+  const app  = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+
+  let currentUser  = null;
+  let _generating  = false;
+  let _currentType = null;
+  let _currentData = null;
+  let _ordreState  = [];
+  let _cacheKey    = null;
+
+  onAuthStateChanged(auth, user => {
+    currentUser = user;
+    if (!user) {
+      document.getElementById('auth-gate').style.display = 'block';
+      document.getElementById('tool-content').style.display = 'none';
+    }
+  });
+
+  // ── PROMPTS ───────────────────────────────────────────────────────
+
+  function buildPrompt(theme, type) {
+    if (type === 'qcm') {
+      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","questions":[{"q":"...","choices":["...","...","...","..."],"answer":0,"explanation":"..."}]} — "answer" est l\'index 0-3 du bon choix dans "choices", "explanation" est une explication courte en français.`;
+    }
+    if (type === 'trous') {
+      return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"...","answer":"...","after":"...","hint":"..."}]} — "before" est le texte avant le blanc (peut être vide), "answer" est le mot ou groupe de mots corrects, "after" est le texte après le blanc, "hint" est un court indice grammatical entre parenthèses (peut être vide).`;
+    }
+    if (type === 'ordre') {
+      return `Génère un exercice de remise en ordre de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","sentences":[{"words":["...","...","..."],"answer":"...","translation":"..."}]} — "words" contient exactement les mêmes mots que "answer" mais dans le désordre, "answer" est la phrase correcte, "translation" est la traduction russe.`;
+    }
+  }
+
+  // ── JSON EXTRACTION ───────────────────────────────────────────────
+
+  function extractJSON(text) {
+    const t = (text || '').trim();
+    try { return JSON.parse(t); } catch(e) {}
+    const stripped = t.replace(/```json\n?/gi, '').replace(/```\n?/g, '').trim();
+    try { return JSON.parse(stripped); } catch(e) {}
+    const start = t.indexOf('{');
+    const end   = t.lastIndexOf('}');
+    if (start !== -1 && end !== -1 && end > start) {
+      try { return JSON.parse(t.slice(start, end + 1)); } catch(e) {}
+    }
+    return null;
+  }
+
+  // ── GENERATE ─────────────────────────────────────────────────────
+
+  async function generate(forceNew = false) {
+    if (_generating) return;
+    const user = currentUser || auth.currentUser;
+    if (!user) {
+      document.getElementById('auth-gate').style.display = 'block';
+      document.getElementById('tool-content').style.display = 'none';
+      return;
+    }
+
+    const theme = document.getElementById('theme-select').value;
+    const type  = document.getElementById('type-select').value;
+    const today = new Date().toISOString().slice(0, 10);
+    _cacheKey   = `exo_${theme}_${type}_${today}`;
+
+    // Check cache (sauf si forceNew)
+    if (!forceNew) {
+      try {
+        const cached = localStorage.getItem(_cacheKey);
+        if (cached) {
+          renderExercise(type, JSON.parse(cached));
+          return;
+        }
+      } catch(e) {}
+    } else {
+      try { localStorage.removeItem(_cacheKey); } catch(e) {}
+    }
+
+    // Appel Mistral
+    _generating = true;
+    document.getElementById('gen-btn').disabled   = true;
+    document.getElementById('loading-state').style.display = 'block';
+    document.getElementById('exo-area').style.display      = 'none';
+    document.getElementById('score-area').style.display    = 'none';
+    document.getElementById('error-area').style.display    = 'none';
+
+    try {
+      const token  = await user.getIdToken();
+      const prompt = buildPrompt(theme, type);
+
+      const res  = await fetch(FUNCTION_URL, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body:    JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+      });
+      const resp = await res.json();
+
+      document.getElementById('loading-state').style.display = 'none';
+
+      if (!res.ok) {
+        showError(resp.error || 'Erreur serveur · Ошибка сервера');
+        return;
+      }
+
+      const data = extractJSON(resp.reply);
+      if (!data) {
+        showError('Réponse invalide. Réessayez dans quelques secondes.');
+        return;
+      }
+
+      try { localStorage.setItem(_cacheKey, JSON.stringify(data)); } catch(e) {}
+      renderExercise(type, data);
+
+    } catch(err) {
+      document.getElementById('loading-state').style.display = 'none';
+      showError('Erreur de connexion · Ошибка подключения');
+    } finally {
+      _generating = false;
+      document.getElementById('gen-btn').disabled = false;
+    }
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('error-area');
+    el.innerHTML = `<div class="result-error">${msg}</div>`;
+    el.style.display = 'block';
+  }
+
+  // ── RENDER ────────────────────────────────────────────────────────
+
+  const TYPE_LABELS = { qcm: 'QCM', trous: 'Texte à trou', ordre: 'Remise en ordre' };
+
+  function renderExercise(type, data) {
+    _currentType = type;
+    _currentData = data;
+
+    document.getElementById('exo-type-badge').textContent    = TYPE_LABELS[type] || type;
+    document.getElementById('exo-title').textContent         = data.title || '';
+    document.getElementById('exo-instructions').textContent  = type === 'trous' ? (data.instructions || '') : '';
+    document.getElementById('score-area').style.display      = 'none';
+    document.getElementById('submit-btn').disabled           = false;
+    document.getElementById('submit-btn').textContent        = 'Corriger →';
+
+    const qEl = document.getElementById('exo-questions');
+    qEl.innerHTML = '';
+
+    if (type === 'qcm')   renderQCM(data, qEl);
+    if (type === 'trous') renderTrous(data, qEl);
+    if (type === 'ordre') renderOrdre(data, qEl);
+
+    document.getElementById('exo-area').style.display = 'block';
+    document.getElementById('exo-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── QCM ──────────────────────────────────────────────────────────
+
+  function renderQCM(data, container) {
+    const letters = ['A', 'B', 'C', 'D'];
+    (data.questions || []).forEach((q, qi) => {
+      const block = document.createElement('div');
+      block.className = 'qcm-block';
+      block.innerHTML = `
+        <div class="q-num">Question ${qi + 1} / ${data.questions.length}</div>
+        <div class="qcm-q">${q.q}</div>
+        <div class="qcm-choices">
+          ${(q.choices || []).map((c, ci) => `
+            <label class="qcm-choice" data-qi="${qi}" data-ci="${ci}">
+              <input type="radio" name="qcm_${qi}" value="${ci}">
+              <span>${letters[ci]}. ${c}</span>
+            </label>
+          `).join('')}
+        </div>
+        <div class="qcm-explanation" id="qcm-expl-${qi}">${q.explanation || ''}</div>
+      `;
+      container.appendChild(block);
+    });
+  }
+
+  function submitQCM() {
+    let correct = 0;
+    (_currentData.questions || []).forEach((q, qi) => {
+      const checked = document.querySelector(`input[name="qcm_${qi}"]:checked`);
+      const chosen  = checked ? parseInt(checked.value) : -1;
+
+      document.querySelectorAll(`.qcm-choice[data-qi="${qi}"]`).forEach(lbl => {
+        lbl.classList.add('locked');
+        const ci = parseInt(lbl.dataset.ci);
+        if (ci === q.answer)    lbl.classList.add(chosen === q.answer ? 'correct' : 'missed');
+        else if (ci === chosen) lbl.classList.add('wrong');
+        const inp = lbl.querySelector('input');
+        if (inp) inp.disabled = true;
+      });
+
+      if (chosen === q.answer) correct++;
+      const expl = document.getElementById(`qcm-expl-${qi}`);
+      if (expl) expl.style.display = 'block';
+    });
+    return correct;
+  }
+
+  // ── TROUS ─────────────────────────────────────────────────────────
+
+  function renderTrous(data, container) {
+    (data.sentences || []).forEach((s, si) => {
+      const block   = document.createElement('div');
+      block.className = 'trous-block';
+      const inputW  = Math.max(((s.answer || '').length * 13), 80) + 'px';
+      block.innerHTML = `
+        <div class="q-num">Phrase ${si + 1} / ${data.sentences.length}</div>
+        <div class="trous-sentence">
+          ${s.before ? `<span>${s.before}</span>` : ''}
+          <input type="text" class="trous-input" id="trous-${si}"
+            autocomplete="off" autocorrect="off" spellcheck="false"
+            style="width:${inputW}" placeholder="…">
+          ${s.after ? `<span>${s.after}</span>` : ''}
+          ${s.hint  ? `<span class="trous-hint">${s.hint}</span>` : ''}
+          <span class="trous-answer-reveal" id="trous-ans-${si}">→ ${s.answer}</span>
+        </div>
+      `;
+      container.appendChild(block);
+    });
+  }
+
+  function submitTrous() {
+    let correct = 0;
+    (_currentData.sentences || []).forEach((s, si) => {
+      const input = document.getElementById(`trous-${si}`);
+      const ansEl = document.getElementById(`trous-ans-${si}`);
+      if (!input) return;
+      input.disabled = true;
+
+      const val = input.value.trim().toLowerCase();
+      const ans = (s.answer || '').trim().toLowerCase();
+
+      if (val === ans) {
+        input.classList.add('correct');
+        correct++;
+      } else {
+        input.classList.add('wrong');
+        if (ansEl) ansEl.style.display = 'inline';
+      }
+    });
+    return correct;
+  }
+
+  // ── ORDRE ─────────────────────────────────────────────────────────
+
+  function renderOrdre(data, container) {
+    _ordreState = (data.sentences || []).map((s, si) => {
+      const words = (s.words || []).map((w, wi) => ({ id: `${si}_${wi}`, text: w }));
+      return { pool: [...words], builder: [] };
+    });
+
+    (data.sentences || []).forEach((s, si) => {
+      const block = document.createElement('div');
+      block.className = 'ordre-block';
+      block.dataset.si = si;
+      block.innerHTML = `
+        <div class="q-num">Phrase ${si + 1} / ${data.sentences.length}</div>
+        ${s.translation ? `<div class="ordre-translation">${s.translation}</div>` : ''}
+        <div class="zone-label">Mots disponibles · Слова</div>
+        <div class="word-pool" id="pool-${si}"></div>
+        <div class="zone-label">Ta phrase · Твоё предложение</div>
+        <div class="word-builder" id="builder-${si}"></div>
+        <div class="ordre-result-text" id="ordre-res-${si}"></div>
+      `;
+      container.appendChild(block);
+      renderOrdreChips(si);
+    });
+  }
+
+  function renderOrdreChips(si) {
+    const state     = _ordreState[si];
+    const poolEl    = document.getElementById(`pool-${si}`);
+    const builderEl = document.getElementById(`builder-${si}`);
+    if (!poolEl || !builderEl) return;
+
+    poolEl.innerHTML    = state.pool.map(w =>
+      `<span class="word-chip" data-id="${w.id}" data-si="${si}" data-location="pool">${w.text}</span>`
+    ).join('');
+    builderEl.innerHTML = state.builder.map(w =>
+      `<span class="word-chip" data-id="${w.id}" data-si="${si}" data-location="builder">${w.text}</span>`
+    ).join('');
+  }
+
+  // Délégation d'événements pour les chips
+  document.getElementById('exo-questions').addEventListener('click', e => {
+    const chip = e.target.closest('.word-chip');
+    if (!chip || chip.classList.contains('locked')) return;
+
+    const si  = parseInt(chip.dataset.si);
+    const id  = chip.dataset.id;
+    const loc = chip.dataset.location;
+    const state = _ordreState[si];
+    if (!state) return;
+
+    if (loc === 'pool') {
+      const idx = state.pool.findIndex(w => w.id === id);
+      if (idx !== -1) state.builder.push(state.pool.splice(idx, 1)[0]);
+    } else if (loc === 'builder') {
+      const idx = state.builder.findIndex(w => w.id === id);
+      if (idx !== -1) state.pool.push(state.builder.splice(idx, 1)[0]);
+    }
+    renderOrdreChips(si);
+  });
+
+  function submitOrdre() {
+    let correct = 0;
+    (_currentData.sentences || []).forEach((s, si) => {
+      const state     = _ordreState[si];
+      const built     = state.builder.map(w => w.text).join(' ').trim().toLowerCase();
+      const answer    = (s.answer || '').trim().toLowerCase();
+      const isCorrect = built === answer;
+
+      if (isCorrect) correct++;
+
+      const poolEl    = document.getElementById(`pool-${si}`);
+      const builderEl = document.getElementById(`builder-${si}`);
+      const resEl     = document.getElementById(`ordre-res-${si}`);
+
+      if (poolEl)    poolEl.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+      if (builderEl) {
+        builderEl.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+        builderEl.classList.add(isCorrect ? 'correct-state' : 'wrong-state');
+      }
+      if (resEl) {
+        resEl.style.display = 'block';
+        resEl.classList.add(isCorrect ? 'correct' : 'wrong');
+        resEl.textContent = isCorrect ? '✓ Correct !' : `✗ Correct : ${s.answer}`;
+      }
+    });
+    return correct;
+  }
+
+  // ── SUBMIT ────────────────────────────────────────────────────────
+
+  function submitExercise() {
+    if (!_currentType || !_currentData) return;
+
+    const total = _currentType === 'qcm'
+      ? (_currentData.questions || []).length
+      : (_currentData.sentences || []).length;
+
+    let correct = 0;
+    if (_currentType === 'qcm')   correct = submitQCM();
+    if (_currentType === 'trous') correct = submitTrous();
+    if (_currentType === 'ordre') correct = submitOrdre();
+
+    document.getElementById('submit-btn').disabled = true;
+    showScore(correct, total);
+  }
+
+  // ── SCORE ─────────────────────────────────────────────────────────
+
+  function showScore(correct, total) {
+    const pct   = total > 0 ? correct / total : 0;
+    const cat   = pct >= 0.8 ? 'great' : pct >= 0.6 ? 'ok' : 'poor';
+    const numEl = document.getElementById('score-number');
+    numEl.innerHTML  = `${correct}<span class="score-denom"> / ${total}</span>`;
+    numEl.className  = `score-number ${cat}`;
+
+    const msgs = {
+      great: ['Excellent ! Bravo !', 'Parfait, continue comme ça !', 'Très bien joué !'],
+      ok:    ['Pas mal ! Quelques points à revoir.', 'Bien, mais on peut mieux faire !'],
+      poor:  ['Courage, c\'est en pratiquant qu\'on progresse !', 'Continue, tu vas y arriver !']
+    };
+    const pool = msgs[cat];
+
+    document.getElementById('score-label').textContent =
+      `${correct} bonne${correct > 1 ? 's' : ''} réponse${correct > 1 ? 's' : ''} sur ${total}`;
+    document.getElementById('score-msg').textContent =
+      pool[Math.floor(Math.random() * pool.length)];
+
+    document.getElementById('score-area').style.display = 'block';
+    document.getElementById('score-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── EVENTS ────────────────────────────────────────────────────────
+
+  document.getElementById('gen-btn').addEventListener('click',    () => generate(false));
+  document.getElementById('submit-btn').addEventListener('click', submitExercise);
+  document.getElementById('retry-btn').addEventListener('click',  () => generate(true));
+</script>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
