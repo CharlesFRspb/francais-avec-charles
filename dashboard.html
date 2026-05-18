@@ -196,6 +196,33 @@
   .suggest-dismiss { background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 20px; line-height: 1; padding: 0 4px; transition: color .15s; flex-shrink: 0; }
   .suggest-dismiss:hover { color: var(--rouge); }
 
+  /* STREAK */
+  .streak-badge { display: none; align-items: center; gap: 5px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 700; background: rgba(184,137,58,0.1); color: var(--ochre-deep); border: 1px solid rgba(184,137,58,0.28); padding: 4px 10px 4px 8px; cursor: pointer; vertical-align: middle; position: relative; top: -6px; transition: background .2s; letter-spacing: 0; user-select: none; line-height: 1; }
+  .streak-badge.visible { display: inline-flex; }
+  .streak-badge:hover { background: rgba(184,137,58,0.2); }
+  .streak-badge.streak-done { background: rgba(184,137,58,0.18); border-color: var(--ochre); }
+  .streak-num { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 19px; line-height: 1; color: var(--ochre-deep); }
+  .streak-panel { overflow: hidden; max-height: 0; transition: max-height .45s ease; }
+  .streak-panel.open { max-height: 1200px; }
+  .streak-inner { border-top: 2px solid rgba(184,137,58,0.4); background: rgba(184,137,58,0.03); padding: 24px 0 8px; margin-top: 20px; }
+  .streak-theme { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .26em; color: var(--ochre-deep); margin-bottom: 18px; }
+  .streak-questions { display: flex; flex-direction: column; gap: 16px; }
+  .streak-q { background: var(--paper); border: 1px solid var(--line); padding: 18px 20px; }
+  .streak-q-text { font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; color: var(--ink); margin-bottom: 10px; }
+  .streak-choices { display: flex; flex-direction: column; gap: 5px; }
+  .streak-choice { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border: 1px solid var(--line); background: var(--paper-warm); cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; color: var(--ink); transition: background .15s, border-color .15s; text-align: left; width: 100%; }
+  .streak-choice:hover:not(:disabled) { background: var(--paper-deep); border-color: rgba(184,137,58,0.5); }
+  .streak-choice.selected { border-color: var(--ochre); background: rgba(184,137,58,0.1); }
+  .streak-choice.correct { border-color: var(--olive) !important; background: rgba(74,93,35,0.1) !important; color: var(--olive); }
+  .streak-choice.wrong { border-color: var(--rouge) !important; background: rgba(168,50,26,0.07) !important; color: var(--rouge); }
+  .streak-choice-letter { font-family: 'Fraunces', serif; font-style: italic; font-size: 14px; color: var(--ochre); flex-shrink: 0; width: 14px; }
+  .streak-submit { margin-top: 18px; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; padding: 11px 26px; background: var(--ochre); color: var(--paper); border: none; cursor: pointer; transition: background .2s; }
+  .streak-submit:hover { background: var(--ochre-deep); }
+  .streak-submit:disabled { opacity: .35; cursor: not-allowed; }
+  .streak-result { margin-top: 18px; padding: 14px 18px; background: var(--paper); border-left: 3px solid var(--ochre); font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; line-height: 1.55; }
+  .streak-close { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .22em; color: var(--ink-faint); cursor: pointer; background: none; border: none; padding: 10px 0 0; display: block; margin-top: 4px; }
+  .streak-close:hover { color: var(--ink); }
+
   @media (max-width: 768px) {
     .container { padding: 0 20px; } nav { padding: 0 20px; }
     .stats-row { grid-template-columns: 1fr 1fr; }
@@ -222,12 +249,15 @@
 <section class="dash-hero">
   <div class="container">
     <div class="eyebrow reveal"><span class="eyebrow-line"></span><span class="eyebrow-text">Mon espace · Мой кабинет</span></div>
-    <h1 class="reveal">Bonjour, <em id="student-name">…</em> —<br>où en êtes-vous ?</h1>
+    <h1 class="reveal">Bonjour, <em id="student-name">…</em><button class="streak-badge" id="streak-badge" onclick="toggleStreakPanel()" title="Exercice du jour · Ежедневное упражнение">🔥 <span class="streak-num" id="streak-count">0</span></button> —<br>où en êtes-vous ?</h1>
     <div class="stats-row reveal">
       <div class="stat-card"><div class="stat-label">Niveau · Уровень</div><div class="stat-value"><em id="stat-level">—</em></div><div class="stat-sub" id="stat-level-name">—</div></div>
       <div class="stat-card"><div class="stat-label">Leçons complétées</div><div class="stat-value" id="stat-done">0</div><div class="stat-sub">sur <span id="stat-total">0</span> disponibles</div></div>
       <div class="stat-card"><div class="stat-label">Score moyen · Балл</div><div class="stat-value" id="stat-score">—</div><div class="stat-sub">exercices complétés</div></div>
       <div class="stat-card"><div class="stat-label">Progression · Прогресс</div><div class="stat-value" id="stat-progress">0<span style="font-size:20px;color:var(--ink-faint)">%</span></div><div class="stat-sub">du programme</div></div>
+    </div>
+    <div class="streak-panel" id="streak-panel">
+      <div class="streak-inner" id="streak-inner"></div>
     </div>
   </div>
 </section>
@@ -353,6 +383,10 @@
   const auth = getAuth(app);
   const db   = getFirestore(app);
 
+  let _profile  = null;
+  let _streakExo  = null;
+  let _streakDone = false;
+
   const LEVELS_META = {
     A1: { name: 'Débutant',      ru: 'Начальный' },
     A2: { name: 'Élémentaire',   ru: 'Элементарный' },
@@ -407,9 +441,11 @@
     const progressMap = {};
     progressSnap.forEach(d => { progressMap[d.id] = d.data(); });
 
+    _profile = profile;
     document.getElementById('loading-screen').classList.add('hidden');
     renderPage(profile, lessons, progressMap);
     loadWordOfDay(user.uid);
+    loadStreak(user.uid, profile);
   });
 
   document.getElementById('btn-logout').addEventListener('click', async () => {
@@ -485,6 +521,174 @@
     document.getElementById('wotd-example-ru').textContent = w.example_ru;
     document.getElementById('wotd-section').style.display  = '';
   }
+
+  // ——— STREAK ———
+
+  const STREAK_LETTERS = ['A', 'B', 'C', 'D'];
+
+  function loadStreak(uid, profile) {
+    const today     = new Date().toISOString().slice(0,10);
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    const streak    = profile.daily_streak || { count: 0, last_date: null };
+
+    let displayCount = streak.count || 0;
+    _streakDone = streak.last_date === today;
+
+    // Broken streak — show 0
+    if (streak.last_date && streak.last_date !== today && streak.last_date !== yesterday) {
+      displayCount = 0;
+    }
+
+    const badge = document.getElementById('streak-badge');
+    document.getElementById('streak-count').textContent = displayCount;
+    badge.classList.add('visible');
+    if (_streakDone) badge.classList.add('streak-done');
+
+    // Pre-load cached exercise
+    try {
+      const cached = localStorage.getItem('streak_exo_' + today);
+      if (cached) { _streakExo = JSON.parse(cached); return; }
+    } catch(e) {}
+
+    if (profile.daily_exercise?.date === today) {
+      _streakExo = profile.daily_exercise;
+      try { localStorage.setItem('streak_exo_' + today, JSON.stringify(_streakExo)); } catch(e) {}
+    }
+  }
+
+  window.toggleStreakPanel = function() {
+    const panel = document.getElementById('streak-panel');
+    const inner = document.getElementById('streak-inner');
+    if (!panel.classList.contains('open')) {
+      panel.classList.add('open');
+      if (!inner.dataset.loaded) {
+        inner.dataset.loaded = '1';
+        if (_streakExo) {
+          renderDailyExo(_streakExo, _streakDone);
+        } else {
+          inner.innerHTML = `<div style="font-family:'Newsreader',serif;font-style:italic;color:var(--ink-faint);padding:4px 0 12px">Génération de l'exercice… · Загрузка упражнения…</div>`;
+          const uid = auth.currentUser?.uid;
+          if (uid && _profile) generateDailyExo(uid, _profile.level || 'A1');
+        }
+      }
+    } else {
+      panel.classList.remove('open');
+    }
+  };
+
+  async function generateDailyExo(uid, level) {
+    const prompt = `Tu es un professeur de français pour russophones. Génère un mini-exercice quotidien de 3 questions QCM pour le niveau ${level}. Réponds UNIQUEMENT avec un objet JSON valide sans markdown ni backticks : {"theme":"sujet en 2-3 mots","questions":[{"q":"question en français","choices":["option A","option B","option C","option D"],"answer":0},{"q":"...","choices":[...],"answer":1},{"q":"...","choices":[...],"answer":2}]} où answer est l'index 0-3 de la bonne réponse. Varie les thèmes (conjugaison, vocabulaire, grammaire, culture française). Adapte la difficulté au niveau ${level}.`;
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const res = await fetch(MISTRAL_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      let text = data.reply;
+      let exo;
+      try { exo = JSON.parse(text); } catch(e) {
+        text = text.replace(/```json\n?/gi,'').replace(/```\n?/g,'').trim();
+        try { exo = JSON.parse(text); } catch(e2) {
+          const s = text.indexOf('{'), end = text.lastIndexOf('}');
+          if (s !== -1 && end !== -1) exo = JSON.parse(text.slice(s, end+1));
+          else throw e2;
+        }
+      }
+      const today = new Date().toISOString().slice(0,10);
+      exo.date = today;
+      _streakExo = exo;
+      try { localStorage.setItem('streak_exo_' + today, JSON.stringify(exo)); } catch(e) {}
+      updateDoc(doc(db, 'profiles', uid), { daily_exercise: exo }).catch(() => {});
+      renderDailyExo(exo, _streakDone);
+    } catch(e) {
+      const inner = document.getElementById('streak-inner');
+      if (inner) inner.innerHTML += `<div style="color:var(--rouge);font-family:'Hanken Grotesk',sans-serif;font-size:12px">Erreur. Réessayez demain · Ошибка.</div>`;
+    }
+  }
+
+  function renderDailyExo(exo, done) {
+    const inner = document.getElementById('streak-inner');
+    if (!inner || !exo?.questions) return;
+    let html = `<div class="streak-theme">Exercice du jour · ${exo.theme || 'Grammaire'}</div>
+      <div class="streak-questions">`;
+    exo.questions.forEach((q, qi) => {
+      html += `<div class="streak-q"><div class="streak-q-text">${qi+1}. ${q.q}</div><div class="streak-choices">`;
+      q.choices.forEach((ch, ci) => {
+        const cls = done ? (ci === q.answer ? 'correct' : 'wrong') : '';
+        html += `<button class="streak-choice ${cls}" data-q="${qi}" data-c="${ci}" ${done ? 'disabled' : ''} onclick="window._streakSelectChoice(this)">
+          <span class="streak-choice-letter">${STREAK_LETTERS[ci]}</span>${ch}</button>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</div>`;
+    if (!done) {
+      html += `<button class="streak-submit" id="streak-submit" onclick="window._streakSubmit()" disabled>Valider · Проверить</button>`;
+    } else {
+      const cnt = _profile?.daily_streak?.count || 1;
+      html += `<div class="streak-result">✓ Exercice complété · Упражнение выполнено<br><strong>🔥 ${cnt} jour${cnt>1?'s':''} de suite</strong><br><span style="font-size:13px;color:var(--ink-faint)">Revenez demain · Возвращайтесь завтра</span></div>`;
+    }
+    html += `<button class="streak-close" onclick="toggleStreakPanel()">Fermer ×</button>`;
+    inner.innerHTML = html;
+  }
+
+  window._streakSelectChoice = function(btn) {
+    const qi = btn.dataset.q;
+    document.querySelectorAll(`.streak-choice[data-q="${qi}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const total   = _streakExo?.questions?.length || 0;
+    const selected = document.querySelectorAll('.streak-choice.selected').length;
+    const sub = document.getElementById('streak-submit');
+    if (sub) sub.disabled = selected < total;
+  };
+
+  window._streakSubmit = async function() {
+    if (!_streakExo) return;
+    let correct = 0;
+    _streakExo.questions.forEach((q, qi) => {
+      const sel     = document.querySelector(`.streak-choice.selected[data-q="${qi}"]`);
+      const choices = document.querySelectorAll(`.streak-choice[data-q="${qi}"]`);
+      choices.forEach(b => b.disabled = true);
+      if (sel) {
+        const ci = parseInt(sel.dataset.c);
+        if (ci === q.answer) { correct++; sel.classList.add('correct'); sel.classList.remove('selected'); }
+        else { sel.classList.add('wrong'); sel.classList.remove('selected'); choices[q.answer]?.classList.add('correct'); }
+      } else { choices[q.answer]?.classList.add('correct'); }
+    });
+    const sub = document.getElementById('streak-submit');
+    if (sub) sub.remove();
+    const uid = auth.currentUser?.uid;
+    if (uid) await _incrementStreak(uid);
+    const cnt  = _profile?.daily_streak?.count || 1;
+    const total = _streakExo.questions.length;
+    const msg  = correct === total ? '🎉 Parfait !' : correct >= 2 ? '👍 Bien joué !' : '💪 Continuez !';
+    const inner = document.getElementById('streak-inner');
+    const result = document.createElement('div');
+    result.className = 'streak-result';
+    result.innerHTML = `${correct}/${total} — ${msg} · <strong>🔥 ${cnt} jour${cnt>1?'s':''}</strong><br><span style="font-size:13px;color:var(--ink-faint)">Revenez demain · Возвращайтесь завтра</span>`;
+    const close = inner.querySelector('.streak-close');
+    if (close) inner.insertBefore(result, close); else inner.appendChild(result);
+  };
+
+  async function _incrementStreak(uid) {
+    const today     = new Date().toISOString().slice(0,10);
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    if (_streakDone) return;
+    const cur = _profile?.daily_streak || { count: 0, last_date: null };
+    const newCount = cur.last_date === yesterday ? (cur.count || 0) + 1 : 1;
+    const newStreak = { count: newCount, last_date: today };
+    try {
+      await updateDoc(doc(db, 'profiles', uid), { daily_streak: newStreak });
+      _streakDone = true;
+      if (_profile) _profile.daily_streak = newStreak;
+      document.getElementById('streak-count').textContent = newCount;
+      document.getElementById('streak-badge').classList.add('streak-done');
+    } catch(e) {}
+  }
+
+  // ——— END STREAK ———
 
   function makeCarousel(track) {
     const cards = track.querySelectorAll('.lesson-card');

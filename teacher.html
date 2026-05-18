@@ -386,6 +386,7 @@ async function loadStudents() {
           <div>
             <div class="student-name">${s.display_name}</div>
             <div class="student-email">${s.email}</div>
+            ${(s.daily_streak?.count > 0) ? `<div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ochre-deep);margin-top:3px;letter-spacing:.04em">🔥 ${s.daily_streak.count} jr</div>` : ''}
           </div>
           <span class="level-badge">${s.level}</span>
           <div class="progress-info"><strong>${s.completed}</strong> leçon${s.completed !== 1 ? 's' : ''}<br>${s.avgScore !== null ? s.avgScore + '% moy.' : '—'}</div>
