@@ -16,6 +16,9 @@ service cloud.firestore {
       allow read: if isOwner(uid) || isTeacher();
       allow write: if isTeacher();
       allow create: if isOwner(uid);
+      allow update: if isOwner(uid) &&
+        request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['lastLoginAt', 'wotd']);
     }
 
     // Leçons — lecture publique pour tout utilisateur connecté
