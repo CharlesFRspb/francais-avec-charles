@@ -525,8 +525,8 @@
       <div class="binary-item">
         <p class="binary-sentence">2. Tu aimes la musique classique ? Oui, je ___ aime.</p>
         <div class="binary-options">
-          <button class="btn-option" onclick="checkBinary(this, 'l'', 'l'', 'fb_b2', 'b2')">l'</button>
-          <button class="btn-option" onclick="checkBinary(this, 'lui', 'l'', 'fb_b2', 'b2')">lui</button>
+          <button class="btn-option" onclick="checkBinary(this, 'l\'', 'l\'', 'fb_b2', 'b2')">l'</button>
+          <button class="btn-option" onclick="checkBinary(this, 'lui', 'l\'', 'fb_b2', 'b2')">lui</button>
         </div>
         <div class="feedback" id="fb_b2"></div>
       </div>
@@ -549,8 +549,8 @@
       <div class="binary-item">
         <p class="binary-sentence">5. Tu aides ta sœur ? Oui, je ___ aide.</p>
         <div class="binary-options">
-          <button class="btn-option" onclick="checkBinary(this, 'lui', 'l'', 'fb_b5', 'b5')">lui</button>
-          <button class="btn-option" onclick="checkBinary(this, 'l'', 'l'', 'fb_b5', 'b5')">l'</button>
+          <button class="btn-option" onclick="checkBinary(this, 'lui', 'l\'', 'fb_b5', 'b5')">lui</button>
+          <button class="btn-option" onclick="checkBinary(this, 'l\'', 'l\'', 'fb_b5', 'b5')">l'</button>
         </div>
         <div class="feedback" id="fb_b5"></div>
       </div>
@@ -792,11 +792,11 @@
 
   // Exercice B
   const feedbackB_data = {
-    "b1": { c: "Je lui parle — parler à quelqu'un (COI).", i: "Non : On dit "parler à", donc il faut le COI "lui"." },
-    "b2": { c: "Je l'aime — aimer quelque chose (COD).", i: "Non : Aimer n'a pas de préposition "à". C'est un COD." },
+    "b1": { c: "Je lui parle — parler à quelqu'un (COI).", i: "Non : On dit \"parler à\", donc il faut le COI \"lui\"." },
+    "b2": { c: "Je l'aime — aimer quelque chose (COD).", i: "Non : Aimer n'a pas de préposition \"à\". C'est un COD." },
     "b3": { c: "Je la regarde — regarder quelque chose (COD).", i: "Non : Regarder prend un objet direct." },
-    "b4": { c: "Il lui demande — demander à quelqu'un (COI).", i: "Non : On dit "demander à", donc c'est "lui"." },
-    "b5": { c: "Je l'aide — aider quelqu'un (COD). Pas de "à".", i: "Non : Faux ami ! En français, on "aide quelqu'un" (COD)." }
+    "b4": { c: "Il lui demande — demander à quelqu'un (COI).", i: "Non : On dit \"demander à\", donc c'est \"lui\"." },
+    "b5": { c: "Je l'aide — aider quelqu'un (COD). Pas de \"à\".", i: "Non : Faux ami ! En français, on \"aide quelqu'un\" (COD)." }
   };
   let binaryAns = { b1: false, b2: false, b3: false, b4: false, b5: false };
 
@@ -881,9 +881,9 @@
   const feedbackD_data = {
     "d1": "Voir quelqu'un (COD). Pierre et Paul = pluriel → les.",
     "d2": "Offrir à quelqu'un. Mère = singulier → lui (même si c'est une femme).",
-    "d3": "Écouter quelqu'un (COD). La négation encadre "les écoute" : ne + les écoute + pas.",
+    "d3": "Écouter quelqu'un (COD). La négation encadre \"les écoute\" : ne + les écoute + pas.",
     "d4": "Parler à quelqu'un. Étudiants = pluriel → leur.",
-    "d5": "Aider quelqu'un (COD). Devant la voyelle de "aide", "le" devient "l'"."
+    "d5": "Aider quelqu'un (COD). Devant la voyelle de \"aide\", \"le\" devient \"l'\"."
   };
   let qcmAns = { d1: false, d2: false, d3: false, d4: false, d5: false };
 
