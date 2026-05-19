@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traduction · Français avec Charles</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1d29;--ink-soft:#3a3f52;--ink-faint:#6b7080;--paper:#f4ecdc;--paper-warm:#ebe1cc;--paper-deep:#e2d6b9;--burgundy:#6f1a2a;--burgundy-soft:#8b2c3e;--ochre:#b8893a;--ochre-deep:#8e6822;--olive:#4a5d23;--rouge:#a8321a;--line:rgba(26,29,41,0.16);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--paper);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.65;position:relative;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(184,137,58,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(111,26,42,.06) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.container{max-width:860px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+.loading-screen{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:500;}
+.loading-screen p{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--ink-faint);}
+.loading-screen.hidden{display:none;}
+
+nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-brand{font-family:'Fraunces',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
+.nav-brand em{color:var(--burgundy);font-style:italic;}
+.nav-back{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--ochre-deep);}
+
+.hero{padding:72px 0 52px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+.hero-ornament{position:absolute;right:-20px;top:-20px;font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:200px;color:var(--ink);opacity:.04;line-height:1;user-select:none;pointer-events:none;}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.eyebrow-line{width:32px;height:1px;background:var(--ochre);}
+.eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ochre-deep);}
+h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(42px,7vw,80px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:16px;}
+h1 em{color:var(--ochre-deep);font-style:italic;}
+.hero-subtitle{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ink-soft);max-width:580px;}
+
+.tool-section{padding:56px 0 80px;}
+
+/* AVERTISSEMENT */
+.astuce{background:rgba(184,137,58,.07);border-left:3px solid var(--ochre);padding:16px 20px;margin-bottom:36px;}
+.astuce-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);margin-bottom:6px;}
+.astuce p{font-size:15px;color:var(--ink-soft);font-style:italic;margin:0;line-height:1.65;}
+
+/* PARAMÈTRES */
+.trad-params{background:var(--paper-warm);border:1px solid var(--line);padding:28px 28px 24px;margin-bottom:40px;}
+.param-row{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:24px;}
+.param-group{display:flex;flex-direction:column;gap:8px;}
+.param-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);}
+.param-ru{font-weight:400;color:var(--ink-faint);letter-spacing:.1em;}
+.toggle-group{display:flex;flex-wrap:wrap;gap:4px;}
+.toggle-btn{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;padding:7px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;transition:all .15s;}
+.toggle-btn:hover{border-color:var(--ochre);color:var(--ochre-deep);}
+.toggle-btn.active{background:var(--ochre);border-color:var(--ochre);color:var(--paper);}
+.btn-generate{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:13px 28px;background:var(--ochre-deep);color:var(--paper);border:none;cursor:pointer;transition:background .2s,transform .15s;}
+.btn-generate:hover{background:var(--ochre);transform:translateY(-1px);}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-secondary{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;padding:13px 24px;background:none;color:var(--ink-faint);border:1px solid var(--line);cursor:pointer;transition:all .15s;}
+.btn-secondary:hover{border-color:var(--ink);color:var(--ink);}
+
+/* SOURCE */
+.trad-source{border:1px solid var(--line);margin-bottom:24px;}
+.trad-source-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);padding:12px 20px;background:rgba(184,137,58,.07);border-bottom:1px solid var(--line);}
+.trad-source-text{padding:20px 24px;font-size:18px;line-height:1.8;color:var(--ink);font-style:italic;}
+
+/* TEXTAREA */
+.trad-textarea{width:100%;min-height:140px;border:1px solid var(--line);background:var(--paper);padding:14px 18px;font-family:'Newsreader',serif;font-size:17px;color:var(--ink);line-height:1.65;outline:none;resize:vertical;transition:border-color .2s;}
+.trad-textarea:focus{border-color:var(--ochre);}
+
+/* LOADING */
+.trad-loading{display:none;padding:48px;text-align:center;}
+.loading-dots{display:inline-flex;gap:6px;}
+.loading-dots span{width:8px;height:8px;background:var(--ochre);border-radius:50%;animation:pulse 1.2s infinite ease-in-out;}
+.loading-dots span:nth-child(2){animation-delay:.2s;}
+.loading-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(.8);}50%{opacity:1;transform:scale(1);}}
+.loading-label{font-family:'Newsreader',serif;font-style:italic;color:var(--ink-faint);font-size:17px;margin-top:16px;}
+
+/* CORRECTION */
+.corr-header{display:flex;align-items:flex-start;gap:24px;margin-bottom:24px;padding:24px;background:rgba(184,137,58,.07);border:1px solid var(--line);}
+.corr-scores{display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+.corr-score-avg{font-family:'Fraunces',serif;font-weight:300;font-size:56px;line-height:1;color:var(--ochre-deep);}
+.corr-score-avg span{font-size:20px;color:var(--ink-faint);}
+.corr-score-avg small{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);margin-top:2px;}
+.corr-subscores{display:flex;flex-direction:column;gap:4px;}
+.corr-subscore{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;}
+.corr-subscore-lbl{font-weight:400;color:var(--ink-faint);}
+.corr-subscore-val{color:var(--ochre-deep);}
+.corr-appreciation{font-family:'Newsreader',serif;font-style:italic;font-size:17px;color:var(--ink-soft);line-height:1.7;padding-top:4px;}
+.corr-errors{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px;}
+.corr-error-item{background:var(--paper);padding:18px 20px;}
+.corr-tag{font-family:'Hanken Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);margin-bottom:5px;}
+.corr-original-frag{font-style:italic;color:var(--ink);font-size:17px;margin-bottom:10px;}
+.corr-student-val{font-style:italic;color:var(--rouge);font-size:16px;margin-bottom:5px;}
+.corr-fix{font-style:italic;color:var(--olive);font-size:16px;font-weight:600;margin-bottom:8px;}
+.corr-expl{font-family:'Newsreader',serif;font-size:15px;color:var(--ink-soft);font-style:italic;border-left:2px solid var(--ochre);padding-left:12px;}
+.corr-perfect{padding:20px 24px;background:rgba(74,93,35,.08);border:1px solid rgba(74,93,35,.2);color:var(--olive);font-family:'Newsreader',serif;font-style:italic;font-size:17px;margin-bottom:20px;}
+.corr-reference{border:1px solid var(--line);}
+.corr-ref-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--ochre-deep);padding:10px 20px;background:rgba(184,137,58,.07);border-bottom:1px solid var(--line);}
+.corr-ref-text{padding:16px 20px;font-style:italic;font-size:17px;color:var(--ink-soft);line-height:1.75;}
+
+footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-index:1;margin-top:40px;}
+.footer-sig{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:17px;color:var(--ochre);}
+
+@media(max-width:768px){.container{padding:0 20px;}.param-row{gap:20px;}.corr-header{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loading-screen"><p>Chargement…</p></div>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+      <a href="dashboard.html" class="nav-back">← Mon espace</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament">↔</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Exercice IA · Упражнение с ИИ</span>
+    </div>
+    <h1>Exercice de <em>traduction.</em></h1>
+    <p class="hero-subtitle">L'IA génère un texte à traduire selon ton niveau et corrige ta traduction en détail.<br><span style="font-size:16px;color:var(--ink-faint)">ИИ создаёт текст по твоему уровню и подробно проверяет перевод.</span></p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="container">
+
+    <div class="astuce">
+      <div class="astuce-label">Assistant IA · ИИ-ассистент</div>
+      <p>Cet exercice est géré par l'assistant IA de Charles. Les corrections sont généralement fiables, mais de rares imprécisions restent possibles — en cas de doute, demande à ton professeur.<br><span style="font-size:14px">Это упражнение основано на ИИ-ассистенте Шарля. Проверки надёжны, однако редкие неточности возможны — при сомнениях уточняй у преподавателя.</span></p>
+    </div>
+
+    <!-- PARAMÈTRES -->
+    <div class="trad-params" id="trad-params">
+      <div class="param-row">
+
+        <div class="param-group">
+          <div class="param-label">Sens · <span class="param-ru">Направление</span></div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-param="sens" data-val="fr-ru">FR → RU</button>
+            <button class="toggle-btn" data-param="sens" data-val="ru-fr">RU → FR</button>
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">Niveau · <span class="param-ru">Уровень</span></div>
+          <div class="toggle-group">
+            <button class="toggle-btn" data-param="niveau" data-val="A1">A1</button>
+            <button class="toggle-btn active" data-param="niveau" data-val="A2">A2</button>
+            <button class="toggle-btn" data-param="niveau" data-val="B1">B1</button>
+            <button class="toggle-btn" data-param="niveau" data-val="B2">B2</button>
+          </div>
+        </div>
+
+        <div class="param-group">
+          <div class="param-label">Longueur · <span class="param-ru">Длина</span></div>
+          <div class="toggle-group">
+            <button class="toggle-btn" data-param="longueur" data-val="court">Court · Короткий<br><small style="font-size:9px;letter-spacing:.05em;text-transform:none;font-weight:400">1–2 phrases</small></button>
+            <button class="toggle-btn active" data-param="longueur" data-val="moyen">Moyen · Средний<br><small style="font-size:9px;letter-spacing:.05em;text-transform:none;font-weight:400">5–7 phrases</small></button>
+            <button class="toggle-btn" data-param="longueur" data-val="long">Long · Длинный<br><small style="font-size:9px;letter-spacing:.05em;text-transform:none;font-weight:400">~10 phrases</small></button>
+          </div>
+        </div>
+
+      </div>
+      <button class="btn-generate" id="btn-generate">Générer le texte · Создать текст</button>
+    </div>
+
+    <!-- ÉTAPE 2 : TRADUCTION -->
+    <div id="step-translate" style="display:none">
+      <div class="trad-source">
+        <div class="trad-source-label" id="source-label"></div>
+        <div class="trad-source-text" id="source-text"></div>
+      </div>
+      <div class="param-label" style="margin-bottom:10px">Votre traduction · <span class="param-ru">Ваш перевод</span></div>
+      <textarea class="trad-textarea" id="trad-input" placeholder="Écrivez votre traduction ici… · Напишите ваш перевод здесь…"></textarea>
+      <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-generate" id="btn-correct">Corriger · Проверить</button>
+        <button class="btn-secondary" id="btn-new-text">← Nouveau texte · Новый текст</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 3 : CORRECTION -->
+    <div id="step-correction" style="display:none">
+      <div id="correction-result"></div>
+      <button class="btn-secondary" id="btn-restart" style="margin-top:24px">← Recommencer · Начать заново</button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="trad-loading" id="trad-loading">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <div class="loading-label" id="loading-text">Génération en cours… · Генерация…</div>
+    </div>
+
+  </div>
+</section>
+
+<footer><div class="footer-sig">Traduction IA · Français avec Charles</div></footer>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+
+const app  = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", authDomain:"francais-avec-charles.firebaseapp.com", projectId:"francais-avec-charles", storageBucket:"francais-avec-charles.firebasestorage.app", messagingSenderId:"782000189020", appId:"1:782000189020:web:910e722b7e4f2524778099" });
+const auth = getAuth(app);
+const MISTRAL_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+
+const params = { sens: 'fr-ru', niveau: 'A2', longueur: 'moyen' };
+let currentText = '';
+let authToken = null;
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  authToken = await user.getIdToken();
+  document.getElementById('loading-screen').classList.add('hidden');
+});
+
+// Toggle buttons
+document.querySelectorAll('.toggle-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`[data-param="${btn.dataset.param}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    params[btn.dataset.param] = btn.dataset.val;
+  });
+});
+
+function setLoading(msg) {
+  document.getElementById('trad-loading').style.display = 'block';
+  document.getElementById('loading-text').textContent = msg;
+  document.getElementById('step-translate').style.display = 'none';
+  document.getElementById('step-correction').style.display = 'none';
+}
+function hideLoading() { document.getElementById('trad-loading').style.display = 'none'; }
+
+function extractJSON(text) {
+  try { return JSON.parse(text); } catch {}
+  try { return JSON.parse(text.replace(/```json|```/g, '').trim()); } catch {}
+  try { const s = text.indexOf('{'), e = text.lastIndexOf('}'); if (s !== -1 && e !== -1) return JSON.parse(text.slice(s, e + 1)); } catch {}
+  return null;
+}
+
+async function callMistral(messages) {
+  if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+  const res = await fetch(MISTRAL_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+    body: JSON.stringify({ messages })
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Erreur Mistral');
+  return data.reply;
+}
+
+// ÉTAPE 1 : Générer
+document.getElementById('btn-generate').addEventListener('click', async () => {
+  const { sens, niveau, longueur } = params;
+  const longueurDesc = { court: '1 à 2 phrases', moyen: '5 à 7 phrases', long: 'environ 10 phrases' }[longueur];
+  const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
+  const tgtLang = sens === 'fr-ru' ? 'russe' : 'français';
+
+  const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le texte doit être naturel, adapté au niveau, et aborder un sujet du quotidien. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
+
+  setLoading('Génération du texte… · Создание текста…');
+  document.getElementById('btn-generate').disabled = true;
+
+  try {
+    const reply = await callMistral([{ role: 'user', content: prompt }]);
+    const json  = extractJSON(reply);
+    if (!json || !json.text) throw new Error('Réponse invalide');
+    currentText = json.text;
+
+    document.getElementById('source-label').textContent = sens === 'fr-ru'
+      ? 'Texte à traduire en russe · Текст для перевода на русский'
+      : 'Текст для перевода на французский · Texte à traduire en français';
+    document.getElementById('source-text').textContent = currentText;
+    document.getElementById('trad-input').value = '';
+
+    hideLoading();
+    document.getElementById('step-translate').style.display = 'block';
+  } catch(e) {
+    hideLoading();
+    alert('Erreur : ' + e.message);
+  }
+  document.getElementById('btn-generate').disabled = false;
+});
+
+// ÉTAPE 2 : Corriger
+document.getElementById('btn-correct').addEventListener('click', async () => {
+  const traduction = document.getElementById('trad-input').value.trim();
+  if (!traduction) { document.getElementById('trad-input').focus(); return; }
+
+  const { sens, niveau } = params;
+  const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
+  const tgtLang = sens === 'fr-ru' ? 'russe' : 'français';
+
+  const prompt = `Tu es un professeur de français pour russophones. Voici un texte en ${srcLang} (niveau ${niveau}) que l'étudiant devait traduire en ${tgtLang} :
+
+TEXTE ORIGINAL : "${currentText}"
+TRADUCTION DE L'ÉTUDIANT : "${traduction}"
+
+Évalue cette traduction selon DEUX critères séparés :
+1. SENS (0-100) : fidélité au texte original — est-ce que la traduction dit la même chose ? Respect du sens global, des idées, du registre.
+2. FORME (0-100) : qualité de la langue cible — grammaire, vocabulaire, syntaxe, naturel de l'expression.
+
+Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proche de 0 même si la FORME est élevée.
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, errors doit être [].`;
+
+  setLoading('Correction en cours… · Проверка…');
+  document.getElementById('btn-correct').disabled = true;
+
+  try {
+    const reply = await callMistral([{ role: 'user', content: prompt }]);
+    const json  = extractJSON(reply);
+    if (!json) throw new Error('Réponse invalide');
+
+    const scoreMoyen = Math.round(((json.score_sens || 0) + (json.score_forme || 0)) / 2);
+
+    const errorsHtml = json.errors && json.errors.length > 0
+      ? `<div class="corr-errors">${json.errors.map(e => `
+          <div class="corr-error-item">
+            <div class="corr-tag">Fragment original · Исходный фрагмент</div>
+            <div class="corr-original-frag">« ${e.fragment_original} »</div>
+            <div class="corr-tag" style="color:var(--rouge)">Votre version · Ваш вариант</div>
+            <div class="corr-student-val">${e.traduction_eleve}</div>
+            <div class="corr-tag" style="color:var(--olive)">✓ Correction</div>
+            <div class="corr-fix">${e.correction}</div>
+            <div class="corr-expl">${e.explication}</div>
+          </div>`).join('')}</div>`
+      : `<div class="corr-perfect">✓ Aucune erreur — traduction parfaite ! · Ошибок нет — перевод идеален !</div>`;
+
+    document.getElementById('correction-result').innerHTML = `
+      <div class="corr-header">
+        <div class="corr-scores">
+          <div class="corr-score-avg">${scoreMoyen}<span>/100</span><small>Moyenne</small></div>
+          <div class="corr-subscores">
+            <div class="corr-subscore"><span class="corr-subscore-lbl">Sens · Смысл</span> <span class="corr-subscore-val">${json.score_sens}/100</span></div>
+            <div class="corr-subscore"><span class="corr-subscore-lbl">Forme · Форма</span> <span class="corr-subscore-val">${json.score_forme}/100</span></div>
+          </div>
+        </div>
+        <div class="corr-appreciation">${json.appreciation}</div>
+      </div>
+      ${errorsHtml}
+      <div class="corr-reference">
+        <div class="corr-ref-label">Traduction de référence · Эталонный перевод</div>
+        <div class="corr-ref-text">${json.reference}</div>
+      </div>`;
+
+    hideLoading();
+    document.getElementById('step-correction').style.display = 'block';
+  } catch(e) {
+    hideLoading();
+    document.getElementById('step-translate').style.display = 'block';
+    alert('Erreur : ' + e.message);
+  }
+  document.getElementById('btn-correct').disabled = false;
+});
+
+document.getElementById('btn-new-text').addEventListener('click', () => {
+  document.getElementById('step-translate').style.display = 'none';
+  document.getElementById('step-correction').style.display = 'none';
+});
+
+document.getElementById('btn-restart').addEventListener('click', () => {
+  document.getElementById('step-correction').style.display = 'none';
+  document.getElementById('step-translate').style.display = 'none';
+  currentText = '';
+});
+</script>
+</body>
+</html>

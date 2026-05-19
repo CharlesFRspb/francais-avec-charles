@@ -130,7 +130,7 @@
 
   /* BOÎTE À OUTILS */
   .tools-section { padding: 40px 0; border-bottom: 1px solid var(--line); }
-  .tools-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .tools-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .tool-strip-item { background: var(--paper); padding: 18px 22px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); transition: background .2s; position: relative; overflow: hidden; }
   .tool-strip-item::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--ochre); transition: width .25s ease; }
   .tool-strip-item:hover { background: var(--paper-warm); }
@@ -379,6 +379,11 @@
       <a href="exercice.html" class="tool-strip-item">
         <span class="strip-icon">⁂</span>
         <span class="strip-label">Exercice <em>express</em></span>
+        <span class="strip-arrow">→</span>
+      </a>
+      <a href="traduction.html" class="tool-strip-item">
+        <span class="strip-icon">↔</span>
+        <span class="strip-label">Traduction <em>IA</em></span>
         <span class="strip-arrow">→</span>
       </a>
     </div>
