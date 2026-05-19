@@ -322,6 +322,10 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
     if (!json) throw new Error('Réponse invalide');
 
     const scoreMoyen = Math.round(((json.score_sens || 0) + (json.score_forme || 0)) / 2);
+    const displayScore = scoreMoyen >= 85 ? 100 : scoreMoyen;
+    const displayAppreciation = scoreMoyen >= 85
+      ? "Excellente traduction ! Quelques petits détails à peaufiner, mais le fond et la forme sont très bien maîtrisés. · Отличный перевод! Есть небольшие детали для улучшения, но смысл и форма освоены очень хорошо."
+      : json.appreciation;
 
     const errorsHtml = json.errors && json.errors.length > 0
       ? `<div class="corr-errors">${json.errors.map(e => `
@@ -339,13 +343,13 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
     document.getElementById('correction-result').innerHTML = `
       <div class="corr-header">
         <div class="corr-scores">
-          <div class="corr-score-avg">${scoreMoyen}<span>/100</span><small>Moyenne</small></div>
+          <div class="corr-score-avg">${displayScore}<span>/100</span><small>Moyenne</small></div>
           <div class="corr-subscores">
             <div class="corr-subscore"><span class="corr-subscore-lbl">Sens · Смысл</span> <span class="corr-subscore-val">${json.score_sens}/100</span></div>
             <div class="corr-subscore"><span class="corr-subscore-lbl">Forme · Форма</span> <span class="corr-subscore-val">${json.score_forme}/100</span></div>
           </div>
         </div>
-        <div class="corr-appreciation">${json.appreciation}</div>
+        <div class="corr-appreciation">${displayAppreciation}</div>
       </div>
       ${errorsHtml}
       <div class="corr-reference">
