@@ -36,11 +36,26 @@
 
   .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
   .dash-hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+  .hero-layout { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: center; }
   .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .eyebrow-line { width: 28px; height: 1px; background: var(--burgundy); }
   .eyebrow-text { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy); }
-  .dash-hero h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(36px,5vw,56px); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; }
+  .dash-hero h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(36px,5vw,56px); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 0; }
   .dash-hero h1 em { color: var(--burgundy); font-style: italic; }
+
+  /* STREAK CARD */
+  .streak-card { display: none; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--line); background: var(--paper); padding: 28px 24px 24px; cursor: pointer; transition: border-color .2s, box-shadow .2s; user-select: none; }
+  .streak-card.visible { display: flex; }
+  .streak-card:hover { border-color: rgba(184,137,58,0.5); box-shadow: 0 4px 20px rgba(26,29,41,0.07); }
+  .streak-card.streak-done { border-color: var(--olive); background: rgba(74,93,35,0.03); }
+  .streak-card-flame { font-size: 36px; line-height: 1; margin-bottom: 10px; }
+  .streak-card-count { font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; font-size: 52px; line-height: 1; color: var(--ochre-deep); }
+  .streak-card-unit { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: var(--ochre-deep); margin-top: 4px; margin-bottom: 16px; }
+  .streak-card-msg { font-family: 'Newsreader', serif; font-style: italic; font-size: 14px; line-height: 1.5; color: var(--ink-faint); margin-bottom: 20px; }
+  .streak-card-cta { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--paper); background: var(--ochre); padding: 9px 18px; transition: background .2s; }
+  .streak-card:hover .streak-card-cta { background: var(--ochre-deep); }
+  .streak-card.streak-done .streak-card-cta { background: var(--olive); }
+  .streak-card:hover.streak-done .streak-card-cta { background: #3a5020; }
 
   .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
   .stat-card { background: var(--paper); padding: 24px 28px; transition: background 0.2s; }
@@ -196,12 +211,7 @@
   .suggest-dismiss { background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 20px; line-height: 1; padding: 0 4px; transition: color .15s; flex-shrink: 0; }
   .suggest-dismiss:hover { color: var(--rouge); }
 
-  /* STREAK */
-  .streak-badge { display: none; align-items: center; gap: 5px; font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 700; background: rgba(184,137,58,0.1); color: var(--ochre-deep); border: 1px solid rgba(184,137,58,0.28); padding: 4px 10px 4px 8px; cursor: pointer; vertical-align: middle; position: relative; top: -6px; transition: background .2s; letter-spacing: 0; user-select: none; line-height: 1; }
-  .streak-badge.visible { display: inline-flex; }
-  .streak-badge:hover { background: rgba(184,137,58,0.2); }
-  .streak-badge.streak-done { background: rgba(184,137,58,0.18); border-color: var(--ochre); }
-  .streak-num { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 19px; line-height: 1; color: var(--ochre-deep); }
+  /* STREAK PANEL (panel déroulant sous les stats) */
   .streak-panel { overflow: hidden; max-height: 0; transition: max-height .45s ease; }
   .streak-panel.open { max-height: 1200px; }
   .streak-inner { border-top: 2px solid rgba(184,137,58,0.4); background: rgba(184,137,58,0.03); padding: 24px 0 8px; margin-top: 20px; }
@@ -225,6 +235,11 @@
 
   @media (max-width: 768px) {
     .container { padding: 0 20px; } nav { padding: 0 20px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+    .streak-card { flex-direction: row; text-align: left; align-items: center; gap: 16px; padding: 16px 20px; }
+    .streak-card-flame { font-size: 28px; margin-bottom: 0; }
+    .streak-card-count { font-size: 36px; }
+    .streak-card-msg { margin-bottom: 0; font-size: 13px; }
     .stats-row { grid-template-columns: 1fr 1fr; }
     .lesson-card { min-width: 85%; }
     .nav-student, .level-block-ru { display: none; }
@@ -248,8 +263,21 @@
 
 <section class="dash-hero">
   <div class="container">
-    <div class="eyebrow reveal"><span class="eyebrow-line"></span><span class="eyebrow-text">Mon espace · Мой кабинет</span></div>
-    <h1 class="reveal">Bonjour, <em id="student-name">…</em><button class="streak-badge" id="streak-badge" onclick="toggleStreakPanel()" title="Exercice du jour · Ежедневное упражнение">🔥 <span class="streak-num" id="streak-count">0</span></button> —<br>où en êtes-vous ?</h1>
+    <div class="hero-layout">
+      <div class="hero-left">
+        <div class="eyebrow reveal"><span class="eyebrow-line"></span><span class="eyebrow-text">Mon espace · Мой кабинет</span></div>
+        <h1 class="reveal">Bonjour, <em id="student-name">…</em> —<br>où en êtes-vous ?</h1>
+      </div>
+      <div class="hero-right reveal">
+        <div class="streak-card" id="streak-card" onclick="toggleStreakPanel()">
+          <div class="streak-card-flame" id="streak-card-flame">🔥</div>
+          <div class="streak-card-count" id="streak-count">0</div>
+          <div class="streak-card-unit">jour<span id="streak-plural"></span> de série</div>
+          <div class="streak-card-msg" id="streak-card-msg">Ne manquez pas votre exercice du jour pour garder votre série !</div>
+          <div class="streak-card-cta" id="streak-card-cta">Exercice du jour →</div>
+        </div>
+      </div>
+    </div>
     <div class="stats-row reveal">
       <div class="stat-card"><div class="stat-label">Niveau · Уровень</div><div class="stat-value"><em id="stat-level">—</em></div><div class="stat-sub" id="stat-level-name">—</div></div>
       <div class="stat-card"><div class="stat-label">Leçons complétées</div><div class="stat-value" id="stat-done">0</div><div class="stat-sub">sur <span id="stat-total">0</span> disponibles</div></div>
@@ -542,10 +570,20 @@
       displayCount = 0;
     }
 
-    const badge = document.getElementById('streak-badge');
+    const card = document.getElementById('streak-card');
     document.getElementById('streak-count').textContent = displayCount;
-    badge.classList.add('visible');
-    if (_streakDone) badge.classList.add('streak-done');
+    document.getElementById('streak-plural').textContent = displayCount > 1 ? 's' : '';
+    card.classList.add('visible');
+
+    if (_streakDone) {
+      card.classList.add('streak-done');
+      document.getElementById('streak-card-flame').textContent = '✦';
+      document.getElementById('streak-card-msg').textContent = 'Bravo ! Vous avez maintenu votre série aujourd\'hui.';
+      document.getElementById('streak-card-cta').textContent = 'Revoir l\'exercice →';
+    } else if (displayCount === 0) {
+      document.getElementById('streak-card-msg').textContent = 'Commencez votre série dès aujourd\'hui !';
+      document.getElementById('streak-card-cta').textContent = 'Premier exercice →';
+    }
 
     // Pre-load cached exercise
     try {
