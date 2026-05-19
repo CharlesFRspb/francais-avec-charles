@@ -1022,7 +1022,7 @@
 <div class="chat-panel" id="chat-panel">
   <div class="chat-header">
     <span class="chat-header-title">Assistant <em>pedagogique</em></span>
-    <span class="chat-limit" id="chat-limit-label">20 messages/jour</span>
+    <span class="chat-limit" id="chat-limit-label">50 messages/jour</span>
   </div>
   <div class="chat-messages" id="chat-messages">
     <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
@@ -1035,7 +1035,7 @@
 <script>
   const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
   const chatHistory = [];
-  let chatRemaining = 20;
+  let chatRemaining = 50;
   document.getElementById('chat-toggle').addEventListener('click', () => { document.getElementById('chat-panel').classList.toggle('open'); });
   document.getElementById('chat-send').addEventListener('click', sendChatMessage);
   document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });

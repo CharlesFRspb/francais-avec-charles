@@ -7,7 +7,7 @@ const https = require("https");
 initializeApp();
 const db = getFirestore();
 
-const DAILY_LIMIT = 20;
+const DAILY_LIMIT = 50;
 
 // Vérifie que l'appelant est un professeur
 async function requireTeacher(req, res) {

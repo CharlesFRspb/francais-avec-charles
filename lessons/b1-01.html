@@ -1040,7 +1040,7 @@ onAuthStateChanged(auth, async user => {
 <div class="chat-panel" id="chat-panel">
   <div class="chat-header">
     <span class="chat-header-title">Assistant <em>pedagogique</em></span>
-    <span class="chat-limit" id="chat-limit-label">20 messages/jour</span>
+    <span class="chat-limit" id="chat-limit-label">50 messages/jour</span>
   </div>
   <div class="chat-messages" id="chat-messages">
     <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>ÐŸÑ€Ð¸Ð²ÐµÑ‚! Ð¯ Ñ€Ð¾Ð±Ð¾Ñ‚-Ð°ÑÑÐ¸ÑÑ‚ÐµÐ½Ñ‚ Ð¨Ð°Ñ€Ð»Ñ, Ñ‡ÐµÐ¼ Ð¼Ð¾Ð³Ñƒ Ð¿Ð¾Ð¼Ð¾Ñ‡ÑŒ?</em></div>
@@ -1054,7 +1054,7 @@ onAuthStateChanged(auth, async user => {
 <script>
   const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
   const chatHistory = [];
-  let chatRemaining = 20;
+  let chatRemaining = 50;
 
   document.getElementById('chat-toggle').addEventListener('click', () => {
     document.getElementById('chat-panel').classList.toggle('open');
