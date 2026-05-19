@@ -475,7 +475,7 @@
     _profile = profile;
     document.getElementById('loading-screen').classList.add('hidden');
     renderPage(profile, lessons, progressMap);
-    loadWordOfDay(user.uid);
+    loadWordOfDay(user);
     loadStreak(user.uid, profile);
   });
 
@@ -500,7 +500,8 @@
 
   let _wotdCalling = false;
 
-  async function loadWordOfDay(uid) {
+  async function loadWordOfDay(user) {
+    const uid = user.uid;
     if (_wotdCalling) return;
     const today = new Date().toISOString().slice(0, 10);
 
@@ -521,7 +522,7 @@
       }
 
       // 3. Appel Mistral — uniquement si rien en cache
-      const token = await auth.currentUser.getIdToken();
+      const token = await user.getIdToken();
       const res = await fetch(MISTRAL_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
