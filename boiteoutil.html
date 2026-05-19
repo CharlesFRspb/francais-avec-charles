@@ -319,6 +319,11 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     <h2 class="reveal">Exercice de <em>traduction.</em></h2>
     <p class="intro-text reveal">L'IA génère un texte à traduire selon ton niveau et te corrige phrase par phrase.<br><span style="font-size:16px;color:var(--ink-faint)">ИИ создаёт текст для перевода по твоему уровню и проверяет каждую фразу.</span></p>
 
+    <div class="astuce reveal" style="margin-bottom:32px">
+      <div class="astuce-label">Assistant IA · ИИ-ассистент</div>
+      <p>Cet exercice est géré par l'assistant IA de Charles. Les corrections sont généralement fiables, mais de rares imprécisions restent possibles — en cas de doute, demande à ton professeur.<br><span style="font-size:15px">Это упражнение основано на ИИ-ассистенте Шарля. Проверки, как правило, надёжны, однако редкие неточности возможны — при сомнениях уточняй у преподавателя.</span></p>
+    </div>
+
     <!-- PARAMÈTRES -->
     <div class="trad-params reveal" id="trad-params">
       <div class="param-row">
@@ -504,7 +509,13 @@ document.getElementById('btn-correct').addEventListener('click', async () => {
 TEXTE ORIGINAL : "${currentText}"
 TRADUCTION DE L'ÉTUDIANT : "${traduction}"
 
-Évalue cette traduction. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, le tableau errors doit être vide [].`;
+Évalue cette traduction selon DEUX critères séparés :
+1. SENS (0-100) : fidélité au texte original — est-ce que la traduction dit la même chose ? Respecte-t-elle le sens global, les idées, le registre ?
+2. FORME (0-100) : qualité de la langue cible — grammaire, vocabulaire, syntaxe, naturel de l'expression.
+
+Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proche de 0 même si la FORME est élevée.
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, le tableau errors doit être vide [].`;
 
   setLoading('Correction en cours… · Проверка…');
   document.getElementById('btn-correct').disabled = true;
@@ -527,9 +538,23 @@ TRADUCTION DE L'ÉTUDIANT : "${traduction}"
           </div>`).join('')}</div>`
       : `<div class="corr-perfect">✓ Aucune erreur — traduction parfaite ! · Ошибок нет — перевод идеален !</div>`;
 
+    const scoreMoyen = Math.round(((json.score_sens || 0) + (json.score_forme || 0)) / 2);
     document.getElementById('correction-result').innerHTML = `
       <div class="corr-header">
-        <div class="corr-score">${json.score}<span>/100</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <div class="corr-score">${scoreMoyen}<span>/100</span></div>
+            <span style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--ink-faint)">Moyenne</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em">
+              <span style="color:var(--ink-faint);font-weight:400">Sens · Смысл</span> <span style="color:var(--ochre-deep)">${json.score_sens}/100</span>
+            </div>
+            <div style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em">
+              <span style="color:var(--ink-faint);font-weight:400">Forme · Форма</span> <span style="color:var(--ochre-deep)">${json.score_forme}/100</span>
+            </div>
+          </div>
+        </div>
         <div class="corr-appreciation">${json.appreciation}</div>
       </div>
       ${errorsHtml}
