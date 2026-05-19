@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le conditionnel présent — Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29;
+      --ink-soft: #3a3f52;
+      --ink-faint: #6b7080;
+      --paper: #f4ecdc;
+      --paper-warm: #ebe1cc;
+      --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a;
+      --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a;
+      --ochre-deep: #8e6822;
+      --bleu: #1e3a5f;
+      --olive: #4a5d23;
+      --rouge: #a8321a;
+      --line: rgba(26, 29, 41, 0.16);
+      --line-strong: rgba(26, 29, 41, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Newsreader', serif;
+      font-weight: 380;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    .container {
+      max-width: 1080px;
+      padding: 0 32px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+    }
+
+    /* NAV sticky */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(244, 236, 220, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .nav-brand em {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      margin-right: 10px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #nav-save-status {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--olive);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    #nav-resume-badge {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bleu);
+      border: 1px solid var(--bleu);
+      padding: 3px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: none;
+    }
+
+    #nav-resume-badge:hover {
+      background: var(--bleu);
+      color: var(--paper);
+    }
+
+    .nav-level {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      background: var(--paper-deep);
+      padding: 4px 8px;
+      border-radius: 2px;
+    }
+
+    .nav-back {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border 0.2s;
+    }
+
+    .nav-back:hover {
+      border-bottom-color: var(--ink-soft);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 100px 0 60px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before {
+      content: ''; position: absolute; top: -200px; left: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,137,58,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: ''; position: absolute; bottom: -150px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(111,26,42,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-ornament {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+      font-size: 200px; opacity: 0.08; color: var(--burgundy);
+      pointer-events: none; user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero-ornament { display: none; }
+      .hero { padding: 60px 0 40px 0; }
+      .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
+      .chat-btn { right: 16px; bottom: 16px; }
+    }
+
+    .eyebrow {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 32px; height: 1px; background: var(--burgundy);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(40px, 6vw, 76px);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+
+    .subtitle-ru {
+      font-family: 'Newsreader', serif; font-style: italic; font-weight: 300;
+      font-size: clamp(20px, 3vw, 24px);
+      color: var(--ink-soft);
+      margin-bottom: 40px;
+      max-width: 800px;
+    }
+
+    .meta-bar {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .meta-bar { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-family: 'Newsreader', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow-line {
+      width: 32px; height: 1px; background: var(--burgundy);
+    }
+
+    .section-num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 24px;
+      color: var(--burgundy);
+    }
+
+    .section-title {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--ochre-deep);
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+
+    h3 {
+      font-family: 'Fraunces', serif; font-weight: 500; font-size: 24px;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    /* REVEAL EFFECT */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* BILINGUAL GRID */
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .bilingual-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    .col-fr {
+      border-left: 2px solid var(--line);
+      padding-left: 20px;
+    }
+
+    .col-ru {
+      border-left: 2px solid var(--burgundy);
+      background: rgba(111, 26, 42, 0.03);
+      padding: 16px 20px;
+    }
+
+    .col-label {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+    }
+
+    /* EXAMPLES */
+    .example {
+      border-left: 2px solid var(--ochre);
+      padding-left: 16px;
+      margin: 20px 0;
+    }
+
+    .example em {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      display: block;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .example-trans {
+      display: block;
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .verb-target {
+      font-style: normal;
+      background: rgba(184, 137, 58, 0.15);
+      padding: 0 4px;
+      font-weight: 600;
+    }
+
+    /* TABLES */
+    .table-container {
+      overflow-x: auto;
+      margin: 32px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper-warm);
+      text-align: left;
+    }
+
+    th {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--ochre-deep);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    td {
+      font-family: 'Newsreader', serif;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 17px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* FORMULAS */
+    .formula {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--paper-deep);
+      padding: 16px 24px;
+      margin: 24px 0;
+      border-radius: 2px;
+    }
+
+    .pill {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+    }
+
+    .pill-subject { color: var(--bleu); border-color: var(--bleu); }
+    .pill-aux { color: var(--burgundy); border-color: var(--burgundy); }
+    .pill-verb { color: var(--ochre-deep); border-color: var(--ochre-deep); }
+
+    .pill-op {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink-faint);
+    }
+
+    /* CARDS & BLOCKS */
+    .alert-block {
+      background: rgba(168, 50, 26, 0.04);
+      border-left: 2px solid var(--rouge);
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .alert-title {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: var(--rouge);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .wrong-phrase {
+      color: var(--rouge);
+      text-decoration: line-through;
+      margin-right: 12px;
+    }
+
+    .correct-phrase {
+      color: var(--olive);
+      font-weight: 500;
+    }
+
+    /* VIDEO SECTION */
+    .video-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 32px;
+      margin-top: 24px;
+      max-width: 800px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      margin: 20px 0;
+      border: 1px solid var(--line);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+    }
+
+    .video-meta {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    /* EXERCISES */
+    .exercise-block {
+      background: var(--paper-warm);
+      border-left: 3px solid var(--burgundy);
+      padding: 32px;
+      margin-bottom: 48px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .exercise-block { padding: 20px; }
+    }
+
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .exercise-header h3 {
+      margin-bottom: 0;
+    }
+
+    .score-display {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+
+    .exercise-instructions {
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .exercise-item {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(26, 29, 41, 0.08);
+    }
+
+    .exercise-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .item-prompt {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    /* FILL TYPE */
+    .fill-sentence {
+      font-size: 18px;
+      display: inline-block;
+      line-height: 2;
+    }
+
+    .fill-input {
+      font-family: 'Newsreader', serif; font-style: italic; font-size: 17px;
+      border: none; border-bottom: 1px solid var(--line-strong);
+      background: transparent; color: var(--ink);
+      padding: 2px 4px; min-width: 140px;
+      text-align: center;
+    }
+
+    .fill-input:focus {
+      outline: none; border-bottom-color: var(--burgundy);
+      background: rgba(184,137,58,0.06);
+    }
+
+    /* BINARY & QCM TYPE */
+    .binary-sentence, .qcm-question {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .binary-options, .qcm-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-option, .qcm-opt {
+      font-family: 'Newsreader', serif;
+      font-size: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 8px 20px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+      color: var(--ink);
+    }
+
+    .btn-option:hover, .qcm-opt:hover {
+      background: var(--paper-deep);
+    }
+
+    .btn-option.selected, .qcm-opt.selected {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 8px; }
+    .btn-option.selected .opt-letter, .qcm-opt.selected .opt-letter { color: var(--ochre); }
+
+    /* TRANSLATION TYPE */
+    .ru-source {
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .translation-input {
+      font-family: 'Newsreader', serif;
+      font-size: 17px;
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    .translation-input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      background: rgba(184,137,58,0.03);
+    }
+
+    /* ACTIONS & FEEDBACK */
+    .exercise-actions {
+      margin-top: 24px;
+    }
+
+    .btn-primary {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      background: var(--burgundy); color: var(--paper);
+      padding: 14px 28px; border: none; cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--burgundy-soft); }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 15px;
+      min-height: 24px;
+    }
+
+    .feedback .correct { color: var(--olive); background: rgba(74,93,35,0.08); padding: 6px 12px; display: block; border-radius: 2px; }
+    .feedback .incorrect { color: var(--rouge); background: rgba(168,50,26,0.08); padding: 6px 12px; display: block; border-radius: 2px; }
+
+    .score-banner {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 2px;
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    /* RECAP FINAL (DARK MODE) */
+    .recap {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .total-score {
+      margin: 32px 0;
+    }
+
+    .score-num {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: clamp(80px, 15vw, 140px);
+      color: var(--ochre); letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .score-den {
+      font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px);
+      color: var(--paper); opacity: 0.5;
+    }
+
+    .recap-message {
+      font-family: 'Newsreader', serif;
+      font-size: 22px;
+      font-style: italic;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      color: var(--paper);
+    }
+
+    .recap-actions {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-restart {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      background: transparent; color: var(--paper);
+      border: 1px solid rgba(244, 236, 220, 0.4); padding: 14px 28px; cursor: pointer;
+      border-radius: 2px; transition: all 0.2s;
+    }
+
+    .btn-restart:hover {
+      background: rgba(244, 236, 220, 0.1);
+      border-color: var(--paper);
+    }
+
+    .btn-dashboard {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      background: var(--ochre); color: var(--ink);
+      padding: 14px 28px; text-decoration: none; display: inline-block;
+      border-radius: 2px; transition: background 0.2s;
+    }
+
+    .btn-dashboard:hover {
+      background: var(--ochre);
+      opacity: 0.9;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 40px 32px;
+      border-top: 1px solid var(--line);
+      background: var(--paper-warm);
+      text-align: center;
+    }
+
+
+    /* CHAT */
+    .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(111,26,42,0.3); transition: transform 0.2s, background 0.2s; }
+    .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+    .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+    .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(26,29,41,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+    .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+    .chat-header-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; }
+    .chat-header-title em { color: var(--burgundy); font-style: italic; }
+    .chat-limit { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+    .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Hanken Grotesk', sans-serif; }
+    .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Newsreader', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+    .chat-msg.error { background: rgba(168,50,26,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; }
+    .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+    .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+    .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: background 0.2s; }
+    .chat-send:hover { background: var(--burgundy-soft); }
+    .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .footer em {
+      font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 18px;
+    }
+
+    .footer-sep {
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-faint);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </div>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <span class="nav-level">Niveau B1</span>
+      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Grammaire · Грамматика</div>
+      <h1>Le conditionnel <em>présent</em></h1>
+      <div class="subtitle-ru">Как вежливо выражать желания, давать советы и строить гипотезы</div>
+      <span class="hero-ornament">❦</span>
+      
+      <div class="meta-bar">
+        <div class="meta-item">
+          <span class="meta-label">Niveau · Уровень</span>
+          <span class="meta-value">B1</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Durée · Время</span>
+          <span class="meta-value">~ 20 min</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Exercices · Задания</span>
+          <span class="meta-value">5 sections / 27 q.</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Format · Формат</span>
+          <span class="meta-value">Lecture + Pratique</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reveal">
+      <div class="container">
+        <div class="section-label">
+          <div class="eyebrow-line"></div>
+          <span class="section-num">I.</span>
+          <span class="section-title">INTRODUCTION · ВВЕДЕНИЕ</span>
+        </div>
+        
+        <div class="bilingual-grid">
+          <div class="col-fr">
+            <p class="col-label">Français</p>
+            <p>Le conditionnel présent est un mode très utilisé en français pour exprimer une action soumise à une condition, formuler une demande polie, donner un conseil ou exprimer un souhait. À mi-chemin entre le futur et l'imparfait, il permet de nuancer son discours. On le construit en utilisant le radical du futur simple auquel on ajoute les terminaisons de l'imparfait.</p>
+          </div>
+          <div class="col-ru">
+            <p class="col-label">Русский</p>
+            <p>Условное наклонение (le conditionnel présent) очень часто используется во французском языке для выражения действий, зависящих от условий, формулирования вежливых просьб, выражения советов или желаний. Это нечто среднее между будущим временем и имперфектом, позволяющее сделать речь более мягкой и нюансированной. Оно образуется на основе основы будущего времени (futur simple) с добавлением окончаний имперфекта (l'imparfait).</p>
+          </div>
+        </div>
+
+        <div class="alert-block" style="border-left-color: var(--ochre); background: rgba(184,137,58,0.03);">
+          <div class="alert-title" style="color: var(--ochre-deep);">Nota bene</div>
+          <p style="margin-bottom:0;">Les russophones confondent souvent la prononciation du futur simple (<em>je parlerai</em>) et du conditionnel présent (<em>je parlerais</em>). Il est essentiel de bien prononcer la fin de la forme au conditionnel pour bien marquer la nuance de politesse ou d'hypothèse.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-label">
+          <div class="eyebrow-line"></div>
+          <span class="section-num">II.</span>
+          <span class="section-title">FORMATION · ОБРАЗОВАНИЕ</span>
+        </div>
+
+        <h2>Règle générale : <em>[INFINITIF] + [TERMINAISONS DE L'IMPARFAIT]</em></h2>
+        <p>Pour les verbes réguliers (1er et 2ème groupe), on prend l'infinitif complet et on ajoute les terminaisons : <strong>-ais, -ais, -ait, -ions, -iez, -aient</strong>.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Personne</th>
+                <th>Terminaison</th>
+                <th>Exemple (parler)</th>
+                <th>Traduction RU</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Je</td>
+                <td><strong>-rais</strong></td>
+                <td>Je <strong class="verb-target">parlerais</strong></td>
+                <td>Я бы поговорил</td>
+              </tr>
+              <tr>
+                <td>Tu</td>
+                <td><strong>-rais</strong></td>
+                <td>Tu <strong class="verb-target">parlerais</strong></td>
+                <td>Ты бы поговорил</td>
+              </tr>
+              <tr>
+                <td>Il / Elle / On</td>
+                <td><strong>-rait</strong></td>
+                <td>Il <strong class="verb-target">parlerait</strong></td>
+                <td>Он бы поговорил</td>
+              </tr>
+              <tr>
+                <td>Nous</td>
+                <td><strong>-rions</strong></td>
+                <td>Nous <strong class="verb-target">parlerions</strong></td>
+                <td>Мы бы поговорили</td>
+              </tr>
+              <tr>
+                <td>Vous</td>
+                <td><strong>-riez</strong></td>
+                <td>Vous <strong class="verb-target">parleriez</strong></td>
+                <td>Вы бы поговорили</td>
+              </tr>
+              <tr>
+                <td>Ils / Elles</td>
+                <td><strong>-raient</strong></td>
+                <td>Ils <strong class="verb-target">parleraient</strong></td>
+                <td>Они бы поговорили</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 40px;">Cas des verbes en -RE : <em>[INFINITIF SANS LE « E » FINAL] + [TERMINAISONS]</em></h3>
+        <p>Pour les verbes se terminant par -re (comme prendre, croire, lire), on supprime le « e » final de l'infinitif avant d'ajouter les terminaisons.</p>
+        
+        <div class="example">
+          <em>Marie <strong class="verb-target">prendrait</strong> un café.</em>
+          <span class="example-trans">Мари выпила бы кофе.</span>
+        </div>
+        <div class="example">
+          <em>Paul <strong class="verb-target">croirait</strong> cette histoire.</em>
+          <span class="example-trans">Пол поверил бы в эту историю.</span>
+        </div>
+
+        <h3 style="margin-top: 40px;">Cas des verbes irréguliers : <em>[RADICAL DU FUTUR SIMPLE] + [TERMINAISONS]</em></h3>
+        <p>Certains verbes ont un radical complètement irrégulier (le même qu'au futur simple), mais conservent les mêmes terminaisons de l'imparfait.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+          <div class="example">
+            <em>Être → <strong>ser-</strong> : Pierre <strong class="verb-target">serait</strong> heureux.</em>
+            <span class="example-trans">Пьер был бы счастлив.</span>
+          </div>
+          <div class="example">
+            <em>Avoir → <strong>aur-</strong> : Sophie <strong class="verb-target">aurait</strong> une voiture.</em>
+            <span class="example-trans">У Софи была бы машина.</span>
+          </div>
+          <div class="example">
+            <em>Faire → <strong>fer-</strong> : Thomas <strong class="verb-target">ferait</strong> un gâteau.</em>
+            <span class="example-trans">Тома приготовил бы пирог.</span>
+          </div>
+          <div class="example">
+            <em>Pouvoir → <strong>pourr-</strong> : Léa <strong class="verb-target">pourrait</strong> partir en voyage.</em>
+            <span class="example-trans">Леа могла бы поехать в путешествие.</span>
+          </div>
+          <div class="example">
+            <em>Vouloir → <strong>voudr-</strong> : Je <strong class="verb-target">voudrais</strong> étudier à Paris.</em>
+            <span class="example-trans">Я хотел бы учиться в Париже.</span>
+          </div>
+          <div class="example">
+            <em>Savoir → <strong>saur-</strong> : Nous <strong class="verb-target">saurions</strong> la vérité.</em>
+            <span class="example-trans">Мы бы знали правду.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-label">
+          <div class="eyebrow-line"></div>
+          <span class="section-num">III.</span>
+          <span class="section-title">CAS D'USAGE · СЛУЧАИ УПОТРЕБЛЕНИЯ</span>
+        </div>
+
+        <div style="margin-bottom: 32px;">
+          <h3>Cas 1 — Donner un conseil · Дать совет</h3>
+          <p>On utilise souvent le conditionnel des verbes « devoir » ou « pouvoir » pour conseiller quelqu'un de façon douce.<br>Мы часто используем условное наклонение глаголов « devoir » или « pouvoir », чтобы дать мягкий совет.</p>
+          <div class="example">
+            <em>Tu <strong class="verb-target">devrais</strong> faire du sport pour ta santé.</em>
+            <span class="example-trans">Тебе следовало бы заняться спортом для здоровья.</span>
+          </div>
+          <div class="example">
+            <em>Tu <strong class="verb-target">pourrais</strong> étudier ce livre.</em>
+            <span class="example-trans">Ты мог бы изучить эту книгу.</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 32px;">
+          <h3>Cas 2 — Faire une demande polie · Вежливая просьба</h3>
+          <p>Pour commander au restaurant ou demander un service, le conditionnel évite de paraître trop direct.<br>Для заказа в ресторане или просьбы о помощи условное наклонение помогает не казаться слишком резким.</p>
+          <div class="example">
+            <em>Bonjour, je <strong class="verb-target">voudrais</strong> un café, s'il vous plaît.</em>
+            <span class="example-trans">Здравствуйте, я бы хотел кофе, пожалуйста.</span>
+          </div>
+          <div class="example">
+            <em>Est-ce que tu <strong class="verb-target">pourrais</strong> me prêter ton téléphone ?</em>
+            <span class="example-trans">Ты бы мог одолжить мне свой телефон?</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 32px;">
+          <h3>Cas 3 — Exprimer un souhait ou un désir · Выражение желания или стремления</h3>
+          <p>Pour parler de ce que l'on aimerait faire ou posséder dans un monde idéal.<br>Чтобы рассказать о том, что нам хотелось бы сделать или иметь в идеальном мире.</p>
+          <div class="example">
+            <em>J'<strong class="verb-target">aimerais</strong> partir en voyage cet été.</em>
+            <span class="example-trans">Мне бы хотелось поехать в путешествие этим летом.</span>
+          </div>
+          <div class="example">
+            <em>Sophie <strong class="verb-target">souhaiterait</strong> habiter à Lyon.</em>
+            <span class="example-trans">Софи хотелось бы жить в Лионе.</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 32px;">
+          <h3>Cas 4 — L'hypothèse avec « Si » · Гипотеза с союзом « Si » (если)</h3>
+          <p>Pour imaginer une situation imaginaire ou irréelle au présent.<br>Для описания воображаемой или нереальной ситуации в настоящем времени.</p>
+          <div class="formula">
+            <span class="pill pill-subject">Si</span>
+            <span class="pill-op">+</span>
+            <span class="pill pill-aux">Imparfait</span>
+            <span class="pill-op">→</span>
+            <span class="pill pill-verb">Conditionnel Présent</span>
+          </div>
+          <div class="example">
+            <em>Si j'<strong class="verb-target">avais</strong> de l'argent, je <strong class="verb-target">voyagerais</strong> à Marseille.</em>
+            <span class="example-trans">Если бы у меня были деньги, я бы путешествовал в Марсель.</span>
+          </div>
+          <div class="example">
+            <em>Si Pierre <strong class="verb-target">était</strong> un oiseau, il <strong class="verb-target">volerait</strong>.</em>
+            <span class="example-trans">Если бы Пьер был птицей, он бы летал.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-label">
+          <div class="eyebrow-line"></div>
+          <span class="section-num">IV.</span>
+          <span class="section-title">PIÈGES ET EXCEPTIONS · ЛОВУШКИ И ИСКЛЮЧЕНИЯ</span>
+        </div>
+
+        <div class="alert-block">
+          <div class="alert-title">Piège 1 — Le conditionnel après « Si »</div>
+          <p>Les russophones calquent souvent le russe (« Если бы я имел... ») et mettent le conditionnel immédiatement après le « si ». C'est incorrect en français.</p>
+          <p>
+            <span class="wrong-phrase">Si j'aurais le temps, je lirais.</span>
+            <span class="correct-phrase">→ Si j'avais le temps, je lirais.</span>
+          </p>
+          <p style="margin-top: 12px; font-size: 16px; color: var(--ink-soft);"><strong>Règle</strong> : Après le « si » de condition, on emploie l'imparfait, jamais le conditionnel. Retenez que « les si n'aiment pas les rais ». (В отличие от русского языка, после союза « si » никогда не ставится условное наклонение, используется имперфект).</p>
+        </div>
+
+        <div class="alert-block">
+          <div class="alert-title">Piège 2 — Confondre Futur (-rai) et Conditionnel (-rais) à la première personne</div>
+          <p>À l'oral, la différence est subtile, mais à l'écrit, l'oubli du « s » change le sens (certitude vs hypothèse).</p>
+          <p>
+            <span class="wrong-phrase">Si je pouvais, je préparerai le dîner.</span>
+            <span class="correct-phrase">→ Si je pouvais, je préparerais le dîner.</span>
+          </p>
+          <p style="margin-top: 12px; font-size: 16px; color: var(--ink-soft);"><strong>Règle</strong> : Au conditionnel avec « je », la terminaison est toujours <strong>-rais</strong> (avec un s). Sans le « s », c'est du futur simple.</p>
+        </div>
+
+        <div class="alert-block">
+          <div class="alert-title">Piège 3 — L'oubli de la modification du radical pour les verbes en -RE</div>
+          <p>Conserver le « e » final de l'infinitif crée une erreur de formation.</p>
+          <p>
+            <span class="wrong-phrase">Je prendreis un billet de train.</span>
+            <span class="correct-phrase">→ Je prendrais un billet de train.</span>
+          </p>
+          <p style="margin-top: 12px; font-size: 16px; color: var(--ink-soft);"><strong>Règle</strong> : On enlève toujours le « e » final des verbes en -re avant de rajouter les terminaisons du conditionnel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-label">
+          <div class="eyebrow-line"></div>
+          <span class="section-num">V.</span>
+          <span class="section-title">VIDÉO · ВИДЕО</span>
+        </div>
+
+        <div class="video-card">
+          <div class="video-meta">FORMATION ET UTILISATION · ОБРАЗОВАНИЕ И ИСПОЛЬЗОВАНИЕ</div>
+          <h3>Conditionnel présent</h3>
+          <p style="font-style: italic; color: var(--ink-soft);">Maîtriser le conditionnel présent · Освоение условного наклонения</p>
+          
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/1KnPX4ZA7JM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          
+          <p style="margin-bottom: 0; font-size: 16px; color: var(--ink-soft);">Cette vidéo pédagogique explique en détail les règles de formation régulières et irrégulières du conditionnel présent, ainsi que ses cas d'usage principaux, avec des exemples clairs pour vous entraîner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-label">
+          <div class="eyebrow-line"></div>
+          <span class="section-num">VI.</span>
+          <span class="section-title">EXERCICES · УПРАЖНЕНИЯ</span>
+        </div>
+
+        <div class="exercise-block" id="exBlockA">
+          <div class="exercise-header">
+            <h3>Exercice A — Conjugaison / Complétion libre</h3>
+            <span class="score-display">Score : <span id="scoreA">0</span> / 6</span>
+          </div>
+          <p class="exercise-instructions">Conjuguez le verbe entre parenthèses au conditionnel présent. · Проспрягайте глагол в скобках в условном наклонении.</p>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">A1. Si j'avais le temps, je <input type="text" class="fill-input" id="q_a1" placeholder="conjuguez..."> ce livre. (lire)</div>
+            <div class="feedback" id="fb_a1"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">A2. Pierre <input type="text" class="fill-input" id="q_a2" placeholder="conjuguez..."> un gâteau, s'il vous plaît. (vouloir)</div>
+            <div class="feedback" id="fb_a2"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">A3. Si nous habitions à Paris, nous <input type="text" class="fill-input" id="q_a3" placeholder="conjuguez..."> au marché tous les jours. (aller)</div>
+            <div class="feedback" id="fb_a3"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">A4. Tu <input type="text" class="fill-input" id="q_a4" placeholder="conjuguez..."> préparer le dîner maintenant. (devoir)</div>
+            <div class="feedback" id="fb_a4"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">A5. Si vous pouviez, vous <input type="text" class="fill-input" id="q_a5" placeholder="conjuguez..."> un voyage à Lyon. (faire)</div>
+            <div class="feedback" id="fb_a5"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">A6. Sophie et Léa <input type="text" class="fill-input" id="q_a6" placeholder="conjuguez..."> étudier ensemble. (aimer)</div>
+            <div class="feedback" id="fb_a6"></div>
+          </div>
+
+          <div class="exercise-actions">
+            <button class="btn-primary" onclick="checkExerciseA()">Vérifier tout · Проверить всё</button>
+          </div>
+          <div class="score-banner" id="bannerA" style="display:none;"></div>
+        </div>
+
+        <div class="exercise-block" id="exBlockB">
+          <div class="exercise-header">
+            <h3>Exercice B — Choix binaire</h3>
+            <span class="score-display">Score : <span id="scoreB">0</span> / 5</span>
+          </div>
+          <p class="exercise-instructions">Sélectionnez la bonne option. · Выберите правильный вариант.</p>
+
+          <div class="exercise-item" id="item_b1">
+            <p class="binary-sentence">B1. Si Thomas ___ faim, il mangerait un gâteau.</p>
+            <div class="binary-options">
+              <button class="btn-option" onclick="selectBinary(this, 'A', 'b1')">aurait</button>
+              <button class="btn-option" onclick="selectBinary(this, 'B', 'b1')">avait</button>
+            </div>
+            <div class="feedback" id="fb_b1"></div>
+          </div>
+
+          <div class="exercise-item" id="item_b2">
+            <p class="binary-sentence">B2. Je ___ voyager à Marseille cet été.</p>
+            <div class="binary-options">
+              <button class="btn-option" onclick="selectBinary(this, 'A', 'b2')">voudrais</button>
+              <button class="btn-option" onclick="selectBinary(this, 'B', 'b2')">voudrai</button>
+            </div>
+            <div class="feedback" id="fb_b2"></div>
+          </div>
+
+          <div class="exercise-item" id="item_b3">
+            <p class="binary-sentence">B3. Est-ce que vous ___ me prêter un téléphone ?</p>
+            <div class="binary-options">
+              <button class="btn-option" onclick="selectBinary(this, 'A', 'b3')">pourriez</button>
+              <button class="btn-option" onclick="selectBinary(this, 'B', 'b3')">pouviez</button>
+            </div>
+            <div class="feedback" id="fb_b3"></div>
+          </div>
+
+          <div class="exercise-item" id="item_b4">
+            <p class="binary-sentence">B4. S'ils avaient une voiture, ils ___ à Bordeaux.</p>
+            <div class="binary-options">
+              <button class="btn-option" onclick="selectBinary(this, 'A', 'b4')">partiraient</button>
+              <button class="btn-option" onclick="selectBinary(this, 'B', 'b4')">partiront</button>
+            </div>
+            <div class="feedback" id="fb_b4"></div>
+          </div>
+
+          <div class="exercise-item" id="item_b5">
+            <p class="binary-sentence">B5. Nous ___ prendre un café avec Paul.</p>
+            <div class="binary-options">
+              <button class="btn-option" onclick="selectBinary(this, 'A', 'b5')">aimerions</button>
+              <button class="btn-option" onclick="selectBinary(this, 'B', 'b5')">aimeriez</button>
+            </div>
+            <div class="feedback" id="fb_b5"></div>
+          </div>
+
+          <div class="exercise-actions">
+            <button class="btn-primary" onclick="checkExerciseB()">Vérifier tout · Проверить всё</button>
+          </div>
+          <div class="score-banner" id="bannerB" style="display:none;"></div>
+        </div>
+
+        <div class="exercise-block" id="exBlockC">
+          <div class="exercise-header">
+            <h3>Exercice C — Accord / forme précise</h3>
+            <span class="score-display">Score : <span id="scoreC">0</span> / 6</span>
+          </div>
+          <p class="exercise-instructions">Donnez la bonne forme du verbe au conditionnel présent. · Вставьте правильную форму глагола в условном наклонении.</p>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">C1. Si j'étais libre, je <input type="text" class="fill-input" id="q_c1" placeholder="conjuguez..."> un billet de train. (prendre)</div>
+            <div class="feedback" id="fb_c1"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">C2. Marie et Sophie <input type="text" class="fill-input" id="q_c2" placeholder="conjuguez..."> très heureuses de partir en voyage. (être)</div>
+            <div class="feedback" id="fb_c2"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">C3. Tu <input type="text" class="fill-input" id="q_c3" placeholder="conjuguez..."> aller au marché pour moi ? (pouvoir)</div>
+            <div class="feedback" id="fb_c3"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">C4. Si Paul étudiait plus, il <input type="text" class="fill-input" id="q_c4" placeholder="conjuguez..."> répondre à la question. (savoir)</div>
+            <div class="feedback" id="fb_c4"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">C5. Je <input type="text" class="fill-input" id="q_c5" placeholder="conjuguez..."> acheter un livre à Paris. (souhaiter)</div>
+            <div class="feedback" id="fb_c5"></div>
+          </div>
+
+          <div class="exercise-item">
+            <div class="fill-sentence">C6. S'il faisait beau, nous <input type="text" class="fill-input" id="q_c6" placeholder="conjuguez..."> un gâteau à la campagne. (faire)</div>
+            <div class="feedback" id="fb_c6"></div>
+          </div>
+
+          <div class="exercise-actions">
+            <button class="btn-primary" onclick="checkExerciseC()">Vérifier tout · Проверить всё</button>
+          </div>
+          <div class="score-banner" id="bannerC" style="display:none;"></div>
+        </div>
+
+        <div class="exercise-block" id="exBlockD">
+          <div class="exercise-header">
+            <h3>Exercice D — QCM (4 options)</h3>
+            <span class="score-display">Score : <span id="scoreD">0</span> / 5</span>
+          </div>
+          <p class="exercise-instructions">Choisissez la seule réponse correcte. · Выберите единственный правильный ответ.</p>
+
+          <div class="exercise-item" id="item_d1">
+            <p class="qcm-question"><strong>1.</strong> Quelle phrase exprime une demande polie correcte ?</p>
+            <div class="qcm-options">
+              <button class="qcm-opt" onclick="selectQCM(this, 'A', 'd1')"><em class="opt-letter">A.</em> Je veux un café s'il vous plaît.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'B', 'd1')"><em class="opt-letter">B.</em> Je voudrais un café s'il vous plaît.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'C', 'd1')"><em class="opt-letter">C.</em> Je voudrai un café s'il vous plaît.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'D', 'd1')"><em class="opt-letter">D.</em> Je voulais un café s'il vous plaît.</button>
+            </div>
+            <div class="feedback" id="fb_d1"></div>
+          </div>
+
+          <div class="exercise-item" id="item_d2">
+            <p class="qcm-question"><strong>2.</strong> Complétez la phrase : « Si j'avais une voiture, je ___ à Marseille. »</p>
+            <div class="qcm-options">
+              <button class="qcm-opt" onclick="selectQCM(this, 'A', 'd2')"><em class="opt-letter">A.</em> conduirai</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'B', 'd2')"><em class="opt-letter">B.</em> conduirais</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'C', 'd2')"><em class="opt-letter">C.</em> conduisais</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'D', 'd2')"><em class="opt-letter">D.</em> conduisait</button>
+            </div>
+            <div class="feedback" id="fb_d2"></div>
+          </div>
+
+          <div class="exercise-item" id="item_d3">
+            <p class="qcm-question"><strong>3.</strong> Quel est le radical du verbe « pouvoir » au conditionnel ?</p>
+            <div class="qcm-options">
+              <button class="qcm-opt" onclick="selectQCM(this, 'A', 'd3')"><em class="opt-letter">A.</em> pouv-</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'B', 'd3')"><em class="opt-letter">B.</em> pourr-</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'C', 'd3')"><em class="opt-letter">C.</em> pouvr-</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'D', 'd3')"><em class="opt-letter">D.</em> puiss-</button>
+            </div>
+            <div class="feedback" id="fb_d3"></div>
+          </div>
+
+          <div class="exercise-item" id="item_d4">
+            <p class="qcm-question"><strong>4.</strong> Trouvez la phrase grammaticalement correcte :</p>
+            <div class="qcm-options">
+              <button class="qcm-opt" onclick="selectQCM(this, 'A', 'd4')"><em class="opt-letter">A.</em> Si Léa étudierait, elle réussirait.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'B', 'd4')"><em class="opt-letter">B.</em> Si Léa étudiait, elle réussirait.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'C', 'd4')"><em class="opt-letter">C.</em> Si Léa étudiait, elle réussira.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'D', 'd4')"><em class="opt-letter">D.</em> Si Léa étudierait, elle réussissait.</button>
+            </div>
+            <div class="feedback" id="fb_d4"></div>
+          </div>
+
+          <div class="exercise-item" id="item_d5">
+            <p class="qcm-question"><strong>5.</strong> Que signifie la phrase « Tu devrais préparer le dîner » ?</p>
+            <div class="qcm-options">
+              <button class="qcm-opt" onclick="selectQCM(this, 'A', 'd5')"><em class="opt-letter">A.</em> Une obligation absolue.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'B', 'd5')"><em class="opt-letter">B.</em> Une action passée.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'C', 'd5')"><em class="opt-letter">C.</em> Un conseil amical.</button>
+              <button class="qcm-opt" onclick="selectQCM(this, 'D', 'd5')"><em class="opt-letter">D.</em> Une certitude future.</button>
+            </div>
+            <div class="feedback" id="fb_d5"></div>
+          </div>
+
+          <div class="exercise-actions">
+            <button class="btn-primary" onclick="checkExerciseD()">Vérifier tout · Проверить всё</button>
+          </div>
+          <div class="score-banner" id="bannerD" style="display:none;"></div>
+        </div>
+
+        <div class="exercise-block" id="exBlockE">
+          <div class="exercise-header">
+            <h3>Exercice E — Traduction RU → FR</h3>
+            <span class="score-display">Score : <span id="scoreE">0</span> / 5</span>
+          </div>
+          <p class="exercise-instructions">Traduisez les phrases suivantes en français. · Переведите следующие предложения на французский.</p>
+
+          <div class="exercise-item">
+            <p class="ru-source">E1. Я бы хотел чашечку кофе, пожалуйста.</p>
+            <input type="text" class="translation-input" id="q_e1" placeholder="Écrivez votre traduction en français...">
+            <div class="feedback" id="fb_e1"></div>
+          </div>
+
+          <div class="exercise-item">
+            <p class="ru-source">E2. Тебе следовало бы изучить эту книгу.</p>
+            <input type="text" class="translation-input" id="q_e2" placeholder="Écrivez votre traduction en français...">
+            <div class="feedback" id="fb_e2"></div>
+          </div>
+
+          <div class="exercise-item">
+            <p class="ru-source">E3. Если бы у меня было время, я бы поехал в путешествие.</p>
+            <input type="text" class="translation-input" id="q_e3" placeholder="Écrivez votre traduction en français...">
+            <div class="feedback" id="fb_e3"></div>
+          </div>
+
+          <div class="exercise-item">
+            <p class="ru-source">E4. Мне бы хотелось жить в Париже.</p>
+            <input type="text" class="translation-input" id="q_e4" placeholder="Écrivez votre traduction en français...">
+            <div class="feedback" id="fb_e4"></div>
+          </div>
+
+          <div class="exercise-item">
+            <p class="ru-source">E5. Ты мог бы одолжить мне свой телефон?</p>
+            <input type="text" class="translation-input" id="q_e5" placeholder="Écrivez votre traduction en français...">
+            <div class="feedback" id="fb_e5"></div>
+          </div>
+
+          <div class="exercise-actions">
+            <button class="btn-primary" onclick="checkExerciseE()">Vérifier tout · Проверить всё</button>
+          </div>
+          <div class="score-banner" id="bannerE" style="display:none;"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="recap">
+      <div class="container">
+        <div class="eyebrow" style="color: var(--ochre);">Résultat · Результат</div>
+        <div class="total-score">
+          <span class="score-num" id="totalNum">0</span>
+          <span class="score-den"> / <span id="totalDen">27</span></span>
+        </div>
+        <p class="recap-message" id="recapMessage">Veuillez compléter les exercices pour voir votre résultat global. · Пожалуйста, выполните упражнения для получения общего результата.</p>
+        <div class="recap-actions">
+          <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
+          <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <em>Français avec Charles</em>
+    <span class="footer-sep"> — Toujours apprendre · Всегда учиться</span>
+  </footer>
+
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">20 messages/jour</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut?! Je suis l?assistant-robot de Charles, comment puis-je t?aider??<br><br><em>??????! ? ?????-????????? ?????, ??? ???? ???????</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question... / ??? ??????..." rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+  <script>
+    const STORAGE_KEY = "lesson_progress_b1-conditionnel-present";
+    
+    let scores = { exA: 0, exB: 0, exC: 0, exD: 0, exE: 0 };
+    let done = { exA: false, exB: false, exC: false, exD: false, exE: false };
+    
+    let selectedAnswers = {
+      b1: null, b2: null, b3: null, b4: null, b5: null,
+      d1: null, d2: null, d3: null, d4: null, d5: null
+    };
+
+    // Normalize text input helpers
+    function normalize(s) {
+      return s.toLowerCase()
+              .replace(/[.,!?;:'"«»-]/g, "")
+              .replace(/’/g, " ")
+              .replace(/'/g, " ")
+              .replace(/â/g, "a")
+              .replace(/ê/g, "e")
+              .replace(/é/g, "e")
+              .replace(/è/g, "e")
+              .replace(/î/g, "i")
+              .replace(/ô/g, "o")
+              .replace(/û/g, "u")
+              .replace(/\s+/g, " ")
+              .trim();
+    }
+
+    // Intersection Observer for Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Selection handlers for buttons to keep clear state without inline string errors
+    function selectBinary(btn, option, qId) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".btn-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedAnswers[qId] = option;
+      saveToLocalStorage();
+    }
+
+    function selectQCM(btn, option, qId) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".qcm-opt").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedAnswers[qId] = option;
+      saveToLocalStorage();
+    }
+
+    // EXERCISE VERIFICATION BLOCKS
+    function checkExerciseA() {
+      let score = 0;
+      
+      // A1: lirais
+      const a1 = document.getElementById("q_a1");
+      const fb1 = document.getElementById("fb_a1");
+      if (normalize(a1.value) === "lirais") { score++; a1.style.borderBottomColor = "var(--olive)"; fb1.innerHTML = "<span class='correct'>✓ lirais — correct</span>"; }
+      else { a1.style.borderBottomColor = "var(--rouge)"; fb1.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>lirais</strong></em>.</span>"; }
+
+      // A2: voudrait
+      const a2 = document.getElementById("q_a2");
+      const fb2 = document.getElementById("fb_a2");
+      if (normalize(a2.value) === "voudrait") { score++; a2.style.borderBottomColor = "var(--olive)"; fb2.innerHTML = "<span class='correct'>✓ voudrait — correct</span>"; }
+      else { a2.style.borderBottomColor = "var(--rouge)"; fb2.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>voudrait</strong></em>.</span>"; }
+
+      // A3: irions
+      const a3 = document.getElementById("q_a3");
+      const fb3 = document.getElementById("fb_a3");
+      if (normalize(a3.value) === "irions") { score++; a3.style.borderBottomColor = "var(--olive)"; fb3.innerHTML = "<span class='correct'>✓ irions — correct</span>"; }
+      else { a3.style.borderBottomColor = "var(--rouge)"; fb3.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>irions</strong></em>.</span>"; }
+
+      // A4: devrais
+      const a4 = document.getElementById("q_a4");
+      const fb4 = document.getElementById("fb_a4");
+      if (normalize(a4.value) === "devrais") { score++; a4.style.borderBottomColor = "var(--olive)"; fb4.innerHTML = "<span class='correct'>✓ devrais — correct</span>"; }
+      else { a4.style.borderBottomColor = "var(--rouge)"; fb4.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>devrais</strong></em>.</span>"; }
+
+      // A5: feriez
+      const a5 = document.getElementById("q_a5");
+      const fb5 = document.getElementById("fb_a5");
+      if (normalize(a5.value) === "feriez") { score++; a5.style.borderBottomColor = "var(--olive)"; fb5.innerHTML = "<span class='correct'>✓ feriez — correct</span>"; }
+      else { a5.style.borderBottomColor = "var(--rouge)"; fb5.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>feriez</strong></em>.</span>"; }
+
+      // A6: aimeraient
+      const a6 = document.getElementById("q_a6");
+      const fb6 = document.getElementById("fb_a6");
+      if (normalize(a6.value) === "aimeraient") { score++; a6.style.borderBottomColor = "var(--olive)"; fb6.innerHTML = "<span class='correct'>✓ aimeraient — correct</span>"; }
+      else { a6.style.borderBottomColor = "var(--rouge)"; fb6.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>aimeraient</strong></em>.</span>"; }
+
+      scores.exA = score;
+      done.exA = true;
+
+      displayBanner("bannerA", score, 6, {
+        1.0: { fr: "Excellent ! Vous maîtrisez la conjugaison du conditionnel.", ru: "Великолепно! Вы идеально владеете спряжением в условном наклонении." },
+        0.8: { fr: "Très bien ! La formation du conditionnel est bien comprise.", ru: "Очень хорошо! Образование условного наклонения усвоено успешно." },
+        0.6: { fr: "Bon travail, mais attention aux radicaux irréguliers.", ru: "Хорошо работа, но будьте внимательны к неправильным основам." },
+        0.4: { fr: "Des confusions subsistent. Relisez attentivement la section formation.", ru: "Ошибки еще остаются. Внимательно перечитайте раздел образования форм." },
+        0.0: { fr: "Reprenez les règles de base de la formation du conditionnel.", ru: "Вернитесь к базовым правилам образования условного наклонения." }
+      });
+
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    function checkExerciseB() {
+      let score = 0;
+      const bData = {
+        b1: { ans: "B", fbC: "Bravo ! Après « si », on utilise l'imparfait (« avait »), pas le conditionnel.", fbI: "Non ! On ne met jamais le conditionnel directement après « si ». Il faut l'imparfait." },
+        b2: { ans: "A", fbC: "« Voudrais » (avec s) exprime le souhait au conditionnel présent.", fbI: "« Voudrai » (sans s) est du futur simple, cela exprime une certitude absolue, pas un souhait poli." },
+        b3: { ans: "A", fbC: "« Pourriez » est du conditionnel présent, parfait pour une demande polie.", fbI: "« Pouviez » est de l'imparfait, cela décrit une habitude passée et non une demande polie." },
+        b4: { ans: "A", fbC: "La structure « Si + imparfait » demande du conditionnel présent (« partiraient »).", fbI: "« Partiront » est du futur simple. On utilise le conditionnel avec un « si » à l'imparfait." },
+        b5: { ans: "A", fbC: "La terminaison pour « nous » au conditionnel est « -ions ».", fbI: "« Aimeriez » correspond à la personne « vous », pas « nous »." }
+      };
+
+      for (let key in bData) {
+        const fb = document.getElementById("fb_" + key);
+        if (selectedAnswers[key] === bData[key].ans) {
+          score++;
+          fb.innerHTML = "<span class='correct'>✓ " + bData[key].fbC + "</span>";
+        } else {
+          fb.innerHTML = "<span class='incorrect'>✗ " + bData[key].fbI + "</span>";
+        }
+      }
+
+      scores.exB = score;
+      done.exB = true;
+
+      displayBanner("bannerB", score, 5, {
+        1.0: { fr: "Sans faute ! Vous avez le sens des nuances du conditionnel.", ru: "Без ошибок! Вы отлично чувствуете нюансы условного наклонения." },
+        0.8: { fr: "Très bon score ! Les structures de base sont bien acquises.", ru: "Отличный результат! Базовые структуры хорошо усвоены." },
+        0.6: { fr: "C'est convenable, mais le choix entre imparfait et conditionnel hésite encore.", ru: "Достаточно корректно, но выбор между имперфектом и условным наклонением еще вызывает сомнения." },
+        0.4: { fr: "Relisez bien les pièges pour éviter les confusions après « si ».", ru: "Внимательно перечитайте разбор ловушек, чтобы избежать путаницы после « si »." },
+        0.0: { fr: "Révisez la différence entre futur, imparfait et conditionnel.", ru: "Повторите разницу между будущим, имперфектом и условным наклонением." }
+      });
+
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    function checkExerciseC() {
+      let score = 0;
+      
+      // C1: prendrais
+      const c1 = document.getElementById("q_c1");
+      const fbc1 = document.getElementById("fb_c1");
+      if (normalize(c1.value) === "prendrais") { score++; c1.style.borderBottomColor = "var(--olive)"; fbc1.innerHTML = "<span class='correct'>✓ prendrais — correct</span>"; }
+      else { c1.style.borderBottomColor = "var(--rouge)"; fbc1.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>prendrais</strong></em>.</span>"; }
+
+      // C2: seraient
+      const c2 = document.getElementById("q_c2");
+      const fbc2 = document.getElementById("fb_c2");
+      if (normalize(c2.value) === "seraient") { score++; c2.style.borderBottomColor = "var(--olive)"; fbc2.innerHTML = "<span class='correct'>✓ seraient — correct</span>"; }
+      else { c2.style.borderBottomColor = "var(--rouge)"; fbc2.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>seraient</strong></em>.</span>"; }
+
+      // C3: pourrais
+      const c3 = document.getElementById("q_c3");
+      const fbc3 = document.getElementById("fb_c3");
+      if (normalize(c3.value) === "pourrais") { score++; c3.style.borderBottomColor = "var(--olive)"; fbc3.innerHTML = "<span class='correct'>✓ pourrais — correct</span>"; }
+      else { c3.style.borderBottomColor = "var(--rouge)"; fbc3.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>pourrais</strong></em>.</span>"; }
+
+      // C4: saurait
+      const c4 = document.getElementById("q_c4");
+      const fbc4 = document.getElementById("fb_c4");
+      if (normalize(c4.value) === "saurait") { score++; c4.style.borderBottomColor = "var(--olive)"; fbc4.innerHTML = "<span class='correct'>✓ saurait — correct</span>"; }
+      else { c4.style.borderBottomColor = "var(--rouge)"; fbc4.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>saurait</strong></em>.</span>"; }
+
+      // C5: souhaiterais
+      const c5 = document.getElementById("q_c5");
+      const fbc5 = document.getElementById("fb_c5");
+      if (normalize(c5.value) === "souhaiterais") { score++; c5.style.borderBottomColor = "var(--olive)"; fbc5.innerHTML = "<span class='correct'>✓ souhaiterais — correct</span>"; }
+      else { c5.style.borderBottomColor = "var(--rouge)"; fbc5.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>souhaiterais</strong></em>.</span>"; }
+
+      // C6: ferions
+      const c6 = document.getElementById("q_c6");
+      const fbc6 = document.getElementById("fb_c6");
+      if (normalize(c6.value) === "ferions") { score++; c6.style.borderBottomColor = "var(--olive)"; fbc6.innerHTML = "<span class='correct'>✓ ferions — correct</span>"; }
+      else { c6.style.borderBottomColor = "var(--rouge)"; fbc6.innerHTML = "<span class='incorrect'>✗ La forme correcte est <em><strong>ferions</strong></em>.</span>"; }
+
+      scores.exC = score;
+      done.exC = true;
+
+      displayBanner("bannerC", score, 6, {
+        1.0: { fr: "Parfait ! Les formes irrégulières n'ont plus de secret pour vous.", ru: "Идеально! Неправильные формы больше не секрет для вас." },
+        0.8: { fr: "Très bien travaillé, la précision est au rendez-vous.", ru: "Отличная работа, точность на высоте." },
+        0.6: { fr: "C'est convenable, mais veillez à bien mémoriser les radicaux particuliers.", ru: "Вполне приемлемо, но постарайтесь получше запомнить особые основы." },
+        0.4: { fr: "Beaucoup d'erreurs sur les formes irrégulières. Révisez le tableau.", ru: "Много ошибок в неправильных формах. Повторите таблицу." },
+        0.0: { fr: "Les formes du conditionnel ne sont pas acquises, reprenez la leçon.", ru: "Формы условного наклонения не усвоены, вернитесь к уроку." }
+      });
+
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    function checkExerciseD() {
+      let score = 0;
+      const dData = {
+        d1: { ans: "B", fbC: "« Je voudrais » au conditionnel présent est la forme standard de politesse.", fbs: { A: "« Je veux » à l'indicatif présent est trop direct, voire impoli.", C: "« Je voudrai » au futur simple exprime un ordre ou une certitude future, pas de la politesse.", D: "« Je voulais » à l'imparfait s'utilise parfois mais exprime une demande atténuée moins élégante ici." } },
+        d2: { ans: "B", fbC: "« Si + imparfait » entraîne l'usage du conditionnel présent (« conduirais »).", fbs: { A: "« Conduirai » est du futur simple, incorrect après un « si » à l'imparfait.", C: "« Conduisais » est de l'imparfait.", D: "« Conduisait » est de l'imparfait à la 3e personne." } },
+        d3: { ans: "B", fbC: "Le radical de pouvoir au futur et au conditionnel est « pourr- ».", fbs: { A: "« Pouv- » est le radical de l'imparfait ou du présent.", C: "« Pouvr- » n'existe pas.", D: "« Puiss- » est le radical du subjonctif présent." } },
+        d4: { ans: "B", fbC: "La règle est respectée : Si + imparfait (« étudiait ») -> conditionnel (« réussirait »).", fbs: { A: "Le conditionnel est interdit immédiatement après « si ».", C: "Mélange incorrect entre imparfait et futur simple.", D: "Structure totalement erronée." } },
+        d5: { ans: "C", fbC: "Le verbe « devoir » au conditionnel sert à donner un conseil avec douceur.", fbs: { A: "L'obligation absolue utiliserait le présent de l'indicatif (« Tu dois »).", B: "L'action est ancrée dans le présent/futur, pas le passé.", D: "Le conditionnel exprime une possibilité ou un conseil, pas une certitude." } }
+      };
+
+      for (let key in dData) {
+        const fb = document.getElementById("fb_" + key);
+        const userSel = selectedAnswers[key];
+        if (userSel === dData[key].ans) {
+          score++;
+          fb.innerHTML = "<span class='correct'>✓ " + dData[key].fbC + "</span>";
+        } else if (userSel) {
+          fb.innerHTML = "<span class='incorrect'>✗ " + dData[key].fbs[userSel] + "</span>";
+        } else {
+          fb.innerHTML = "<span class='incorrect'>✗ Veuillez sélectionner une réponse.</span>";
+        }
+      }
+
+      scores.exD = score;
+      done.exD = true;
+
+      displayBanner("bannerD", score, 5, {
+        1.0: { fr: "Clarté absolue ! Vous déjouez tous les pièges théoriques.", ru: "Абсолютная ясность! Вы обходите все теоретические ловушки." },
+        0.8: { fr: "Très performant ! Vous comprenez bien la logique du mode.", ru: "Очень эффективно! Вы хорошо понимаете логику наклонения." },
+        0.6: { fr: "Moyennement réussi. Quelques distracteurs vous ont piégé.", ru: "Средний результат. Некоторые варианты-дистракторы сбили вас с толку." },
+        0.4: { fr: "C'est faible. Une relecture des explications des pièges s'impose.", ru: "Слабый результат. Необходим повторный разбор объяснений к ловушкам." },
+        0.0: { fr: "Reprenez entièrement les cas d'usage et les structures de phrase.", ru: "Полностью пересмотрите случаи использования и структуры предложений." }
+      });
+
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    function checkExerciseE() {
+      let score = 0;
+      
+      const e1Val = normalize(document.getElementById("q_e1").value);
+      const fbE1 = document.getElementById("fb_e1");
+      if (e1Val === normalize("je voudrais un café s il vous plait") || e1Val === normalize("je voudrais un cafe s il vous plait") || e1Val === normalize("bonjour je voudrais un cafe s il vous plait") || e1Val === normalize("je voudrais une tasse de cafe s il vous plait")) {
+        score++; fbE1.innerHTML = "<span class='correct'>✓ Correct — « Je voudrais un café, s'il vous plaît. »</span>";
+      } else { fbE1.innerHTML = "<span class='incorrect'>✗ Proposition de correction : <em><strong>Je voudrais un café, s'il vous plaît.</strong></em></span>"; }
+
+      const e2Val = normalize(document.getElementById("q_e2").value);
+      const fbE2 = document.getElementById("fb_e2");
+      if (e2Val === normalize("tu devrais etudier ce livre") || e2Val === normalize("tu devrais lire ce livre")) {
+        score++; fbE2.innerHTML = "<span class='correct'>✓ Correct — « Tu devrais étudier ce livre. »</span>";
+      } else { fbE2.innerHTML = "<span class='incorrect'>✗ Proposition de correction : <em><strong>Tu devrais étudier ce livre.</strong></em></span>"; }
+
+      const e3Val = normalize(document.getElementById("q_e3").value);
+      const fbE3 = document.getElementById("fb_e3");
+      if (e3Val === normalize("si j avais le temps je partirais en voyage") || e3Val === normalize("si j avais le temps je ferais un voyage") || e3Val === normalize("si j avais du temps je partirais en voyage")) {
+        score++; fbE3.innerHTML = "<span class='correct'>✓ Correct — « Si j'avais le temps, je partirais en voyage. »</span>";
+      } else { fbE3.innerHTML = "<span class='incorrect'>✗ Proposition de correction : <em><strong>Si j'avais le temps, je partirais en voyage.</strong></em></span>"; }
+
+      const e4Val = normalize(document.getElementById("q_e4").value);
+      const fbE4 = document.getElementById("fb_e4");
+      if (e4Val === normalize("j aimerais habiter a paris") || e4Val === normalize("j aimerais vivre a paris") || e4Val === normalize("je souhaiterais habiter a paris")) {
+        score++; fbE4.innerHTML = "<span class='correct'>✓ Correct — « J'aimerais habiter à Paris. »</span>";
+      } else { fbE4.innerHTML = "<span class='incorrect'>✗ Proposition de correction : <em><strong>J'aimerais habiter à Paris.</strong></em></span>"; }
+
+      const e5Val = normalize(document.getElementById("q_e5").value);
+      const fbE5 = document.getElementById("fb_e5");
+      if (e5Val === normalize("est ce que tu pourrais me preter ton telephone") || e5Val === normalize("tu pourrais me preter ton telephone") || e5Val === normalize("pourrais tu me preter ton telephone")) {
+        score++; fbE5.innerHTML = "<span class='correct'>✓ Correct — « Est-ce que tu pourrais me prêter ton téléphone ? »</span>";
+      } else { fbE5.innerHTML = "<span class='incorrect'>✗ Proposition de correction : <em><strong>Est-ce que tu pourrais me prêter ton téléphone ?</strong></em></span>"; }
+
+      scores.exE = score;
+      done.exE = true;
+
+      displayBanner("bannerE", score, 5, {
+        1.0: { fr: "Traduction parfaite ! Vous maniez le français comme un chef.", ru: "Идеальный перевод! Вы управляетесь с французским как мастер." },
+        0.8: { fr: "Excellente traduction, les structures cibles sont toutes correctes.", ru: "Отличный перевод, все целевые структуры верны." },
+        0.6: { fr: "C'est bien, mais de légères imprécisions syntaxiques subsistent.", ru: "Хорошо, но остаются небольшие синтаксические неточности." },
+        0.4: { fr: "La traduction montre des lacunes sur la structure de l'hypothèse.", ru: "Перевод выявляет пробелы в структуре гипотезы." },
+        0.0: { fr: "Travaillez l'équivalence des temps entre le russe et le français.", ru: "Поработайте над соответствием времен в русском и французском языках." }
+      });
+
+      saveToLocalStorage();
+      updateTotalScore();
+    }
+
+    function displayBanner(bannerId, score, max, messages) {
+      const banner = document.getElementById(bannerId);
+      const pct = score / max;
+      let msg;
+      if (pct === 1) msg = messages[1.0];
+      else if (pct >= 0.8) msg = messages[0.8];
+      else if (pct >= 0.6) msg = messages[0.6];
+      else if (pct >= 0.4) msg = messages[0.4];
+      else msg = messages[0.0];
+
+      banner.style.display = "block";
+      banner.style.background = pct >= 0.6 ? "rgba(74,93,35,0.08)" : "rgba(168,50,26,0.08)";
+      banner.style.color = pct >= 0.6 ? "var(--olive)" : "var(--rouge)";
+      banner.innerHTML = msg.fr + " · " + msg.ru;
+    }
+
+    function getScoreMessage(pct) {
+      if (pct === 1)   return { fr: "Parfait !", ru: "Превосходно !", color: "var(--olive)" };
+      if (pct >= 0.8)  return { fr: "Très bien !", ru: "Очень хорошо !", color: "var(--olive)" };
+      if (pct >= 0.6)  return { fr: "Bien !", ru: "Хорошо !", color: "var(--ochre)" };
+      if (pct >= 0.4)  return { fr: "Continuez !", ru: "Продолжайте !", color: "var(--ochre-deep)" };
+      return           { fr: "À revoir.", ru: "Нужно повторить.", color: "var(--rouge)" };
+    }
+
+    function updateTotalScore() {
+      const total = scores.exA + scores.exB + scores.exC + scores.exD + scores.exE;
+      const max = 27;
+      const pct = total / max;
+
+      document.getElementById("totalNum").textContent = total;
+
+      if (done.exA && done.exB && done.exC && done.exD && done.exE) {
+        const msg = getScoreMessage(pct);
+        document.getElementById("recapMessage").innerHTML = "<span style='color:" + msg.color + "; font-weight:bold;'>" + msg.fr + " · " + msg.ru + "</span>";
+        if (typeof saveProgressToFirebase === 'function') {
+          saveProgressToFirebase(Math.round(pct * 100));
+        }
+      }
+    }
+
+    // LocalStorage State Syncing
+    function saveToLocalStorage() {
+      try {
+        const data = {
+          inputs: {},
+          selectedAnswers: selectedAnswers,
+          scores: scores,
+          done: done
+        };
+        document.querySelectorAll("input[type='text']").forEach(inp => {
+          data.inputs[inp.id] = inp.value;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function restoreProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        
+        for (let id in data.inputs) {
+          const el = document.getElementById(id);
+          if (el) el.value = data.inputs[id];
+        }
+        
+        selectedAnswers = data.selectedAnswers || selectedAnswers;
+        for (let qId in selectedAnswers) {
+          if (selectedAnswers[qId]) {
+            // Find option item button and highlight it
+            const parentBlock = document.getElementById("item_" + qId);
+            if (parentBlock) {
+              parentBlock.querySelectorAll(".btn-option, .qcm-opt").forEach(btn => {
+                if (btn.outerHTML.includes("'" + selectedAnswers[qId] + "'") || btn.outerHTML.includes('"' + selectedAnswers[qId] + '"')) {
+                  btn.classList.add("selected");
+                }
+              });
+            }
+          }
+        }
+
+        scores = data.scores || scores;
+        done = data.done || done;
+
+        if (done.exA) checkExerciseA();
+        if (done.exB) checkExerciseB();
+        if (done.exC) checkExerciseC();
+        if (done.exD) checkExerciseD();
+        if (done.exE) checkExerciseE();
+
+        document.getElementById("nav-resume-badge").style.display = "none";
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function restartLesson() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    let saveTimer;
+    document.addEventListener("input", e => {
+      if (e.target.matches("input[type='text']")) {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveToLocalStorage, 800);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) document.getElementById("nav-resume-badge").style.display = "inline-block";
+      } catch (e) {}
+    });
+
+    // CHAT
+    const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+    const chatHistory = [];
+    let chatRemaining = 20;
+    document.getElementById('chat-toggle').addEventListener('click', () => { document.getElementById('chat-panel').classList.toggle('open'); });
+    document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+    document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      addChatMessage(text, 'user');
+      chatHistory.push({ role: 'user', content: text });
+      input.value = '';
+      const sendBtn = document.getElementById('chat-send');
+      sendBtn.disabled = true; sendBtn.textContent = '...';
+      try {
+        const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+        const token = await getAuth().currentUser.getIdToken();
+        const res = await fetch(FUNCTION_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ messages: chatHistory }) });
+        const data = await res.json();
+        if (!res.ok) { addChatMessage(data.error || 'Erreur serveur', 'error'); }
+        else { addChatMessage(data.reply, 'bot'); chatHistory.push({ role: 'assistant', content: data.reply }); chatRemaining = data.remaining; document.getElementById('chat-limit-label').textContent = chatRemaining + ' message' + (chatRemaining > 1 ? 's' : '') + ' restant' + (chatRemaining > 1 ? 's' : ''); }
+      } catch(e) { addChatMessage('Erreur de connexion / ?????? ???????????', 'error'); }
+      sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+    }
+
+    function addChatMessage(text, type) {
+      const msgs = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'chat-msg ' + type;
+      div.textContent = text;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+      authDomain: "francais-avec-charles.firebaseapp.com",
+      projectId: "francais-avec-charles",
+      storageBucket: "francais-avec-charles.firebasestorage.app",
+      messagingSenderId: "782000189020",
+      appId: "1:782000189020:web:910e722b7e4f2524778099"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    window.saveProgressToFirebase = async function(scorePct) {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await setDoc(doc(db, 'users', user.uid, 'progress', 'b1-conditionnel-present'), {
+          completed: true,
+          score: scorePct,
+          completedAt: new Date().toISOString()
+        });
+        const status = document.getElementById('nav-save-status');
+        if (status) {
+          status.style.opacity = '1';
+          setTimeout(() => status.style.opacity = '0', 3000);
+        }
+      } catch(e) {
+        console.error('Erreur sauvegarde Firebase:', e);
+      }
+    };
+
+    onAuthStateChanged(auth, user => {
+      if (!user) window.location.href = '../login.html';
+    });
+  </script>
+</body>
+</html>
