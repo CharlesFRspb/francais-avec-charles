@@ -136,8 +136,10 @@
   .tool-strip-item:hover { background: var(--paper-warm); }
   .tool-strip-item:hover::before { width: 100%; }
   .strip-icon { font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 22px; color: var(--ochre); line-height: 1; flex-shrink: 0; }
-  .strip-label { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--ink); flex: 1; line-height: 1.25; }
+  .strip-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .strip-label { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--ink); line-height: 1.25; }
   .strip-label em { color: var(--ochre-deep); font-style: italic; }
+  .strip-sublabel { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 400; letter-spacing: 0.08em; color: var(--ink-faint); }
   .strip-arrow { font-size: 16px; color: var(--ochre); flex-shrink: 0; transition: transform .2s; }
   .tool-strip-item:hover .strip-arrow { transform: translateX(3px); }
   @media (max-width: 768px) { .tools-strip { grid-template-columns: 1fr 1fr; } }
@@ -359,31 +361,46 @@
   <div class="container">
     <div class="section-header reveal"><span class="section-numeral">II.</span><span class="section-label">Boîte à outils · Инструменты</span></div>
     <h2 class="reveal">Ressources pour <em>tous les niveaux.</em></h2>
-    <p class="section-subtitle reveal">Des mini-leçons thématiques accessibles à tous — conjugaison, vocabulaire, culture, astuces. · Мини-уроки по темам, доступные всем — спряжение, лексика, культура, советы.</p>
+    <p class="section-subtitle reveal">Des leçons complètes, utiles tout au long de votre apprentissage, et des outils pour s'entraîner sur des thèmes précis — exercices express et traduction. · Полноценные уроки на протяжении всего обучения, и инструменты для тренировки на конкретных темах — быстрые упражнения и перевод.</p>
     <div class="tools-strip reveal">
       <a href="boiteoutil.html" class="tool-strip-item">
         <span class="strip-icon">⚙</span>
-        <span class="strip-label">Boîte à <em>outils</em></span>
+        <span class="strip-text">
+          <span class="strip-label">Boîte à <em>outils</em></span>
+          <span class="strip-sublabel">Инструменты и ресурсы</span>
+        </span>
         <span class="strip-arrow">→</span>
       </a>
       <a href="conjugaison.html" class="tool-strip-item">
         <span class="strip-icon">§</span>
-        <span class="strip-label">Conjugaison <em>express</em></span>
+        <span class="strip-text">
+          <span class="strip-label">Conjugaison <em>express</em></span>
+          <span class="strip-sublabel">Быстрое спряжение</span>
+        </span>
         <span class="strip-arrow">→</span>
       </a>
       <a href="vocabulaire.html" class="tool-strip-item">
         <span class="strip-icon">¶</span>
-        <span class="strip-label">Vocabulaire <em>thématique</em></span>
+        <span class="strip-text">
+          <span class="strip-label">Vocabulaire <em>thématique</em></span>
+          <span class="strip-sublabel">Тематическая лексика</span>
+        </span>
         <span class="strip-arrow">→</span>
       </a>
       <a href="exercice.html" class="tool-strip-item">
         <span class="strip-icon">⁂</span>
-        <span class="strip-label">Exercice <em>express</em></span>
+        <span class="strip-text">
+          <span class="strip-label">Exercice <em>express</em></span>
+          <span class="strip-sublabel">Быстрые упражнения</span>
+        </span>
         <span class="strip-arrow">→</span>
       </a>
       <a href="traduction.html" class="tool-strip-item">
         <span class="strip-icon">↔</span>
-        <span class="strip-label">Exercices de <em>traduction</em></span>
+        <span class="strip-text">
+          <span class="strip-label">Exercices de <em>traduction</em></span>
+          <span class="strip-sublabel">Перевод и практика</span>
+        </span>
         <span class="strip-arrow">→</span>
       </a>
     </div>
@@ -394,7 +411,7 @@
   <div class="container">
     <div class="section-header reveal"><span class="section-numeral">III.</span><span class="section-label">Leçons · Уроки</span></div>
     <h2 class="reveal">Votre <em>programme.</em></h2>
-    <p class="section-subtitle reveal">Les leçons de votre niveau sont disponibles. Les niveaux supérieurs se débloquent progressivement.</p>
+    <p class="section-subtitle reveal">Les leçons de votre niveau sont disponibles. Les niveaux supérieurs se débloquent progressivement. · Уроки вашего уровня доступны. Уровни выше открываются постепенно.</p>
     <div id="lessons-container"></div>
   </div>
 </section>
