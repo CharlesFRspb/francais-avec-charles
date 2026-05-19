@@ -235,14 +235,44 @@
 
   @media (max-width: 768px) {
     .container { padding: 0 20px; } nav { padding: 0 20px; }
-    .hero-layout { grid-template-columns: 1fr; gap: 28px; }
-    .streak-card { flex-direction: row; text-align: left; align-items: center; gap: 16px; padding: 16px 20px; }
-    .streak-card-flame { font-size: 28px; margin-bottom: 0; }
-    .streak-card-count { font-size: 36px; }
-    .streak-card-msg { margin-bottom: 0; font-size: 13px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 24px; }
+    /* Streak card : ligne compacte sur mobile */
+    .streak-card { flex-direction: row; text-align: left; align-items: center; gap: 14px; padding: 14px 18px; }
+    .streak-card-flame { font-size: 26px; margin-bottom: 0; flex-shrink: 0; }
+    .streak-card-count { font-size: 32px; }
+    .streak-card-unit { font-size: 10px; }
+    .streak-card-msg { display: none; }
+    .streak-card-cta { font-size: 9px; padding: 7px 12px; white-space: nowrap; }
+    /* Stats 2×2 */
     .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-card { padding: 18px 16px; }
+    .stat-value { font-size: 30px; }
+    /* Level path : grille 4 colonnes sans labels longs */
+    .level-path { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; align-items: start; }
+    .level-connector { display: none; }
+    .level-node { width: 100%; }
+    .level-badge { width: 100%; height: 48px; }
+    .level-name { white-space: normal; text-align: center; font-size: 8px; letter-spacing: .1em; }
+    /* Leçons */
     .lesson-card { min-width: 85%; }
+    /* Nav */
     .nav-student, .level-block-ru { display: none; }
+    /* WOTD eyebrow : ne pas déborder */
+    .wotd-eyebrow { flex-wrap: wrap; gap: 6px; }
+    /* Sections */
+    .dash-hero { padding: 32px 0 28px; }
+    .progress-section, .tools-section { padding: 28px 0; }
+    /* Streak panel inner : plein écran */
+    .streak-q { padding: 14px 16px; }
+    .streak-choice { font-size: 12px; padding: 7px 10px; }
+  }
+  @media (max-width: 480px) {
+    nav { padding: 0 16px; }
+    .brand { font-size: 16px; }
+    .container { padding: 0 16px; }
+    .stat-card { padding: 14px 12px; }
+    .stat-value { font-size: 26px; }
+    .streak-card-cta { display: none; }
   }
 </style>
 </head>
