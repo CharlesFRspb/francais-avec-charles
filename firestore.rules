@@ -38,6 +38,12 @@ service cloud.firestore {
       allow read: if isTeacher() || isAdmin();
     }
 
+    // Retours post-leçon
+    match /users/{uid}/lesson_feedback/{lessonId} {
+      allow write: if isOwner(uid);
+      allow read:  if isOwner(uid) || isTeacher() || isAdmin();
+    }
+
     // Notes privées du professeur sur les étudiants
     match /teacher_notes/{uid} {
       allow read, write: if isTeacher() || isAdmin();

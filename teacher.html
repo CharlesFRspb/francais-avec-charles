@@ -451,6 +451,10 @@ async function loadStudents() {
               </div>
             </div>
           </div>
+          <div id="feedback-block-${s.uid}" style="margin-top:16px;padding:16px 20px;background:rgba(30,58,95,0.03);border-top:1px solid var(--line);">
+            <div class="detail-block-title" style="margin-bottom:10px;">Retours sur les leçons · Отзывы</div>
+            <div id="feedback-list-${s.uid}" style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:var(--ink-faint);">Chargement…</div>
+          </div>
         </div>`;
       list.appendChild(row);
     }
@@ -469,8 +473,11 @@ async function loadStudents() {
     list.querySelectorAll('.student-main').forEach(el => {
       el.addEventListener('click', () => {
         const uid = el.dataset.uid;
-        document.getElementById('detail-' + uid).classList.toggle('open');
+        const detail = document.getElementById('detail-' + uid);
+        const opening = !detail.classList.contains('open');
+        detail.classList.toggle('open');
         document.getElementById('chev-' + uid).classList.toggle('open');
+        if (opening) loadFeedback(uid);
       });
     });
 
@@ -491,6 +498,37 @@ async function loadStudents() {
 
   } catch(e) {
     list.innerHTML = `<div class="empty">Erreur : ${e.message}</div>`;
+  }
+}
+
+async function loadFeedback(uid) {
+  const el = document.getElementById('feedback-list-' + uid);
+  if (!el || el.dataset.loaded) return;
+  el.dataset.loaded = '1';
+  try {
+    const snap = await getDocs(collection(db, 'users', uid, 'lesson_feedback'));
+    if (snap.empty) {
+      el.textContent = 'Aucun retour envoyé pour l\'instant.';
+      return;
+    }
+    const entries = [];
+    snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+    entries.sort((a, b) => {
+      const ta = a.submitted_at?._seconds || 0;
+      const tb = b.submitted_at?._seconds || 0;
+      return tb - ta;
+    });
+    el.innerHTML = entries.map(e => {
+      const date = e.submitted_at?._seconds
+        ? new Date(e.submitted_at._seconds * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+        : '';
+      return `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);">
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--bleu);margin-bottom:3px;">${e.lesson_title || e.id}${date ? ' · ' + date : ''}</div>
+        <div style="font-size:15px;color:var(--ink)">"${e.feedback}"</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    el.textContent = 'Erreur de chargement.';
   }
 }
 
