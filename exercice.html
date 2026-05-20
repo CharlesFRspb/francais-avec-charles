@@ -248,7 +248,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-  import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+  import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -281,52 +281,59 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     }
   });
 
-  const LEVEL_ORDER = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+  const ALL_THEMES = [
+    "Commander au café","Se présenter à quelqu'un de nouveau","Décrire sa famille",
+    "Parler de la météo","Acheter des vêtements","Décrire sa chambre / son appartement",
+    "Parler de ses animaux","Donner l'heure et parler de sa journée",
+    "Les couleurs et les objets de la classe","Choisir un cadeau pour quelqu'un",
+    "Raconter son week-end","Décrire un plat préféré","Prendre rendez-vous chez le médecin",
+    "Parler de son quartier","Décrire un voyage en train","Parler de son travail ou de ses études",
+    "Fêter un anniversaire","Écrire un message à un ami","Parler de ses loisirs",
+    "Raconter une sortie au restaurant","Décrire la maison de ses rêves",
+    "Parler des transports en commun","Raconter un voyage marquant",
+    "Donner son avis sur un film récent","Parler des réseaux sociaux",
+    "Décrire un souvenir d'enfance","Raconter une journée qui a mal tourné",
+    "Parler de l'environnement au quotidien","Décrire son métier idéal",
+    "Parler d'une tradition française ou russe","Raconter une rencontre inattendue",
+    "Décrire un quartier qui a changé","Parler d'un livre qui a marqué",
+    "Raconter un malentendu culturel","Parler du sport et de la compétition",
+    "Décrire une fête ou une cérémonie","Débattre de l'usage des écrans chez les enfants",
+    "Parler des inégalités au travail","Analyser un article de presse",
+    "Réfléchir aux effets du tourisme de masse","Parler de l'intelligence artificielle dans la société",
+    "Débattre du droit à la déconnexion","Parler de l'évolution du rôle de la famille",
+    "Analyser une œuvre d'art ou une exposition","Parler de l'exil et du déracinement",
+    "Débattre de l'enseignement des langues à l'école","Parler des médias et de la désinformation",
+    "Réfléchir au rapport entre ville et nature","Parler des systèmes de santé en Europe",
+    "Débattre de la place de la religion dans l'espace public"
+  ];
 
-  async function loadLessons() {
-    const select = document.getElementById('theme-select');
-    try {
-      const snap = await getDocs(collection(db, 'lessons'));
-      const lessons = [];
-      snap.forEach(d => {
-        const data = d.data();
-        if (data.active !== false) lessons.push(data);
-      });
-
-      lessons.sort((a, b) => {
-        const la = LEVEL_ORDER[a.level] || 99;
-        const lb = LEVEL_ORDER[b.level] || 99;
-        if (la !== lb) return la - lb;
-        return (a.order_num || a.order || 0) - (b.order_num || b.order || 0);
-      });
-
-      select.innerHTML = '';
-      let currentLevel = null;
-      let group = null;
-      lessons.forEach(lesson => {
-        if (lesson.level !== currentLevel) {
-          currentLevel = lesson.level;
-          group = document.createElement('optgroup');
-          group.label = `── ${lesson.level} ──────────────────────`;
-          select.appendChild(group);
-        }
-        const opt = document.createElement('option');
-        opt.value = lesson.title_fr;
-        opt.textContent = lesson.title_fr;
-        group.appendChild(opt);
-      });
-
-      select.disabled = false;
-    } catch(e) {
-      select.innerHTML = '<option>Erreur de chargement</option>';
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
+    return a;
+  }
+
+  function loadLessons() {
+    const select = document.getElementById('theme-select');
+    const themes = shuffle(ALL_THEMES);
+    select.innerHTML = '';
+    themes.forEach(theme => {
+      const opt = document.createElement('option');
+      opt.value = theme;
+      opt.textContent = theme;
+      select.appendChild(opt);
+    });
+    select.disabled = false;
   }
 
   // ── PROMPTS ───────────────────────────────────────────────────────
 
   function buildPrompt(theme, type) {
     if (type === 'qcm') {
-      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. Chaque question est une phrase avec un blanc "___" à compléter : la réponse correcte NE DOIT PAS apparaître dans le texte de la question. Les 4 choix sont des formes verbales ou expressions différentes. IMPORTANT : la position de la bonne réponse doit varier aléatoirement entre les questions (pas toujours index 0). Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["forme1","forme2","forme3","forme4"],"answer":2,"explanation":"explication courte en français"}]} — "answer" est l\'index 0-3 du bon choix dans "choices", et doit être différent pour chaque question.`;
+      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. Chaque question est une phrase avec un blanc "___" à compléter : la réponse correcte NE DOIT PAS apparaître dans le texte de la question. Les 4 choix sont des formes verbales ou expressions différentes. RÈGLE ABSOLUE : la bonne réponse ne doit JAMAIS être à l\'index 0 (jamais le premier choix). Varie les positions : utilise des index 1, 2 ou 3. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["mauvais1","mauvais2","bonne réponse","mauvais3"],"answer":2,"explanation":"explication courte en français"}]} — "answer" est l\'index 1, 2 ou 3 du bon choix, jamais 0.`;
     }
     if (type === 'trous') {
       return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"...","answer":"...","after":"...","hint":"..."}]} — "before" est le texte avant le blanc (peut être vide), "answer" est le mot ou groupe de mots corrects, "after" est le texte après le blanc, "hint" est un court indice grammatical entre parenthèses (peut être vide).`;
