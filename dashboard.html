@@ -722,7 +722,7 @@
 
     const lessonsSnap = await getDocs(collection(db, 'lessons'));
     const lessons = [];
-    lessonsSnap.forEach(d => lessons.push({ id: d.id, ...d.data() }));
+    lessonsSnap.forEach(d => { const data = { id: d.id, ...d.data() }; if (!data.file_path?.includes('/tools-')) lessons.push(data); });
     lessons.sort((a,b) => a.order_num - b.order_num);
 
     const progressSnap = await getDocs(collection(db, 'users', user.uid, 'progress'));
