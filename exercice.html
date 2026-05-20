@@ -248,7 +248,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-  import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+  import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -281,32 +281,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     }
   });
 
-  const ALL_THEMES = [
-    "Commander au café","Se présenter à quelqu'un de nouveau","Décrire sa famille",
-    "Parler de la météo","Acheter des vêtements","Décrire sa chambre / son appartement",
-    "Parler de ses animaux","Donner l'heure et parler de sa journée",
-    "Les couleurs et les objets de la classe","Choisir un cadeau pour quelqu'un",
-    "Raconter son week-end","Décrire un plat préféré","Prendre rendez-vous chez le médecin",
-    "Parler de son quartier","Décrire un voyage en train","Parler de son travail ou de ses études",
-    "Fêter un anniversaire","Écrire un message à un ami","Parler de ses loisirs",
-    "Raconter une sortie au restaurant","Décrire la maison de ses rêves",
-    "Parler des transports en commun","Raconter un voyage marquant",
-    "Donner son avis sur un film récent","Parler des réseaux sociaux",
-    "Décrire un souvenir d'enfance","Raconter une journée qui a mal tourné",
-    "Parler de l'environnement au quotidien","Décrire son métier idéal",
-    "Parler d'une tradition française ou russe","Raconter une rencontre inattendue",
-    "Décrire un quartier qui a changé","Parler d'un livre qui a marqué",
-    "Raconter un malentendu culturel","Parler du sport et de la compétition",
-    "Décrire une fête ou une cérémonie","Débattre de l'usage des écrans chez les enfants",
-    "Parler des inégalités au travail","Analyser un article de presse",
-    "Réfléchir aux effets du tourisme de masse","Parler de l'intelligence artificielle dans la société",
-    "Débattre du droit à la déconnexion","Parler de l'évolution du rôle de la famille",
-    "Analyser une œuvre d'art ou une exposition","Parler de l'exil et du déracinement",
-    "Débattre de l'enseignement des langues à l'école","Parler des médias et de la désinformation",
-    "Réfléchir au rapport entre ville et nature","Parler des systèmes de santé en Europe",
-    "Débattre de la place de la religion dans l'espace public"
-  ];
-
   function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -316,17 +290,26 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     return a;
   }
 
-  function loadLessons() {
+  async function loadLessons() {
     const select = document.getElementById('theme-select');
-    const themes = shuffle(ALL_THEMES);
-    select.innerHTML = '';
-    themes.forEach(theme => {
-      const opt = document.createElement('option');
-      opt.value = theme;
-      opt.textContent = theme;
-      select.appendChild(opt);
-    });
-    select.disabled = false;
+    try {
+      const snap = await getDocs(collection(db, 'lessons'));
+      const lessons = [];
+      snap.forEach(d => {
+        const data = d.data();
+        if (data.active !== false && data.title_fr) lessons.push(data.title_fr);
+      });
+      select.innerHTML = '';
+      shuffle(lessons).forEach(title => {
+        const opt = document.createElement('option');
+        opt.value = title;
+        opt.textContent = title;
+        select.appendChild(opt);
+      });
+      select.disabled = false;
+    } catch(e) {
+      select.innerHTML = '<option>Erreur de chargement</option>';
+    }
   }
 
   // ── PROMPTS ───────────────────────────────────────────────────────
