@@ -307,7 +307,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         if (lesson.level !== currentLevel) {
           currentLevel = lesson.level;
           group = document.createElement('optgroup');
-          group.label = `── ${lesson.level} ──────────────────────`;
+          group.label = lesson.level;
           select.appendChild(group);
         }
         const opt = document.createElement('option');
