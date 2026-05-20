@@ -270,6 +270,13 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   let _currentData = null;
   let _ordreState  = [];
   let _cacheKey    = null;
+  const CACHE_V    = 'v3';
+
+  // Purge les anciennes entrées de cache exercices au chargement
+  try {
+    Object.keys(localStorage).filter(k => k.startsWith('exo_') && !k.startsWith(`exo_${CACHE_V}_`))
+      .forEach(k => localStorage.removeItem(k));
+  } catch(e) {}
 
   onAuthStateChanged(auth, user => {
     currentUser = user;
@@ -365,7 +372,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     const theme = document.getElementById('theme-select').value;
     const type  = document.getElementById('type-select').value;
     const today = new Date().toISOString().slice(0, 10);
-    _cacheKey   = `exo_${theme}_${type}_${today}`;
+    _cacheKey   = `exo_${CACHE_V}_${theme}_${type}_${today}`;
 
     // Check cache (sauf si forceNew)
     if (!forceNew) {
