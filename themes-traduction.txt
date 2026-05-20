@@ -1,0 +1,58 @@
+# Thèmes pour l'exercice de traduction
+# Format : un thème par ligne, précédé du niveau entre crochets
+# Lignes commençant par # sont ignorées
+# Modifie, ajoute ou supprime librement
+
+[A1] Commander au café
+[A1] Se présenter à quelqu'un de nouveau
+[A1] Décrire sa famille
+[A1] Parler de la météo
+[A1] Acheter des vêtements
+[A1] Décrire sa chambre / son appartement
+[A1] Parler de ses animaux
+[A1] Donner l'heure et parler de sa journée
+[A1] Les couleurs et les objets de la classe
+[A1] Choisir un cadeau pour quelqu'un
+
+[A2] Raconter son week-end
+[A2] Décrire un plat préféré
+[A2] Prendre rendez-vous chez le médecin
+[A2] Parler de son quartier
+[A2] Décrire un voyage en train
+[A2] Parler de son travail ou de ses études
+[A2] Fêter un anniversaire
+[A2] Écrire un message à un ami
+[A2] Parler de ses loisirs
+[A2] Raconter une sortie au restaurant
+[A2] Décrire la maison de ses rêves
+[A2] Parler des transports en commun
+
+[B1] Raconter un voyage marquant
+[B1] Donner son avis sur un film récent
+[B1] Parler des réseaux sociaux
+[B1] Décrire un souvenir d'enfance
+[B1] Raconter une journée qui a mal tourné
+[B1] Parler de l'environnement au quotidien
+[B1] Décrire son métier idéal
+[B1] Parler d'une tradition française ou russe
+[B1] Raconter une rencontre inattendue
+[B1] Décrire un quartier qui a changé
+[B1] Parler d'un livre qui a marqué
+[B1] Raconter un malentendu culturel
+[B1] Parler du sport et de la compétition
+[B1] Décrire une fête ou une cérémonie
+
+[B2] Débattre de l'usage des écrans chez les enfants
+[B2] Parler des inégalités au travail
+[B2] Analyser un article de presse
+[B2] Réfléchir aux effets du tourisme de masse
+[B2] Parler de l'intelligence artificielle dans la société
+[B2] Débattre du droit à la déconnexion
+[B2] Parler de l'évolution du rôle de la famille
+[B2] Analyser une œuvre d'art ou une exposition
+[B2] Parler de l'exil et du déracinement
+[B2] Débattre de l'enseignement des langues à l'école
+[B2] Parler des médias et de la désinformation
+[B2] Réfléchir au rapport entre ville et nature
+[B2] Parler des systèmes de santé en Europe
+[B2] Débattre de la place de la religion dans l'espace public

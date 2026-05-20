@@ -216,6 +216,72 @@ const params = { sens: 'fr-ru', niveau: 'A2', longueur: 'moyen' };
 let currentText = '';
 let authToken = null;
 
+const THEMES = {
+  A1: [
+    "Commander au café",
+    "Se présenter à quelqu'un de nouveau",
+    "Décrire sa famille",
+    "Parler de la météo",
+    "Acheter des vêtements",
+    "Décrire sa chambre / son appartement",
+    "Parler de ses animaux",
+    "Donner l'heure et parler de sa journée",
+    "Les couleurs et les objets de la classe",
+    "Choisir un cadeau pour quelqu'un"
+  ],
+  A2: [
+    "Raconter son week-end",
+    "Décrire un plat préféré",
+    "Prendre rendez-vous chez le médecin",
+    "Parler de son quartier",
+    "Décrire un voyage en train",
+    "Parler de son travail ou de ses études",
+    "Fêter un anniversaire",
+    "Écrire un message à un ami",
+    "Parler de ses loisirs",
+    "Raconter une sortie au restaurant",
+    "Décrire la maison de ses rêves",
+    "Parler des transports en commun"
+  ],
+  B1: [
+    "Raconter un voyage marquant",
+    "Donner son avis sur un film récent",
+    "Parler des réseaux sociaux",
+    "Décrire un souvenir d'enfance",
+    "Raconter une journée qui a mal tourné",
+    "Parler de l'environnement au quotidien",
+    "Décrire son métier idéal",
+    "Parler d'une tradition française ou russe",
+    "Raconter une rencontre inattendue",
+    "Décrire un quartier qui a changé",
+    "Parler d'un livre qui a marqué",
+    "Raconter un malentendu culturel",
+    "Parler du sport et de la compétition",
+    "Décrire une fête ou une cérémonie"
+  ],
+  B2: [
+    "Débattre de l'usage des écrans chez les enfants",
+    "Parler des inégalités au travail",
+    "Analyser un article de presse",
+    "Réfléchir aux effets du tourisme de masse",
+    "Parler de l'intelligence artificielle dans la société",
+    "Débattre du droit à la déconnexion",
+    "Parler de l'évolution du rôle de la famille",
+    "Analyser une œuvre d'art ou une exposition",
+    "Parler de l'exil et du déracinement",
+    "Débattre de l'enseignement des langues à l'école",
+    "Parler des médias et de la désinformation",
+    "Réfléchir au rapport entre ville et nature",
+    "Parler des systèmes de santé en Europe",
+    "Débattre de la place de la religion dans l'espace public"
+  ]
+};
+
+function pickTheme(niveau) {
+  const list = THEMES[niveau] || THEMES['A2'];
+  return list[Math.floor(Math.random() * list.length)];
+}
+
 onAuthStateChanged(auth, async user => {
   if (!user) { window.location.href = 'login.html'; return; }
   authToken = await user.getIdToken();
@@ -265,7 +331,8 @@ document.getElementById('btn-generate').addEventListener('click', async () => {
   const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
   const tgtLang = sens === 'fr-ru' ? 'russe' : 'français';
 
-  const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le texte doit être naturel, adapté au niveau, et aborder un sujet du quotidien. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
+  const theme = pickTheme(niveau);
+  const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le thème imposé est : "${theme}". Tu ne peux pas changer de thème. Le texte doit être naturel et strictement adapté au niveau ${niveau}. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
 
   setLoading('Génération du texte… · Создание текста…');
   document.getElementById('btn-generate').disabled = true;
