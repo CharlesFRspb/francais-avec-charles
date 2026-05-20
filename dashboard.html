@@ -136,6 +136,9 @@
     text-align: center;
     line-height: 1;
   }
+  .sidebar-tool-text { display: flex; flex-direction: column; gap: 1px; }
+  .sidebar-tool-label { font-size: 12px; font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+  .sidebar-tool-sub { font-family: 'Newsreader', serif; font-style: italic; font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
 
   .sidebar-divider { height: 1px; background: var(--line); margin: 12px 18px; flex-shrink: 0; }
 
@@ -495,23 +498,38 @@
       <div class="sidebar-section-label">Outils · Инструменты</div>
       <a href="boiteoutil.html" class="sidebar-tool" title="Boîte à outils">
         <span class="sidebar-tool-icon">⚙</span>
-        <span>Boîte à outils</span>
+        <span class="sidebar-tool-text">
+          <span class="sidebar-tool-label">Boîte à outils</span>
+          <span class="sidebar-tool-sub">Инструменты и ресурсы</span>
+        </span>
       </a>
       <a href="conjugaison.html" class="sidebar-tool" title="Conjugaison">
         <span class="sidebar-tool-icon">§</span>
-        <span>Conjugaison express</span>
+        <span class="sidebar-tool-text">
+          <span class="sidebar-tool-label">Conjugaison express</span>
+          <span class="sidebar-tool-sub">Быстрое спряжение</span>
+        </span>
       </a>
       <a href="vocabulaire.html" class="sidebar-tool" title="Vocabulaire">
         <span class="sidebar-tool-icon">¶</span>
-        <span>Vocabulaire thématique</span>
+        <span class="sidebar-tool-text">
+          <span class="sidebar-tool-label">Vocabulaire thématique</span>
+          <span class="sidebar-tool-sub">Тематическая лексика</span>
+        </span>
       </a>
       <a href="exercice.html" class="sidebar-tool" title="Exercice express">
         <span class="sidebar-tool-icon">⁂</span>
-        <span>Exercice express</span>
+        <span class="sidebar-tool-text">
+          <span class="sidebar-tool-label">Exercice express</span>
+          <span class="sidebar-tool-sub">Быстрые упражнения</span>
+        </span>
       </a>
       <a href="traduction.html" class="sidebar-tool" title="Traduction">
         <span class="sidebar-tool-icon">↔</span>
-        <span>Exercices de traduction</span>
+        <span class="sidebar-tool-text">
+          <span class="sidebar-tool-label">Exercices de traduction</span>
+          <span class="sidebar-tool-sub">Перевод и практика</span>
+        </span>
       </a>
 
       <div class="sidebar-divider"></div>
