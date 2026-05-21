@@ -342,7 +342,7 @@ document.getElementById('btn-refresh').addEventListener('click', loadStudents);
 // CHARGER ÉTUDIANTS
 function formatActivity(ts) {
   if (!ts) return { label: 'Jamais connecté', cls: 'inactive' };
-  const date = new Date(ts._seconds * 1000);
+  const date = new Date((ts._seconds ?? ts.seconds) * 1000);
   const diff  = Date.now() - date;
   const mins  = Math.floor(diff / 60000);
   const hours = Math.floor(diff / 3600000);

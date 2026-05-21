@@ -1174,6 +1174,8 @@
     } else {
       const isOpen = sidebar.classList.contains('mobile-open');
       sidebar.classList.toggle('mobile-open');
+      if (!isOpen) sidebar.classList.remove('collapsed');
+      else sidebar.classList.add('collapsed');
       overlay.classList.toggle('visible', !isOpen);
     }
   }
