@@ -341,26 +341,26 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   // ── PROMPTS CORRECTION ────────────────────────────────────────────
 
-  function buildCorrectionPrompt(type, data, answers) {
+  function buildCorrectionPrompt(type, data, answers, theme) {
     if (type === 'qcm') {
       const lines = (data.questions || []).map((q, i) => {
         const ci = answers[i];
         const chosen = ci >= 0 ? (q.choices[ci] || '?') : '(sans réponse)';
         return `Q${i+1}: "${q.q}" | Choix: ${q.choices.map((c,j) => `[${j}]${c}`).join(', ')} | Étudiant a choisi: [${ci}] "${chosen}"`;
       }).join('\n');
-      return `Tu es un professeur de français. Pour chaque question, détermine INDÉPENDAMMENT la seule réponse grammaticalement correcte. RÈGLES : "answer_index" est OBLIGATOIRE dans chaque objet (entier 0, 1, 2 ou 3, jamais omis). Si l'étudiant n'a pas répondu, "correct" est false. Retourne exactement ${data.questions.length} objets dans l'ordre.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"answer_index":2,"explanation":"explication grammaticale courte en français"}]}`;
+      return `Tu es un professeur de français. L'exercice porte UNIQUEMENT sur le thème "${theme}" — toutes tes réponses doivent s'appuyer sur ce thème précis, pas sur un autre temps ou une autre règle. Pour chaque question, détermine la seule réponse correcte compte tenu du thème. "answer_index" est OBLIGATOIRE (entier 0-3, jamais omis). Si l'étudiant n'a pas répondu, "correct" est false. Retourne exactement ${data.questions.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"answer_index":2,"explanation":"explication courte en français, en lien avec ${theme}"}]}`;
     }
     if (type === 'trous') {
       const lines = (data.sentences || []).map((s, i) =>
         `Ph${i+1}: "${s.before}[BLANC]${s.after}" | Attendu: "${s.answer}" | Étudiant: "${answers[i] || '(vide)'}"`
       ).join('\n');
-      return `Corrige ces textes à trous de français. Accepte si les accents manquent mais la forme grammaticale est correcte. Si la réponse de l'étudiant est vide, "correct" est automatiquement false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"correct_answer":"forme correcte","explanation":"explication courte en français"}]}`;
+      return `Tu es un professeur de français. L'exercice porte sur le thème "${theme}". Corrige ces textes à trous. Accepte si les accents manquent mais la forme grammaticale est correcte selon ce thème. Si la réponse est vide, "correct" est false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"correct_answer":"forme correcte","explanation":"explication courte en français"}]}`;
     }
     if (type === 'ordre') {
       const lines = (data.sentences || []).map((s, i) =>
         `Ph${i+1}: Attendu: "${s.answer}" | Étudiant: "${answers[i] || '(vide)'}"`
       ).join('\n');
-      return `Corrige ces remises en ordre de français. Ignore la ponctuation finale. Si la réponse de l'étudiant est vide, "correct" est automatiquement false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"explanation":"explication courte en français"}]}`;
+      return `Tu es un professeur de français. L'exercice porte sur le thème "${theme}". Corrige ces remises en ordre. Ignore la ponctuation finale. Si la réponse est vide, "correct" est false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"explanation":"explication courte en français"}]}`;
     }
   }
 
@@ -680,7 +680,8 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     submitBtn.textContent = 'Correction…';
 
     const answers = collectAnswers();
-    const prompt  = buildCorrectionPrompt(_currentType, _currentData, answers);
+    const theme   = document.getElementById('theme-select').value;
+    const prompt  = buildCorrectionPrompt(_currentType, _currentData, answers, theme);
 
     try {
       const reply = await callMistral(prompt);
