@@ -270,7 +270,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   let _currentData = null;
   let _ordreState  = [];
   let _cacheKey    = null;
-  const CACHE_V    = 'v4';
+  const CACHE_V    = 'v5';
 
   try {
     Object.keys(localStorage).filter(k => k.startsWith('exo_') && !k.startsWith(`exo_${CACHE_V}_`))
@@ -286,6 +286,8 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       loadLessons();
     }
   });
+
+  // ── LOAD LESSONS ──────────────────────────────────────────────────
 
   const LEVEL_ORDER = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
 
@@ -325,64 +327,98 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     }
   }
 
-  // ── PROMPTS GÉNÉRATION ────────────────────────────────────────────
+  // ── NORMALIZE ─────────────────────────────────────────────────────
+  // Tolère les accents manquants, la ponctuation finale, les espaces et la casse.
+
+  function normalize(str) {
+    return (str || '')
+      .toLowerCase().trim()
+      .replace(/[.,!?;:]+$/, '')
+      .replace(/\s+/g, ' ')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+
+  // ── PROMPTS DE GÉNÉRATION ─────────────────────────────────────────
+  // 1 seul call par exercice. La bonne réponse est incluse dans le JSON généré.
 
   function buildPrompt(theme, type) {
     if (type === 'qcm') {
-      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLES : 1) Toutes les questions portent EXACTEMENT sur "${theme}" — si c'est un temps verbal, tous les choix utilisent ce temps uniquement. 2) Les 3 mauvais choix sont CLAIREMENT incorrects grammaticalement (mauvaise personne, mauvais accord, mauvais temps) — aucun choix ambigu. 3) Chaque choix fait 1 à 5 mots, longueurs cohérentes. 4) VARIÉTÉ : 5 sujets différents (je/tu/il/elle/nous/vous/ils/noms propres), 5 contextes différents, premier mot différent à chaque phrase. 5) "answer_index" est l'index (0, 1, 2 ou 3) du seul choix grammaticalement correct — distribue les positions variées sur les 5 questions (pas toujours le même index). Retourne UNIQUEMENT ce JSON avec exactement 5 questions (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Q1 avec ___","choices":["c0","c1","c2","c3"],"answer_index":1,"explanation":"explication courte en français"},{"q":"Q2 avec ___","choices":["c0","c1","c2","c3"],"answer_index":3,"explanation":"..."},{"q":"Q3 avec ___","choices":["c0","c1","c2","c3"],"answer_index":0,"explanation":"..."},{"q":"Q4 avec ___","choices":["c0","c1","c2","c3"],"answer_index":2,"explanation":"..."},{"q":"Q5 avec ___","choices":["c0","c1","c2","c3"],"answer_index":1,"explanation":"..."}]}`;
+      return `Génère un QCM de 5 questions sur le thème "${theme}" pour russophones.
+RÈGLES :
+1. Thème strict : si temps verbal, TOUS les choix utilisent ce temps uniquement.
+2. 3 mauvais choix CLAIREMENT incorrects (mauvaise personne, mauvais accord).
+3. Choices : 1 à 5 mots, longueurs cohérentes entre elles.
+4. Variété : 5 sujets différents, 5 contextes différents, premier mot différent à chaque phrase.
+5. "answer" = entier 0-3, index du bon choix, positions variées sur les 5 questions.
+6. "explanation" = pourquoi cette forme est correcte, en lien direct avec ${theme}.
+
+JSON attendu (exactement 5 questions) :
+{"title":"...","questions":[
+  {"q":"Q1 ___","choices":["c0","c1","c2","c3"],"answer":1,"explanation":"..."},
+  {"q":"Q2 ___","choices":["c0","c1","c2","c3"],"answer":3,"explanation":"..."},
+  {"q":"Q3 ___","choices":["c0","c1","c2","c3"],"answer":0,"explanation":"..."},
+  {"q":"Q4 ___","choices":["c0","c1","c2","c3"],"answer":2,"explanation":"..."},
+  {"q":"Q5 ___","choices":["c0","c1","c2","c3"],"answer":1,"explanation":"..."}
+]}`;
     }
     if (type === 'trous') {
-      return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. RÈGLES : "before" = contexte avant le blanc (OBLIGATOIREMENT au moins 2 mots, sans espace final), "answer" = 1 à 4 mots SANS ponctuation, "after" = texte après le blanc (inclut la ponctuation qui suit), "hint" = indice grammatical court entre parenthèses. Retourne UNIQUEMENT ce JSON avec exactement 5 phrases (zéro markdown, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"Elle","answer":"est allée","after":" au marché.","hint":"(passé composé)"},{"before":"Nous","answer":"avons mangé","after":" une pizza.","hint":"(passé composé)"},{"before":"Tu","answer":"as fini","after":" ton devoir ?","hint":"(passé composé)"},{"before":"Ils","answer":"sont partis","after":" en vacances.","hint":"(passé composé)"},{"before":"J'","answer":"ai vu","after":" ce film hier.","hint":"(passé composé)"}]}`;
+      return `Génère un exercice texte à trou de 5 phrases sur le thème "${theme}" pour russophones.
+RÈGLES :
+1. "before" = contexte avant le blanc, MINIMUM 2 mots, sans espace final.
+2. "answer" = 1 à 4 mots, SANS ponctuation.
+3. "after" = texte après le blanc, commence par la ponctuation ou l'espace qui suit.
+4. "hint" = indice grammatical entre parenthèses.
+5. Variété : 5 sujets différents, 5 contextes différents.
+
+JSON attendu (exactement 5 phrases) :
+{"title":"...","sentences":[
+  {"before":"Elle","answer":"est allée","after":" au marché.","hint":"(passé composé)"},
+  {"before":"Nous","answer":"avons mangé","after":" une pizza.","hint":"(passé composé)"},
+  {"before":"Tu","answer":"as fini","after":" ton devoir ?","hint":"(passé composé)"},
+  {"before":"Ils","answer":"sont partis","after":" en vacances.","hint":"(passé composé)"},
+  {"before":"J'","answer":"ai vu","after":" ce film hier.","hint":"(passé composé)"}
+]}`;
     }
     if (type === 'ordre') {
-      return `Génère un exercice de remise en ordre de 5 phrases sur le thème "${theme}" pour des apprenants russophones. RÈGLES STRICTES : 1) "answer" = phrase correcte SANS ponctuation finale, entre 5 et 8 mots. 2) "words" = exactement les mêmes mots que dans "answer" découpés par espace, ordre MÉLANGÉ — le premier mot de "words" ne doit PAS être le premier mot de "answer". 3) words réassemblés dans le bon ordre = answer exactement. Retourne UNIQUEMENT ce JSON avec exactement 5 phrases (zéro markdown, zéro texte avant ou après) : {"title":"...","sentences":[{"words":["marché","Elle","allée","au","est"],"answer":"Elle est allée au marché","translation":"Она пошла на рынок"},{"words":["film","regardé","avons","ce","Nous"],"answer":"Nous avons regardé ce film","translation":"Мы посмотрели этот фильм"},{"words":["tôt","dois","demain","tu","travailler"],"answer":"tu dois travailler tôt demain","translation":"тебе нужно рано работать завтра"},{"words":["restaurant","mangé","ils","au","ont"],"answer":"ils ont mangé au restaurant","translation":"они поели в ресторане"},{"words":["matin","pris","ce","j'","café","un","ai"],"answer":"j'ai pris un café ce matin","translation":"я выпил кофе этим утром"}]}`;
-    }
-  }
+      return `Génère un exercice remise en ordre de 5 phrases sur le thème "${theme}" pour russophones.
+RÈGLES STRICTES :
+1. "answer" = phrase correcte SANS ponctuation finale, 5 à 8 mots.
+2. "words" = tokens de "answer" découpés par espace, ordre MÉLANGÉ.
+3. Premier mot de "words" ≠ premier mot de "answer".
+4. words.join(" ") réarrangé dans le bon ordre = answer exactement.
+5. "translation" = traduction russe.
 
-  // ── PROMPTS CORRECTION ────────────────────────────────────────────
-
-  function buildCorrectionPrompt(type, data, answers, theme) {
-    if (type === 'qcm') {
-      const lines = (data.questions || []).map((q, i) => {
-        const ci = answers[i];
-        const chosen = ci >= 0 ? (q.choices[ci] || '?') : '(sans réponse)';
-        return `Q${i+1}: "${q.q}" | Choix: ${q.choices.map((c,j) => `[${j}]${c}`).join(', ')} | Étudiant a choisi: [${ci}] "${chosen}"`;
-      }).join('\n');
-      return `Tu es un professeur de français. L'exercice porte UNIQUEMENT sur le thème "${theme}" — toutes tes réponses doivent s'appuyer sur ce thème précis, pas sur un autre temps ou une autre règle. Pour chaque question, détermine la seule réponse correcte compte tenu du thème. "answer_index" est OBLIGATOIRE (entier 0-3, jamais omis). Si l'étudiant n'a pas répondu, "correct" est false. Retourne exactement ${data.questions.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"answer_index":2,"explanation":"explication courte en français, en lien avec ${theme}"}]}`;
-    }
-    if (type === 'trous') {
-      const lines = (data.sentences || []).map((s, i) =>
-        `Ph${i+1}: "${s.before}[BLANC]${s.after}" | Attendu: "${s.answer}" | Étudiant: "${answers[i] || '(vide)'}"`
-      ).join('\n');
-      return `Tu es un professeur de français. L'exercice porte sur le thème "${theme}". Corrige ces textes à trous. Accepte si les accents manquent mais la forme grammaticale est correcte selon ce thème. Si la réponse est vide, "correct" est false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"correct_answer":"forme correcte","explanation":"explication courte en français"}]}`;
-    }
-    if (type === 'ordre') {
-      const lines = (data.sentences || []).map((s, i) =>
-        `Ph${i+1}: Attendu: "${s.answer}" | Étudiant: "${answers[i] || '(vide)'}"`
-      ).join('\n');
-      return `Tu es un professeur de français. L'exercice porte sur le thème "${theme}". Corrige ces remises en ordre. Ignore la ponctuation finale. Si la réponse est vide, "correct" est false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"explanation":"explication courte en français"}]}`;
+JSON attendu (exactement 5 phrases) :
+{"title":"...","sentences":[
+  {"words":["marché","Elle","allée","au","est"],"answer":"Elle est allée au marché","translation":"Она пошла на рынок"},
+  {"words":["film","regardé","avons","ce","Nous"],"answer":"Nous avons regardé ce film","translation":"Мы посмотрели этот фильм"},
+  {"words":["tôt","dois","demain","tu","travailler"],"answer":"tu dois travailler tôt demain","translation":"тебе нужно работать рано завтра"},
+  {"words":["restaurant","mangé","ils","au","ont"],"answer":"ils ont mangé au restaurant","translation":"они поели в ресторане"},
+  {"words":["matin","pris","ce","j'","café","un","ai"],"answer":"j'ai pris un café ce matin","translation":"я выпил кофе этим утром"}
+]}`;
     }
   }
 
   // ── VALIDATION STRUCTURE ──────────────────────────────────────────
 
-  function validateGenerated(type, data) {
+  function validate(type, data) {
     if (type === 'qcm') {
       return Array.isArray(data.questions) && data.questions.length >= 3 &&
         data.questions.every(q =>
-          typeof q.q === 'string' &&
-          Array.isArray(q.choices) && q.choices.length === 4 &&
+          q.q && Array.isArray(q.choices) && q.choices.length === 4 &&
           q.choices.every(c => typeof c === 'string' && c.length > 0) &&
-          typeof q.answer_index === 'number' && q.answer_index >= 0 && q.answer_index <= 3
+          Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3
         );
     }
     if (type === 'trous') {
       return Array.isArray(data.sentences) && data.sentences.length >= 3 &&
-        data.sentences.every(s => typeof s.answer === 'string' && s.answer.length > 0 && typeof s.before === 'string');
+        data.sentences.every(s => s.before && s.answer && s.after !== undefined);
     }
     if (type === 'ordre') {
       return Array.isArray(data.sentences) && data.sentences.length >= 3 &&
-        data.sentences.every(s => Array.isArray(s.words) && s.words.length >= 2 && typeof s.answer === 'string' && s.answer.length > 0);
+        data.sentences.every(s =>
+          Array.isArray(s.words) && s.words.length >= 3 && s.answer
+        );
     }
     return false;
   }
@@ -444,21 +480,25 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     }
 
     _generating = true;
-    document.getElementById('gen-btn').disabled              = true;
-    document.getElementById('loading-state').style.display  = 'block';
-    document.getElementById('exo-area').style.display       = 'none';
-    document.getElementById('score-area').style.display     = 'none';
-    document.getElementById('error-area').style.display     = 'none';
+    document.getElementById('gen-btn').disabled             = true;
+    document.getElementById('loading-state').style.display = 'block';
+    document.getElementById('exo-area').style.display      = 'none';
+    document.getElementById('score-area').style.display    = 'none';
+    document.getElementById('error-area').style.display    = 'none';
 
     try {
       let reply = await callMistral(buildPrompt(theme, type));
       let data  = extractJSON(reply);
-      if (!data || !validateGenerated(type, data)) {
+      if (!data || !validate(type, data)) {
+        // 1 retry automatique
         reply = await callMistral(buildPrompt(theme, type));
         data  = extractJSON(reply);
       }
       document.getElementById('loading-state').style.display = 'none';
-      if (!data || !validateGenerated(type, data)) { showError('Réponse invalide. Réessayez dans quelques secondes.'); return; }
+      if (!data || !validate(type, data)) {
+        showError('Réponse invalide. Réessayez dans quelques secondes · Ошибка генерации.');
+        return;
+      }
       try { localStorage.setItem(_cacheKey, JSON.stringify(data)); } catch(e) {}
       renderExercise(type, data);
     } catch(err) {
@@ -498,8 +538,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     document.getElementById('exo-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── QCM ──────────────────────────────────────────────────────────
-
   function renderQCM(data, container) {
     const letters = ['A', 'B', 'C', 'D'];
     (data.questions || []).forEach((q, qi) => {
@@ -522,8 +560,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     });
   }
 
-  // ── TROUS ─────────────────────────────────────────────────────────
-
   function renderTrous(data, container) {
     (data.sentences || []).forEach((s, si) => {
       const block = document.createElement('div');
@@ -544,8 +580,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       container.appendChild(block);
     });
   }
-
-  // ── ORDRE ─────────────────────────────────────────────────────────
 
   function renderOrdre(data, container) {
     _ordreState = (data.sentences || []).map((s, si) => {
@@ -622,17 +656,44 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     return [];
   }
 
+  // ── CORRECTION CLIENT-SIDE ────────────────────────────────────────
+  // Déterministe — zéro appel IA supplémentaire.
+
+  function correctQCM(answers) {
+    return (_currentData.questions || []).map((q, qi) => ({
+      correct:     answers[qi] === q.answer,
+      answer:      q.answer,
+      explanation: q.explanation || ''
+    }));
+  }
+
+  function correctTrous(answers) {
+    return (_currentData.sentences || []).map((s, si) => ({
+      correct: normalize(answers[si]) === normalize(s.answer),
+      answer:  s.answer
+    }));
+  }
+
+  function correctOrdre(answers) {
+    return (_currentData.sentences || []).map((s, si) => ({
+      correct: normalize(answers[si]) === normalize(s.answer),
+      answer:  s.answer
+    }));
+  }
+
   // ── APPLY RESULTS ─────────────────────────────────────────────────
 
   function applyResults(type, results, answers) {
     if (type === 'qcm') {
       (results || []).forEach((r, qi) => {
-        const correctIdx = (typeof r.answer_index === 'number' && r.answer_index >= 0 && r.answer_index <= 3) ? r.answer_index : -1;
         document.querySelectorAll(`.qcm-choice[data-qi="${qi}"]`).forEach(lbl => {
           lbl.classList.add('locked');
           const ci = parseInt(lbl.dataset.ci);
-          if (correctIdx >= 0 && ci === correctIdx) lbl.classList.add(r.correct ? 'correct' : 'missed');
-          else if (ci === answers[qi])              lbl.classList.add('wrong');
+          if (ci === r.answer) {
+            lbl.classList.add(r.correct ? 'correct' : 'missed');
+          } else if (ci === answers[qi] && !r.correct) {
+            lbl.classList.add('wrong');
+          }
           const inp = lbl.querySelector('input');
           if (inp) inp.disabled = true;
         });
@@ -642,7 +703,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     }
     if (type === 'trous') {
       (results || []).forEach((r, si) => {
-        const s     = _currentData.sentences[si];
         const input = document.getElementById(`trous-${si}`);
         const ansEl = document.getElementById(`trous-ans-${si}`);
         if (!input) return;
@@ -651,13 +711,12 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
           input.classList.add('correct');
         } else {
           input.classList.add('wrong');
-          if (ansEl) { ansEl.textContent = `→ ${r.correct_answer || s.answer}`; ansEl.style.display = 'inline'; }
+          if (ansEl) { ansEl.textContent = `→ ${r.answer}`; ansEl.style.display = 'inline'; }
         }
       });
     }
     if (type === 'ordre') {
       (results || []).forEach((r, si) => {
-        const s         = _currentData.sentences[si];
         const poolEl    = document.getElementById(`pool-${si}`);
         const builderEl = document.getElementById(`builder-${si}`);
         const resEl     = document.getElementById(`ordre-res-${si}`);
@@ -669,15 +728,16 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         if (resEl) {
           resEl.style.display = 'block';
           resEl.classList.add(r.correct ? 'correct' : 'wrong');
-          resEl.textContent = r.correct ? '✓ Correct !' : `✗ Correct : ${s.answer}`;
+          resEl.textContent = r.correct ? '✓ Correct !' : `✗ Correct : ${r.answer}`;
         }
       });
     }
   }
 
   // ── SUBMIT ────────────────────────────────────────────────────────
+  // Synchrone — correction instantanée, zéro appel réseau.
 
-  async function submitExercise() {
+  function submitExercise() {
     if (!_currentType || !_currentData) return;
 
     const submitBtn = document.getElementById('submit-btn');
@@ -685,49 +745,19 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     submitBtn.textContent = 'Correction…';
 
     const answers = collectAnswers();
+    let results;
 
-    try {
-      let results;
+    if (_currentType === 'qcm')   results = correctQCM(answers);
+    else if (_currentType === 'trous') results = correctTrous(answers);
+    else if (_currentType === 'ordre') results = correctOrdre(answers);
+    else return;
 
-      if (_currentType === 'qcm') {
-        // QCM : correction client-side — answer_index vient du JSON généré par large, déterministe
-        results = (_currentData.questions || []).map((q, qi) => ({
-          correct:      answers[qi] === q.answer_index,
-          answer_index: q.answer_index,
-          explanation:  q.explanation || ''
-        }));
+    const total = _currentType === 'qcm'
+      ? (_currentData.questions || []).length
+      : (_currentData.sentences || []).length;
 
-      } else {
-        // Trous / ordre : correction IA pour tolérance accents et ponctuation
-        const theme  = document.getElementById('theme-select').value;
-        const prompt = buildCorrectionPrompt(_currentType, _currentData, answers, theme);
-        const reply  = await callMistral(prompt);
-        const data   = extractJSON(reply);
-
-        if (!data || !data.results) {
-          showError('Réponse invalide. Réessayez.');
-          submitBtn.disabled    = false;
-          submitBtn.textContent = 'Corriger →';
-          return;
-        }
-
-        const total = (_currentData.sentences || []).length;
-        results = [...data.results];
-        while (results.length < total) results.push({ correct: false, explanation: '' });
-      }
-
-      const total = _currentType === 'qcm'
-        ? (_currentData.questions  || []).length
-        : (_currentData.sentences  || []).length;
-
-      applyResults(_currentType, results, answers);
-      showScore(results.filter(r => r.correct).length, total);
-
-    } catch(err) {
-      showError(err.message || 'Erreur de connexion · Ошибка подключения');
-      submitBtn.disabled    = false;
-      submitBtn.textContent = 'Corriger →';
-    }
+    applyResults(_currentType, results, answers);
+    showScore(results.filter(r => r.correct).length, total);
   }
 
   // ── SCORE ─────────────────────────────────────────────────────────
