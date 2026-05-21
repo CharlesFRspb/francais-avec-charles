@@ -697,6 +697,16 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       const total   = _currentType === 'qcm' ? (_currentData.questions || []).length : (_currentData.sentences || []).length;
       const results = [...data.results];
       while (results.length < total) results.push({ correct: false, answer_index: -1, explanation: '' });
+
+      // QCM : recalcule r.correct depuis answer_index — évite les contradictions du modèle
+      if (_currentType === 'qcm') {
+        results.forEach((r, i) => {
+          if (typeof r.answer_index === 'number' && r.answer_index >= 0) {
+            r.correct = (r.answer_index === answers[i]);
+          }
+        });
+      }
+
       applyResults(_currentType, results, answers);
       const correct = results.filter(r => r.correct).length;
       showScore(correct, total);
