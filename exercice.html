@@ -329,7 +329,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   function buildPrompt(theme, type) {
     if (type === 'qcm') {
-      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLE ABSOLUE : toutes les questions portent EXACTEMENT sur "${theme}" — si le thème est un temps verbal, utilise UNIQUEMENT ce temps dans les choix et les réponses, jamais un autre. VARIÉTÉ OBLIGATOIRE : utilise 5 sujets grammaticaux différents (je, tu, il/elle, nous, vous, ils/elles, ou des noms propres variés), 5 contextes différents (travail, voyage, famille, sport, nourriture…), et commence chaque phrase par un mot différent. Chaque question est une phrase avec ___ à compléter. 4 choix par question. Le champ "answer" est TOUJOURS un entier (0, 1, 2 ou 3) indiquant l'index du bon choix dans "choices". Distribue les bonnes réponses à des positions variées (0, 1, 2, 3). Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["choix0","choix1","choix2","choix3"],"answer":1,"explanation":"explication courte en français"},{"q":"...","choices":["...","...","...","..."],"answer":3,"explanation":"..."}]}`;
+      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLE ABSOLUE : toutes les questions portent EXACTEMENT sur "${theme}" — si le thème est un temps verbal, utilise UNIQUEMENT ce temps dans les choix, jamais un autre temps. VARIÉTÉ OBLIGATOIRE : 5 sujets grammaticaux différents (je, tu, il/elle, nous, vous, ils/elles, ou noms propres variés), 5 contextes différents (travail, voyage, famille, sport, nourriture…), premier mot différent à chaque phrase. Chaque question est une phrase avec ___ à compléter et 4 choix possibles — NE METS PAS de bonne réponse dans ce JSON, seulement les questions et les choix. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["choix0","choix1","choix2","choix3"]},{"q":"...","choices":["...","...","...","..."]}]}`;
     }
     if (type === 'trous') {
       return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Règles strictes : "before" = texte avant le blanc (sans espace final), "answer" = mot ou groupe de mots à insérer SANS ponctuation ni virgule, "after" = texte après le blanc (inclut la ponctuation et l'espace qui suivent), "hint" = court indice grammatical entre parenthèses. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"Elle","answer":"est allée","after":" au marché hier.","hint":"(passé composé)"}]}`;
@@ -346,9 +346,9 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       const lines = (data.questions || []).map((q, i) => {
         const ci = answers[i];
         const chosen = ci >= 0 ? (q.choices[ci] || '?') : '(sans réponse)';
-        return `Q${i+1}: "${q.q}" | Choix: ${q.choices.map((c,j) => `[${j}]${c}`).join(', ')} | Étudiant: [${ci}]"${chosen}"`;
+        return `Q${i+1}: "${q.q}" | Choix: ${q.choices.map((c,j) => `[${j}]${c}`).join(', ')} | Étudiant a choisi: [${ci}] "${chosen}"`;
       }).join('\n');
-      return `Corrige ce QCM de français. Pour chaque question, identifie la bonne réponse (son index dans choices) et si l'étudiant a bon.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"answer_index":1,"explanation":"explication courte en français"}]}`;
+      return `Tu es un professeur de français. Pour chaque question ci-dessous, détermine INDÉPENDAMMENT quelle est l'unique réponse grammaticalement correcte parmi les choix proposés, puis indique si l'étudiant a bon. Ne te base sur rien d'autre que ta connaissance du français.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON (un objet par question, dans l'ordre) : {"results":[{"correct":true,"answer_index":2,"explanation":"explication grammaticale courte en français"}]}`;
     }
     if (type === 'trous') {
       const lines = (data.sentences || []).map((s, i) =>
@@ -601,7 +601,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     if (type === 'qcm') {
       (results || []).forEach((r, qi) => {
         const q = _currentData.questions[qi];
-        const correctIdx = typeof r.answer_index === 'number' ? r.answer_index : parseInt(q.answer);
+        const correctIdx = r.answer_index;
         document.querySelectorAll(`.qcm-choice[data-qi="${qi}"]`).forEach(lbl => {
           lbl.classList.add('locked');
           const ci = parseInt(lbl.dataset.ci);
