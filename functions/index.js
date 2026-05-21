@@ -315,6 +315,7 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
     hostname: "api.mistral.ai",
     path: "/v1/chat/completions",
     method: "POST",
+    timeout: 25000,
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${process.env.MISTRAL_KEY}`
@@ -331,12 +332,16 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
         const remaining = DAILY_LIMIT - count - 1;
         res.json({ reply, remaining });
       } catch {
-        res.status(500).json({ error: "Erreur Mistral" });
+        if (!res.headersSent) res.status(500).json({ error: "Erreur Mistral" });
       }
     });
   });
 
-  mistralReq.on("error", () => res.status(500).json({ error: "Erreur réseau" }));
+  mistralReq.on("timeout", () => {
+    mistralReq.destroy();
+    if (!res.headersSent) res.status(504).json({ error: "Délai dépassé · Превышено время ожидания" });
+  });
+  mistralReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau" }); });
   mistralReq.write(payload);
   mistralReq.end();
 });

@@ -329,13 +329,13 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   function buildPrompt(theme, type) {
     if (type === 'qcm') {
-      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLE ABSOLUE : toutes les questions portent EXACTEMENT sur "${theme}" — si le thème est un temps verbal, utilise UNIQUEMENT ce temps dans les choix, jamais un autre temps. VARIÉTÉ OBLIGATOIRE : 5 sujets grammaticaux différents (je, tu, il/elle, nous, vous, ils/elles, ou noms propres variés), 5 contextes différents (travail, voyage, famille, sport, nourriture…), premier mot différent à chaque phrase. Chaque question est une phrase avec ___ à compléter et 4 choix possibles — NE METS PAS de bonne réponse dans ce JSON, seulement les questions et les choix. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["choix0","choix1","choix2","choix3"]},{"q":"...","choices":["...","...","...","..."]}]}`;
+      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLES : 1) Toutes les questions portent EXACTEMENT sur "${theme}" — si c'est un temps verbal, tous les choix utilisent ce temps uniquement. 2) Les 3 mauvais choix sont CLAIREMENT incorrects grammaticalement (mauvaise personne, mauvais accord, mauvais temps) — aucun choix ambigu. 3) Chaque choix fait 1 à 5 mots, longueurs cohérentes. 4) VARIÉTÉ : 5 sujets différents (je/tu/il/elle/nous/vous/ils/noms propres), 5 contextes différents, premier mot différent à chaque phrase. 5) NE METS PAS la bonne réponse dans le JSON. Retourne UNIQUEMENT ce JSON avec exactement 5 questions (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Q1 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q2 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q3 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q4 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q5 avec ___","choices":["c0","c1","c2","c3"]}]}`;
     }
     if (type === 'trous') {
-      return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Règles strictes : "before" = texte avant le blanc (sans espace final), "answer" = mot ou groupe de mots à insérer SANS ponctuation ni virgule, "after" = texte après le blanc (inclut la ponctuation et l'espace qui suivent), "hint" = court indice grammatical entre parenthèses. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"Elle","answer":"est allée","after":" au marché hier.","hint":"(passé composé)"}]}`;
+      return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. RÈGLES : "before" = contexte avant le blanc (OBLIGATOIREMENT au moins 2 mots, sans espace final), "answer" = 1 à 4 mots SANS ponctuation, "after" = texte après le blanc (inclut la ponctuation qui suit), "hint" = indice grammatical court entre parenthèses. Retourne UNIQUEMENT ce JSON avec exactement 5 phrases (zéro markdown, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"Elle","answer":"est allée","after":" au marché.","hint":"(passé composé)"},{"before":"Nous","answer":"avons mangé","after":" une pizza.","hint":"(passé composé)"},{"before":"Tu","answer":"as fini","after":" ton devoir ?","hint":"(passé composé)"},{"before":"Ils","answer":"sont partis","after":" en vacances.","hint":"(passé composé)"},{"before":"J'","answer":"ai vu","after":" ce film hier.","hint":"(passé composé)"}]}`;
     }
     if (type === 'ordre') {
-      return `Génère un exercice de remise en ordre de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Règles STRICTES : 1) "answer" = la phrase correcte SANS ponctuation finale. 2) "words" = exactement les mêmes mots que dans "answer" (découpés par espace), dans un ordre MÉLANGÉ — le premier élément de "words" ne doit PAS être le premier mot de "answer". 3) Vérifie que words réassemblés dans le bon ordre = answer. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","sentences":[{"words":["marché","Elle","allée","au","est"],"answer":"Elle est allée au marché","translation":"Она пошла на рынок"}]}`;
+      return `Génère un exercice de remise en ordre de 5 phrases sur le thème "${theme}" pour des apprenants russophones. RÈGLES STRICTES : 1) "answer" = phrase correcte SANS ponctuation finale, entre 5 et 8 mots. 2) "words" = exactement les mêmes mots que dans "answer" découpés par espace, ordre MÉLANGÉ — le premier mot de "words" ne doit PAS être le premier mot de "answer". 3) words réassemblés dans le bon ordre = answer exactement. Retourne UNIQUEMENT ce JSON avec exactement 5 phrases (zéro markdown, zéro texte avant ou après) : {"title":"...","sentences":[{"words":["marché","Elle","allée","au","est"],"answer":"Elle est allée au marché","translation":"Она пошла на рынок"},{"words":["film","regardé","avons","ce","Nous"],"answer":"Nous avons regardé ce film","translation":"Мы посмотрели этот фильм"},{"words":["tôt","dois","demain","tu","travailler"],"answer":"tu dois travailler tôt demain","translation":"тебе нужно рано работать завтра"},{"words":["restaurant","mangé","ils","au","ont"],"answer":"ils ont mangé au restaurant","translation":"они поели в ресторане"},{"words":["matin","pris","ce","j'","café","un","ai"],"answer":"j'ai pris un café ce matin","translation":"я выпил кофе этим утром"}]}`;
     }
   }
 
@@ -348,20 +348,38 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         const chosen = ci >= 0 ? (q.choices[ci] || '?') : '(sans réponse)';
         return `Q${i+1}: "${q.q}" | Choix: ${q.choices.map((c,j) => `[${j}]${c}`).join(', ')} | Étudiant a choisi: [${ci}] "${chosen}"`;
       }).join('\n');
-      return `Tu es un professeur de français. Pour chaque question ci-dessous, détermine INDÉPENDAMMENT quelle est l'unique réponse grammaticalement correcte parmi les choix proposés, puis indique si l'étudiant a bon. Ne te base sur rien d'autre que ta connaissance du français.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON (un objet par question, dans l'ordre) : {"results":[{"correct":true,"answer_index":2,"explanation":"explication grammaticale courte en français"}]}`;
+      return `Tu es un professeur de français. Pour chaque question, détermine INDÉPENDAMMENT la seule réponse grammaticalement correcte. RÈGLES : "answer_index" est OBLIGATOIRE dans chaque objet (entier 0, 1, 2 ou 3, jamais omis). Si l'étudiant n'a pas répondu, "correct" est false. Retourne exactement ${data.questions.length} objets dans l'ordre.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"answer_index":2,"explanation":"explication grammaticale courte en français"}]}`;
     }
     if (type === 'trous') {
       const lines = (data.sentences || []).map((s, i) =>
-        `Ph${i+1}: "${s.before}[BLANC]${s.after}" | Attendu: "${s.answer}" | Étudiant: "${answers[i]}"`
+        `Ph${i+1}: "${s.before}[BLANC]${s.after}" | Attendu: "${s.answer}" | Étudiant: "${answers[i] || '(vide)'}"`
       ).join('\n');
-      return `Corrige ces textes à trous de français. Accepte si les accents manquent mais la forme grammaticale est correcte.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"correct_answer":"forme correcte","explanation":"explication courte en français"}]}`;
+      return `Corrige ces textes à trous de français. Accepte si les accents manquent mais la forme grammaticale est correcte. Si la réponse de l'étudiant est vide, "correct" est automatiquement false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"correct_answer":"forme correcte","explanation":"explication courte en français"}]}`;
     }
     if (type === 'ordre') {
       const lines = (data.sentences || []).map((s, i) =>
-        `Ph${i+1}: Attendu: "${s.answer}" | Étudiant: "${answers[i]}"`
+        `Ph${i+1}: Attendu: "${s.answer}" | Étudiant: "${answers[i] || '(vide)'}"`
       ).join('\n');
-      return `Corrige ces remises en ordre de français. Ignore la ponctuation finale. Accepte si l'ordre des mots est correct.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"explanation":"explication courte en français"}]}`;
+      return `Corrige ces remises en ordre de français. Ignore la ponctuation finale. Si la réponse de l'étudiant est vide, "correct" est automatiquement false. Retourne exactement ${data.sentences.length} objets.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"explanation":"explication courte en français"}]}`;
     }
+  }
+
+  // ── VALIDATION STRUCTURE ──────────────────────────────────────────
+
+  function validateGenerated(type, data) {
+    if (type === 'qcm') {
+      return Array.isArray(data.questions) && data.questions.length >= 3 &&
+        data.questions.every(q => typeof q.q === 'string' && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(c => typeof c === 'string' && c.length > 0));
+    }
+    if (type === 'trous') {
+      return Array.isArray(data.sentences) && data.sentences.length >= 3 &&
+        data.sentences.every(s => typeof s.answer === 'string' && s.answer.length > 0 && typeof s.before === 'string');
+    }
+    if (type === 'ordre') {
+      return Array.isArray(data.sentences) && data.sentences.length >= 3 &&
+        data.sentences.every(s => Array.isArray(s.words) && s.words.length >= 2 && typeof s.answer === 'string' && s.answer.length > 0);
+    }
+    return false;
   }
 
   // ── JSON EXTRACTION ───────────────────────────────────────────────
@@ -428,10 +446,14 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     document.getElementById('error-area').style.display     = 'none';
 
     try {
-      const reply = await callMistral(buildPrompt(theme, type));
+      let reply = await callMistral(buildPrompt(theme, type));
+      let data  = extractJSON(reply);
+      if (!data || !validateGenerated(type, data)) {
+        reply = await callMistral(buildPrompt(theme, type));
+        data  = extractJSON(reply);
+      }
       document.getElementById('loading-state').style.display = 'none';
-      const data = extractJSON(reply);
-      if (!data) { showError('Réponse invalide. Réessayez dans quelques secondes.'); return; }
+      if (!data || !validateGenerated(type, data)) { showError('Réponse invalide. Réessayez dans quelques secondes.'); return; }
       try { localStorage.setItem(_cacheKey, JSON.stringify(data)); } catch(e) {}
       renderExercise(type, data);
     } catch(err) {
@@ -600,13 +622,12 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   function applyResults(type, results, answers) {
     if (type === 'qcm') {
       (results || []).forEach((r, qi) => {
-        const q = _currentData.questions[qi];
-        const correctIdx = r.answer_index;
+        const correctIdx = (typeof r.answer_index === 'number' && r.answer_index >= 0 && r.answer_index <= 3) ? r.answer_index : -1;
         document.querySelectorAll(`.qcm-choice[data-qi="${qi}"]`).forEach(lbl => {
           lbl.classList.add('locked');
           const ci = parseInt(lbl.dataset.ci);
-          if (ci === correctIdx)       lbl.classList.add(r.correct ? 'correct' : 'missed');
-          else if (ci === answers[qi]) lbl.classList.add('wrong');
+          if (correctIdx >= 0 && ci === correctIdx) lbl.classList.add(r.correct ? 'correct' : 'missed');
+          else if (ci === answers[qi])              lbl.classList.add('wrong');
           const inp = lbl.querySelector('input');
           if (inp) inp.disabled = true;
         });
@@ -672,9 +693,12 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         return;
       }
 
-      applyResults(_currentType, data.results, answers);
-      const correct = data.results.filter(r => r.correct).length;
-      showScore(correct, data.results.length);
+      const total   = _currentType === 'qcm' ? (_currentData.questions || []).length : (_currentData.sentences || []).length;
+      const results = [...data.results];
+      while (results.length < total) results.push({ correct: false, answer_index: -1, explanation: '' });
+      applyResults(_currentType, results, answers);
+      const correct = results.filter(r => r.correct).length;
+      showScore(correct, total);
 
     } catch(err) {
       showError(err.message || 'Erreur de connexion · Ошибка подключения');
@@ -710,12 +734,11 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   document.getElementById('gen-btn').addEventListener('click',    () => generate(false));
   document.getElementById('submit-btn').addEventListener('click', submitExercise);
   document.getElementById('retry-btn').addEventListener('click', () => {
-    if (_cacheKey) { try { localStorage.removeItem(_cacheKey); } catch(e) {} }
     document.getElementById('score-area').style.display  = 'none';
     document.getElementById('exo-area').style.display    = 'none';
     document.getElementById('error-area').style.display  = 'none';
     document.getElementById('exo-questions').innerHTML   = '';
-    document.getElementById('exo-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    generate(true);
   });
 </script>
 
