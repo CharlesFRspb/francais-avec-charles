@@ -277,7 +277,7 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   const firstContent = (messages?.[0]?.content || '');
   const isExercise   = firstContent.startsWith('Génère un exercice');
   const isCorrection = firstContent.startsWith('Corrige ');
-  const temperature  = isCorrection ? 0.1 : (isExercise ? 0.2 : 0.6);
+  const temperature  = isCorrection ? 0.1 : (isExercise ? 0.5 : 0.6);
   const model        = 'mistral-small-latest';
 
   let systemContent;
