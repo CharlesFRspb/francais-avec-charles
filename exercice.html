@@ -270,9 +270,8 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   let _currentData = null;
   let _ordreState  = [];
   let _cacheKey    = null;
-  const CACHE_V    = 'v3';
+  const CACHE_V    = 'v4';
 
-  // Purge les anciennes entrées de cache exercices au chargement
   try {
     Object.keys(localStorage).filter(k => k.startsWith('exo_') && !k.startsWith(`exo_${CACHE_V}_`))
       .forEach(k => localStorage.removeItem(k));
@@ -299,14 +298,12 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         const data = d.data();
         if (data.active !== false) lessons.push(data);
       });
-
       lessons.sort((a, b) => {
         const la = LEVEL_ORDER[a.level] || 99;
         const lb = LEVEL_ORDER[b.level] || 99;
         if (la !== lb) return la - lb;
         return (a.order_num || a.order || 0) - (b.order_num || b.order || 0);
       });
-
       select.innerHTML = '';
       let currentLevel = null;
       let group = null;
@@ -322,24 +319,48 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         opt.textContent = lesson.title_fr;
         group.appendChild(opt);
       });
-
       select.disabled = false;
     } catch(e) {
       select.innerHTML = '<option>Erreur de chargement</option>';
     }
   }
 
-  // ── PROMPTS ───────────────────────────────────────────────────────
+  // ── PROMPTS GÉNÉRATION ────────────────────────────────────────────
 
   function buildPrompt(theme, type) {
     if (type === 'qcm') {
-      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. Chaque question est une phrase avec un blanc "___" à compléter : la réponse correcte NE DOIT PAS apparaître dans le texte de la question. Les 4 choix sont des formes verbales ou expressions différentes. RÈGLE ABSOLUE : la bonne réponse ne doit JAMAIS être à l\'index 0 (jamais le premier choix). Varie les positions : utilise des index 1, 2 ou 3. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["mauvais1","mauvais2","bonne réponse","mauvais3"],"answer":2,"explanation":"explication courte en français"}]} — "answer" est l\'index 1, 2 ou 3 du bon choix, jamais 0.`;
+      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. Chaque question est une phrase avec ___ à compléter. 4 choix par question. Le champ "answer" est TOUJOURS un entier (0, 1, 2 ou 3) indiquant l'index du bon choix dans "choices". Distribue les bonnes réponses à des positions variées (0, 1, 2, 3). Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Phrase avec ___ à compléter","choices":["choix0","choix1","choix2","choix3"],"answer":1,"explanation":"explication courte en français"},{"q":"...","choices":["...","...","...","..."],"answer":3,"explanation":"..."}]}`;
     }
     if (type === 'trous') {
-      return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"...","answer":"...","after":"...","hint":"..."}]} — "before" est le texte avant le blanc (peut être vide), "answer" est le mot ou groupe de mots corrects, "after" est le texte après le blanc, "hint" est un court indice grammatical entre parenthèses (peut être vide).`;
+      return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Règles strictes : "before" = texte avant le blanc (sans espace final), "answer" = mot ou groupe de mots à insérer SANS ponctuation ni virgule, "after" = texte après le blanc (inclut la ponctuation et l'espace qui suivent), "hint" = court indice grammatical entre parenthèses. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"Elle","answer":"est allée","after":" au marché hier.","hint":"(passé composé)"}]}`;
     }
     if (type === 'ordre') {
-      return `Génère un exercice de remise en ordre de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Règles STRICTES : 1) "answer" est la phrase correcte complète. 2) "words" est le tableau de TOUS les mots de "answer" découpés un par un, dans un ordre MÉLANGÉ (jamais dans l\'ordre de la phrase). 3) Vérifie que chaque mot de "answer" apparaît dans "words" et vice-versa — aucun mot manquant, aucun mot en plus. 4) Le mélange doit être réel : le premier mot de "words" ne doit PAS être le premier mot de "answer". Retourne UNIQUEMENT cet objet JSON (zéro markdown, zéro backtick, zéro texte avant ou après) : {"title":"...","sentences":[{"words":["verbe","sujet","complément","article"],"answer":"sujet article verbe complément","translation":"traduction russe"}]}`;
+      return `Génère un exercice de remise en ordre de 5 phrases sur le thème "${theme}" pour des apprenants russophones. Règles STRICTES : 1) "answer" = la phrase correcte SANS ponctuation finale. 2) "words" = exactement les mêmes mots que dans "answer" (découpés par espace), dans un ordre MÉLANGÉ — le premier élément de "words" ne doit PAS être le premier mot de "answer". 3) Vérifie que words réassemblés dans le bon ordre = answer. Retourne UNIQUEMENT ce JSON (zéro markdown, zéro texte avant ou après) : {"title":"...","sentences":[{"words":["marché","Elle","allée","au","est"],"answer":"Elle est allée au marché","translation":"Она пошла на рынок"}]}`;
+    }
+  }
+
+  // ── PROMPTS CORRECTION ────────────────────────────────────────────
+
+  function buildCorrectionPrompt(type, data, answers) {
+    if (type === 'qcm') {
+      const lines = (data.questions || []).map((q, i) => {
+        const ci = answers[i];
+        const chosen = ci >= 0 ? (q.choices[ci] || '?') : '(sans réponse)';
+        return `Q${i+1}: "${q.q}" | Choix: ${q.choices.map((c,j) => `[${j}]${c}`).join(', ')} | Étudiant: [${ci}]"${chosen}"`;
+      }).join('\n');
+      return `Corrige ce QCM de français. Pour chaque question, identifie la bonne réponse (son index dans choices) et si l'étudiant a bon.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"answer_index":1,"explanation":"explication courte en français"}]}`;
+    }
+    if (type === 'trous') {
+      const lines = (data.sentences || []).map((s, i) =>
+        `Ph${i+1}: "${s.before}[BLANC]${s.after}" | Attendu: "${s.answer}" | Étudiant: "${answers[i]}"`
+      ).join('\n');
+      return `Corrige ces textes à trous de français. Accepte si les accents manquent mais la forme grammaticale est correcte.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"correct_answer":"forme correcte","explanation":"explication courte en français"}]}`;
+    }
+    if (type === 'ordre') {
+      const lines = (data.sentences || []).map((s, i) =>
+        `Ph${i+1}: Attendu: "${s.answer}" | Étudiant: "${answers[i]}"`
+      ).join('\n');
+      return `Corrige ces remises en ordre de français. Ignore la ponctuation finale. Accepte si l'ordre des mots est correct.\n\n${lines}\n\nRetourne UNIQUEMENT ce JSON : {"results":[{"correct":true,"explanation":"explication courte en français"}]}`;
     }
   }
 
@@ -358,6 +379,22 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     return null;
   }
 
+  // ── APPEL MISTRAL ─────────────────────────────────────────────────
+
+  async function callMistral(prompt) {
+    const user = currentUser || auth.currentUser;
+    if (!user) throw new Error('Non connecté');
+    const token = await user.getIdToken();
+    const res = await fetch(FUNCTION_URL, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body:    JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+    });
+    const resp = await res.json();
+    if (!res.ok) throw new Error(resp.error || 'Erreur serveur');
+    return resp.reply;
+  }
+
   // ── GENERATE ─────────────────────────────────────────────────────
 
   async function generate(forceNew = false) {
@@ -374,57 +411,32 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     const today = new Date().toISOString().slice(0, 10);
     _cacheKey   = `exo_${CACHE_V}_${theme}_${type}_${today}`;
 
-    // Check cache (sauf si forceNew)
     if (!forceNew) {
       try {
         const cached = localStorage.getItem(_cacheKey);
-        if (cached) {
-          renderExercise(type, JSON.parse(cached));
-          return;
-        }
+        if (cached) { renderExercise(type, JSON.parse(cached)); return; }
       } catch(e) {}
     } else {
       try { localStorage.removeItem(_cacheKey); } catch(e) {}
     }
 
-    // Appel Mistral
     _generating = true;
-    document.getElementById('gen-btn').disabled   = true;
-    document.getElementById('loading-state').style.display = 'block';
-    document.getElementById('exo-area').style.display      = 'none';
-    document.getElementById('score-area').style.display    = 'none';
-    document.getElementById('error-area').style.display    = 'none';
+    document.getElementById('gen-btn').disabled              = true;
+    document.getElementById('loading-state').style.display  = 'block';
+    document.getElementById('exo-area').style.display       = 'none';
+    document.getElementById('score-area').style.display     = 'none';
+    document.getElementById('error-area').style.display     = 'none';
 
     try {
-      const token  = await user.getIdToken();
-      const prompt = buildPrompt(theme, type);
-
-      const res  = await fetch(FUNCTION_URL, {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body:    JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
-      });
-      const resp = await res.json();
-
+      const reply = await callMistral(buildPrompt(theme, type));
       document.getElementById('loading-state').style.display = 'none';
-
-      if (!res.ok) {
-        showError(resp.error || 'Erreur serveur · Ошибка сервера');
-        return;
-      }
-
-      const data = extractJSON(resp.reply);
-      if (!data) {
-        showError('Réponse invalide. Réessayez dans quelques secondes.');
-        return;
-      }
-
+      const data = extractJSON(reply);
+      if (!data) { showError('Réponse invalide. Réessayez dans quelques secondes.'); return; }
       try { localStorage.setItem(_cacheKey, JSON.stringify(data)); } catch(e) {}
       renderExercise(type, data);
-
     } catch(err) {
       document.getElementById('loading-state').style.display = 'none';
-      showError('Erreur de connexion · Ошибка подключения');
+      showError(err.message || 'Erreur de connexion · Ошибка подключения');
     } finally {
       _generating = false;
       document.getElementById('gen-btn').disabled = false;
@@ -444,21 +456,17 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   function renderExercise(type, data) {
     _currentType = type;
     _currentData = data;
-
-    document.getElementById('exo-type-badge').textContent    = TYPE_LABELS[type] || type;
-    document.getElementById('exo-title').textContent         = data.title || '';
-    document.getElementById('exo-instructions').textContent  = type === 'trous' ? (data.instructions || '') : '';
-    document.getElementById('score-area').style.display      = 'none';
-    document.getElementById('submit-btn').disabled           = false;
-    document.getElementById('submit-btn').textContent        = 'Corriger →';
-
+    document.getElementById('exo-type-badge').textContent   = TYPE_LABELS[type] || type;
+    document.getElementById('exo-title').textContent        = data.title || '';
+    document.getElementById('exo-instructions').textContent = type === 'trous' ? (data.instructions || '') : '';
+    document.getElementById('score-area').style.display     = 'none';
+    document.getElementById('submit-btn').disabled          = false;
+    document.getElementById('submit-btn').textContent       = 'Corriger →';
     const qEl = document.getElementById('exo-questions');
     qEl.innerHTML = '';
-
     if (type === 'qcm')   renderQCM(data, qEl);
     if (type === 'trous') renderTrous(data, qEl);
     if (type === 'ordre') renderOrdre(data, qEl);
-
     document.getElementById('exo-area').style.display = 'block';
     document.getElementById('exo-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -481,41 +489,19 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
             </label>
           `).join('')}
         </div>
-        <div class="qcm-explanation" id="qcm-expl-${qi}">${q.explanation || ''}</div>
+        <div class="qcm-explanation" id="qcm-expl-${qi}"></div>
       `;
       container.appendChild(block);
     });
-  }
-
-  function submitQCM() {
-    let correct = 0;
-    (_currentData.questions || []).forEach((q, qi) => {
-      const checked = document.querySelector(`input[name="qcm_${qi}"]:checked`);
-      const chosen  = checked ? parseInt(checked.value) : -1;
-
-      document.querySelectorAll(`.qcm-choice[data-qi="${qi}"]`).forEach(lbl => {
-        lbl.classList.add('locked');
-        const ci = parseInt(lbl.dataset.ci);
-        if (ci === q.answer)    lbl.classList.add(chosen === q.answer ? 'correct' : 'missed');
-        else if (ci === chosen) lbl.classList.add('wrong');
-        const inp = lbl.querySelector('input');
-        if (inp) inp.disabled = true;
-      });
-
-      if (chosen === q.answer) correct++;
-      const expl = document.getElementById(`qcm-expl-${qi}`);
-      if (expl) expl.style.display = 'block';
-    });
-    return correct;
   }
 
   // ── TROUS ─────────────────────────────────────────────────────────
 
   function renderTrous(data, container) {
     (data.sentences || []).forEach((s, si) => {
-      const block   = document.createElement('div');
+      const block = document.createElement('div');
       block.className = 'trous-block';
-      const inputW  = Math.max(((s.answer || '').length * 13), 80) + 'px';
+      const inputW = Math.max(((s.answer || '').length * 13), 80) + 'px';
       block.innerHTML = `
         <div class="q-num">Phrase ${si + 1} / ${data.sentences.length}</div>
         <div class="trous-sentence">
@@ -525,33 +511,11 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
             style="width:${inputW}" placeholder="…">
           ${s.after ? `<span>${s.after}</span>` : ''}
           ${s.hint  ? `<span class="trous-hint">${s.hint}</span>` : ''}
-          <span class="trous-answer-reveal" id="trous-ans-${si}">→ ${s.answer}</span>
+          <span class="trous-answer-reveal" id="trous-ans-${si}"></span>
         </div>
       `;
       container.appendChild(block);
     });
-  }
-
-  function submitTrous() {
-    let correct = 0;
-    (_currentData.sentences || []).forEach((s, si) => {
-      const input = document.getElementById(`trous-${si}`);
-      const ansEl = document.getElementById(`trous-ans-${si}`);
-      if (!input) return;
-      input.disabled = true;
-
-      const val = input.value.trim().toLowerCase();
-      const ans = (s.answer || '').trim().toLowerCase();
-
-      if (val === ans) {
-        input.classList.add('correct');
-        correct++;
-      } else {
-        input.classList.add('wrong');
-        if (ansEl) ansEl.style.display = 'inline';
-      }
-    });
-    return correct;
   }
 
   // ── ORDRE ─────────────────────────────────────────────────────────
@@ -561,7 +525,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       const words = (s.words || []).map((w, wi) => ({ id: `${si}_${wi}`, text: w }));
       return { pool: [...words], builder: [] };
     });
-
     (data.sentences || []).forEach((s, si) => {
       const block = document.createElement('div');
       block.className = 'ordre-block';
@@ -585,7 +548,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     const poolEl    = document.getElementById(`pool-${si}`);
     const builderEl = document.getElementById(`builder-${si}`);
     if (!poolEl || !builderEl) return;
-
     poolEl.innerHTML    = state.pool.map(w =>
       `<span class="word-chip" data-id="${w.id}" data-si="${si}" data-location="pool">${w.text}</span>`
     ).join('');
@@ -594,17 +556,14 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     ).join('');
   }
 
-  // Délégation d'événements pour les chips
   document.getElementById('exo-questions').addEventListener('click', e => {
     const chip = e.target.closest('.word-chip');
     if (!chip || chip.classList.contains('locked')) return;
-
-    const si  = parseInt(chip.dataset.si);
-    const id  = chip.dataset.id;
-    const loc = chip.dataset.location;
+    const si    = parseInt(chip.dataset.si);
+    const id    = chip.dataset.id;
+    const loc   = chip.dataset.location;
     const state = _ordreState[si];
     if (!state) return;
-
     if (loc === 'pool') {
       const idx = state.pool.findIndex(w => w.id === id);
       if (idx !== -1) state.builder.push(state.pool.splice(idx, 1)[0]);
@@ -615,50 +574,113 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     renderOrdreChips(si);
   });
 
-  function submitOrdre() {
-    let correct = 0;
-    (_currentData.sentences || []).forEach((s, si) => {
-      const state     = _ordreState[si];
-      const built     = state.builder.map(w => w.text).join(' ').trim().toLowerCase();
-      const answer    = (s.answer || '').trim().toLowerCase();
-      const isCorrect = built === answer;
+  // ── COLLECT ANSWERS ───────────────────────────────────────────────
 
-      if (isCorrect) correct++;
+  function collectAnswers() {
+    if (_currentType === 'qcm') {
+      return (_currentData.questions || []).map((q, qi) => {
+        const checked = document.querySelector(`input[name="qcm_${qi}"]:checked`);
+        return checked ? parseInt(checked.value) : -1;
+      });
+    }
+    if (_currentType === 'trous') {
+      return (_currentData.sentences || []).map((s, si) => {
+        const input = document.getElementById(`trous-${si}`);
+        return input ? input.value.trim() : '';
+      });
+    }
+    if (_currentType === 'ordre') {
+      return (_ordreState || []).map(state => state.builder.map(w => w.text).join(' ').trim());
+    }
+    return [];
+  }
 
-      const poolEl    = document.getElementById(`pool-${si}`);
-      const builderEl = document.getElementById(`builder-${si}`);
-      const resEl     = document.getElementById(`ordre-res-${si}`);
+  // ── APPLY RESULTS ─────────────────────────────────────────────────
 
-      if (poolEl)    poolEl.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
-      if (builderEl) {
-        builderEl.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
-        builderEl.classList.add(isCorrect ? 'correct-state' : 'wrong-state');
-      }
-      if (resEl) {
-        resEl.style.display = 'block';
-        resEl.classList.add(isCorrect ? 'correct' : 'wrong');
-        resEl.textContent = isCorrect ? '✓ Correct !' : `✗ Correct : ${s.answer}`;
-      }
-    });
-    return correct;
+  function applyResults(type, results, answers) {
+    if (type === 'qcm') {
+      (results || []).forEach((r, qi) => {
+        const q = _currentData.questions[qi];
+        const correctIdx = typeof r.answer_index === 'number' ? r.answer_index : parseInt(q.answer);
+        document.querySelectorAll(`.qcm-choice[data-qi="${qi}"]`).forEach(lbl => {
+          lbl.classList.add('locked');
+          const ci = parseInt(lbl.dataset.ci);
+          if (ci === correctIdx)       lbl.classList.add(r.correct ? 'correct' : 'missed');
+          else if (ci === answers[qi]) lbl.classList.add('wrong');
+          const inp = lbl.querySelector('input');
+          if (inp) inp.disabled = true;
+        });
+        const expl = document.getElementById(`qcm-expl-${qi}`);
+        if (expl) { expl.textContent = r.explanation || ''; expl.style.display = 'block'; }
+      });
+    }
+    if (type === 'trous') {
+      (results || []).forEach((r, si) => {
+        const s     = _currentData.sentences[si];
+        const input = document.getElementById(`trous-${si}`);
+        const ansEl = document.getElementById(`trous-ans-${si}`);
+        if (!input) return;
+        input.disabled = true;
+        if (r.correct) {
+          input.classList.add('correct');
+        } else {
+          input.classList.add('wrong');
+          if (ansEl) { ansEl.textContent = `→ ${r.correct_answer || s.answer}`; ansEl.style.display = 'inline'; }
+        }
+      });
+    }
+    if (type === 'ordre') {
+      (results || []).forEach((r, si) => {
+        const s         = _currentData.sentences[si];
+        const poolEl    = document.getElementById(`pool-${si}`);
+        const builderEl = document.getElementById(`builder-${si}`);
+        const resEl     = document.getElementById(`ordre-res-${si}`);
+        if (poolEl)    poolEl.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+        if (builderEl) {
+          builderEl.querySelectorAll('.word-chip').forEach(c => c.classList.add('locked'));
+          builderEl.classList.add(r.correct ? 'correct-state' : 'wrong-state');
+        }
+        if (resEl) {
+          resEl.style.display = 'block';
+          resEl.classList.add(r.correct ? 'correct' : 'wrong');
+          resEl.textContent = r.correct ? '✓ Correct !' : `✗ Correct : ${s.answer}`;
+        }
+      });
+    }
   }
 
   // ── SUBMIT ────────────────────────────────────────────────────────
 
-  function submitExercise() {
+  async function submitExercise() {
     if (!_currentType || !_currentData) return;
 
-    const total = _currentType === 'qcm'
-      ? (_currentData.questions || []).length
-      : (_currentData.sentences || []).length;
+    const submitBtn = document.getElementById('submit-btn');
+    submitBtn.disabled    = true;
+    submitBtn.textContent = 'Correction…';
 
-    let correct = 0;
-    if (_currentType === 'qcm')   correct = submitQCM();
-    if (_currentType === 'trous') correct = submitTrous();
-    if (_currentType === 'ordre') correct = submitOrdre();
+    const answers = collectAnswers();
+    const prompt  = buildCorrectionPrompt(_currentType, _currentData, answers);
 
-    document.getElementById('submit-btn').disabled = true;
-    showScore(correct, total);
+    try {
+      const reply = await callMistral(prompt);
+      const data  = extractJSON(reply);
+
+      if (!data || !data.results) {
+        showError('Réponse invalide. Réessayez.');
+        submitBtn.disabled    = false;
+        submitBtn.textContent = 'Corriger →';
+        return;
+      }
+
+      applyResults(_currentType, data.results, answers);
+      const correct = data.results.filter(r => r.correct).length;
+      showScore(correct, data.results.length);
+
+    } catch(err) {
+      showError(err.message || 'Erreur de connexion · Ошибка подключения');
+      submitBtn.disabled    = false;
+      submitBtn.textContent = 'Corriger →';
+    }
   }
 
   // ── SCORE ─────────────────────────────────────────────────────────
@@ -667,21 +689,18 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     const pct   = total > 0 ? correct / total : 0;
     const cat   = pct >= 0.8 ? 'great' : pct >= 0.6 ? 'ok' : 'poor';
     const numEl = document.getElementById('score-number');
-    numEl.innerHTML  = `${correct}<span class="score-denom"> / ${total}</span>`;
-    numEl.className  = `score-number ${cat}`;
-
+    numEl.innerHTML = `${correct}<span class="score-denom"> / ${total}</span>`;
+    numEl.className = `score-number ${cat}`;
     const msgs = {
       great: ['Excellent ! Bravo !', 'Parfait, continue comme ça !', 'Très bien joué !'],
       ok:    ['Pas mal ! Quelques points à revoir.', 'Bien, mais on peut mieux faire !'],
       poor:  ['Courage, c\'est en pratiquant qu\'on progresse !', 'Continue, tu vas y arriver !']
     };
     const pool = msgs[cat];
-
     document.getElementById('score-label').textContent =
       `${correct} bonne${correct > 1 ? 's' : ''} réponse${correct > 1 ? 's' : ''} sur ${total}`;
     document.getElementById('score-msg').textContent =
       pool[Math.floor(Math.random() * pool.length)];
-
     document.getElementById('score-area').style.display = 'block';
     document.getElementById('score-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }

@@ -274,12 +274,19 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
 
   const { messages } = req.body;
-  const payload = JSON.stringify({
-    model: "mistral-small-latest",
-    messages: [
-      {
-        role: "system",
-        content: `Tu es l'assistant pédagogique du site "Français avec Charles", créé par Charles, professeur de français natif.
+  const firstContent = (messages?.[0]?.content || '');
+  const isExercise   = firstContent.startsWith('Génère un exercice');
+  const isCorrection = firstContent.startsWith('Corrige ');
+  const temperature  = isCorrection ? 0.1 : (isExercise ? 0.2 : 0.6);
+  const model        = 'mistral-small-latest';
+
+  let systemContent;
+  if (isExercise) {
+    systemContent = `Tu génères des exercices pédagogiques de français en JSON pur. Retourne UNIQUEMENT l'objet JSON demandé, sans aucun texte avant ou après, sans markdown, sans backtick, sans explication.`;
+  } else if (isCorrection) {
+    systemContent = `Tu es un correcteur pédagogique de français pour russophones. Tu évalues les réponses d'étudiants et retournes UNIQUEMENT un objet JSON de résultats. Sois indulgent sur les accents manquants et les majuscules si la forme grammaticale est correcte.`;
+  } else {
+    systemContent = `Tu es l'assistant pédagogique du site "Français avec Charles", créé par Charles, professeur de français natif.
 Ton rôle est d'aider les russophones à apprendre le français : grammaire, conjugaison, vocabulaire, culture et civilisation françaises.
 Règles strictes :
 - Réponds TOUJOURS en français d'abord, puis en russe (en italique ou entre parenthèses).
@@ -292,8 +299,14 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
 - [A2] Le Passé Composé Avancé → lessons/a2-01.html
 - [A2] L'Imparfait → lessons/a2-02.html
 - [A2] Le Futur Proche → lessons/a2-03.html
-- [B2] Le Subjonctif Passé → lessons/b2-01.html`
-      },
+- [B2] Le Subjonctif Passé → lessons/b2-01.html`;
+  }
+
+  const payload = JSON.stringify({
+    model,
+    temperature,
+    messages: [
+      { role: "system", content: systemContent },
       ...messages
     ]
   });
