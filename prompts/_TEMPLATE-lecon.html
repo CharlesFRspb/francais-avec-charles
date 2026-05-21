@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITRE_PAGE}} · Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1d29; --ink-soft: #3a3f52; --ink-faint: #6b7080;
+      --paper: #f4ecdc; --paper-warm: #ebe1cc; --paper-deep: #e2d6b9;
+      --burgundy: #6f1a2a; --burgundy-soft: #8b2c3e;
+      --ochre: #b8893a; --ochre-deep: #8e6822;
+      --bleu: #1e3a5f; --olive: #4a5d23; --rouge: #a8321a;
+      --line: rgba(26,29,41,0.16); --line-strong: rgba(26,29,41,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Newsreader', serif;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(184,137,58,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(111,26,42,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Fraunces', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 17px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(111,26,42,0.03); }
+    .bilingual-col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(111,26,42,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Hanken Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 14px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(184,137,58,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-style: italic; }
+    .piege-mark { font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(26,29,41,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(74,93,35,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(168,50,26,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(74,93,35,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(168,50,26,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Newsreader', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(111,26,42,0.04); }
+    .binary-btn[disabled] { cursor: not-allowed; }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(74,93,35,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(168,50,26,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Newsreader', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(111,26,42,0.04); }
+    .qcm-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn[disabled] { cursor: not-allowed; opacity: 0.75; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(74,93,35,0.15); color: var(--olive); font-weight: 600; opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(168,50,26,0.10); color: var(--rouge); opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(74,93,35,0.08); opacity: 1 !important; cursor: not-allowed !important; }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 16px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(111,26,42,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(184,137,58,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(74,93,35,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(168,50,26,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(244,236,220,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Newsreader', serif; font-style: italic; font-size: 21px; color: rgba(244,236,220,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(244,236,220,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(244,236,220,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(111,26,42,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(26,29,41,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Hanken Grotesk', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Newsreader', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(168,50,26,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  </style>
+<script type="module" src="../scripts/lesson-feedback.js"></script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">{{NIVEAU}}</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">¶</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>{{TITRE_H1}}</h1>
+    <p class="hero-subtitle">{{SOUS_TITRE_RU}}</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">{{NIVEAU}}</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">{{DUREE}}</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION I — INTRODUCTION -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">{{S1_H2}}</h2>
+    <p class="section-subtitle reveal">{{S1_SOUS_TITRE}}</p>
+    {{S1_BODY}}
+  </div>
+</section>
+
+<!-- SECTION II -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">{{S2_LABEL}}</span>
+    </div>
+    <h2 class="reveal">{{S2_H2}}</h2>
+    <p class="section-subtitle reveal">{{S2_SOUS_TITRE}}</p>
+    {{S2_BODY}}
+  </div>
+</section>
+
+<!-- SECTION III -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">III.</span>
+      <span class="section-label">{{S3_LABEL}}</span>
+    </div>
+    <h2 class="reveal">{{S3_H2}}</h2>
+    <p class="section-subtitle reveal">{{S3_SOUS_TITRE}}</p>
+    {{S3_BODY}}
+  </div>
+</section>
+
+<!-- SECTION IV — PIÈGES ET EXCEPTIONS -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal">{{S4_H2}}</h2>
+    <p class="section-subtitle reveal">{{S4_SOUS_TITRE}}</p>
+    {{S4_BODY}}
+  </div>
+</section>
+
+<!-- SECTION V — VIDÉO -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">V.</span>
+      <span class="section-label">Vidéo · Видео</span>
+    </div>
+    <h2 class="reveal">{{S5_H2}}</h2>
+    <p class="section-subtitle reveal">{{S5_SOUS_TITRE}}</p>
+
+    <div class="bilingual-block reveal" style="margin-bottom:24px;">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">À propos de la vidéo</div>
+        <p>{{VIDEO_INTRO_FR}}</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">О видео</div>
+        <p>{{VIDEO_INTRO_RU}}</p>
+      </div>
+    </div>
+
+    <div class="video-wrapper reveal">
+      <iframe src="https://www.youtube.com/embed/{{VIDEO_YOUTUBE_ID}}" allowfullscreen loading="lazy" title="{{VIDEO_TITRE}}"></iframe>
+    </div>
+    <p class="video-caption reveal"><em>{{VIDEO_CAPTION}}</em></p>
+  </div>
+</section>
+
+<!-- SECTION VI — EXERCICES -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">VI.</span>
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">Mettez en <em>pratique</em></h2>
+    <p class="section-subtitle reveal">Закрепите знания на практике</p>
+
+    <!-- EXERCICE A — À TROUS (verifyA) -->
+    <div class="exercise-block reveal" id="ex-a">
+      <div class="exercise-header">
+        <span class="exercise-title">{{EX_A_TITRE}}</span>
+        <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">{{EX_A_CONSIGNE}}</div>
+      <div class="exercise-body">
+        {{EX_A_ITEMS}}
+        <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-a">
+          <div class="score-banner-text" id="banner-a-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE B — CHOIX BINAIRE (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-b">
+      <div class="exercise-header">
+        <span class="exercise-title">{{EX_B_TITRE}}</span>
+        <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">{{EX_B_CONSIGNE}}</div>
+      <div class="exercise-body">
+        {{EX_B_ITEMS}}
+        <div class="score-banner" id="banner-b">
+          <div class="score-banner-text" id="banner-b-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE C — À TROUS (verifyC) -->
+    <div class="exercise-block reveal" id="ex-c">
+      <div class="exercise-header">
+        <span class="exercise-title">{{EX_C_TITRE}}</span>
+        <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">{{EX_C_CONSIGNE}}</div>
+      <div class="exercise-body">
+        {{EX_C_ITEMS}}
+        <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-c">
+          <div class="score-banner-text" id="banner-c-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE D — QCM (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-d">
+      <div class="exercise-header">
+        <span class="exercise-title">{{EX_D_TITRE}}</span>
+        <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">{{EX_D_CONSIGNE}}</div>
+      <div class="exercise-body">
+        {{EX_D_ITEMS}}
+        <div class="score-banner" id="banner-d">
+          <div class="score-banner-text" id="banner-d-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE E — TRADUCTION RU → FR (verifyE) -->
+    <div class="exercise-block reveal" id="ex-e">
+      <div class="exercise-header">
+        <span class="exercise-title">{{EX_E_TITRE}}</span>
+        <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">{{EX_E_CONSIGNE}}</div>
+      <div class="exercise-body">
+        {{EX_E_ITEMS}}
+        <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-e">
+          <div class="score-banner-text" id="banner-e-text"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉCAP FINAL -->
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  CONFIGURATION DE LA LEÇON
+// ─────────────────────────────────────────────────────────────────────────────
+const PROGRESS_ID = '{{PROGRESS_ID}}';
+const STORAGE_KEY = 'lesson_progress_' + PROGRESS_ID;
+const RECAP_TOTAL = 27;
+
+// ── SCORES ───────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── MESSAGES DE BILAN (génériques, par palier de réussite) ───────────────────
+const BANNER_MSGS = [
+  'Parfait, aucune faute ! · Отлично, без ошибок!',
+  'Très bien — presque parfait. · Очень хорошо — почти идеально.',
+  'Bien — quelques points à revoir. · Хорошо — есть что повторить.',
+  'À retravailler — relisez la leçon. · Стоит повторить — перечитайте урок.',
+  'Reprenez la section concernée. · Вернитесь к соответствующему разделу.'
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function norm(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").trim();
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(letter, score) {
+  const el = document.getElementById('score-' + letter.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + TOTALS[letter];
+}
+function bannerMessage(score, total) {
+  const pct = score / total;
+  if (pct >= 1)    return BANNER_MSGS[0];
+  if (pct >= 0.83) return BANNER_MSGS[1];
+  if (pct >= 0.66) return BANNER_MSGS[2];
+  if (pct >= 0.33) return BANNER_MSGS[3];
+  return BANNER_MSGS[4];
+}
+function showBanner(letter, score) {
+  const low = letter.toLowerCase();
+  const b = document.getElementById('banner-' + low);
+  b.classList.add('visible');
+  document.getElementById('banner-' + low + '-text').textContent =
+    score + '/' + TOTALS[letter] + ' — ' + bannerMessage(score, TOTALS[letter]);
+}
+
+// ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+function verifyFill(letter, data) {
+  let score = 0;
+  data.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      markInput(inp, norm(document.getElementById(inp).value) === item.answers[i]);
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores[letter] = score;
+  done[letter] = true;
+  updateScoreDisplay(letter, score);
+  showBanner(letter, score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+const aData = {{DATA_A}};
+const cData = {{DATA_C}};
+function verifyA() { verifyFill('A', aData); }
+function verifyC() { verifyFill('C', cData); }
+
+// ── EXERCICE B — CHOIX BINAIRE ───────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {{FEEDBACKS_B}};
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  container.querySelectorAll('.binary-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect) b.classList.add('reveal-ok');
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  updateScoreDisplay('B', scores.B);
+  if (Object.keys(bAnswered).length >= TOTALS.B) {
+    done.B = true;
+    showBanner('B', scores.B);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE D — QCM ─────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {{FEEDBACKS_D}};
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  updateScoreDisplay('D', scores.D);
+  if (Object.keys(dAnswered).length >= TOTALS.D) {
+    done.D = true;
+    showBanner('D', scores.D);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
+const eChecks = {{CHECKS_E}};
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.disabled = true;
+    setFeedback(item.id, ok, ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`);
+  });
+  scores.E = score;
+  done.E = true;
+  updateScoreDisplay('E', score);
+  showBanner('E', score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+// ── SCORE TOTAL ──────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / RECAP_TOTAL;
+  let msg;
+  if (pct >= 0.92)      msg = 'Excellent ! · Превосходно !';
+  else if (pct >= 0.74) msg = 'Très bien ! · Очень хорошо !';
+  else if (pct >= 0.55) msg = 'Bien ! · Хорошо !';
+  else if (pct >= 0.33) msg = 'Continuez à pratiquer. · Продолжайте практиковать.';
+  else                  msg = 'Recommencez la leçon. · Пройдите урок заново.';
+  document.getElementById('recap-message').innerHTML =
+    `<strong>${msg}</strong><br><em>Score : ${total} / ${RECAP_TOTAL}</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RECOMMENCER ──────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── SAUVEGARDE LOCALE ────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('nav-resume-badge').style.display = 'inline-block';
+    }
+  } catch(e) {}
+});
+
+// ── ANIMATIONS REVEAL ────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('revealed'); revealObs.unobserve(el); });
+}, 200);
+
+// ── AUTO-SAUVEGARDE ──────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', '{{PROGRESS_ID}}'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+</script>
+
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">50 messages/jour</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+  const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 50;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  });
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        addChatMessage(data.error || 'Erreur serveur', 'error');
+      } else {
+        addChatMessage(data.reply, 'bot');
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatRemaining = data.remaining;
+        document.getElementById('chat-limit-label').textContent = chatRemaining + ' message' + (chatRemaining > 1 ? 's' : '') + ' restant' + (chatRemaining > 1 ? 's' : '');
+      }
+    } catch(e) {
+      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>
