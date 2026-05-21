@@ -329,7 +329,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
   function buildPrompt(theme, type) {
     if (type === 'qcm') {
-      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLES : 1) Toutes les questions portent EXACTEMENT sur "${theme}" — si c'est un temps verbal, tous les choix utilisent ce temps uniquement. 2) Les 3 mauvais choix sont CLAIREMENT incorrects grammaticalement (mauvaise personne, mauvais accord, mauvais temps) — aucun choix ambigu. 3) Chaque choix fait 1 à 5 mots, longueurs cohérentes. 4) VARIÉTÉ : 5 sujets différents (je/tu/il/elle/nous/vous/ils/noms propres), 5 contextes différents, premier mot différent à chaque phrase. 5) NE METS PAS la bonne réponse dans le JSON. Retourne UNIQUEMENT ce JSON avec exactement 5 questions (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Q1 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q2 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q3 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q4 avec ___","choices":["c0","c1","c2","c3"]},{"q":"Q5 avec ___","choices":["c0","c1","c2","c3"]}]}`;
+      return `Génère un exercice QCM de 5 questions sur le thème "${theme}" pour des apprenants russophones. RÈGLES : 1) Toutes les questions portent EXACTEMENT sur "${theme}" — si c'est un temps verbal, tous les choix utilisent ce temps uniquement. 2) Les 3 mauvais choix sont CLAIREMENT incorrects grammaticalement (mauvaise personne, mauvais accord, mauvais temps) — aucun choix ambigu. 3) Chaque choix fait 1 à 5 mots, longueurs cohérentes. 4) VARIÉTÉ : 5 sujets différents (je/tu/il/elle/nous/vous/ils/noms propres), 5 contextes différents, premier mot différent à chaque phrase. 5) "answer_index" est l'index (0, 1, 2 ou 3) du seul choix grammaticalement correct — distribue les positions variées sur les 5 questions (pas toujours le même index). Retourne UNIQUEMENT ce JSON avec exactement 5 questions (zéro markdown, zéro texte avant ou après) : {"title":"...","questions":[{"q":"Q1 avec ___","choices":["c0","c1","c2","c3"],"answer_index":1,"explanation":"explication courte en français"},{"q":"Q2 avec ___","choices":["c0","c1","c2","c3"],"answer_index":3,"explanation":"..."},{"q":"Q3 avec ___","choices":["c0","c1","c2","c3"],"answer_index":0,"explanation":"..."},{"q":"Q4 avec ___","choices":["c0","c1","c2","c3"],"answer_index":2,"explanation":"..."},{"q":"Q5 avec ___","choices":["c0","c1","c2","c3"],"answer_index":1,"explanation":"..."}]}`;
     }
     if (type === 'trous') {
       return `Génère un exercice de texte à trou de 5 phrases sur le thème "${theme}" pour des apprenants russophones. RÈGLES : "before" = contexte avant le blanc (OBLIGATOIREMENT au moins 2 mots, sans espace final), "answer" = 1 à 4 mots SANS ponctuation, "after" = texte après le blanc (inclut la ponctuation qui suit), "hint" = indice grammatical court entre parenthèses. Retourne UNIQUEMENT ce JSON avec exactement 5 phrases (zéro markdown, zéro texte avant ou après) : {"title":"...","instructions":"Complétez avec la bonne forme.","sentences":[{"before":"Elle","answer":"est allée","after":" au marché.","hint":"(passé composé)"},{"before":"Nous","answer":"avons mangé","after":" une pizza.","hint":"(passé composé)"},{"before":"Tu","answer":"as fini","after":" ton devoir ?","hint":"(passé composé)"},{"before":"Ils","answer":"sont partis","after":" en vacances.","hint":"(passé composé)"},{"before":"J'","answer":"ai vu","after":" ce film hier.","hint":"(passé composé)"}]}`;
@@ -369,7 +369,12 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   function validateGenerated(type, data) {
     if (type === 'qcm') {
       return Array.isArray(data.questions) && data.questions.length >= 3 &&
-        data.questions.every(q => typeof q.q === 'string' && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(c => typeof c === 'string' && c.length > 0));
+        data.questions.every(q =>
+          typeof q.q === 'string' &&
+          Array.isArray(q.choices) && q.choices.length === 4 &&
+          q.choices.every(c => typeof c === 'string' && c.length > 0) &&
+          typeof q.answer_index === 'number' && q.answer_index >= 0 && q.answer_index <= 3
+        );
     }
     if (type === 'trous') {
       return Array.isArray(data.sentences) && data.sentences.length >= 3 &&
@@ -680,36 +685,43 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     submitBtn.textContent = 'Correction…';
 
     const answers = collectAnswers();
-    const theme   = document.getElementById('theme-select').value;
-    const prompt  = buildCorrectionPrompt(_currentType, _currentData, answers, theme);
 
     try {
-      const reply = await callMistral(prompt);
-      const data  = extractJSON(reply);
+      let results;
 
-      if (!data || !data.results) {
-        showError('Réponse invalide. Réessayez.');
-        submitBtn.disabled    = false;
-        submitBtn.textContent = 'Corriger →';
-        return;
-      }
-
-      const total   = _currentType === 'qcm' ? (_currentData.questions || []).length : (_currentData.sentences || []).length;
-      const results = [...data.results];
-      while (results.length < total) results.push({ correct: false, answer_index: -1, explanation: '' });
-
-      // QCM : recalcule r.correct depuis answer_index — évite les contradictions du modèle
       if (_currentType === 'qcm') {
-        results.forEach((r, i) => {
-          if (typeof r.answer_index === 'number' && r.answer_index >= 0) {
-            r.correct = (r.answer_index === answers[i]);
-          }
-        });
+        // QCM : correction client-side — answer_index vient du JSON généré par large, déterministe
+        results = (_currentData.questions || []).map((q, qi) => ({
+          correct:      answers[qi] === q.answer_index,
+          answer_index: q.answer_index,
+          explanation:  q.explanation || ''
+        }));
+
+      } else {
+        // Trous / ordre : correction IA pour tolérance accents et ponctuation
+        const theme  = document.getElementById('theme-select').value;
+        const prompt = buildCorrectionPrompt(_currentType, _currentData, answers, theme);
+        const reply  = await callMistral(prompt);
+        const data   = extractJSON(reply);
+
+        if (!data || !data.results) {
+          showError('Réponse invalide. Réessayez.');
+          submitBtn.disabled    = false;
+          submitBtn.textContent = 'Corriger →';
+          return;
+        }
+
+        const total = (_currentData.sentences || []).length;
+        results = [...data.results];
+        while (results.length < total) results.push({ correct: false, explanation: '' });
       }
+
+      const total = _currentType === 'qcm'
+        ? (_currentData.questions  || []).length
+        : (_currentData.sentences  || []).length;
 
       applyResults(_currentType, results, answers);
-      const correct = results.filter(r => r.correct).length;
-      showScore(correct, total);
+      showScore(results.filter(r => r.correct).length, total);
 
     } catch(err) {
       showError(err.message || 'Erreur de connexion · Ошибка подключения');
