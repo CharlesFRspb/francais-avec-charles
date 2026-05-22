@@ -59,6 +59,13 @@
   .field input { width: 100%; font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; color: var(--ink); background: transparent; border: none; border-bottom: 1px solid rgba(26,29,41,0.35); padding: 10px 0; outline: none; border-radius: 0; transition: border-color 0.2s; }
   .field input::placeholder { color: var(--ink-faint); font-style: italic; }
   .field input:focus { border-bottom-color: var(--burgundy); background: rgba(111,26,42,0.02); }
+  .field input:-webkit-autofill,
+  .field input:-webkit-autofill:hover,
+  .field input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px var(--paper) inset;
+    -webkit-text-fill-color: var(--ink);
+    transition: background-color 5000s ease-in-out 0s;
+  }
   .field.error input { border-bottom-color: var(--rouge); }
   .field-error-msg { font-family: 'Newsreader', serif; font-style: italic; font-size: 14px; color: var(--rouge); margin-top: 8px; display: none; }
   .field.error .field-error-msg { display: block; }
