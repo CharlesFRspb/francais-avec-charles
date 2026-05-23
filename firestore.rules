@@ -53,5 +53,16 @@ service cloud.firestore {
     match /chat_limits/{docId} {
       allow read, write: if request.auth != null;
     }
+
+    // Limites de roleplay (compteur séparé)
+    match /roleplay_limits/{docId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Historique des sessions de roleplay
+    match /users/{uid}/roleplays/{sessionId} {
+      allow read, write: if isOwner(uid);
+      allow read: if isTeacher() || isAdmin();
+    }
   }
 }

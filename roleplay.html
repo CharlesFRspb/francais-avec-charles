@@ -257,9 +257,12 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const app = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", authDomain:"francais-avec-charles.firebaseapp.com", projectId:"francais-avec-charles", storageBucket:"francais-avec-charles.firebasestorage.app", messagingSenderId:"782000189020", appId:"1:782000189020:web:910e722b7e4f2524778099" });
 const auth = getAuth(app);
+const db = getFirestore(app);
+let sessionStartedAt = null;
 const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
 
 // V1 : 12 scénarios, 3 par niveau, catégories variées
@@ -383,6 +386,7 @@ window.startSession = (id) => {
   conversation = [];
   userMsgCount = 0;
   suggestedFinish = false;
+  sessionStartedAt = Date.now();
   document.getElementById('btn-finish').classList.remove('suggest');
   closeModal();
   showScreen('screen-session');
@@ -554,8 +558,30 @@ async function fetchDebrief() {
   }
 }
 
+async function saveDebrief(d) {
+  if (!auth.currentUser || !currentScenario) return;
+  try {
+    await addDoc(collection(db, `users/${auth.currentUser.uid}/roleplays`), {
+      scenario_id: currentScenario.id,
+      scenario_title_fr: currentScenario.title_fr,
+      level: currentScenario.level,
+      category: currentScenario.category,
+      started_at: sessionStartedAt ? new Date(sessionStartedAt) : null,
+      completed_at: serverTimestamp(),
+      messages_count: userMsgCount,
+      score_global: d.score_global ?? null,
+      objectives_total: currentScenario.objectives.length,
+      objectives_met: (d.objectifs_atteints || []).filter(Boolean).length,
+      errors_count: (d.erreurs || []).length
+    });
+  } catch (e) {
+    console.warn('Sauvegarde Firestore échouée :', e);
+  }
+}
+
 function renderDebrief(d) {
   document.getElementById('debrief-score').textContent = d.score_global ?? '—';
+  saveDebrief(d);
   const objsHtml = currentScenario.objectives_ru.map((o, i) => {
     const met = d.objectifs_atteints?.[i];
     return `<div class="debrief-obj ${met ? 'met' : 'unmet'}"><span class="check">${met ? '✓' : '✗'}</span><span>${o}</span></div>`;

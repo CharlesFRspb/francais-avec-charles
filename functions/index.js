@@ -12,6 +12,7 @@ initializeApp();
 const db = getFirestore();
 
 const DAILY_LIMIT = 50;
+const ROLEPLAY_DAILY_LIMIT = 80; // ~5 scénarios complets/jour (≈15 msg + 1 debrief)
 
 // Vérifie que l'appelant est un professeur
 async function requireTeacher(req, res) {
@@ -264,25 +265,31 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
     return res.status(401).json({ error: "Non autorisé" });
   }
 
-  const today = new Date().toISOString().slice(0, 10);
-  const counterRef = db.collection("chat_limits").doc(`${uid}_${today}`);
-  const counterSnap = await counterRef.get();
-  const count = counterSnap.exists ? counterSnap.data().count : 0;
-
-  if (count >= DAILY_LIMIT) {
-    return res.status(429).json({
-      error: `Limite de ${DAILY_LIMIT} messages par jour atteinte. Revenez demain · Лимит ${DAILY_LIMIT} сообщений в день исчерпан.`
-    });
-  }
-
-  await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
-
   const { messages, roleplaySystem } = req.body;
   const firstContent = (messages?.[0]?.content || '');
   const isExercise   = firstContent.startsWith('Génère un exercice');
   const isCorrection = firstContent.startsWith('Corrige ');
   const isRoleplay   = !!roleplaySystem;
   const isDebrief    = firstContent.startsWith('[DEBRIEF]');
+
+  // Compteur séparé pour le roleplay (immersion + debrief)
+  const isRoleplayUsage = isRoleplay || isDebrief;
+  const today = new Date().toISOString().slice(0, 10);
+  const counterCol = isRoleplayUsage ? "roleplay_limits" : "chat_limits";
+  const counterLimit = isRoleplayUsage ? ROLEPLAY_DAILY_LIMIT : DAILY_LIMIT;
+  const counterRef = db.collection(counterCol).doc(`${uid}_${today}`);
+  const counterSnap = await counterRef.get();
+  const count = counterSnap.exists ? counterSnap.data().count : 0;
+
+  if (count >= counterLimit) {
+    const kindFr = isRoleplayUsage ? "messages de roleplay" : "messages";
+    const kindRu = isRoleplayUsage ? "сообщений в роли" : "сообщений";
+    return res.status(429).json({
+      error: `Limite de ${counterLimit} ${kindFr} par jour atteinte. Revenez demain · Лимит ${counterLimit} ${kindRu} в день исчерпан.`
+    });
+  }
+
+  await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
   const temperature  = isCorrection ? 0.1 : (isDebrief ? 0.2 : (isRoleplay ? 0.8 : 0.6));
   const model        = isExercise ? 'mistral-large-latest' : 'mistral-small-latest';
 
