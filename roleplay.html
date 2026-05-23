@@ -100,6 +100,10 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 .msg.user{justify-content:flex-end;}
 .msg.user .msg-bubble{background:var(--burgundy);color:var(--paper);border-bottom-right-radius:4px;}
 .msg.typing .msg-bubble{font-style:italic;color:var(--ink-faint);background:var(--paper-warm);}
+.msg.system .msg-bubble{background:rgba(184,137,58,.15);border:1px dashed var(--ochre);color:var(--ochre-deep);font-style:italic;font-size:14px;max-width:90%;text-align:center;margin:0 auto;}
+.msg.system{justify-content:center;}
+@keyframes pulse-finish{0%,100%{box-shadow:0 0 0 0 rgba(111,26,42,0);}50%{box-shadow:0 0 0 6px rgba(111,26,42,.15);}}
+.btn-finish.suggest{background:var(--burgundy);color:var(--paper);animation:pulse-finish 1.8s ease-in-out infinite;}
 
 .chat-input{display:flex;gap:10px;padding:16px 20px;border-top:1px solid var(--line);background:var(--paper-warm);}
 .chat-input input{flex:1;padding:11px 16px;border:1px solid var(--line);border-radius:10px;font-family:'Newsreader',serif;font-size:16px;background:var(--paper);color:var(--ink);}
@@ -266,6 +270,9 @@ let authToken = null;
 let currentScenario = null;
 let conversation = [];
 let isSending = false;
+let userMsgCount = 0;
+let suggestedFinish = false;
+const SUGGEST_FINISH_AFTER = 15;
 
 // AUTH
 onAuthStateChanged(auth, async user => {
@@ -365,6 +372,9 @@ window.startSession = (id) => {
   currentScenario = SCENARIOS.find(x => x.id === id);
   if (!currentScenario) return;
   conversation = [];
+  userMsgCount = 0;
+  suggestedFinish = false;
+  document.getElementById('btn-finish').classList.remove('suggest');
   closeModal();
   showScreen('screen-session');
 
@@ -414,6 +424,7 @@ ${s.objectives.map((o,i) => `${i+1}. ${o}`).join('\n')}`;
 async function sendMessage(text) {
   appendMessage('user', text);
   conversation.push({ role: 'user', content: text });
+  userMsgCount++;
 
   const typingDiv = appendMessage('ai', '...');
   typingDiv.classList.add('typing');
@@ -437,6 +448,13 @@ async function sendMessage(text) {
     const reply = data.reply || data.content || data.choices?.[0]?.message?.content || '...';
     appendMessage('ai', reply);
     conversation.push({ role: 'assistant', content: reply });
+
+    // Suggérer de terminer après 15 messages utilisateur (une seule fois)
+    if (!suggestedFinish && userMsgCount >= SUGGEST_FINISH_AFTER) {
+      suggestedFinish = true;
+      appendMessage('system', '💡 La scène est bien avancée. Vous pouvez continuer si vous voulez, ou cliquer sur "Terminer" pour obtenir votre debrief. · Сцена уже хорошо развита. Можно продолжить или нажать «Terminer», чтобы получить разбор.');
+      document.getElementById('btn-finish').classList.add('suggest');
+    }
   } catch (err) {
     typingDiv.remove();
     appendMessage('ai', '⚠ Erreur réseau : ' + err.message);
