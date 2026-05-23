@@ -119,7 +119,12 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 .side-card li::before{content:'○';position:absolute;left:0;color:var(--ink-faint);font-size:13px;}
 .side-card li.done{color:var(--ink-faint);text-decoration:line-through;}
 .side-card li.done::before{content:'●';color:var(--olive);}
+.side-card li.just-done{animation:flash-done .6s ease-out;}
+@keyframes flash-done{0%{background:rgba(74,93,35,.25);}100%{background:transparent;}}
 .side-card .setting-ru{font-size:13px;color:var(--ink-soft);font-style:italic;line-height:1.5;}
+.btn-recheck{margin-top:14px;width:100%;padding:8px 12px;background:transparent;border:1px solid var(--line);color:var(--ink-faint);font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.15em;border-radius:6px;cursor:pointer;transition:all .2s;}
+.btn-recheck:hover{border-color:var(--ochre);color:var(--ochre-deep);}
+.btn-recheck:disabled{opacity:.5;cursor:wait;}
 
 /* DEBRIEF SCREEN */
 .debrief-wrap{padding:48px 0 80px;max-width:780px;margin:0 auto;}
@@ -217,6 +222,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
         <div class="side-card">
           <h4>Objectifs · Цели</h4>
           <ul id="sidebar-objectives"></ul>
+          <button class="btn-recheck" id="btn-recheck" type="button">↻ Re-vérifier · Перепроверить</button>
         </div>
       </aside>
     </div>
@@ -264,6 +270,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 let sessionStartedAt = null;
 const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
+const GROQ_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/groqChat';
 
 // V1 : 12 scénarios, 3 par niveau, catégories variées
 const ACTIVE_IDS = [
@@ -284,7 +291,18 @@ let conversation = [];
 let isSending = false;
 let userMsgCount = 0;
 let suggestedFinish = false;
+let allObjectivesNudged = false;
+let objectivePacks = null; // [{keywords, expressions, min_match}, ...]
+let objectivesState = [];  // [bool, bool, ...]
 const SUGGEST_FINISH_AFTER = 15;
+
+// Normalise pour le matching : lowercase, sans accents, espaces compactés
+function normalize(s) {
+  return s.toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9\s']/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
 
 // AUTH
 onAuthStateChanged(auth, async user => {
@@ -386,7 +404,10 @@ window.startSession = (id) => {
   conversation = [];
   userMsgCount = 0;
   suggestedFinish = false;
+  allObjectivesNudged = false;
   sessionStartedAt = Date.now();
+  objectivePacks = null;
+  objectivesState = new Array(currentScenario.objectives.length).fill(false);
   document.getElementById('btn-finish').classList.remove('suggest');
   closeModal();
   showScreen('screen-session');
@@ -403,7 +424,139 @@ window.startSession = (id) => {
   appendMessage('ai', currentScenario.opening_line);
   conversation.push({ role: 'assistant', content: currentScenario.opening_line });
   document.getElementById('chat-input').focus();
+
+  // Génère les packs de mots-clés en tâche de fond (non bloquant)
+  fetchObjectivePacks();
 };
+
+async function fetchObjectivePacks() {
+  if (!currentScenario) return;
+  try {
+    if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+    const prompt = `Pour ce scénario de roleplay de français langue étrangère (niveau ${currentScenario.level}), génère pour CHAQUE objectif un pack de mots-clés et expressions que l'étudiant russophone est susceptible d'utiliser en français pour accomplir cet objectif.
+
+Scénario : "${currentScenario.title_fr}"
+Personnage IA : ${currentScenario.ai_character}
+
+Objectifs (dans l'ordre) :
+${currentScenario.objectives.map((o, i) => `${i+1}. ${o}`).join('\n')}
+
+Pour chaque objectif fournis :
+- 4 à 8 "keywords" : mots-clés en français (noms, verbes à l'infinitif ou conjugaisons fréquentes, expressions courtes essentielles)
+- 3 à 5 "expressions" : formulations complètes typiques en français
+- "min_match" : nombre minimal de termes du pack à détecter pour considérer l'objectif atteint (1 si l'objectif tient à un mot unique très spécifique, 2 sinon)
+
+Toutes les valeurs doivent être en français. Sois généreux sur les variantes (familier/formel, conjugaisons, synonymes naturels).
+
+Renvoie UNIQUEMENT un JSON STRICT au format :
+{"packs":[{"keywords":["mot1","mot2"],"expressions":["expr1","expr2"],"min_match":2}]}
+
+Le tableau "packs" doit contenir exactement ${currentScenario.objectives.length} éléments dans l'ordre des objectifs.`;
+
+    const res = await fetch(GROQ_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: prompt }],
+        systemPrompt: 'Tu génères des packs de vocabulaire pour la détection d\'objectifs en roleplay FLE. Réponds UNIQUEMENT en JSON valide.'
+      })
+    });
+    if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+    const data = await res.json();
+    const parsed = extractJSON(data.reply || '');
+    if (!parsed?.packs || parsed.packs.length !== currentScenario.objectives.length) {
+      console.warn('Packs invalides, détection désactivée', parsed);
+      return;
+    }
+    objectivePacks = parsed.packs;
+    // Pré-check : si l'opening line de l'IA a déjà introduit du contexte qui valide un objectif lié à l'utilisateur (rare)
+    // → non, on ne check que sur user
+  } catch (e) {
+    console.warn('Échec génération packs :', e.message);
+  }
+}
+
+function checkObjectivesAgainst(userText) {
+  if (!objectivePacks) return;
+  const norm = normalize(userText);
+  let changed = false;
+  objectivePacks.forEach((pack, i) => {
+    if (objectivesState[i]) return; // déjà atteint
+    const terms = [...(pack.keywords || []), ...(pack.expressions || [])];
+    const min = pack.min_match || 1;
+    const hits = terms.filter(t => norm.includes(normalize(t))).length;
+    if (hits >= min) {
+      objectivesState[i] = true;
+      changed = true;
+      flashObjective(i);
+    }
+  });
+  if (changed) updateObjectivesUI();
+}
+
+function updateObjectivesUI() {
+  const lis = document.querySelectorAll('#sidebar-objectives li');
+  lis.forEach((li, i) => {
+    li.classList.toggle('done', !!objectivesState[i]);
+  });
+  // Tous atteints → nudge unique
+  if (!allObjectivesNudged && objectivesState.length > 0 && objectivesState.every(Boolean)) {
+    allObjectivesNudged = true;
+    appendMessage('system', '🎯 Tous les objectifs atteints ! Concluez naturellement (au revoir, etc.) puis cliquez sur "Terminer". · Все цели достигнуты! Завершите разговор естественно и нажмите «Terminer».');
+    document.getElementById('btn-finish').classList.add('suggest');
+  }
+}
+
+function flashObjective(i) {
+  const li = document.querySelectorAll('#sidebar-objectives li')[i];
+  if (!li) return;
+  li.classList.add('just-done');
+  setTimeout(() => li.classList.remove('just-done'), 700);
+}
+
+// Bouton "Re-vérifier" : appel Groq pour évaluer la conversation
+document.getElementById('btn-recheck').addEventListener('click', async () => {
+  if (userMsgCount === 0) return;
+  const btn = document.getElementById('btn-recheck');
+  btn.disabled = true;
+  btn.textContent = '⏳ Vérification...';
+  try {
+    if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+    const userMsgs = conversation.filter(m => m.role === 'user').map((m, i) => `${i+1}. "${m.content}"`).join('\n');
+    const prompt = `Voici les messages d'un étudiant russophone (niveau ${currentScenario.level}) dans un roleplay :
+
+${userMsgs}
+
+Objectifs à évaluer (booléen pour chaque) :
+${currentScenario.objectives.map((o, i) => `${i+1}. ${o}`).join('\n')}
+
+Pour chaque objectif, dis si l'étudiant l'a atteint (true) ou non (false) à partir de l'ensemble de ses messages. Sois tolérant : si l'idée est exprimée même imparfaitement, c'est atteint.
+
+Renvoie UNIQUEMENT : {"achieved":[true,false,true,...]} avec exactement ${currentScenario.objectives.length} valeurs.`;
+    const res = await fetch(GROQ_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: prompt }],
+        systemPrompt: 'Tu évalues l\'atteinte d\'objectifs en roleplay FLE. Réponds UNIQUEMENT en JSON.'
+      })
+    });
+    if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+    const data = await res.json();
+    const parsed = extractJSON(data.reply || '');
+    if (Array.isArray(parsed?.achieved) && parsed.achieved.length === currentScenario.objectives.length) {
+      parsed.achieved.forEach((v, i) => {
+        if (v && !objectivesState[i]) { objectivesState[i] = true; flashObjective(i); }
+      });
+      updateObjectivesUI();
+    }
+  } catch (e) {
+    console.warn('Re-vérif échouée :', e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '↻ Re-vérifier · Перепроверить';
+  }
+});
 
 function appendMessage(who, text) {
   const area = document.getElementById('chat-area');
@@ -438,6 +591,7 @@ async function sendMessage(text) {
   appendMessage('user', text);
   conversation.push({ role: 'user', content: text });
   userMsgCount++;
+  checkObjectivesAgainst(text);
 
   const typingDiv = appendMessage('ai', '...');
   typingDiv.classList.add('typing');

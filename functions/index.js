@@ -363,6 +363,77 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
   mistralReq.end();
 });
 
+// Groq / Llama 3.3 70B — pour les tâches utilitaires structurées (génération de packs, vérification d'objectifs)
+// Soulage Mistral des appels non-conversationnels
+const GROQ_DAILY_LIMIT = 200;
+exports.groqChat = onRequest({ cors: true }, async (req, res) => {
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+
+  const authHeader = req.headers.authorization || "";
+  const token = authHeader.replace("Bearer ", "");
+  let uid;
+  try {
+    const decoded = await getAuth().verifyIdToken(token);
+    uid = decoded.uid;
+  } catch {
+    return res.status(401).json({ error: "Non autorisé" });
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const counterRef = db.collection("groq_limits").doc(`${uid}_${today}`);
+  const counterSnap = await counterRef.get();
+  const count = counterSnap.exists ? counterSnap.data().count : 0;
+  if (count >= GROQ_DAILY_LIMIT) {
+    return res.status(429).json({ error: `Limite quotidienne Groq atteinte (${GROQ_DAILY_LIMIT}).` });
+  }
+  await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
+
+  const { messages, systemPrompt } = req.body;
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: "messages manquant" });
+  }
+
+  const finalMessages = systemPrompt
+    ? [{ role: "system", content: systemPrompt }, ...messages]
+    : messages;
+
+  const payload = JSON.stringify({
+    model: "llama-3.3-70b-versatile",
+    temperature: 0.2,
+    messages: finalMessages,
+    response_format: { type: "json_object" }
+  });
+
+  const options = {
+    hostname: "api.groq.com",
+    path: "/openai/v1/chat/completions",
+    method: "POST",
+    timeout: 25000,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${process.env.GROQ_KEY}`
+    }
+  };
+
+  const groqReq = https.request(options, (groqRes) => {
+    let data = "";
+    groqRes.on("data", chunk => data += chunk);
+    groqRes.on("end", () => {
+      try {
+        const json = JSON.parse(data);
+        const reply = json.choices?.[0]?.message?.content || "";
+        res.json({ reply });
+      } catch {
+        if (!res.headersSent) res.status(500).json({ error: "Erreur Groq" });
+      }
+    });
+  });
+  groqReq.on("timeout", () => { groqReq.destroy(); if (!res.headersSent) res.status(504).json({ error: "Timeout Groq" }); });
+  groqReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau Groq" }); });
+  groqReq.write(payload);
+  groqReq.end();
+});
+
 // Chat privé — Mistral Large, outil personnel (interface HTML locale)
 exports.chatPrive = onRequest(async (req, res) => {
   // CORS explicite : autorise les pages locales (file://, origine "null")

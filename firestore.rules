@@ -59,6 +59,11 @@ service cloud.firestore {
       allow read, write: if request.auth != null;
     }
 
+    // Limites Groq (pack generation + vérification d'objectifs)
+    match /groq_limits/{docId} {
+      allow read, write: if request.auth != null;
+    }
+
     // Historique des sessions de roleplay
     match /users/{uid}/roleplays/{sessionId} {
       allow read, write: if isOwner(uid);
