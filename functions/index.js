@@ -277,15 +277,21 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
 
   await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
 
-  const { messages } = req.body;
+  const { messages, roleplaySystem } = req.body;
   const firstContent = (messages?.[0]?.content || '');
   const isExercise   = firstContent.startsWith('Génère un exercice');
   const isCorrection = firstContent.startsWith('Corrige ');
-  const temperature  = isCorrection ? 0.1 : (isExercise ? 0.6 : 0.6);
+  const isRoleplay   = !!roleplaySystem;
+  const isDebrief    = firstContent.startsWith('[DEBRIEF]');
+  const temperature  = isCorrection ? 0.1 : (isDebrief ? 0.2 : (isRoleplay ? 0.8 : 0.6));
   const model        = isExercise ? 'mistral-large-latest' : 'mistral-small-latest';
 
   let systemContent;
-  if (isExercise) {
+  if (isRoleplay) {
+    systemContent = roleplaySystem;
+  } else if (isDebrief) {
+    systemContent = `Tu es un professeur de FLE expérimenté. Tu analyses les performances d'un étudiant russophone après un roleplay et tu renvoies UNIQUEMENT un objet JSON valide, sans markdown, sans backtick, sans texte autour.`;
+  } else if (isExercise) {
     systemContent = `Tu génères des exercices pédagogiques de français en JSON pur. Retourne UNIQUEMENT l'objet JSON demandé, sans aucun texte avant ou après, sans markdown, sans backtick, sans explication.`;
   } else if (isCorrection) {
     systemContent = `Tu es un correcteur pédagogique de français pour russophones. Tu évalues les réponses d'étudiants et retournes UNIQUEMENT un objet JSON de résultats. Sois indulgent sur les accents manquants et les majuscules si la forme grammaticale est correcte.`;
