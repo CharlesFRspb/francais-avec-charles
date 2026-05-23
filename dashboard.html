@@ -744,7 +744,7 @@
     window.location.href = 'login.html';
   });
 
-  const MISTRAL_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
   const WOTD_PROMPT = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
 
   window.dismissSuggestion = async function(filePath) {
@@ -1195,7 +1195,7 @@
   })();
 
   // ===== CHAT =====
-  const FUNCTION_URL = 'https://us-central1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
   const chatHistory = [];
   let remaining = 50;
 

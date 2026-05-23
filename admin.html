@@ -191,7 +191,7 @@ const firebaseConfig = {
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db   = getFirestore(app);
-const BASE = 'https://us-central1-francais-avec-charles.cloudfunctions.net';
+const BASE = 'https://europe-west1-francais-avec-charles.cloudfunctions.net';
 
 async function getToken() {
   return await auth.currentUser.getIdToken();

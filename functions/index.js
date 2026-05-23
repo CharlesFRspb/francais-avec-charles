@@ -1,8 +1,12 @@
 const { onRequest } = require("firebase-functions/v2/https");
+const { setGlobalOptions } = require("firebase-functions/v2");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
 const https = require("https");
+
+// Région européenne (Belgique) pour latence minimale depuis la Russie
+setGlobalOptions({ region: "europe-west1" });
 
 initializeApp();
 const db = getFirestore();
@@ -340,6 +344,65 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
   mistralReq.on("timeout", () => {
     mistralReq.destroy();
     if (!res.headersSent) res.status(504).json({ error: "Délai dépassé · Превышено время ожидания" });
+  });
+  mistralReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau" }); });
+  mistralReq.write(payload);
+  mistralReq.end();
+});
+
+// Chat privé — Mistral Large, outil personnel (interface HTML locale)
+exports.chatPrive = onRequest(async (req, res) => {
+  // CORS explicite : autorise les pages locales (file://, origine "null")
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Headers", "Content-Type");
+  res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  if (req.method === "OPTIONS") return res.status(204).send("");
+
+  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
+
+  if (req.body?.secret !== process.env.CHAT_SECRET) {
+    return res.status(401).json({ error: "Non autorisé" });
+  }
+
+  const { messages } = req.body;
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: "messages manquant" });
+  }
+
+  const payload = JSON.stringify({
+    model: "mistral-large-latest",
+    temperature: 0.7,
+    messages
+  });
+
+  const options = {
+    hostname: "api.mistral.ai",
+    path: "/v1/chat/completions",
+    method: "POST",
+    timeout: 25000,
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${process.env.MISTRAL_KEY}`
+    }
+  };
+
+  const mistralReq = https.request(options, (mistralRes) => {
+    let data = "";
+    mistralRes.on("data", chunk => data += chunk);
+    mistralRes.on("end", () => {
+      try {
+        const json = JSON.parse(data);
+        const reply = json.choices?.[0]?.message?.content || "Erreur de réponse";
+        res.json({ reply });
+      } catch {
+        if (!res.headersSent) res.status(500).json({ error: "Erreur Mistral" });
+      }
+    });
+  });
+
+  mistralReq.on("timeout", () => {
+    mistralReq.destroy();
+    if (!res.headersSent) res.status(504).json({ error: "Délai dépassé" });
   });
   mistralReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau" }); });
   mistralReq.write(payload);
