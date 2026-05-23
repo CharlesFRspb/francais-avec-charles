@@ -712,7 +712,15 @@ async function fetchDebrief() {
   }
 }
 
-async function saveDebrief(d) {
+// Combine la détection live (sidebar) et l'analyse Mistral : un objectif est atteint si
+// au moins une des deux sources le valide. Évite de downgrader ce que l'élève a vu cocher.
+function combinedAchievement(d) {
+  return currentScenario.objectives.map((_, i) =>
+    !!objectivesState[i] || !!d?.objectifs_atteints?.[i]
+  );
+}
+
+async function saveDebrief(d, finalAchievement) {
   if (!auth.currentUser || !currentScenario) return;
   try {
     await addDoc(collection(db, `users/${auth.currentUser.uid}/roleplays`), {
@@ -725,7 +733,7 @@ async function saveDebrief(d) {
       messages_count: userMsgCount,
       score_global: d.score_global ?? null,
       objectives_total: currentScenario.objectives.length,
-      objectives_met: (d.objectifs_atteints || []).filter(Boolean).length,
+      objectives_met: finalAchievement.filter(Boolean).length,
       errors_count: (d.erreurs || []).length
     });
   } catch (e) {
@@ -734,10 +742,11 @@ async function saveDebrief(d) {
 }
 
 function renderDebrief(d) {
+  const finalAchievement = combinedAchievement(d);
   document.getElementById('debrief-score').textContent = d.score_global ?? '—';
-  saveDebrief(d);
+  saveDebrief(d, finalAchievement);
   const objsHtml = currentScenario.objectives_ru.map((o, i) => {
-    const met = d.objectifs_atteints?.[i];
+    const met = finalAchievement[i];
     return `<div class="debrief-obj ${met ? 'met' : 'unmet'}"><span class="check">${met ? '✓' : '✗'}</span><span>${o}</span></div>`;
   }).join('');
   document.getElementById('debrief-objectives').innerHTML = objsHtml;
