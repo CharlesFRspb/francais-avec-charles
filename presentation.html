@@ -22,15 +22,15 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 .container{max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
 
 /* BETA BANNER */
-.beta-banner{background:#dbeeff;border-bottom:1px solid #a9c8e4;color:#1f3a5c;font-family:'Hanken Grotesk',sans-serif;font-size:13px;line-height:1.55;padding:10px 0;position:relative;z-index:600;}
-.beta-banner .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;text-align:center;}
-.beta-banner .beta-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;background:#1f3a5c;color:#dbeeff;padding:3px 9px;border-radius:3px;flex-shrink:0;}
-.beta-banner .beta-fr{font-weight:500;}
-.beta-banner .beta-sep{opacity:.4;}
-.beta-banner .beta-ru{font-style:italic;opacity:.85;}
+.beta-banner{background:rgba(170,205,235,.28);border-bottom:1px solid rgba(120,160,200,.25);color:#3a4a63;font-family:'Hanken Grotesk',sans-serif;font-size:12px;line-height:1.5;padding:7px 0;position:relative;z-index:400;}
+.beta-banner .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;text-align:center;}
+.beta-banner .beta-icon{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(80,110,150,.5);font-family:'Fraunces',serif;font-size:11px;font-weight:400;font-style:italic;color:#4a5e7a;opacity:.75;flex-shrink:0;}
+.beta-banner .beta-fr{font-weight:400;opacity:.85;}
+.beta-banner .beta-sep{opacity:.35;}
+.beta-banner .beta-ru{font-style:italic;opacity:.7;}
 @media(max-width:720px){
   .beta-banner .beta-sep{display:none;}
-  .beta-banner .container{flex-direction:column;gap:4px;}
+  .beta-banner .container{flex-direction:column;gap:3px;}
 }
 
 /* NAV */
@@ -101,15 +101,6 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 </head>
 <body>
 
-<div class="beta-banner">
-  <div class="container">
-    <span class="beta-tag">Bêta · Бета</span>
-    <span class="beta-fr">La plateforme est en phase de test et proposée gratuitement aux bêta-testeurs et à leurs élèves.</span>
-    <span class="beta-sep">·</span>
-    <span class="beta-ru">Платформа находится на этапе тестирования и предоставляется бесплатно бета-тестерам и их ученикам.</span>
-  </div>
-</div>
-
 <nav>
   <div class="container">
     <div class="nav-inner">
@@ -118,6 +109,15 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
     </div>
   </div>
 </nav>
+
+<div class="beta-banner">
+  <div class="container">
+    <span class="beta-icon">!</span>
+    <span class="beta-fr">Plateforme en phase de test — accès gratuit pour les bêta-testeurs et leurs élèves.</span>
+    <span class="beta-sep">·</span>
+    <span class="beta-ru">Платформа на этапе тестирования — бесплатный доступ для бета-тестеров и их учеников.</span>
+  </div>
+</div>
 
 <main>
 
