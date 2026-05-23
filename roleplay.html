@@ -163,7 +163,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 <section class="screen active" id="screen-catalog">
   <div class="container">
     <div class="hero">
-      <div class="hero-eyebrow">Nouveau · Beta</div>
+      <div class="hero-eyebrow">Nouveau · 12 scénarios</div>
       <h1>Roleplay <em>immersif</em></h1>
       <p class="hero-sub">Conversez en français avec un personnage IA dans une situation de vie réelle.</p>
       <p class="hero-sub-ru">Поговорите по-французски с персонажем-ИИ в реальной жизненной ситуации.</p>
@@ -262,9 +262,18 @@ const app = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", au
 const auth = getAuth(app);
 const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
 
-// MVP : 5 scénarios sélectionnés
-const MVP_IDS = ['hotel-checkin', 'pharmacie-rhume', 'commissariat-vol', 'refus-invitation', 'entretien-embauche'];
-const SCENARIOS = ROLEPLAY_SCENARIOS.filter(s => MVP_IDS.includes(s.id));
+// V1 : 12 scénarios, 3 par niveau, catégories variées
+const ACTIVE_IDS = [
+  // A1
+  'hotel-checkin', 'marche-fruits', 'voisin-rencontre',
+  // A2
+  'pharmacie-rhume', 'train-guichet', 'commissariat-vol',
+  // B1
+  'refus-invitation', 'aeroport-bagage', 'presentation-client',
+  // B2
+  'entretien-embauche', 'conflit-voisin', 'prefecture-titre'
+];
+const SCENARIOS = ROLEPLAY_SCENARIOS.filter(s => ACTIVE_IDS.includes(s.id));
 
 let authToken = null;
 let currentScenario = null;
