@@ -21,6 +21,18 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 
 .container{max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
 
+/* BETA BANNER */
+.beta-banner{background:#dbeeff;border-bottom:1px solid #a9c8e4;color:#1f3a5c;font-family:'Hanken Grotesk',sans-serif;font-size:13px;line-height:1.55;padding:10px 0;position:relative;z-index:600;}
+.beta-banner .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;text-align:center;}
+.beta-banner .beta-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;background:#1f3a5c;color:#dbeeff;padding:3px 9px;border-radius:3px;flex-shrink:0;}
+.beta-banner .beta-fr{font-weight:500;}
+.beta-banner .beta-sep{opacity:.4;}
+.beta-banner .beta-ru{font-style:italic;opacity:.85;}
+@media(max-width:720px){
+  .beta-banner .beta-sep{display:none;}
+  .beta-banner .container{flex-direction:column;gap:4px;}
+}
+
 /* NAV */
 nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:15px 0;}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
@@ -88,6 +100,15 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 </style>
 </head>
 <body>
+
+<div class="beta-banner">
+  <div class="container">
+    <span class="beta-tag">Bêta · Бета</span>
+    <span class="beta-fr">La plateforme est en phase de test et proposée gratuitement aux bêta-testeurs et à leurs élèves.</span>
+    <span class="beta-sep">·</span>
+    <span class="beta-ru">Платформа находится на этапе тестирования и предоставляется бесплатно бета-тестерам и их ученикам.</span>
+  </div>
+</div>
 
 <nav>
   <div class="container">
