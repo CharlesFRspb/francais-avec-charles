@@ -1108,15 +1108,19 @@
     document.getElementById('stat-score').textContent    = avgScore !== null ? avgScore+'%' : '—';
     document.getElementById('stat-progress').innerHTML   = `${pct}<span style="font-size:20px;color:var(--ink-faint)">%</span>`;
 
-    // Stat roleplays
-    try {
-      const rpSnap = await getDocs(collection(db, 'users', user.uid, 'roleplays'));
-      const rpCount = rpSnap.size;
-      const rpScores = rpSnap.docs.map(d => d.data().score_global).filter(s => typeof s === 'number');
-      const rpAvg = rpScores.length ? Math.round(rpScores.reduce((a,b)=>a+b,0)/rpScores.length) : null;
-      document.getElementById('stat-roleplays').textContent = rpCount;
-      document.getElementById('stat-roleplays-sub').textContent = rpAvg !== null ? `score moyen ${rpAvg}%` : 'roleplays terminés';
-    } catch(e) { console.warn('roleplays stats:', e); }
+    // Stat roleplays (async, non bloquant)
+    (async () => {
+      try {
+        const uid = auth.currentUser?.uid;
+        if (!uid) return;
+        const rpSnap = await getDocs(collection(db, 'users', uid, 'roleplays'));
+        const rpCount = rpSnap.size;
+        const rpScores = rpSnap.docs.map(d => d.data().score_global).filter(s => typeof s === 'number');
+        const rpAvg = rpScores.length ? Math.round(rpScores.reduce((a,b)=>a+b,0)/rpScores.length) : null;
+        document.getElementById('stat-roleplays').textContent = rpCount;
+        document.getElementById('stat-roleplays-sub').textContent = rpAvg !== null ? `score moyen ${rpAvg}%` : 'roleplays terminés';
+      } catch(e) { console.warn('roleplays stats:', e); }
+    })();
 
     // Parcours
     const pathEl = document.getElementById('level-path');
