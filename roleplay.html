@@ -50,6 +50,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 .card:hover{border-color:var(--ochre);background:rgba(255,255,255,.7);transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,29,41,.06);}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;}
 .card-emoji{font-size:36px;line-height:1;}
+.card-portrait{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--paper-warm);flex-shrink:0;}
 .card-badges{display:flex;gap:6px;align-items:center;}
 .badge-level{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;padding:4px 8px;border-radius:4px;background:var(--paper-deep);color:var(--ink-soft);}
 .badge-difficulty{font-size:11px;color:var(--ochre-deep);letter-spacing:.05em;}
@@ -64,6 +65,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 .modal-close{position:absolute;top:18px;right:18px;background:none;border:none;font-size:28px;color:var(--ink-faint);cursor:pointer;line-height:1;}
 .modal-close:hover{color:var(--burgundy);}
 .modal-emoji{font-size:48px;margin-bottom:12px;}
+.modal-portrait{width:140px;height:140px;border-radius:14px;object-fit:cover;border:1px solid var(--line);margin-bottom:14px;display:block;}
 .modal-title{font-family:'Fraunces',serif;font-weight:400;font-size:28px;line-height:1.15;color:var(--ink);margin-bottom:4px;}
 .modal-title-ru{font-family:'Newsreader',serif;font-style:italic;font-size:16px;color:var(--ink-faint);margin-bottom:20px;}
 .modal-section{margin-bottom:20px;}
@@ -83,13 +85,16 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 .btn-secondary:hover{border-color:var(--ochre);color:var(--ochre-deep);}
 
 /* SESSION SCREEN */
-.session-wrap{display:grid;grid-template-columns:1fr 280px;gap:30px;padding:30px 0;min-height:calc(100vh - 100px);}
+.session-wrap{display:grid;grid-template-columns:260px 1fr 280px;gap:24px;padding:30px 0;min-height:calc(100vh - 100px);}
+.character-panel{display:flex;flex-direction:column;gap:12px;}
+.character-portrait-large{width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:var(--paper-warm);box-shadow:0 6px 24px rgba(26,29,41,.08);}
+.character-name{font-family:'Fraunces',serif;font-weight:400;font-size:22px;line-height:1.2;color:var(--ink);margin-top:4px;}
+.character-name em{font-style:italic;color:var(--burgundy);}
+.character-scenario{font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.18em;}
+.character-personality{font-family:'Newsreader',serif;font-style:italic;font-size:14px;color:var(--ink-soft);line-height:1.5;margin-top:6px;border-top:1px dashed var(--line);padding-top:10px;}
 .session-main{display:flex;flex-direction:column;background:rgba(255,255,255,.4);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
-.session-header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--paper-warm);}
-.session-character{display:flex;align-items:center;gap:12px;}
-.session-avatar{width:42px;height:42px;border-radius:50%;background:var(--ochre);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:18px;font-weight:500;}
-.session-character-info h3{font-family:'Fraunces',serif;font-weight:400;font-size:17px;color:var(--ink);}
-.session-character-info p{font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.15em;}
+.session-header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--paper-warm);}
+.session-header-title{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-faint);}
 .btn-finish{padding:8px 16px;background:transparent;border:1px solid var(--burgundy);color:var(--burgundy);font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;border-radius:6px;cursor:pointer;transition:all .2s;}
 .btn-finish:hover{background:var(--burgundy);color:var(--paper);}
 
@@ -145,11 +150,20 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 .debrief-text-block{background:rgba(255,255,255,.5);padding:18px 22px;border-radius:10px;font-size:15px;color:var(--ink-soft);line-height:1.6;font-style:italic;}
 .debrief-actions{display:flex;gap:12px;justify-content:center;margin-top:40px;flex-wrap:wrap;}
 
+@media(max-width:980px){
+  .session-wrap{grid-template-columns:1fr 280px;}
+  .character-panel{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;}
+  .character-portrait-large{width:90px;height:90px;aspect-ratio:1/1;flex-shrink:0;}
+  .character-personality{display:none;}
+}
 @media(max-width:760px){
-  .session-wrap{grid-template-columns:1fr;}
-  .sidebar{order:-1;}
+  .session-wrap{grid-template-columns:1fr;gap:18px;}
+  .sidebar{order:2;}
+  .character-panel{order:0;}
+  .session-main{order:1;}
   .hero h1{font-size:38px;}
   .modal{padding:24px;}
+  .modal-portrait{width:110px;height:110px;}
 }
 </style>
 </head>
@@ -196,15 +210,17 @@ nav{position:sticky;top:0;z-index:400;background:rgba(244,236,220,.94);backdrop-
 <section class="screen" id="screen-session">
   <div class="container">
     <div class="session-wrap">
+      <aside class="character-panel">
+        <img class="character-portrait-large" id="character-portrait" alt="" src="">
+        <div>
+          <div class="character-scenario" id="session-scenario-title">—</div>
+          <div class="character-name" id="session-char-name">—</div>
+        </div>
+        <p class="character-personality" id="character-personality"></p>
+      </aside>
       <div class="session-main">
         <div class="session-header">
-          <div class="session-character">
-            <div class="session-avatar" id="session-avatar">?</div>
-            <div class="session-character-info">
-              <h3 id="session-char-name">—</h3>
-              <p id="session-scenario-title">—</p>
-            </div>
-          </div>
+          <span class="session-header-title" id="session-header-title">Conversation · Диалог</span>
           <button class="btn-finish" id="btn-finish">Terminer</button>
         </div>
         <div class="chat-area" id="chat-area"></div>
@@ -323,7 +339,9 @@ function renderCatalog(levelFilter) {
   grid.innerHTML = filtered.map(s => `
     <div class="card" data-id="${s.id}">
       <div class="card-top">
-        <div class="card-emoji">${s.emoji}</div>
+        ${s.character_image
+          ? `<img class="card-portrait" src="${s.character_image}" alt="${s.ai_character}" loading="lazy">`
+          : `<div class="card-emoji">${s.emoji}</div>`}
         <div class="card-badges">
           <span class="badge-level">${s.level}</span>
           <span class="badge-difficulty">${'★'.repeat(s.difficulty)}</span>
@@ -356,7 +374,9 @@ function openModal(id) {
   if (!s) return;
   document.getElementById('modal-content').innerHTML = `
     <button class="modal-close" onclick="closeModal()">×</button>
-    <div class="modal-emoji">${s.emoji}</div>
+    ${s.character_image
+      ? `<img class="modal-portrait" src="${s.character_image}" alt="${s.ai_character}">`
+      : `<div class="modal-emoji">${s.emoji}</div>`}
     <h2 class="modal-title">${s.title_fr}</h2>
     <p class="modal-title-ru">${s.title_ru}</p>
 
@@ -412,10 +432,18 @@ window.startSession = (id) => {
   closeModal();
   showScreen('screen-session');
 
-  // Header
-  document.getElementById('session-avatar').textContent = currentScenario.ai_character.charAt(0);
+  // Character panel + header
+  const portrait = document.getElementById('character-portrait');
+  if (currentScenario.character_image) {
+    portrait.src = currentScenario.character_image;
+    portrait.alt = currentScenario.ai_character;
+    portrait.style.display = '';
+  } else {
+    portrait.style.display = 'none';
+  }
   document.getElementById('session-char-name').textContent = currentScenario.ai_character;
   document.getElementById('session-scenario-title').textContent = currentScenario.title_fr;
+  document.getElementById('character-personality').textContent = currentScenario.ai_personality || '';
   document.getElementById('sidebar-setting').textContent = currentScenario.setting_ru;
   document.getElementById('sidebar-objectives').innerHTML = currentScenario.objectives_ru.map(o => `<li>${o}</li>`).join('');
 

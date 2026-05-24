@@ -67,3 +67,7 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Sources PNG originales des personnages roleplay (8 Mo chacune)
+# Seules les versions optimisées assets/characters/*.webp sont versionnées
+assets/*.png

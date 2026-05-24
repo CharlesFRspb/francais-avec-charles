@@ -41,6 +41,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "marche-fruits",
+    "character_image": "assets/characters/marche-fruits.webp",
     "category": "quotidien",
     "level": "A1",
     "difficulty": 1,
@@ -78,6 +79,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "pharmacie-rhume",
+    "character_image": "assets/characters/pharmacie-rhume.webp",
     "category": "quotidien",
     "level": "A2",
     "difficulty": 1,
@@ -189,6 +191,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "hotel-checkin",
+    "character_image": "assets/characters/hotel-checkin.webp",
     "category": "voyage",
     "level": "A1",
     "difficulty": 1,
@@ -226,6 +229,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "train-guichet",
+    "character_image": "assets/characters/train-guichet.webp",
     "category": "voyage",
     "level": "A2",
     "difficulty": 2,
@@ -300,6 +304,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "aeroport-bagage",
+    "character_image": "assets/characters/aeroport-bagage.webp",
     "category": "voyage",
     "level": "B1",
     "difficulty": 2,
@@ -485,6 +490,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "prefecture-titre",
+    "character_image": "assets/characters/prefecture-titre.webp",
     "category": "administratif",
     "level": "B2",
     "difficulty": 3,
@@ -559,6 +565,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "voisin-rencontre",
+    "character_image": "assets/characters/voisin-rencontre.webp",
     "category": "social",
     "level": "A1",
     "difficulty": 1,
@@ -633,6 +640,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "refus-invitation",
+    "character_image": "assets/characters/refus-invitation.webp",
     "category": "social",
     "level": "B1",
     "difficulty": 2,
@@ -670,6 +678,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "conflit-voisin",
+    "character_image": "assets/characters/conflit-voisin.webp",
     "category": "social",
     "level": "B2",
     "difficulty": 3,
@@ -707,6 +716,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "presentation-client",
+    "character_image": "assets/characters/presentation-client.webp",
     "category": "travail",
     "level": "B1",
     "difficulty": 2,
@@ -781,6 +791,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "entretien-embauche",
+    "character_image": "assets/characters/entretien-embauche.webp",
     "category": "travail",
     "level": "B2",
     "difficulty": 3,
@@ -855,6 +866,7 @@ const ROLEPLAY_SCENARIOS = [
   },
   {
     "id": "commissariat-vol",
+    "character_image": "assets/characters/commissariat-vol.webp",
     "category": "urgences",
     "level": "A2",
     "difficulty": 2,
