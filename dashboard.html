@@ -531,14 +531,29 @@ body::before,body::after{display:none!important;}
 .progress-legend{display:flex;justify-content:space-between;font-family:'Golos Text',sans-serif;font-size:11px;color:var(--ink-faint);margin-top:7px;}
 
 /* les deux seuls aplats satures de la page */
-.streak-card.streak-live{background:#eb8509!important;border-color:#eb8509!important;color:var(--ink)!important;}
-.streak-card.streak-live .streak-card-unit,.streak-card.streak-live .streak-card-msg,.streak-card.streak-live .streak-card-cta{color:var(--ink)!important;}
-.streak-card.streak-done{background:#b4d806!important;border-color:#b4d806!important;color:var(--ink)!important;}
-.streak-card.streak-done .streak-card-unit,.streak-card.streak-done .streak-card-msg,.streak-card.streak-done .streak-card-cta{color:var(--ink)!important;}
-.wotd-card{background:#0f6cb0!important;border-color:#0f6cb0!important;}
-.wotd-card,.wotd-card .wotd-word,.wotd-card .wotd-def,.wotd-card .wotd-example,.wotd-card .wotd-example-ru{color:var(--paper)!important;}
-.wotd-card .wotd-day-label,.wotd-card .wotd-translation{color:rgba(250,241,225,.85)!important;}
-.wotd-card .wotd-type-pill{background:rgba(250,241,225,.2)!important;color:var(--paper)!important;}
+/* Carte de serie : aplat plein. Tous les enfants ont leur propre couleur,
+   il faut donc tous les reprendre, sinon ils restent ocre sur orange. */
+.streak-card.streak-live,.streak-card.streak-done{border-color:transparent!important;}
+.streak-card.streak-live{background:#eb8509!important;}
+.streak-card.streak-done{background:#b4d806!important;}
+.streak-card.streak-live .streak-card-count,.streak-card.streak-done .streak-card-count,
+.streak-card.streak-live .streak-card-unit,.streak-card.streak-done .streak-card-unit,
+.streak-card.streak-live .streak-card-msg,.streak-card.streak-done .streak-card-msg{color:var(--ink)!important;}
+.streak-card.streak-live .streak-card-cta,.streak-card.streak-done .streak-card-cta{background:var(--ink)!important;color:var(--paper)!important;}
+.streak-card.streak-live:hover .streak-card-cta,.streak-card.streak-done:hover .streak-card-cta{background:#000!important;}
+.streak-card.streak-live:hover,.streak-card.streak-done:hover{border-color:var(--ink)!important;box-shadow:none!important;}
+
+/* Mot du jour : .wotd-card n'est qu'une grille, son fond ne peint que le
+   filet d'1 px. Ce sont les deux colonnes qu'il faut colorer. */
+.wotd-card{border-color:#0f6cb0!important;background:rgba(250,241,225,.28)!important;}
+.wotd-card::before{background:#b4d806!important;}
+.wotd-left{background:#0f6cb0!important;}
+.wotd-right{background:#0c5b95!important;}
+.wotd-card .wotd-word,.wotd-card .wotd-def,.wotd-card .wotd-example,
+.wotd-card .wotd-example-ru,.wotd-card .wotd-day-label,.wotd-card .wotd-translation{color:var(--paper)!important;}
+.wotd-card .wotd-example{border-left-color:#b4d806!important;}
+/* contour plutot qu'un fond translucide : le creme sur cobalt tient 4,94:1 */
+.wotd-card .wotd-type-pill{background:transparent!important;color:var(--paper)!important;box-shadow:inset 0 0 0 1px rgba(250,241,225,.7);}
 .wotd-card .wotd-level-pill{background:var(--paper)!important;color:#0f6cb0!important;}
 </style>
 </head>
