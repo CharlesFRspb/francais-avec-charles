@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Français avec Charles</title>
 <script>window.location.replace('login.html');</script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1a1d29;
@@ -29,12 +29,12 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     background-color: var(--paper);
     color: var(--ink);
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.65;
-    font-weight: 380;
+    font-weight: 500;
     position: relative;
     overflow-x: hidden;
   }
@@ -67,7 +67,7 @@
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; }
   .brand {
-    font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400;
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400;
     color: var(--ink); text-decoration: none;
     display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em;
   }
@@ -75,7 +75,7 @@
   .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--burgundy); flex-shrink: 0; }
   .nav-links { display: flex; gap: 32px; align-items: center; }
   .nav-link {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink-faint);
     text-decoration: none; transition: color 0.2s;
   }
@@ -86,7 +86,7 @@
   .hero { padding: 110px 0 88px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
   .ornament {
     position: absolute; top: 10px; right: -10px;
-    font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
     font-size: 240px; color: var(--ink); opacity: 0.05;
     line-height: 1; user-select: none; pointer-events: none;
   }
@@ -94,19 +94,19 @@
   .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
   .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
   .eyebrow-text {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy);
   }
 
   h1 {
-    font-family: 'Fraunces', serif; font-weight: 300;
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
     font-size: clamp(48px, 8vw, 88px); letter-spacing: -0.035em;
     line-height: 1.0; color: var(--ink); margin-bottom: 28px;
   }
   h1 em { color: var(--burgundy); font-style: italic; }
 
   .hero-subtitle {
-    font-family: 'Newsreader', serif; font-style: italic; font-weight: 300;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
     font-size: 21px; color: var(--ink-soft); margin-bottom: 44px;
     max-width: 560px; line-height: 1.7;
   }
@@ -118,33 +118,33 @@
   }
   .meta-item { display: flex; flex-direction: column; gap: 4px; }
   .meta-label {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep);
   }
-  .meta-value { font-family: 'Newsreader', serif; font-size: 16px; font-weight: 500; color: var(--ink); }
+  .meta-value { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; color: var(--ink); }
 
   /* SECTIONS */
   section { padding: 88px 0; border-bottom: 1px solid var(--line); }
 
   .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; }
   .section-numeral {
-    font-family: 'Fraunces', serif; font-style: italic;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
     font-weight: 400; font-size: 14px; color: var(--burgundy);
   }
   .section-label {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.28em; color: var(--ochre-deep);
   }
 
   h2 {
-    font-family: 'Fraunces', serif; font-weight: 400;
+    font-family: 'Cormorant Garamond', serif; font-weight: 400;
     font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.025em;
     line-height: 1.1; color: var(--ink);
   }
   h2 em { color: var(--burgundy); font-style: italic; }
 
   h3 {
-    font-family: 'Fraunces', serif; font-weight: 500;
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
     font-size: 21px; letter-spacing: -0.01em;
     color: var(--ink); margin-bottom: 10px;
   }
@@ -187,7 +187,7 @@
   .offer-card:hover::before { height: 100%; }
 
   .offer-icon {
-    font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
     font-size: 40px; color: var(--burgundy); opacity: 0.5;
     line-height: 1; margin-bottom: 18px;
   }
@@ -195,7 +195,7 @@
   .offer-card h3 { font-size: 20px; margin-bottom: 12px; }
   .offer-card h3 em { color: var(--burgundy); font-style: italic; }
 
-  .offer-card p { font-size: 16px; color: var(--ink-soft); font-style: italic; line-height: 1.6; }
+  .offer-card p { font-size: 18px; color: var(--ink-soft); font-style: italic; line-height: 1.6; }
   .offer-card p em { color: var(--burgundy); font-style: normal; font-weight: 500; }
 
   /* POURQUOI MOI — bilingue + atouts */
@@ -208,7 +208,7 @@
   }
 
   .why-text p {
-    color: var(--ink-soft); font-style: italic; font-size: 18px;
+    color: var(--ink-soft); font-style: italic; font-size: 20px;
     line-height: 1.75; margin-bottom: 20px;
   }
   .why-text p:last-child { margin-bottom: 0; }
@@ -224,14 +224,14 @@
   .atout:hover { background: var(--paper-warm); }
 
   .atout-num {
-    font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
     font-size: 28px; color: var(--burgundy); opacity: 0.4;
     line-height: 1; flex-shrink: 0; width: 28px;
   }
 
   .atout-body {}
   .atout-title {
-    font-family: 'Fraunces', serif; font-weight: 500;
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
     font-size: 17px; margin-bottom: 4px; color: var(--ink);
   }
   .atout-title em { color: var(--burgundy); font-style: italic; }
@@ -252,12 +252,12 @@
     margin-left: -2px;
   }
   .col-lang {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.28em;
     color: var(--ink-faint); margin-bottom: 18px; display: block;
   }
   .col-lang.ru-label { color: var(--burgundy); }
-  .about-col p { font-size: 17px; color: var(--ink-soft); font-style: italic; line-height: 1.75; }
+  .about-col p { font-size: 19px; color: var(--ink-soft); font-style: italic; line-height: 1.75; }
   .about-col em { color: var(--burgundy); font-style: italic; }
 
   .about-facts {
@@ -270,11 +270,11 @@
     flex: 1; min-width: 200px;
   }
   .fact-label {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.22em; color: var(--ochre-deep);
     margin-bottom: 4px;
   }
-  .fact-value { font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); font-weight: 500; }
+  .fact-value { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); font-weight: 500; }
 
   /* CTA */
   .cta-section { padding: 88px 0; border-bottom: 1px solid var(--line); text-align: center; }
@@ -284,7 +284,7 @@
 
   .btn-primary {
     display: inline-block; background: var(--burgundy); color: var(--paper);
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+    font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.18em;
     padding: 16px 40px; text-decoration: none;
     transition: background 0.2s, transform 0.2s;
@@ -293,7 +293,7 @@
 
   .btn-secondary {
     display: inline-block; background: transparent; color: var(--ink);
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+    font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.18em;
     padding: 16px 40px; text-decoration: none;
     border: 1px solid var(--ink); margin-left: 12px;
@@ -309,7 +309,7 @@
   .recap::before {
     content: '§'; position: absolute; right: 5%; top: 50%;
     transform: translateY(-50%);
-    font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
     font-size: 300px; color: white; opacity: 0.03; line-height: 1; pointer-events: none;
   }
   .recap-inner { text-align: center; }
@@ -320,18 +320,18 @@
   .stats-row { display: flex; justify-content: center; gap: 80px; margin-bottom: 56px; flex-wrap: wrap; }
   .stat { text-align: center; }
   .stat-num {
-    font-family: 'Fraunces', serif; font-weight: 300; font-size: 72px;
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 72px;
     color: var(--ochre); line-height: 1; letter-spacing: -0.04em;
   }
   .stat-label {
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500;
+    font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.24em;
     color: rgba(244,236,220,0.3); margin-top: 8px;
   }
 
   .btn-light {
     display: inline-block; background: var(--paper); color: var(--ink);
-    font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+    font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.18em;
     padding: 16px 40px; text-decoration: none;
     transition: background 0.2s, transform 0.2s;
@@ -339,8 +339,8 @@
   .btn-light:hover { background: var(--paper-warm); transform: translateY(-2px); }
 
   footer { background: var(--ink); border-top: 1px solid rgba(244,236,220,0.1); padding: 40px 0; text-align: center; }
-  .footer-sig { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--burgundy); }
-  .footer-copy { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(244,236,220,0.2); margin-top: 12px; }
+  .footer-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--burgundy); }
+  .footer-copy { font-family: 'Golos Text', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(244,236,220,0.2); margin-top: 12px; }
 
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -375,7 +375,7 @@
   .geo-corner.bl::after  { top: auto; bottom: 0; }
 
   /* SECTION BIG NUMERAL */
-  .section-bg-num { position: absolute; right: 0; top: 32px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 200; font-size: 200px; line-height: 1; color: var(--ink); opacity: 0.032; user-select: none; pointer-events: none; transform: skewX(-5deg); z-index: 0; }
+  .section-bg-num { position: absolute; right: 0; top: 32px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 200px; line-height: 1; color: var(--ink); opacity: 0.032; user-select: none; pointer-events: none; transform: skewX(-5deg); z-index: 0; }
 
   /* SLASH DIVIDER */
   .slash-divider { position: absolute; bottom: -1px; left: 0; right: 0; height: 1px; overflow: visible; pointer-events: none; z-index: 2; }

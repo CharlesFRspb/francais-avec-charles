@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le présent de l'indicatif (Rappel) · Français avec Charles</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #1a1d29;            /* texte principal */
@@ -31,9 +31,9 @@
       margin: 0; padding: 0;
       background-color: var(--paper);
       color: var(--ink);
-      font-family: 'Newsreader', serif;
-      font-weight: 380;
-      font-size: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 20px;
       line-height: 1.65;
       position: relative;
     }
@@ -56,24 +56,24 @@
       border-bottom: 1px solid var(--line); padding: 16px 32px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .nav-brand { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; color: var(--ink); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--ink); }
     .nav-brand em { font-style: italic; color: var(--burgundy); }
     .nav-right { display: flex; align-items: center; gap: 20px; }
     .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--burgundy); margin-right: 10px; }
     #nav-save-status {
-      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px;
+      font-family: 'Golos Text', sans-serif; font-size: 11px;
       text-transform: uppercase; letter-spacing: .06em;
       color: var(--olive); opacity: 0; transition: opacity 0.4s;
     }
-    #nav-resume-badge { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
     #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
     .nav-level {
-      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+      font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--line);
       padding: 4px 8px; border-radius: 2px; color: var(--ink-soft);
     }
     .nav-back {
-      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-decoration: none;
+      font-family: 'Golos Text', sans-serif; font-size: 11px; text-decoration: none;
       text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft);
     }
     .nav-back:hover { color: var(--burgundy); }
@@ -94,20 +94,20 @@
     }
     .hero-ornament {
       position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
-      font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
       font-size: 200px; opacity: 0.08; color: var(--burgundy);
       pointer-events: none; user-select: none;
     }
     @media (max-width: 768px) { .hero-ornament { display: none; } }
 
-    h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(42px, 7vw, 76px); letter-spacing: -0.035em; margin: 0 0 16px 0; line-height: 1.1; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(42px, 7vw, 76px); letter-spacing: -0.035em; margin: 0 0 16px 0; line-height: 1.1; }
     h1 em { font-style: italic; color: var(--burgundy); }
-    .subtitle-ru { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; color: var(--ink-soft); font-size: 22px; margin: 0 0 40px 0; }
+    .subtitle-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; color: var(--ink-soft); font-size: 22px; margin: 0 0 40px 0; }
 
     .meta-bar { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 40px; }
     .meta-item { display: flex; flex-direction: column; gap: 4px; }
-    .meta-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
-    .meta-value { font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); font-weight: 400; }
+    .meta-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+    .meta-value { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); font-weight: 400; }
 
     /* SECTIONS */
     section { padding: 80px 0; border-bottom: 1px solid var(--line); }
@@ -115,25 +115,25 @@
 
     .section-label { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
     .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
-    .section-num { font-family: 'Fraunces', serif; font-style: italic; font-size: 24px; color: var(--burgundy); }
-    .section-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); }
+    .section-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: var(--burgundy); }
+    .section-title { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); }
 
     .bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
     @media (max-width: 768px) { .bilingual-grid { grid-template-columns: 1fr; gap: 24px; } }
 
     .col-fr { border-left: 2px solid var(--line); padding-left: 20px; }
     .col-ru { border-left: 2px solid var(--burgundy); background: rgba(111,26,42,0.02); padding-left: 20px; padding-top: 4px; padding-bottom: 4px; }
-    .col-label { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin: 0 0 12px 0; }
+    .col-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin: 0 0 12px 0; }
 
     .nb-box { background: rgba(184,137,58,0.06); border-left: 3px solid var(--ochre); padding: 20px; margin: 32px 0; border-radius: 2px; }
-    .nb-title { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-bottom: 8px; }
+    .nb-title { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-bottom: 8px; }
 
     .formula { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 24px 0; padding: 16px; background: var(--paper-warm); border-radius: 2px; width: fit-content; }
-    .pill { display: inline-block; padding: 6px 14px; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; background: var(--paper-deep); color: var(--ink); border-radius: 2px; }
+    .pill { display: inline-block; padding: 6px 14px; font-family: 'Golos Text', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; background: var(--paper-deep); color: var(--ink); border-radius: 2px; }
     .pill-subject { border-left: 3px solid var(--bleu); }
     .pill-aux { border-left: 3px solid var(--ochre); }
     .pill-verb { border-left: 3px solid var(--burgundy); }
-    .pill-op { font-family: 'Fraunces', serif; font-size: 18px; color: var(--ink-faint); font-weight: 300; }
+    .pill-op { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink-faint); font-weight: 300; }
 
     .example { border-left: 2px solid var(--ochre); padding-left: 16px; margin: 20px 0; }
     .example em { font-style: italic; color: var(--ink); display: block; font-size: 19px; }
@@ -141,23 +141,23 @@
     .verb-target { font-style: normal; background: rgba(184,137,58,0.15); padding: 0 4px; font-weight: 600; border-radius: 1px; }
 
     table { width: 100%; border-collapse: collapse; background: var(--paper-warm); margin: 24px 0; border-radius: 2px; overflow: hidden; }
-    th { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
-    td { font-family: 'Newsreader', serif; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--ink); }
+    th { font-family: 'Golos Text', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    td { font-family: 'Cormorant Garamond', serif; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--ink); }
     tr:last-child td { border-bottom: none; }
 
     .piege-box { background: rgba(168,50,26,0.04); border-left: 3px solid var(--rouge); padding: 24px; margin: 32px 0; border-radius: 2px; }
-    .piege-title { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 22px; color: var(--rouge); margin-bottom: 12px; }
+    .piege-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; color: var(--rouge); margin-bottom: 12px; }
     .piege-compare { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 17px; color: var(--ink-soft); }
     .incorrect-phrase { text-decoration: line-through; color: var(--ink-faint); margin-right: 16px; }
     .correct-phrase { color: var(--olive); font-weight: 600; }
 
-    h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 26px; margin: 0 0 8px 0; color: var(--ink); }
+    h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; margin: 0 0 8px 0; color: var(--ink); }
 
     /* EXERCISES */
     .exercise-block { border-left: 3px solid var(--burgundy); background: var(--paper-warm); padding: 32px; margin-bottom: 48px; border-radius: 2px; }
     .exercise-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 16px; }
-    .score-display { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--burgundy); background: var(--paper-deep); padding: 6px 12px; border-radius: 2px; }
-    .exercise-instructions { font-family: 'Newsreader', serif; font-style: italic; color: var(--ink-soft); font-size: 18px; margin: 0 0 32px 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .score-display { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--burgundy); background: var(--paper-deep); padding: 6px 12px; border-radius: 2px; }
+    .exercise-instructions { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-soft); font-size: 20px; margin: 0 0 32px 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 
     .fill-item, .binary-item, .qcm-item, .translation-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--line); }
     .fill-item:last-child, .binary-item:last-child, .qcm-item:last-child, .translation-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -166,7 +166,7 @@
     .ru-source { font-style: italic; color: var(--ink-soft); margin-bottom: 8px; }
 
     .fill-input, .translation-input {
-      font-family: 'Newsreader', serif; font-style: italic; font-size: 18px;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px;
       border: none; border-bottom: 1px solid var(--line-strong);
       background: transparent; color: var(--ink);
       padding: 2px 4px; min-width: 130px; border-radius: 0;
@@ -179,7 +179,7 @@
 
     .binary-options, .qcm-options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
     .btn-option, .qcm-opt {
-      font-family: 'Newsreader', serif; font-size: 17px;
+      font-family: 'Cormorant Garamond', serif; font-size: 17px;
       background: var(--paper); color: var(--ink);
       border: 1px solid var(--line); padding: 8px 20px; cursor: pointer;
       transition: background 0.2s, border-color 0.2s; border-radius: 2px;
@@ -187,7 +187,7 @@
     .btn-option:hover, .qcm-opt:hover { background: var(--paper-deep); }
     .btn-option.selected, .qcm-opt.selected { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-    .opt-letter { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); margin-right: 8px; font-weight: 600; }
+    .opt-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); margin-right: 8px; font-weight: 600; }
     .btn-option.selected .opt-letter, .qcm-opt.selected .opt-letter { color: var(--ochre); }
 
     .feedback { margin-top: 12px; font-size: 16px; min-height: 24px; }
@@ -196,7 +196,7 @@
 
     .exercise-actions { margin-top: 32px; }
     .btn-primary {
-      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+      font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .06em;
       background: var(--burgundy); color: var(--paper);
       padding: 14px 28px; border: none; cursor: pointer;
@@ -204,18 +204,18 @@
     }
     .btn-primary:hover { background: var(--burgundy-soft); }
 
-    .score-banner { margin-top: 24px; padding: 16px 24px; border-radius: 2px; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+    .score-banner { margin-top: 24px; padding: 16px 24px; border-radius: 2px; font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
 
     /* RECAP FINAL */
     .recap { padding: 100px 0; text-align: center; }
     .total-score { margin: 40px 0; }
-    .score-num { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; }
-    .score-den { font-family: 'Fraunces', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
-    .recap-message { font-family: 'Newsreader', serif; font-size: 24px; font-style: italic; margin-bottom: 40px; }
+    .score-num { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(80px, 15vw, 140px); color: var(--ochre); letter-spacing: -0.04em; }
+    .score-den { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 6vw, 56px); color: var(--paper); opacity: 0.5; }
+    .recap-message { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-style: italic; margin-bottom: 40px; }
     .recap-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 
     .btn-restart {
-      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+      font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .06em;
       background: var(--ochre); color: var(--ink);
       padding: 14px 28px; border: none; cursor: pointer;
@@ -224,7 +224,7 @@
     .btn-restart:hover { background: var(--ochre-deep); color: var(--paper); }
 
     .btn-dashboard {
-      font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600;
+      font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .06em;
       background: transparent; color: var(--paper);
       border: 1px solid var(--paper); padding: 13px 28px; cursor: pointer;
@@ -234,8 +234,8 @@
 
     /* FOOTER */
     .footer { padding: 40px 0; border-top: 1px solid var(--line); text-align: center; background: rgba(26, 29, 41, 0.02); }
-    .footer em { font-family: 'Fraunces', serif; font-style: italic; color: var(--burgundy); font-size: 18px; margin-right: 12px; }
-    .footer span { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+    .footer em { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); font-size: 20px; margin-right: 12px; }
+    .footer span { font-family: 'Golos Text', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
 
     .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -247,17 +247,17 @@
   .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(26,29,41,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
   .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
   .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-  .chat-header-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; }
   .chat-header-title em { color: var(--burgundy); font-style: italic; }
-  .chat-limit { font-family: 'Hanken Grotesk', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+  .chat-limit { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
   .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
-  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Hanken Grotesk', sans-serif; }
-  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Newsreader', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
-  .chat-msg.error { background: rgba(168,50,26,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Hanken Grotesk', sans-serif; font-size: 13px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Golos Text', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Cormorant Garamond', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(168,50,26,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Golos Text', sans-serif; font-size: 13px; }
   .chat-input-row { display: flex; border-top: 1px solid var(--line); }
-  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Newsreader', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
-  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
   .chat-send:hover { background: var(--burgundy-soft); }
   .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
   @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
@@ -439,7 +439,7 @@
 
       <!-- Cas 1 -->
       <div style="margin-bottom: 40px;">
-        <h4 style="font-family:'Fraunces'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 1 — L'action immédiate · Действие в данный момент</h4>
+        <h4 style="font-family:'Cormorant Garamond'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 1 — L'action immédiate · Действие в данный момент</h4>
         <div class="bilingual-grid" style="margin-bottom:12px;">
           <div class="col-fr"><p>S'utilise pour décrire ce qui se passe au moment exact où l'on parle.</p></div>
           <div class="col-ru"><p>Используется для описания того, что происходит прямо сейчас, в момент речи.</p></div>
@@ -456,7 +456,7 @@
 
       <!-- Cas 2 -->
       <div style="margin-bottom: 40px;">
-        <h4 style="font-family:'Fraunces'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 2 — L'habitude · Привычка или регулярное действие</h4>
+        <h4 style="font-family:'Cormorant Garamond'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 2 — L'habitude · Привычка или регулярное действие</h4>
         <div class="bilingual-grid" style="margin-bottom:12px;">
           <div class="col-fr"><p>Décrit une action qui se répète régulièrement dans le temps.</p></div>
           <div class="col-ru"><p>Описывает действие, которое регулярно повторяется во времени.</p></div>
@@ -473,7 +473,7 @@
 
       <!-- Cas 3 -->
       <div style="margin-bottom: 40px;">
-        <h4 style="font-family:'Fraunces'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 3 — La vérité générale · Общеизвестная истина</h4>
+        <h4 style="font-family:'Cormorant Garamond'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 3 — La vérité générale · Общеизвестная истина</h4>
         <div class="bilingual-grid" style="margin-bottom:12px;">
           <div class="col-fr"><p>Exprime un fait permanent ou une vérité scientifique incontestable.</p></div>
           <div class="col-ru"><p>Выражает постоянный факт, закон природы или научную истину.</p></div>
@@ -490,7 +490,7 @@
 
       <!-- Cas 4 -->
       <div>
-        <h4 style="font-family:'Fraunces'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 4 — Le futur très proche · Ближайшее будущее</h4>
+        <h4 style="font-family:'Cormorant Garamond'; font-size:20px; font-weight:600; margin:0 0 12px 0; color:var(--burgundy);">Cas 4 — Le futur très proche · Ближайшее будущее</h4>
         <div class="bilingual-grid" style="margin-bottom:12px;">
           <div class="col-fr"><p>À l'oral, on utilise fréquemment le présent pour une action immédiate qui va survenir rapidement.</p></div>
           <div class="col-ru"><p>В разговорной речи настоящее время часто заменяет будущее, если действие произойдет совсем скоро.</p></div>
