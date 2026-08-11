@@ -676,7 +676,7 @@ body::before,body::after{display:none!important;}
           Niveau <strong id="stat-level">—</strong> <span id="stat-level-name"></span> ·
           <strong id="stat-done">0</strong> leçons terminées sur <span id="stat-total">0</span> ·
           score moyen <strong id="stat-score">—</strong> ·
-          <strong id="stat-roleplays">0</strong> <span id="stat-roleplays-sub">roleplays terminés</span>
+          <strong id="stat-roleplays">0</strong> <span id="stat-roleplays-sub">scénarios joués</span>
         </p>
         <div class="progress-paint reveal">
           <div class="progress-bar" id="progress-bar">
@@ -1199,7 +1199,8 @@ body::before,body::after{display:none!important;}
     document.getElementById('nav-level').textContent        = level;
     document.getElementById('student-name').textContent     = profile.display_name;
     document.getElementById('stat-level').textContent       = level;
-    document.getElementById('stat-level-name').textContent  = `${LEVELS_META[level].name} · ${LEVELS_META[level].ru}`;
+    // entre parenthèses : la ligne utilise déjà « · » comme séparateur de stats
+    document.getElementById('stat-level-name').textContent  = `(${LEVELS_META[level].name} · ${LEVELS_META[level].ru})`;
 
     const accessible = lessons.filter(l => LEVEL_ORDER.indexOf(l.level) <= levelIdx);
     const completed  = accessible.filter(l => progressMap[getProgressId(l)]?.completed);
@@ -1209,7 +1210,7 @@ body::before,body::after{display:none!important;}
 
     document.getElementById('stat-done').textContent     = completed.length;
     document.getElementById('stat-total').textContent    = accessible.length;
-    document.getElementById('stat-score').textContent    = avgScore !== null ? avgScore+'%' : '—';
+    document.getElementById('stat-score').textContent    = avgScore !== null ? avgScore+' %' : '—';
 
     // Chiffre héros : compte jusqu'à la valeur
     (function countTo(el, target) {
@@ -1254,7 +1255,7 @@ body::before,body::after{display:none!important;}
         const rpScores = rpSnap.docs.map(d => d.data().score_global).filter(s => typeof s === 'number');
         const rpAvg = rpScores.length ? Math.round(rpScores.reduce((a,b)=>a+b,0)/rpScores.length) : null;
         document.getElementById('stat-roleplays').textContent = rpCount;
-        document.getElementById('stat-roleplays-sub').textContent = rpAvg !== null ? `score moyen ${rpAvg}%` : 'roleplays terminés';
+        document.getElementById('stat-roleplays-sub').textContent = rpAvg !== null ? `scénarios joués, ${rpAvg} % de moyenne` : 'scénarios joués';
       } catch(e) { console.warn('roleplays stats:', e); }
     })();
 
