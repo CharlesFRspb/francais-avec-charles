@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les articles · Français avec Charles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14100e; --ink-soft: #3d362f; --ink-faint: #7a7066;
+      --paper: #faf1e1; --paper-warm: #f2e8d4; --paper-deep: #e8dcc2;
+      --burgundy: #0f6cb0; --burgundy-soft: #0a5490;
+      --ochre: #eb8509; --ochre-deep: #c4770f;
+      --bleu: #00506d; --olive: #6b8a10; --rouge: #b3261e;
+      --line: rgba(20,16,14,0.16); --line-strong: rgba(20,16,14,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(235,133,9,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(15,108,176,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 19px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(15,108,176,0.03); }
+    .bilingual-col-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(15,108,176,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 14px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(235,133,9,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-style: italic; }
+    .piege-mark { font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(20,16,14,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(107,138,16,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(179,38,30,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .binary-btn[disabled] { cursor: not-allowed; }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .qcm-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn[disabled] { cursor: not-allowed; opacity: 0.75; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.15); color: var(--olive); font-weight: 600; opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.10); color: var(--rouge); opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); opacity: 1 !important; cursor: not-allowed !important; }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(15,108,176,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(250,241,225,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; color: rgba(250,241,225,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(250,241,225,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(250,241,225,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(15,108,176,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(20,16,14,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Golos Text', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Cormorant Garamond', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(179,38,30,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Golos Text', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  
+/* ===== DIRECTION PAYSAGE - palette tiree du tableau de Marc Deudon ===== */
+.horizon{height:14px;background:linear-gradient(to bottom,#168dd1 0 26%,#7fcdd9 26% 46%,#b4d806 46% 60%,#eb8509 60% 100%);}
+body::before,body::after{display:none!important;}
+.hero-ornament{display:none!important;}
+</style>
+<script type="module" src="../scripts/lesson-feedback.js"></script>
+</head>
+<body>
+<div class="horizon"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">B2</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">¶</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>Le système des <em>articles</em></h1>
+    <p class="hero-subtitle">Le, un, du — и когда артикля нет вовсе : выбор, который меняет смысл фразы.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">B2</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">40 min</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION I — INTRODUCTION -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">Choisir un article, c'est <em>choisir</em> un sens</h2>
+    <p class="section-subtitle reveal">Почему артикль нельзя перевести — его нужно продумать</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Un système, pas une décoration</div>
+    <p>En français, l'article n'est presque jamais facultatif : il <strong>porte du sens</strong>. « J'aime <em>le</em> vin » parle du vin en général ; « Je bois <em>du</em> vin » parle d'une quantité indéterminée que je consomme. Changer l'article, c'est changer ce qu'on dit.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Система, а не украшение</div>
+    <p>Во французском артикль почти никогда не бывает необязательным : он <strong>несёт смысл</strong>. « J'aime <em>le</em> vin » — о вине вообще; « Je bois <em>du</em> vin » — о некотором количестве, которое я пью. Меняя артикль, вы меняете смысл фразы.</p>
+  </div>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Le russe n'a <strong>pas d'articles</strong>. Le sens que le français exprime par <em>le / un / du</em>, le russe l'exprime autrement : par l'ordre des mots, l'aspect du verbe, le cas (génitif partitif : « выпил чаю »), ou par le contexte seul. C'est pourquoi l'article ne peut pas se traduire — il faut le <strong>penser</strong>.</p>
+  <p>В русском языке <strong>артиклей нет</strong>. То, что французский передаёт через <em>le / un / du</em>, русский выражает иначе : порядком слов, видом глагола, падежом (родительный партитивный : «выпил чаю») или просто контекстом. Поэтому артикль нельзя перевести — его нужно <strong>продумать</strong>.</p>
+</div>
+
+<div class="example reveal">J'aime <strong>le</strong> fromage. / Je voudrais <strong>du</strong> fromage. / J'ai acheté <strong>un</strong> fromage.
+  <span class="tr">Я люблю сыр. / Я хотел бы сыра. / Я купил (одну головку) сыра.</span>
+</div>
+  </div>
+</section>
+
+<!-- SECTION II -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Le système · Система</span>
+    </div>
+    <h2 class="reveal">Les trois <em>familles</em> d'articles</h2>
+    <p class="section-subtitle reveal">Определённый, неопределённый, партитивный — и обязательные слияния</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Trois familles, une seule question</div>
+    <p>Il existe trois familles d'articles. Pour choisir, posez-vous une seule question : je parle de <strong>la totalité / la catégorie</strong> (défini), d'<strong>une unité comptable</strong> (indéfini), ou d'<strong>une quantité indéterminée</strong> qu'on ne compte pas (partitif) ?</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Три семьи, один вопрос</div>
+    <p>Артиклей три семьи. Чтобы выбрать, задайте себе один вопрос : я говорю о <strong>целом / категории</strong> (défini), об <strong>отдельном исчисляемом предмете</strong> (indéfini) или о <strong>неопределённом количестве</strong>, которое не считают (partitif) ?</p>
+  </div>
+</div>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Famille</th><th>Masculin</th><th>Féminin</th><th>Pluriel</th><th>Sens</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Défini</td><td>le / l'</td><td>la / l'</td><td>les</td><td class="ru-tr">connu, unique, la catégorie entière</td></tr>
+    <tr><td>Indéfini</td><td>un</td><td>une</td><td>des</td><td class="ru-tr">un parmi d'autres, non identifié</td></tr>
+    <tr><td>Partitif</td><td>du / de l'</td><td>de la / de l'</td><td>des</td><td class="ru-tr">une partie d'un tout non comptable</td></tr>
+  </tbody>
+</table>
+
+<h3 class="reveal">Le partitif : la famille qui n'existe pas en russe</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">« Une partie de »</div>
+    <p>Le partitif s'emploie devant ce qu'on <strong>ne compte pas</strong> : matières (<em>du pain</em>, <em>de l'eau</em>), notions abstraites (<em>du courage</em>, <em>de la patience</em>), activités après <em>faire</em> (<em>faire du sport</em>).</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">«Часть чего-то»</div>
+    <p>Партитивный артикль ставится перед тем, что <strong>не считают</strong> : вещества (du pain, de l'eau), абстрактные понятия (du courage, de la patience), занятия после faire (faire du sport). Ближайший русский аналог — родительный падеж : «налей воды».</p>
+  </div>
+</div>
+
+<div class="formula-visual reveal"><span class="formula-pill secondary">de</span><span class="formula-op">+</span><span class="formula-pill main">le / la / les</span><span class="formula-op">=</span><span class="formula-pill accent">du · de la · des</span></div>
+
+<h3 class="reveal">Les contractions obligatoires</h3>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Forme attendue</th><th>Forme réelle</th><th>Exemple</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>de + le</td><td><strong>du</strong></td><td>Je viens <em>du</em> bureau.</td></tr>
+    <tr><td>de + les</td><td><strong>des</strong></td><td>Le livre <em>des</em> enfants.</td></tr>
+    <tr><td>à + le</td><td><strong>au</strong></td><td>Je vais <em>au</em> marché.</td></tr>
+    <tr><td>à + les</td><td><strong>aux</strong></td><td>Je parle <em>aux</em> voisins.</td></tr>
+  </tbody>
+</table>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p><em>de la</em> et <em>à la</em> ne se contractent jamais : « je viens <strong>de la</strong> gare », « je vais <strong>à la</strong> piscine ».</p>
+  <p>Формы <em>de la</em> и <em>à la</em> никогда не сливаются : je viens de la gare, je vais à la piscine.</p>
+</div>
+  </div>
+</section>
+
+<!-- SECTION III -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Emplois · Употребление</span>
+    </div>
+    <h2 class="reveal">Quand employer <em>lequel</em> ?</h2>
+    <p class="section-subtitle reveal">Четыре ситуации, которые решают выбор артикля</p>
+    <h3 class="reveal">Cas 1 — Le défini : la catégorie et le connu</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Trois valeurs du défini</div>
+    <p>L'article défini marque : ce qui est <strong>déjà identifié</strong> (« ferme <em>la</em> porte »), ce qui est <strong>unique</strong> (« <em>le</em> soleil »), et surtout la <strong>catégorie entière</strong> après les verbes de goût (aimer, adorer, détester, préférer).</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Три значения определённого артикля</div>
+    <p>Определённый артикль указывает на : уже <strong>известное</strong> (ferme la porte), <strong>единственное</strong> (le soleil) и, главное, на <strong>всю категорию</strong> после глаголов вкуса (aimer, adorer, détester, préférer).</p>
+  </div>
+</div>
+
+<div class="example reveal">J'aime <strong>le</strong> vin, mais je déteste <strong>la</strong> bière.
+  <span class="tr">Я люблю вино, но ненавижу пиво.</span>
+</div>
+
+<h3 class="reveal">Cas 2 — Le partitif : une quantité qu'on ne compte pas</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Après manger, boire, prendre, faire, avoir</div>
+    <p>Dès qu'on consomme, produit ou possède une <strong>quantité indéterminée</strong>, c'est le partitif. C'est le contraste fondamental avec le défini.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">После manger, boire, prendre, faire, avoir</div>
+    <p>Как только речь идёт о потреблении или обладании <strong>неопределённым количеством</strong>, нужен партитивный артикль. Это ключевое противопоставление определённому артиклю.</p>
+  </div>
+</div>
+
+<div class="example reveal">J'aime <strong>le</strong> sport en général, alors je fais <strong>du</strong> sport tous les jours.
+  <span class="tr">Я люблю спорт вообще, поэтому я занимаюсь спортом каждый день.</span>
+</div>
+
+<h3 class="reveal">Cas 3 — L'indéfini : une unité parmi d'autres</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Comptable et non identifié</div>
+    <p>L'indéfini présente un élément <strong>comptable</strong> et <strong>nouveau</strong> dans le discours. Au pluriel, <em>des</em> = « plusieurs, un certain nombre ».</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Исчисляемое и новое</div>
+    <p>Неопределённый артикль вводит <strong>исчисляемый</strong> и <strong>новый</strong> для собеседника предмет. Во множественном числе <em>des</em> = «несколько».</p>
+  </div>
+</div>
+
+<div class="example reveal">Un homme attend devant <strong>la</strong> porte. <strong>L'</strong>homme semble pressé.
+  <span class="tr">Какой-то мужчина ждёт у двери. Этот мужчина, кажется, спешит.</span>
+</div>
+
+<h3 class="reveal">Cas 4 — Après la quantité et la négation : tout devient « de »</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">La règle du « de » nu</div>
+    <p>Après une <strong>expression de quantité</strong> (beaucoup, peu, assez, trop, un kilo, une bouteille…) et après une <strong>négation totale</strong>, les articles indéfinis et partitifs disparaissent au profit de <strong>de / d'</strong>.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Правило «голого de»</div>
+    <p>После <strong>выражений количества</strong> (beaucoup, peu, assez, trop, un kilo, une bouteille…) и после <strong>полного отрицания</strong> неопределённый и партитивный артикли исчезают, остаётся только <strong>de / d'</strong>.</p>
+  </div>
+</div>
+
+<div class="formula-visual reveal"><span class="formula-pill main">beaucoup · pas</span><span class="formula-op">+</span><span class="formula-pill accent">de / d'</span><span class="formula-op">+</span><span class="formula-pill secondary">nom sans article</span></div>
+
+<div class="example reveal">Je bois <strong>du</strong> café. → Je bois beaucoup <strong>de</strong> café. → Je ne bois pas <strong>de</strong> café.
+  <span class="tr">Я пью кофе. → Я пью много кофе. → Я не пью кофе.</span>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>L'article <strong>défini résiste</strong> à la négation : « Je n'aime pas <em>le</em> café » (le goût reste une catégorie). Seuls <em>un, une, des, du, de la</em> deviennent <em>de</em>.</p>
+  <p>Определённый артикль <strong>устойчив</strong> к отрицанию : Je n'aime pas le café. Превращаются в de только un, une, des, du, de la.</p>
+</div>
+  </div>
+</section>
+
+<!-- SECTION IV — PIÈGES ET EXCEPTIONS -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal">Pièges et cas d'<em>omission</em></h2>
+    <p class="section-subtitle reveal">Типичные ошибки русскоязычных и случаи, когда артикля нет</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 1 — L'article oublié</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Marie est professeur et elle aime musique.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Marie est professeur et elle aime la musique.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Sauf cas d'omission précis, tout nom commun est précédé d'un article. Ne calquez pas l'absence d'article du russe.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 1 — пропущенный артикль</div>
+    <p>Самая частая ошибка русскоязычных : в русском артиклей нет, и рука сама пропускает их. Кроме особых случаев опущения, каждое нарицательное существительное во французском требует артикля.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 2 — Défini au lieu de partitif</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Ce matin, j'ai mangé le pain et j'ai bu le café.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Ce matin, j'ai mangé du pain et j'ai bu du café.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Consommer une quantité indéterminée → partitif. Le défini dirait « tout le pain, celui qu'on connaît ».</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 2 — определённый вместо партитивного</div>
+    <p>«J'ai mangé le pain» значит «съел весь тот самый хлеб». Если речь о некотором количестве — только du / de la. Сравните с русским : «съел хлеб» / «поел хлеба».</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 3 — Le métier avec un article</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Mon frère est un ingénieur.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Mon frère est ingénieur.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Après être, devenir, rester, les noms de métier, nationalité et religion s'emploient sans article — sauf s'ils sont qualifiés : « c'est un ingénieur brillant ».</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 3 — профессия с артиклем</div>
+    <p>После être, devenir, rester названия профессий, национальностей и религий идут <strong>без артикля</strong>. Артикль возвращается, если есть определение : c'est un ingénieur brillant.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 4 — « des » devant un adjectif antéposé</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Elle a acheté des belles fleurs.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Elle a acheté de belles fleurs.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> À l'écrit soigné, « des » devient « de » quand un adjectif précède le nom pluriel.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 4 — «des» перед препозитивным прилагательным</div>
+    <p>В грамотной письменной речи <em>des</em> превращается в <em>de</em>, если перед существительным во множественном числе стоит прилагательное : de belles fleurs, de grands arbres. Это признак уровня B2.</p>
+  </div>
+</div>
+
+<h3 class="reveal">Les omissions à connaître</h3>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Cas d'omission</th><th>Exemple</th><th>Traduction</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Métier après <em>être</em></td><td>Il est <em>avocat</em>.</td><td class="ru-tr">Он адвокат.</td></tr>
+    <tr><td>Après la préposition <em>en</em></td><td>Je pars <em>en</em> vacances.</td><td class="ru-tr">Я уезжаю в отпуск.</td></tr>
+    <tr><td>Après <em>sans</em></td><td>Un café <em>sans</em> sucre.</td><td class="ru-tr">Кофе без сахара.</td></tr>
+    <tr><td>Nom complément de nom</td><td>Un verre <em>à</em> vin.</td><td class="ru-tr">Бокал для вина.</td></tr>
+    <tr><td>Expressions figées</td><td>Avoir <em>faim</em>, avoir <em>peur</em>.</td><td class="ru-tr">Хотеть есть, бояться.</td></tr>
+    <tr><td>Listes, titres, panneaux</td><td>Sel, poivre, huile.</td><td class="ru-tr">Соль, перец, масло.</td></tr>
+  </tbody>
+</table>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Distinguez <em>avoir peur</em> (locution figée, sans article) de <em>avoir une peur bleue</em> (le nom est qualifié → l'article revient). Dès qu'un adjectif s'ajoute, l'article réapparaît le plus souvent.</p>
+  <p>Различайте <em>avoir peur</em> (устойчивое выражение, без артикля) и <em>avoir une peur bleue</em> (существительное с определением → артикль возвращается). Как только появляется прилагательное, чаще всего возвращается и артикль.</p>
+</div>
+  </div>
+</section>
+
+<!-- SECTION V - VIDEO : masquee tant que l'URL YouTube n'est pas renseignee.
+     Pour reactiver : remettre l'ID dans l'iframe et retirer style="display:none" -->
+<section class="lesson-section" style="display:none">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Vidéo · Видео</span>
+    </div>
+    <h2 class="reveal">La vidéo de la <em>leçon</em></h2>
+    <p class="section-subtitle reveal">Послушайте и закрепите на слух</p>
+
+    <div class="bilingual-block reveal" style="margin-bottom:24px;">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">À propos de la vidéo</div>
+        <p>Cette vidéo reprend l'opposition entre article défini, indéfini et partitif à l'oral. Écoutez surtout la différence entre <em>le</em> et <em>du</em> dans les phrases de la vie quotidienne, et la disparition de l'article après les mots de quantité.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">О видео</div>
+        <p>Видео повторяет противопоставление определённого, неопределённого и партитивного артиклей в устной речи. Особенно прислушайтесь к разнице между <em>le</em> и <em>du</em> в бытовых фразах и к исчезновению артикля после слов количества.</p>
+      </div>
+    </div>
+
+    <div class="video-wrapper reveal">
+      <iframe src="https://www.youtube.com/embed/ID_VIDEO_A_INSERER" allowfullscreen loading="lazy" title="Les articles français : défini, indéfini, partitif"></iframe>
+    </div>
+    <p class="video-caption reveal"><em>Défini, indéfini, partitif : le choix qui change le sens · Определённый, неопределённый, партитивный артикль</em></p>
+  </div>
+</section>
+
+<!-- SECTION VI — EXERCICES -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">Mettez en <em>pratique</em></h2>
+    <p class="section-subtitle reveal">Закрепите знания на практике</p>
+
+    <!-- EXERCICE A — À TROUS (verifyA) -->
+    <div class="exercise-block reveal" id="ex-a">
+      <div class="exercise-header">
+        <span class="exercise-title">A — Choisir l'article · Выбор артикля</span>
+        <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Complétez avec l'article qui convient. · Вставьте подходящий артикль.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-a1">
+  <div class="ex-sentence">Sophie adore <input type="text" class="ex-input" id="a1-1" placeholder="article…" autocomplete="off"> musique classique.</div>
+  <div class="ex-feedback" id="fb-a1"></div>
+</div>
+<div class="exercise-item" id="item-a2">
+  <div class="ex-sentence">Pour réussir, il faut <input type="text" class="ex-input" id="a2-1" placeholder="article…" autocomplete="off"> patience.</div>
+  <div class="ex-feedback" id="fb-a2"></div>
+</div>
+<div class="exercise-item" id="item-a3">
+  <div class="ex-sentence">Thomas a offert <input type="text" class="ex-input" id="a3-1" placeholder="article…" autocomplete="off"> fleurs à sa mère.</div>
+  <div class="ex-feedback" id="fb-a3"></div>
+</div>
+<div class="exercise-item" id="item-a4">
+  <div class="ex-sentence">Je n'ai pas <input type="text" class="ex-input" id="a4-1" placeholder="article…" autocomplete="off"> voiture.</div>
+  <div class="ex-feedback" id="fb-a4"></div>
+</div>
+<div class="exercise-item" id="item-a5">
+  <div class="ex-sentence">Léa est <input type="text" class="ex-input" id="a5-1" placeholder="article…" autocomplete="off"> meilleure élève de la classe.</div>
+  <div class="ex-feedback" id="fb-a5"></div>
+</div>
+<div class="exercise-item" id="item-a6">
+  <div class="ex-sentence">Paul boit beaucoup <input type="text" class="ex-input" id="a6-1" placeholder="article…" autocomplete="off"> eau le matin.</div>
+  <div class="ex-feedback" id="fb-a6"></div>
+</div>
+        <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-a">
+          <div class="score-banner-text" id="banner-a-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE B — CHOIX BINAIRE (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-b">
+      <div class="exercise-header">
+        <span class="exercise-title">B — Choix binaire · Выбор из двух</span>
+        <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la forme correcte. · Выберите правильную форму.</div>
+      <div class="exercise-body">
+        <div class="binary-item" id="item-b1">
+  <div class="binary-sentence">Pierre aime <em>___</em> vin, c'est sa passion.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b1', '', true, this)">le</button>
+    <button class="binary-btn" onclick="checkBinary('b1', '', false, this)">du</button>
+  </div>
+  <div class="ex-feedback" id="fb-b1"></div>
+</div>
+<div class="binary-item" id="item-b2">
+  <div class="binary-sentence">Ce soir, nous boirons <em>___</em> vin avec le fromage.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b2', '', false, this)">le</button>
+    <button class="binary-btn" onclick="checkBinary('b2', '', true, this)">du</button>
+  </div>
+  <div class="ex-feedback" id="fb-b2"></div>
+</div>
+<div class="binary-item" id="item-b3">
+  <div class="binary-sentence">Elle n'a pas <em>___</em> frères.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b3', '', true, this)">de</button>
+    <button class="binary-btn" onclick="checkBinary('b3', '', false, this)">des</button>
+  </div>
+  <div class="ex-feedback" id="fb-b3"></div>
+</div>
+<div class="binary-item" id="item-b4">
+  <div class="binary-sentence">Marie est <em>___</em> avocate depuis dix ans.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b4', '', true, this)">— (rien)</button>
+    <button class="binary-btn" onclick="checkBinary('b4', '', false, this)">une</button>
+  </div>
+  <div class="ex-feedback" id="fb-b4"></div>
+</div>
+<div class="binary-item" id="item-b5">
+  <div class="binary-sentence">Il est parti sans <em>___</em> argent.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b5', '', false, this)">d'</button>
+    <button class="binary-btn" onclick="checkBinary('b5', '', true, this)">— (rien)</button>
+  </div>
+  <div class="ex-feedback" id="fb-b5"></div>
+</div>
+        <div class="score-banner" id="banner-b">
+          <div class="score-banner-text" id="banner-b-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE C — À TROUS (verifyC) -->
+    <div class="exercise-block reveal" id="ex-c">
+      <div class="exercise-header">
+        <span class="exercise-title">C — Quantité, négation, omission · Количество и отрицание</span>
+        <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Complétez : attention aux quantités, aux négations et aux adjectifs antéposés. · Заполните пропуски: следите за количеством, отрицанием и порядком прилагательных.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-c1">
+  <div class="ex-sentence">Il y a beaucoup <input type="text" class="ex-input" id="c1-1" placeholder="article…" autocomplete="off"> touristes à Bordeaux en été.</div>
+  <div class="ex-feedback" id="fb-c1"></div>
+</div>
+<div class="exercise-item" id="item-c2">
+  <div class="ex-sentence">Je n'aime pas <input type="text" class="ex-input" id="c2-1" placeholder="article…" autocomplete="off"> thé, je préfère le café.</div>
+  <div class="ex-feedback" id="fb-c2"></div>
+</div>
+<div class="exercise-item" id="item-c3">
+  <div class="ex-sentence">Dans ce quartier, il y a <input type="text" class="ex-input" id="c3-1" placeholder="article…" autocomplete="off"> beaux jardins.</div>
+  <div class="ex-feedback" id="fb-c3"></div>
+</div>
+<div class="exercise-item" id="item-c4">
+  <div class="ex-sentence">Sophie joue <input type="text" class="ex-input" id="c4-1" placeholder="article…" autocomplete="off"> piano depuis son enfance.</div>
+  <div class="ex-feedback" id="fb-c4"></div>
+</div>
+<div class="exercise-item" id="item-c5">
+  <div class="ex-sentence">Thomas n'a plus <input type="text" class="ex-input" id="c5-1" placeholder="article…" autocomplete="off"> argent sur son compte.</div>
+  <div class="ex-feedback" id="fb-c5"></div>
+</div>
+<div class="exercise-item" id="item-c6">
+  <div class="ex-sentence">Un kilo <input type="text" class="ex-input" id="c6-1" placeholder="article…" autocomplete="off"> tomates, s'il vous plaît.</div>
+  <div class="ex-feedback" id="fb-c6"></div>
+</div>
+        <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-c">
+          <div class="score-banner-text" id="banner-c-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE D — QCM (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-d">
+      <div class="exercise-header">
+        <span class="exercise-title">D — QCM · Тест с вариантами</span>
+        <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la bonne réponse parmi les quatre propositions. · Выберите правильный ответ из четырёх вариантов.</div>
+      <div class="exercise-body">
+        <div class="qcm-item" id="item-d1">
+  <div class="qcm-sentence">Je voudrais <em>___</em> pain, s'il vous plaît.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> le</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'b', false, this)"><span class="qcm-letter">b.</span> un</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'c', true, this)"><span class="qcm-letter">c.</span> du</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> des</button>
+  </div>
+  <div class="ex-feedback" id="fb-d1"></div>
+</div>
+<div class="qcm-item" id="item-d2">
+  <div class="qcm-sentence"><em>___</em> Français aiment beaucoup le fromage.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d2', 'a', true, this)"><span class="qcm-letter">a.</span> Les</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'b', false, this)"><span class="qcm-letter">b.</span> Des</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'c', false, this)"><span class="qcm-letter">c.</span> De</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'd', false, this)"><span class="qcm-letter">d.</span> Du</button>
+  </div>
+  <div class="ex-feedback" id="fb-d2"></div>
+</div>
+<div class="qcm-item" id="item-d3">
+  <div class="qcm-sentence">Il n'y a plus <em>___</em> lait dans le frigo.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d3', 'a', false, this)"><span class="qcm-letter">a.</span> du</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'b', false, this)"><span class="qcm-letter">b.</span> le</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'c', true, this)"><span class="qcm-letter">c.</span> de</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'd', false, this)"><span class="qcm-letter">d.</span> des</button>
+  </div>
+  <div class="ex-feedback" id="fb-d3"></div>
+</div>
+<div class="qcm-item" id="item-d4">
+  <div class="qcm-sentence">Elle a <em>___</em> beaux yeux.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d4', 'a', false, this)"><span class="qcm-letter">a.</span> des</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'b', true, this)"><span class="qcm-letter">b.</span> de</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'c', false, this)"><span class="qcm-letter">c.</span> les</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'd', false, this)"><span class="qcm-letter">d.</span> du</button>
+  </div>
+  <div class="ex-feedback" id="fb-d4"></div>
+</div>
+<div class="qcm-item" id="item-d5">
+  <div class="qcm-sentence">Ce sont <em>___</em> excellents résultats.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d5', 'a', false, this)"><span class="qcm-letter">a.</span> des</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'b', false, this)"><span class="qcm-letter">b.</span> les</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'c', false, this)"><span class="qcm-letter">c.</span> du</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'd', true, this)"><span class="qcm-letter">d.</span> d'</button>
+  </div>
+  <div class="ex-feedback" id="fb-d5"></div>
+</div>
+        <div class="score-banner" id="banner-d">
+          <div class="score-banner-text" id="banner-d-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE E — TRADUCTION RU → FR (verifyE) -->
+    <div class="exercise-block reveal" id="ex-e">
+      <div class="exercise-header">
+        <span class="exercise-title">E — Traduction RU → FR · Перевод</span>
+        <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Traduisez en français en soignant les articles. · Переведите на французский, обращая внимание на артикли.</div>
+      <div class="exercise-body">
+        <div class="translation-item" id="item-e1">
+  <div class="translation-source">Я люблю кофе, но сегодня я пью чай.</div>
+  <input type="text" class="tr-input" id="e1" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e1"></div>
+</div>
+<div class="translation-item" id="item-e2">
+  <div class="translation-source">У меня нет машины.</div>
+  <input type="text" class="tr-input" id="e2" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e2"></div>
+</div>
+<div class="translation-item" id="item-e3">
+  <div class="translation-source">Она врач в Лионе.</div>
+  <input type="text" class="tr-input" id="e3" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e3"></div>
+</div>
+<div class="translation-item" id="item-e4">
+  <div class="translation-source">Он купил красивые цветы на рынке.</div>
+  <input type="text" class="tr-input" id="e4" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e4"></div>
+</div>
+<div class="translation-item" id="item-e5">
+  <div class="translation-source">В этом магазине много хлеба и сыра.</div>
+  <input type="text" class="tr-input" id="e5" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e5"></div>
+</div>
+        <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-e">
+          <div class="score-banner-text" id="banner-e-text"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉCAP FINAL -->
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  CONFIGURATION DE LA LEÇON
+// ─────────────────────────────────────────────────────────────────────────────
+const PROGRESS_ID = 'b2-articles';
+const STORAGE_KEY = 'lesson_progress_' + PROGRESS_ID;
+const RECAP_TOTAL = 27;
+
+// ── SCORES ───────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── MESSAGES DE BILAN (génériques, par palier de réussite) ───────────────────
+const BANNER_MSGS = [
+  'Parfait, aucune faute ! · Отлично, без ошибок!',
+  'Très bien — presque parfait. · Очень хорошо — почти идеально.',
+  'Bien — quelques points à revoir. · Хорошо — есть что повторить.',
+  'À retravailler — relisez la leçon. · Стоит повторить — перечитайте урок.',
+  'Reprenez la section concernée. · Вернитесь к соответствующему разделу.'
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function norm(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").trim();
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(letter, score) {
+  const el = document.getElementById('score-' + letter.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + TOTALS[letter];
+}
+function bannerMessage(score, total) {
+  const pct = score / total;
+  if (pct >= 1)    return BANNER_MSGS[0];
+  if (pct >= 0.83) return BANNER_MSGS[1];
+  if (pct >= 0.66) return BANNER_MSGS[2];
+  if (pct >= 0.33) return BANNER_MSGS[3];
+  return BANNER_MSGS[4];
+}
+function showBanner(letter, score) {
+  const low = letter.toLowerCase();
+  const b = document.getElementById('banner-' + low);
+  b.classList.add('visible');
+  document.getElementById('banner-' + low + '-text').textContent =
+    score + '/' + TOTALS[letter] + ' — ' + bannerMessage(score, TOTALS[letter]);
+}
+
+// ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+function verifyFill(letter, data) {
+  let score = 0;
+  data.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      markInput(inp, norm(document.getElementById(inp).value) === item.answers[i]);
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores[letter] = score;
+  done[letter] = true;
+  updateScoreDisplay(letter, score);
+  showBanner(letter, score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+const aData = [
+  { id:'a1', inputs:['a1-1'], answers:["la"],
+    ok:"✓ Verbe de goût → catégorie entière → article défini. · Глагол вкуса → вся категория → определённый артикль.",
+    err:"✗ Après <em>adorer</em>, on parle de la catégorie : <span class='fb-correct-form'>la</span> musique. · После adorer — определённый артикль." },
+  { id:'a2', inputs:['a2-1'], answers:["de la"],
+    ok:"✓ Notion abstraite non comptable → partitif féminin. · Абстрактное неисчисляемое → партитивный артикль.",
+    err:"✗ Quantité abstraite indéterminée : <span class='fb-correct-form'>de la</span> patience. · Нужен партитив de la." },
+  { id:'a3', inputs:['a3-1'], answers:["des"],
+    ok:"✓ Pluriel comptable non identifié → <em>des</em>. · Исчисляемое множественное, не определённое.",
+    err:"✗ Plusieurs fleurs, non identifiées : <span class='fb-correct-form'>des</span> fleurs. · des fleurs." },
+  { id:'a4', inputs:['a4-1'], answers:["de"],
+    ok:"✓ Négation totale → l'indéfini devient <em>de</em>. · Полное отрицание → de.",
+    err:"✗ Après <em>ne… pas</em>, <em>une</em> devient <span class='fb-correct-form'>de</span>. · pas de voiture." },
+  { id:'a5', inputs:['a5-1'], answers:["la"],
+    ok:"✓ Superlatif → toujours l'article défini. · Превосходная степень → определённый артикль.",
+    err:"✗ Le superlatif exige le défini : <span class='fb-correct-form'>la</span> meilleure élève. · la meilleure." },
+  { id:'a6', inputs:['a6-1'], answers:["d'"],
+    ok:"✓ Après <em>beaucoup</em>, article nu, élidé devant voyelle. · После beaucoup — только de, здесь d'.",
+    err:"✗ Expression de quantité → <span class='fb-correct-form'>d'</span> devant voyelle. · beaucoup d'eau." }
+];
+const cData = [
+  { id:'c1', inputs:['c1-1'], answers:["de"],
+    ok:"✓ <em>beaucoup</em> → article nu. · beaucoup → просто de.",
+    err:"✗ Expression de quantité : <span class='fb-correct-form'>de</span> touristes. · beaucoup de touristes." },
+  { id:'c2', inputs:['c2-1'], answers:["le"],
+    ok:"✓ Piège évité : le défini résiste à la négation. · Определённый артикль не меняется при отрицании.",
+    err:"✗ Verbe de goût → le défini reste : <span class='fb-correct-form'>le</span> thé. · Je n'aime pas le thé." },
+  { id:'c3', inputs:['c3-1'], answers:["de"],
+    ok:"✓ Adjectif antéposé au pluriel → <em>des</em> devient <em>de</em>. · Прилагательное перед существительным → de.",
+    err:"✗ Adjectif devant le nom pluriel : <span class='fb-correct-form'>de</span> beaux jardins. · de beaux jardins." },
+  { id:'c4', inputs:['c4-1'], answers:["du"],
+    ok:"✓ <em>jouer du</em> + instrument de musique. · jouer du + музыкальный инструмент.",
+    err:"✗ Pour un instrument : <span class='fb-correct-form'>du</span> piano (jouer <em>de</em> + article). · jouer du piano." },
+  { id:'c5', inputs:['c5-1'], answers:["d'"],
+    ok:"✓ <em>ne… plus</em> est une négation → <em>d'</em> devant voyelle. · ne… plus — отрицание → d'.",
+    err:"✗ Négation + voyelle : <span class='fb-correct-form'>d'</span> argent. · plus d'argent." },
+  { id:'c6', inputs:['c6-1'], answers:["de"],
+    ok:"✓ Quantité chiffrée → article nu. · Точное количество → просто de.",
+    err:"✗ Après une mesure : <span class='fb-correct-form'>de</span> tomates. · un kilo de tomates." }
+];
+function verifyA() { verifyFill('A', aData); }
+function verifyC() { verifyFill('C', cData); }
+
+// ── EXERCICE B — CHOIX BINAIRE ───────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {
+  b1: { ok:"✓ Goût général → catégorie entière → <em>le vin</em>. · Вкус вообще → le vin.", err:"✗ « aimer » porte sur la catégorie : <span class='fb-correct-form'>le vin</span>. · После aimer — le." },
+  b2: { ok:"✓ Quantité indéterminée qu'on consomme → partitif. · Неопределённое количество → партитив.", err:"✗ On boit une quantité, pas la catégorie : <span class='fb-correct-form'>du vin</span>. · boire du vin." },
+  b3: { ok:"✓ Négation → <em>des</em> devient <em>de</em>. · Отрицание → des → de.", err:"✗ Après la négation : <span class='fb-correct-form'>pas de frères</span>. · pas de frères." },
+  b4: { ok:"✓ Métier après <em>être</em> → pas d'article. · Профессия после être — без артикля.", err:"✗ Nom de métier non qualifié après <em>être</em> : <span class='fb-correct-form'>elle est avocate</span>, sans article. · без артикля." },
+  b5: { ok:"✓ Après <em>sans</em>, le nom reste nu. · После sans — без артикля.", err:"✗ <em>sans</em> exclut l'article : <span class='fb-correct-form'>sans argent</span>. · sans argent." }
+};
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  container.querySelectorAll('.binary-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect) b.classList.add('reveal-ok');
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  updateScoreDisplay('B', scores.B);
+  if (Object.keys(bAnswered).length >= TOTALS.B) {
+    done.B = true;
+    showBanner('B', scores.B);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE D — QCM ─────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {
+  d1: { ok:"✓ Quantité indéterminée d'une matière → partitif. · Неопределённое количество вещества.", err:"✗ On demande une quantité, pas la catégorie : <span class='fb-correct-form'>du pain</span> (c). · du pain." },
+  d2: { ok:"✓ Une catégorie entière (le peuple français) → défini pluriel. · Вся категория → определённый артикль.", err:"✗ La catégorie entière prend le défini : <span class='fb-correct-form'>Les Français</span> (a). · Les Français." },
+  d3: { ok:"✓ <em>ne… plus</em> + consonne → <em>de</em>. · ne… plus + согласный → de.", err:"✗ Négation → article nu : <span class='fb-correct-form'>plus de lait</span> (c). · plus de lait." },
+  d4: { ok:"✓ Adjectif antéposé → <em>de beaux yeux</em>. · Прилагательное перед существительным → de.", err:"✗ <em>des</em> devient <em>de</em> devant l'adjectif : <span class='fb-correct-form'>de beaux yeux</span> (b). · de beaux yeux." },
+  d5: { ok:"✓ Même règle, avec élision devant voyelle. · То же правило, с элизией перед гласной.", err:"✗ Adjectif antéposé + voyelle : <span class='fb-correct-form'>d'excellents résultats</span> (d). · d'excellents résultats." }
+};
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  updateScoreDisplay('D', scores.D);
+  if (Object.keys(dAnswered).length >= TOTALS.D) {
+    done.D = true;
+    showBanner('D', scores.D);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
+const eChecks = [
+  { id:'e1',
+    keys:[["le cafe"],["du the"]],
+    correct:"J'aime le café, mais aujourd'hui je bois du thé.",
+    hint:"Goût → défini (le café) ; consommation → partitif (du thé). · Вкус → определённый; потребление → партитив." },
+  { id:'e2',
+    keys:[["pas de voiture"]],
+    correct:"Je n'ai pas de voiture.",
+    hint:"Négation totale → l'indéfini devient <em>de</em>. · Полное отрицание → de, без артикля." },
+  { id:'e3',
+    keys:[["est medecin"],["lyon"]],
+    correct:"Elle est médecin à Lyon.",
+    hint:"Métier après <em>être</em> → aucun article. · Профессия после être — без артикля." },
+  { id:'e4',
+    keys:[["de belles fleurs"],["marche"]],
+    correct:"Il a acheté de belles fleurs au marché.",
+    hint:"Adjectif antéposé → <em>de</em>, et à + le = au. · Прилагательное перед существительным → de; à + le = au." },
+  { id:'e5',
+    keys:[["beaucoup de pain"],["de fromage"]],
+    correct:"Dans ce magasin, il y a beaucoup de pain et de fromage.",
+    hint:"Après <em>beaucoup</em>, article nu — et il se répète devant chaque nom. · После beaucoup — только de, перед каждым существительным." }
+];
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.disabled = true;
+    setFeedback(item.id, ok, ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`);
+  });
+  scores.E = score;
+  done.E = true;
+  updateScoreDisplay('E', score);
+  showBanner('E', score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+// ── SCORE TOTAL ──────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / RECAP_TOTAL;
+  let msg;
+  if (pct >= 0.92)      msg = 'Excellent ! · Превосходно !';
+  else if (pct >= 0.74) msg = 'Très bien ! · Очень хорошо !';
+  else if (pct >= 0.55) msg = 'Bien ! · Хорошо !';
+  else if (pct >= 0.33) msg = 'Continuez à pratiquer. · Продолжайте практиковать.';
+  else                  msg = 'Recommencez la leçon. · Пройдите урок заново.';
+  document.getElementById('recap-message').innerHTML =
+    `<strong>${msg}</strong><br><em>Score : ${total} / ${RECAP_TOTAL}</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RECOMMENCER ──────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── SAUVEGARDE LOCALE ────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('nav-resume-badge').style.display = 'inline-block';
+    }
+  } catch(e) {}
+});
+
+// ── ANIMATIONS REVEAL ────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('revealed'); revealObs.unobserve(el); });
+}, 200);
+
+// ── AUTO-SAUVEGARDE ──────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'b2-articles'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+</script>
+
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">50 messages/jour</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+  const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 50;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  });
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        addChatMessage(data.error || 'Erreur serveur', 'error');
+      } else {
+        addChatMessage(data.reply, 'bot');
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatRemaining = data.remaining;
+        document.getElementById('chat-limit-label').textContent = chatRemaining + ' message' + (chatRemaining > 1 ? 's' : '') + ' restant' + (chatRemaining > 1 ? 's' : '');
+      }
+    } catch(e) {
+      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>
