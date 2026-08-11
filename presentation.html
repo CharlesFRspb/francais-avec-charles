@@ -7,17 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1a1d29;--ink-soft:#3a3f52;--ink-faint:#6b7080;
-  --paper:#f4ecdc;--paper-warm:#ebe1cc;--paper-deep:#e2d6b9;
-  --burgundy:#6f1a2a;--burgundy-soft:#8b2c3e;
-  --ochre:#b8893a;--ochre-deep:#8e6822;
-  --line:rgba(26,29,41,0.16);
+  --ink:#14100e;--ink-soft:#3d362f;--ink-faint:#7a7066;
+  --paper:#faf1e1;--paper-warm:#f2e8d4;--paper-deep:#e8dcc2;
+  --burgundy:#0f6cb0;--burgundy-soft:#0a5490;
+  --ochre:#eb8509;--ochre-deep:#c4770f;
+  --line:rgba(20,16,14,0.16);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{background-color:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.7;font-weight:500;position:relative;overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
-body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(184,137,58,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(111,26,42,.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(235,133,9,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(15,108,176,.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
 
 .container{max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
 
@@ -34,7 +34,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 }
 
 /* NAV */
-nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:15px 0;}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,241,225,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:15px 0;}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
 .nav-brand{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
 .nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
@@ -73,7 +73,7 @@ details.bilingual-block[open] summary{border-bottom:1px solid var(--line);}
 .bloc-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;}
 .bloc-col{padding:28px 30px;font-size:19px;line-height:1.8;color:var(--ink-soft);}
 .bloc-col.fr{border-right:1px solid var(--line);}
-.bloc-col.ru{font-style:italic;background:rgba(111,26,42,.03);border-left:3px solid var(--burgundy);color:var(--ink-faint);}
+.bloc-col.ru{font-style:italic;background:rgba(15,108,176,.03);border-left:3px solid var(--burgundy);color:var(--ink-faint);}
 
 /* FOOTER */
 footer{padding:64px 0 72px;position:relative;z-index:1;}
@@ -93,9 +93,15 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
   .hero{padding:64px 0 52px;}
   .section{padding:52px 0;}
 }
+
+/* ===== DIRECTION PAYSAGE - palette tiree du tableau de Marc Deudon ===== */
+.horizon{height:14px;background:linear-gradient(to bottom,#168dd1 0 26%,#7fcdd9 26% 46%,#b4d806 46% 60%,#eb8509 60% 100%);}
+body::before,body::after{display:none!important;}
+.hero-ornament{display:none!important;}
 </style>
 </head>
 <body>
+<div class="horizon"></div>
 
 <nav>
   <div class="container">
