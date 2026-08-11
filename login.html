@@ -37,7 +37,7 @@
   .brand { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
   .brand em { color: var(--burgundy); font-style: italic; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--burgundy); display: inline-block; }
-  .nav-back { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink-faint); text-decoration: none; transition: color 0.2s; }
+  .nav-back { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); text-decoration: none; transition: color 0.2s; }
   .nav-back:hover { color: var(--burgundy); }
   main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 40px; position: relative; z-index: 1; }
   .login-wrap { width: 100%; max-width: 440px; }
@@ -45,7 +45,7 @@
   .login-header { text-align: center; margin-bottom: 48px; }
   .eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; }
   .eyebrow-line { width: 28px; height: 1px; background: var(--burgundy); }
-  .eyebrow-text { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; color: var(--burgundy); }
+  .eyebrow-text { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--burgundy); }
   .login-header h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 42px; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); margin-bottom: 12px; }
   .login-header h1 em { color: var(--burgundy); font-style: italic; }
   .login-header p { font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: 17px; color: var(--ink-faint); line-height: 1.6; }
@@ -61,7 +61,7 @@
   .field { margin-bottom: 32px; }
   .field:last-of-type { margin-bottom: 40px; }
   .field-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-  .label-fr { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ochre-deep); }
+  .label-fr { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); }
   .label-ru { font-family: 'Newsreader', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); }
   .field input { width: 100%; font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; color: var(--ink); background: transparent; border: none; border-bottom: 1px solid rgba(26,29,41,0.35); padding: 10px 0; outline: none; border-radius: 0; transition: border-color 0.2s; }
   .field input::placeholder { color: var(--ink-faint); font-style: italic; }
@@ -76,7 +76,7 @@
   .field.error input { border-bottom-color: var(--rouge); }
   .field-error-msg { font-family: 'Newsreader', serif; font-style: italic; font-size: 14px; color: var(--rouge); margin-top: 8px; display: none; }
   .field.error .field-error-msg { display: block; }
-  .btn-submit { width: 100%; background: var(--burgundy); color: var(--paper); font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; padding: 18px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .btn-submit { width: 100%; background: var(--burgundy); color: var(--paper); font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 18px; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 12px; }
   .btn-submit:hover:not(:disabled) { background: var(--burgundy-soft); transform: translateY(-1px); }
   .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   .spinner { width: 14px; height: 14px; border: 2px solid rgba(244,236,220,0.3); border-top-color: var(--paper); border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
@@ -129,8 +129,8 @@
     <div class="ornament reveal">❧</div>
     <div class="login-header reveal">
       <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Connexion · Вход</span><span class="eyebrow-line"></span></div>
-      <h1>Bon retour<br><em>parmi nous.</em></h1>
-      <p>Добро пожаловать обратно.<br>Войдите, чтобы continuer.</p>
+      <h1>Content de vous<br><em>revoir.</em></h1>
+      <p>Рад видеть вас снова.<br>Войдите, чтобы продолжить.</p>
     </div>
     <div class="login-card reveal">
       <div class="field" id="field-login">

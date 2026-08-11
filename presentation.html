@@ -39,15 +39,12 @@ nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-
 .nav-brand{font-family:'Fraunces',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
 .nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
 .nav-brand em{color:var(--burgundy);font-style:italic;}
-.nav-meta{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--ink-faint);}
+.nav-meta{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--ink-faint);}
 .nav-meta .sep{margin:0 8px;opacity:.4;}
 
 /* HERO */
 .hero{padding:96px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
 .hero-ornament{position:absolute;right:-10px;bottom:-40px;font-family:'Fraunces',serif;font-style:italic;font-weight:200;font-size:260px;color:var(--burgundy);opacity:.04;line-height:1;user-select:none;pointer-events:none;}
-.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
-.eyebrow-line{width:32px;height:1px;background:var(--burgundy);}
-.eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--burgundy);}
 .hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(46px,7vw,84px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:18px;}
 .hero-sub{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:22px;color:var(--ink-faint);margin-bottom:48px;}
 .hero-intro{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:960px;}
@@ -58,8 +55,7 @@ nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-
 /* SECTIONS */
 .section{padding:72px 0;border-bottom:1px solid var(--line);}
 .section-header{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;}
-.section-numeral{font-family:'Fraunces',serif;font-style:italic;font-size:22px;font-weight:400;color:var(--burgundy);flex-shrink:0;}
-.section-label{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--ochre-deep);}
+.section-label{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ochre-deep);}
 .section h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.025em;line-height:1.1;color:var(--ink);margin-bottom:10px;margin-top:4px;}
 .section-sub{font-family:'Newsreader',serif;font-style:italic;font-weight:300;font-size:19px;color:var(--ink-faint);margin-bottom:52px;}
 
@@ -68,7 +64,7 @@ nav{position:sticky;top:0;z-index:500;background:rgba(244,236,220,.94);backdrop-
 .bilingual-block:last-child{margin-bottom:0;}
 details.bilingual-block{border:1px solid var(--line);}
 details.bilingual-block+details.bilingual-block{border-top:none;}
-details.bilingual-block summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.24em;color:var(--ink-soft);background:var(--paper);transition:background .15s;user-select:none;}
+details.bilingual-block summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);background:var(--paper);transition:background .15s;user-select:none;}
 details.bilingual-block summary::-webkit-details-marker{display:none;}
 details.bilingual-block summary::after{content:'＋';font-family:'Fraunces',serif;font-style:normal;font-size:18px;font-weight:200;color:var(--burgundy);opacity:.6;flex-shrink:0;transition:transform .2s;}
 details.bilingual-block[open] summary::after{content:'－';}
@@ -85,7 +81,7 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 
 /* CTA */
 .hero-cta{margin-top:48px;}
-.btn-login{display:inline-flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--paper);background:var(--burgundy);text-decoration:none;padding:14px 28px;transition:background .2s;}
+.btn-login{display:inline-flex;align-items:center;gap:10px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--paper);background:var(--burgundy);text-decoration:none;padding:14px 28px;transition:background .2s;}
 .btn-login:hover{background:var(--burgundy-soft);}
 
 @media(max-width:720px){
@@ -124,22 +120,18 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 <!-- HERO -->
 <section class="hero">
   <div class="container">
-    <div class="eyebrow">
-      <span class="eyebrow-line"></span>
-      <span class="eyebrow-text">La plateforme &nbsp;·&nbsp; Платформа</span>
-    </div>
-    <h1>Apprendre le français,<br>autrement.</h1>
-    <p class="hero-sub">Учить французский — иначе.</p>
+    <h1>Le cours ne s'arrête pas<br>quand l'heure est finie.</h1>
+    <p class="hero-sub">Занятие не заканчивается вместе с уроком.</p>
     <div class="hero-intro">
       <div class="hero-intro-col fr">
-        Français avec Charles n'est pas un simple catalogue de leçons. C'est un espace pédagogique vivant, conçu pour que chaque professeur puisse suivre ses élèves avec précision, et chaque élève progresser à son propre rythme — dans un environnement qui lui ressemble.
+        J'enseigne le français à des russophones, et le même problème revenait toujours : entre deux cours, l'élève est seul. J'ai construit cette plateforme pour combler ce trou. Le professeur voit ce que ses élèves travaillent ; l'élève a un endroit où continuer sans attendre le prochain rendez-vous.
       </div>
       <div class="hero-intro-col ru">
-        Français avec Charles — это не просто набор уроков. Это живое учебное пространство, созданное для того, чтобы каждый преподаватель мог точно отслеживать успехи своих учеников, а каждый ученик — развиваться в собственном темпе, в среде, которая ощущается как своя.
+        Я преподаю французский русскоязычным ученикам, и всегда сталкивался с одним и тем же: между занятиями ученик остаётся один. Эту платформу я сделал, чтобы заполнить эту паузу. Преподаватель видит, над чем работают его ученики; ученику есть где продолжить, не дожидаясь следующей встречи.
       </div>
     </div>
     <div class="hero-cta">
-      <a href="login.html" class="btn-login">Se connecter &rarr;</a>
+      <a href="login.html" class="btn-login">Se connecter</a>
     </div>
   </div>
   <div class="hero-ornament">❦</div>
@@ -149,44 +141,43 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-numeral">I.</span>
       <span class="section-label">Pour le professeur &nbsp;·&nbsp; Для преподавателя</span>
     </div>
-    <h2>Un tableau de bord au service de votre pédagogie.</h2>
-    <p class="section-sub">Инструменты, которые работают на вашу педагогику.</p>
+    <h2>Vous voyez ce que vos élèves font entre deux cours.</h2>
+    <p class="section-sub">Вы видите, чем ваши ученики заняты между занятиями.</p>
 
     <details class="bilingual-block">
-      <summary>Suivi en temps réel &nbsp;·&nbsp; Отслеживание в реальном времени</summary>
+      <summary>Vous savez où en est chaque élève &nbsp;·&nbsp; Вы знаете, где находится каждый ученик</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Chaque leçon complétée, chaque score obtenu, chaque hésitation répétée : la plateforme enregistre la progression de vos élèves en détail. Vous savez exactement où chacun en est, sans avoir à attendre le cours suivant pour le découvrir. Le suivi n'est plus un effort — c'est une donnée disponible, toujours à portée de main.
+          Chaque leçon terminée, chaque score, chaque exercice recommencé trois fois : tout est enregistré. Vous ouvrez votre panel avant le cours et vous savez déjà sur quoi appuyer. Plus besoin de commencer la séance par « alors, vous avez travaillé cette semaine ? ».
         </div>
         <div class="bloc-col ru">
-          Каждый завершённый урок, каждый результат, каждая повторяющаяся ошибка — платформа фиксирует прогресс ваших учеников в деталях. Вы точно знаете, на каком этапе находится каждый, не дожидаясь следующего занятия. Наблюдение за успехами больше не требует усилий — это просто данные, всегда под рукой.
+          Каждый пройденный урок, каждый результат, каждое упражнение, переделанное трижды, — всё сохраняется. Вы открываете свою панель перед занятием и уже знаете, на чём сделать акцент. Больше не нужно начинать урок с вопроса «ну как, вы позанимались на этой неделе?».
         </div>
       </div>
     </details>
 
     <details class="bilingual-block">
-      <summary>Fidélisation naturelle &nbsp;·&nbsp; Естественная вовлечённость</summary>
+      <summary>Ils reviennent sans qu'on le leur demande &nbsp;·&nbsp; Они возвращаются сами, без напоминаний</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Un élève qui revient entre les séances, qui refait un exercice, qui explore une leçon par curiosité : c'est un élève qui progresse deux fois plus vite. Français avec Charles crée les conditions de cet engagement autonome. L'environnement personnel de chaque élève l'invite à revenir — non par obligation, mais par envie.
+          Un élève qui revient de lui-même entre les séances progresse deux fois plus vite. J'ai donc soigné ce qui donne envie de revenir : une série à ne pas casser, un exercice du jour qui prend trois minutes, un espace qui garde la trace de tout ce qu'on a déjà fait. Ça marche mieux que les devoirs.
         </div>
         <div class="bloc-col ru">
-          Ученик, который возвращается между занятиями, повторяет упражнение, изучает урок из любопытства — такой ученик прогрессирует вдвое быстрее. Français avec Charles создаёт условия для этой самостоятельной вовлечённости. Личное пространство каждого ученика приглашает его вернуться — не по принуждению, а по желанию.
+          Ученик, который сам возвращается к занятиям между уроками, продвигается вдвое быстрее. Поэтому я особенно продумал то, что вызывает желание вернуться: серия, которую не хочется прерывать, упражнение дня на три минуты, пространство, хранящее всё, что уже сделано. Это работает лучше домашних заданий.
         </div>
       </div>
     </details>
 
     <details class="bilingual-block">
-      <summary>Progrès décuplé &nbsp;·&nbsp; Десятикратный прогресс</summary>
+      <summary>Du travail en plus, sans travail en plus pour vous &nbsp;·&nbsp; Больше практики без нагрузки на вас</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Grâce aux exercices générés à l'infini et aux leçons adaptées au niveau, vos élèves s'entraînent bien au-delà des heures de cours. Chaque session entre les séances vient consolider ce que vous avez enseigné. Vous n'êtes plus seul à porter la progression : la plateforme travaille avec vous, en continu.
+          Les exercices se génèrent tout seuls, au niveau de chaque élève. Vous n'avez rien à préparer, rien à corriger : ce que vous avez expliqué en cours se retravaille tout seul pendant la semaine, et vous récupérez l'élève au cours suivant avec le point déjà digéré.
         </div>
         <div class="bloc-col ru">
-          Благодаря бесконечно генерируемым упражнениям и урокам, адаптированным к уровню, ваши ученики занимаются далеко за пределами учебных часов. Каждая самостоятельная сессия закрепляет то, чему вы учили. Вы больше не несёте прогресс в одиночку — платформа работает вместе с вами, непрерывно.
+          Упражнения генерируются автоматически, под уровень каждого ученика. Вам не нужно ничего готовить и ничего проверять: то, что вы объяснили на уроке, само собой отрабатывается в течение недели, и на следующем занятии тема уже усвоена.
         </div>
       </div>
     </details>
@@ -197,44 +188,43 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-numeral">II.</span>
       <span class="section-label">Pour l'élève &nbsp;·&nbsp; Для ученика</span>
     </div>
-    <h2>Un espace qui apprend à vous connaître.</h2>
-    <p class="section-sub">Пространство, которое учится вас понимать.</p>
+    <h2>Vos leçons, vos erreurs, votre rythme.</h2>
+    <p class="section-sub">Ваши уроки, ваши ошибки, ваш темп.</p>
 
     <details class="bilingual-block">
-      <summary>Leçons personnalisées &nbsp;·&nbsp; Персонализированные уроки</summary>
+      <summary>Des leçons écrites pour des russophones &nbsp;·&nbsp; Уроки, написанные для русскоязычных</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Chaque leçon est construite autour de votre niveau, de vos lacunes et de votre rythme. Ici, on n'avance pas parce que le programme le dit — on avance parce qu'on est prêt. Les contenus s'ajustent, les explications répondent à vos vraies difficultés, et rien n'est superflu.
+          Vous ne voyez que les leçons de votre niveau. Les suivantes se débloquent quand vous êtes prêt, pas quand le calendrier le décide. Et comme j'écris ces leçons pour des russophones, elles s'arrêtent sur les endroits qui posent vraiment problème quand on vient du russe.
         </div>
         <div class="bloc-col ru">
-          Каждый урок построен с учётом вашего уровня, ваших пробелов и вашего темпа. Здесь продвигаются вперёд не потому, что так требует программа, — а потому что готовы. Содержание адаптируется, объяснения отвечают на ваши реальные трудности, и ничего лишнего.
+          Вы видите только уроки своего уровня. Следующие открываются, когда вы готовы, а не когда так решил календарь. И поскольку я пишу эти уроки для русскоязычных, они подробно разбирают именно то, что действительно вызывает трудности, когда родной язык — русский.
         </div>
       </div>
     </details>
 
     <details class="bilingual-block">
-      <summary>Votre espace personnel &nbsp;·&nbsp; Ваше личное пространство</summary>
+      <summary>Tout est gardé, rien ne se perd &nbsp;·&nbsp; Всё сохраняется, ничего не теряется</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Tableau de bord, historique de leçons, scores enregistrés, progression visible : votre espace vous appartient. Il garde la mémoire de ce que vous avez accompli, vous montre ce qui reste à travailler, et vous donne envie de continuer. Apprendre n'est plus une série de tâches — c'est un parcours qui vous ressemble.
+          Vos leçons terminées, vos scores, votre série de jours, le devoir que votre professeur vous a laissé : tout est au même endroit. Vous reprenez une leçon là où vous l'aviez laissée, même trois semaines plus tard. Rien ne se perd.
         </div>
         <div class="bloc-col ru">
-          Панель управления, история уроков, сохранённые результаты, видимый прогресс — ваше пространство принадлежит вам. Оно хранит память о том, что вы уже сделали, показывает, что ещё предстоит освоить, и вдохновляет продолжать. Учёба — это больше не список задач, это путь, который ощущается как ваш.
+          Пройденные уроки, ваши результаты, серия дней подряд, задание, которое оставил преподаватель, — всё в одном месте. Вы продолжаете урок с того места, где остановились, даже если прошло три недели. Ничего не теряется.
         </div>
       </div>
     </details>
 
     <details class="bilingual-block">
-      <summary>Exercices à l'infini &nbsp;·&nbsp; Бесконечные упражнения</summary>
+      <summary>Vous ne tomberez jamais deux fois sur le même exercice &nbsp;·&nbsp; Одинаковых упражнений не бывает</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Conjugaison, vocabulaire, compréhension, construction de phrases : les exercices se renouvellent sans jamais s'épuiser. Vous pouvez vous entraîner dix fois sur le même point grammatical sans jamais voir deux fois la même série. La répétition devient variée. La pratique devient un plaisir.
+          Conjugaison, vocabulaire, traduction, remise en ordre, mises en situation à jouer : vous pouvez refaire dix fois le même point sans jamais retomber sur la même série. C'est là que se joue la vraie différence — on ne retient pas une règle en la lisant, on la retient en la ratant puis en la refaisant.
         </div>
         <div class="bloc-col ru">
-          Спряжение, лексика, понимание, построение предложений — упражнения обновляются бесконечно. Можно тренироваться десять раз на одном грамматическом правиле и ни разу не встретить одинаковую серию. Повторение становится разнообразным. Практика становится удовольствием.
+          Спряжение, лексика, перевод, построение фраз, разыгрываемые ситуации — можно десять раз проходить одну тему и ни разу не получить одинаковый набор. Именно в этом вся разница: правило запоминается не тогда, когда его прочитал, а когда ошибся и переделал.
         </div>
       </div>
     </details>
@@ -245,32 +235,31 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-numeral">III.</span>
-      <span class="section-label">La plateforme en son ensemble &nbsp;·&nbsp; Платформа в целом</span>
+      <span class="section-label">Comment ça marche &nbsp;·&nbsp; Как это работает</span>
     </div>
-    <h2>Une relation pédagogique augmentée.</h2>
-    <p class="section-sub">Усиленные педагогические отношения.</p>
+    <h2>Ce qui relie le cours d'hier à celui de demain.</h2>
+    <p class="section-sub">Что связывает вчерашнее занятие с завтрашним.</p>
 
     <details class="bilingual-block">
-      <summary>L'interaction permanente &nbsp;·&nbsp; Постоянное взаимодействие</summary>
+      <summary>Le cours suivant commence plus loin &nbsp;·&nbsp; Следующее занятие начинается дальше</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          Entre le professeur et l'élève, la plateforme n'est pas une barrière — c'est un lien. Le professeur voit, l'élève avance, et les deux se retrouvent au cours suivant avec une longueur d'avance. Les progrès réalisés en autonomie deviennent le point de départ des séances. Le cours change de nature : moins de correction, plus de profondeur.
+          Le professeur laisse un devoir et un objectif ; l'élève travaille dans la semaine ; le professeur voit ce qui a coincé. Résultat : on ne passe plus la première demi-heure à réviser ce qui aurait dû être acquis. On attaque directement ce qui bloque.
         </div>
         <div class="bloc-col ru">
-          Между преподавателем и учеником платформа — не барьер, а связь. Преподаватель видит, ученик движется вперёд, и на следующем занятии оба оказываются на шаг впереди. Прогресс, достигнутый самостоятельно, становится отправной точкой для уроков. Занятие меняет свою природу: меньше исправлений, больше глубины.
+          Преподаватель оставляет задание и цель, ученик работает в течение недели, преподаватель видит, где возникли трудности. В итоге первые полчаса занятия больше не уходят на повторение того, что должно было быть усвоено. Сразу берёмся за то, что не получается.
         </div>
       </div>
     </details>
 
     <details class="bilingual-block">
-      <summary>L'intelligence artificielle au service du projet &nbsp;·&nbsp; Искусственный интеллект на службе проекта</summary>
+      <summary>Ce que fait l'IA, et ce qu'elle ne fait pas &nbsp;·&nbsp; Что делает ИИ, а что нет</summary>
       <div class="bloc-cols">
         <div class="bloc-col fr">
-          L'IA intégrée à Français avec Charles n'est pas un gadget pédagogique ni un chatbot générique. Elle a été spécialement configurée pour ce contexte précis : enseigner le français à des russophones, avec la rigueur d'un manuel et la sensibilité d'un professeur expérimenté. Pour chaque usage — générer un exercice, expliquer une règle, corriger une réponse — elle reçoit des instructions sur mesure qui la cadrent, l'orientent, et la maintiennent dans l'esprit du projet. Elle ne remplace pas le professeur. Elle l'épaule : là où il ne peut pas être, au moment où l'élève en a besoin.
+          Oui, il y a de l'IA derrière les exercices et les corrections. Non, ce n'est pas un chatbot généraliste branché sur une page. J'ai écrit moi-même les instructions qui l'encadrent, usage par usage : générer un exercice, expliquer une règle, corriger une phrase. Elle n'invente pas la pédagogie, elle exécute la mienne — à trois heures du matin si c'est là que votre élève travaille.
         </div>
         <div class="bloc-col ru">
-          Искусственный интеллект, встроенный в Français avec Charles, — это не педагогический гаджет и не универсальный чат-бот. Он специально настроен для конкретного контекста: обучения французскому языку русскоязычных учеников — с точностью учебника и чуткостью опытного преподавателя. Для каждого сценария — создание упражнения, объяснение правила, проверка ответа — он получает точные инструкции, которые направляют его и удерживают в духе проекта. Он не заменяет преподавателя. Он его поддерживает — там, где тот не может присутствовать, в момент, когда ученику это нужно.
+          Да, за упражнениями и проверкой стоит искусственный интеллект. Нет, это не универсальный чат-бот, прикрученный к странице. Инструкции для него я написал сам, отдельно для каждой задачи: составить упражнение, объяснить правило, исправить фразу. Он не придумывает методику — он выполняет мою. В том числе в три часа ночи, если ваш ученик занимается именно тогда.
         </div>
       </div>
     </details>
@@ -282,8 +271,8 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 <footer>
   <div class="container">
     <p class="footer-signature">
-      Français avec Charles — un projet de langue vivante.<br>
-      Français avec Charles — проект живого языка.
+      Fait à la main par un prof de français, pour ses élèves.<br>
+      Сделано вручную преподавателем французского для своих учеников.
     </p>
   </div>
 </footer>

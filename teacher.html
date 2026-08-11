@@ -29,8 +29,8 @@
   .brand em{color:var(--burgundy);font-style:italic;}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--burgundy);display:inline-block;flex-shrink:0;}
   .nav-right{display:flex;align-items:center;gap:16px;}
-  .nav-badge{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:var(--paper);background:var(--bleu);padding:4px 12px;}
-  .nav-logout{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.2em;color:var(--ink-faint);cursor:pointer;transition:color 0.2s;background:none;border:none;}
+  .nav-badge{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--paper);background:var(--bleu);padding:4px 12px;}
+  .nav-logout{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint);cursor:pointer;transition:color 0.2s;background:none;border:none;}
   .nav-logout:hover{color:var(--rouge);}
 
   .container{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
@@ -39,13 +39,13 @@
   .teacher-hero{padding:48px 0 40px;border-bottom:1px solid var(--line);}
   .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
   .eyebrow-line{width:28px;height:1px;background:var(--bleu);}
-  .eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.28em;color:var(--bleu);}
+  .eyebrow-text{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;color:var(--bleu);}
   .teacher-hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(32px,4vw,48px);letter-spacing:-0.03em;line-height:1.05;margin-bottom:8px;}
   .teacher-hero h1 em{color:var(--bleu);font-style:italic;}
 
   /* TABS */
   .tabs{display:flex;border-bottom:1px solid var(--line);margin-top:32px;}
-  .tab{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.2em;padding:14px 24px;cursor:pointer;color:var(--ink-faint);border-bottom:2px solid transparent;transition:color 0.2s;background:none;border-left:none;border-right:none;border-top:none;}
+  .tab{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;padding:14px 24px;cursor:pointer;color:var(--ink-faint);border-bottom:2px solid transparent;transition:color 0.2s;background:none;border-left:none;border-right:none;border-top:none;}
   .tab.active{color:var(--bleu);border-bottom-color:var(--bleu);}
   .tab:hover:not(.active){color:var(--ink);}
 
@@ -63,10 +63,10 @@
   .form-card{background:var(--paper-warm);border:1px solid var(--line);padding:32px;margin-bottom:40px;}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
   .form-group{display:flex;flex-direction:column;gap:6px;}
-  .form-group label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;color:var(--ochre-deep);}
+  .form-group label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);}
   .form-group input, .form-group select{border:1px solid var(--line);background:var(--paper);padding:10px 14px;font-family:'Newsreader',serif;font-size:16px;color:var(--ink);outline:none;transition:border-color 0.2s;width:100%;}
   .form-group input:focus, .form-group select:focus{border-color:var(--bleu);}
-  .btn{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;padding:12px 28px;border:none;cursor:pointer;transition:background 0.2s,transform 0.15s;display:inline-block;}
+  .btn{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;padding:12px 28px;border:none;cursor:pointer;transition:background 0.2s,transform 0.15s;display:inline-block;}
   .btn:hover{transform:translateY(-1px);}
   .btn-primary{background:var(--bleu);color:var(--paper);}
   .btn-primary:hover{background:#254b7a;}
@@ -90,13 +90,13 @@
   .student-main:hover{background:var(--paper-warm);}
   .student-name{font-family:'Fraunces',serif;font-weight:500;font-size:18px;}
   .student-email{font-family:'Newsreader',serif;font-style:italic;font-size:13px;color:var(--ink-faint);}
-  .activity-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink-faint);}
-  .activity-value{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--ink);margin-top:3px;}
+  .activity-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint);}
+  .activity-value{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;color:var(--ink);margin-top:3px;}
   .activity-value.online{color:var(--olive);}
   .activity-value.recent{color:var(--ochre-deep);}
   .activity-value.inactive{color:var(--ink-faint);font-weight:400;}
-  .level-badge{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;padding:4px 12px;background:var(--bleu);color:var(--paper);display:inline-block;}
-  .progress-info{font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.15em;}
+  .level-badge{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;padding:4px 12px;background:var(--bleu);color:var(--paper);display:inline-block;}
+  .progress-info{font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing: .06em;}
   .progress-info strong{color:var(--olive);}
   .chevron{font-size:11px;color:var(--ink-faint);transition:transform 0.2s;user-select:none;}
   .chevron.open{transform:rotate(90deg);}
@@ -106,7 +106,7 @@
   .student-detail.open{display:block;}
   .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
   .detail-block{background:var(--paper);border:1px solid var(--line);padding:20px;}
-  .detail-block-title{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.22em;color:var(--bleu);margin-bottom:14px;}
+  .detail-block-title{font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--bleu);margin-bottom:14px;}
   .detail-block textarea{width:100%;border:1px solid var(--line);background:var(--paper-warm);padding:10px 14px;font-family:'Newsreader',serif;font-size:15px;color:var(--ink);outline:none;resize:vertical;min-height:80px;transition:border-color 0.2s;}
   .detail-block textarea:focus{border-color:var(--bleu);}
   .level-select{border:1px solid var(--line);background:var(--paper-warm);padding:8px 12px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--ink);outline:none;cursor:pointer;transition:border-color 0.2s;}
@@ -117,14 +117,14 @@
   /* PROGRESS BARS */
   .prog-bar-wrap{height:4px;background:var(--paper-deep);margin-top:6px;}
   .prog-bar{height:100%;background:var(--olive);transition:width 0.5s;}
-  .prog-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:var(--ink-faint);margin-top:4px;}
+  .prog-label{font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint);margin-top:4px;}
 
   /* NOTES PRIVÉES */
   .notes-block{background:rgba(30,58,95,0.04);border:1px solid rgba(30,58,95,0.15);padding:20px;margin-top:16px;}
   .notes-block .detail-block-title{color:var(--bleu);}
   .notes-block textarea{width:100%;border:1px solid rgba(30,58,95,0.2);background:var(--paper);padding:10px 14px;font-family:'Newsreader',serif;font-size:15px;color:var(--ink);outline:none;resize:vertical;min-height:100px;transition:border-color 0.2s;}
   .notes-block textarea:focus{border-color:var(--bleu);}
-  .notes-saved{font-family:'Hanken Grotesk',sans-serif;font-size:10px;color:var(--olive);text-transform:uppercase;letter-spacing:0.18em;margin-top:6px;opacity:0;transition:opacity 0.3s;}
+  .notes-saved{font-family:'Hanken Grotesk',sans-serif;font-size:10px;color:var(--olive);text-transform:uppercase;letter-spacing: .06em;margin-top:6px;opacity:0;transition:opacity 0.3s;}
   .notes-saved.show{opacity:1;}
 
   /* EMPTY STATE */
@@ -445,7 +445,7 @@ async function loadStudents() {
                   <select class="level-select" id="suggest-${s.uid}" style="flex:1;">
                     <option value="">— Choisir une leçon</option>
                   </select>
-                  <button class="btn btn-primary btn-sm" id="suggest-btn-${s.uid}" data-action="suggest-lesson" data-uid="${s.uid}">Ajouter →</button>
+                  <button class="btn btn-primary btn-sm" id="suggest-btn-${s.uid}" data-action="suggest-lesson" data-uid="${s.uid}">Ajouter</button>
                 </div>
                 <div class="form-msg" id="suggest-msg-${s.uid}"></div>
               </div>
@@ -527,7 +527,7 @@ async function loadFeedback(uid) {
         ? new Date(e.submitted_at._seconds * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
         : '';
       return `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);">
-        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--bleu);margin-bottom:3px;">${e.lesson_title || e.id}${date ? ' · ' + date : ''}</div>
+        <div style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing: .06em;color:var(--bleu);margin-bottom:3px;">${e.lesson_title || e.id}${date ? ' · ' + date : ''}</div>
         <div style="font-size:15px;color:var(--ink)">"${e.feedback}"</div>
       </div>`;
     }).join('');
