@@ -21,78 +21,83 @@ nav{position:sticky;top:0;z-index:500;background:rgba(250,241,225,.94);backdrop-
 .nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
 .nav-brand em{color:var(--burgundy);font-style:italic;}
 .nav-back{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
-.nav-back:hover{color:var(--ochre-deep);}
+.nav-back:hover{color:var(--cobalt);}
 
 .hero{padding:80px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
-.hero-ornament{position:absolute;right:-20px;top:-20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:200px;color:var(--ink);opacity:.04;line-height:1;user-select:none;pointer-events:none;}
 .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
-.eyebrow-line{width:32px;height:1px;background:var(--ochre);}
-.eyebrow-text{font-family:'Golos Text',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);}
+.eyebrow-line{width:32px;height:1px;background:var(--cobalt);}
+.eyebrow-text{font-family:'Golos Text',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;color:var(--cobalt);}
 h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(42px,7vw,80px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:16px;}
-h1 em{color:var(--ochre-deep);font-style:italic;}
+h1 em{color:var(--cobalt);font-style:italic;}
 .hero-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ink-soft);margin-bottom:32px;max-width:580px;}
 
-.tools-nav{padding:40px 0 48px;border-bottom:1px solid var(--line);}
-.tools-nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
-.tool-nav-item{background:var(--paper);padding:20px 22px;text-decoration:none;color:var(--ink);transition:background .2s;display:flex;flex-direction:column;gap:6px;}
-.tool-nav-item:hover{background:var(--paper-warm);}
-.tool-nav-item.active{border-top:2px solid var(--ochre);background:rgba(235,133,9,.06);}
-.tool-nav-icon{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ochre);line-height:1;}
-.tool-nav-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);}
-.tool-nav-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-faint);}
-.tool-nav-item.coming .tool-nav-label{color:var(--ink-faint);}
-.tool-nav-item.coming .tool-nav-icon{opacity:.3;}
+/* SOMMAIRE DES OUTILS
+   Six outils, tous vivants — celui-ci reste utile, contrairement au
+   sommaire de vocabulaire.html. Chaque outil prend une couleur de la
+   bande, dans l'ordre du tableau, et la porte en tete de carte. Les
+   chiffres romains disparaissent : ils numerotaient une liste dont
+   l'ordre n'a aucun sens pedagogique.
+   Deux de ces liens descendent dans la page, quatre menent ailleurs.
+   La fleche le dit avant le clic. */
+.tools-nav{padding:36px 0 44px;border-bottom:1px solid var(--line);}
+.tools-nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.tool-nav-item{background:var(--paper);border:1px solid var(--line);padding:0 0 16px;
+  text-decoration:none;color:var(--ink);transition:background .2s,border-color .2s;
+  display:flex;flex-direction:column;gap:5px;}
+.tool-nav-item::before{content:'';display:block;height:5px;background:var(--c,var(--cobalt-vif));margin-bottom:14px;transition:height .2s;}
+.tool-nav-item:hover{background:var(--paper-warm);border-color:var(--line-strong);}
+.tool-nav-item:hover::before{height:9px;}
+.tool-nav-label{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ink);padding:0 20px;}
+.tool-nav-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--ink-faint);padding:0 20px;}
+.tool-nav-desc u{text-decoration:none;font-style:normal;}
 
-.tool-section{padding:64px 0;border-bottom:1px solid var(--line);}
-.section-header{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
-.section-numeral{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;font-weight:400;color:var(--ochre);flex-shrink:0;}
-.section-label{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);}
+/* Chaque section porte sa couleur : --c pour les aplats et les filets,
+   --ct pour ce qui porte du texte (le cobalt vif et le turquoise ne
+   tiennent pas le contraste sur la toile). */
+.tool-section{padding:60px 0;border-bottom:1px solid var(--line);--c:var(--cobalt-vif);--ct:var(--cobalt);}
+#pronoms{--c:var(--turquoise);--ct:var(--petrole-deep);}
+.section-label{display:block;font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;color:var(--ct);margin-bottom:14px;}
 h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.5vw,40px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);margin-bottom:12px;}
-h2 em{color:var(--ochre-deep);font-style:italic;}
+h2 em{color:var(--ct);font-style:italic;}
 h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;color:var(--ink);margin-bottom:8px;}
 
-.intro-text{font-size:20px;color:var(--ink-soft);font-style:italic;max-width:640px;margin-bottom:48px;line-height:1.75;}
-.intro-text em{color:var(--ochre-deep);font-style:italic;}
+.intro-text{font-size:20px;color:var(--ink-soft);font-style:italic;max-width:640px;margin-bottom:40px;line-height:1.75;}
+.intro-text em{color:var(--ct);font-style:italic;}
 
-/* FICHE */
-.fiche{border:1px solid var(--line);margin-bottom:32px;}
-.fiche-header{padding:18px 24px;background:rgba(235,133,9,.07);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;}
-.fiche-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:28px;color:var(--ochre);opacity:.5;line-height:1;flex-shrink:0;}
-.fiche-title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;color:var(--ink);}
-.fiche-title em{color:var(--ochre-deep);font-style:italic;}
-.fiche-body{padding:24px;}
+/* FICHE
+   La bande de couleur remplace le bandeau ocre ET le numero ornemental :
+   elle marque le debut de la fiche sans repeindre tout son en-tete. */
+.fiche{position:relative;border:1px solid var(--line);margin-bottom:28px;max-width:820px;}
+.fiche::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);}
+.fiche-header{padding:16px 24px 14px 30px;border-bottom:1px solid var(--line);}
+.fiche-title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;color:var(--ink);}
+.fiche-title em{color:var(--ct);font-style:italic;}
+.fiche-body{padding:24px 24px 24px 30px;}
 .fiche-body p{color:var(--ink-soft);font-style:italic;font-size:19px;line-height:1.7;margin-bottom:16px;}
 .fiche-body p:last-child{margin-bottom:0;}
-.fiche-body em{color:var(--ochre-deep);font-style:italic;}
+.fiche-body em{color:var(--ct);font-style:italic;}
 
 /* EXEMPLES */
-.exemple{border-left:2px solid var(--ochre);padding:6px 0 6px 18px;margin:10px 0;font-style:italic;color:var(--ink-soft);font-size:19px;}
-.exemple strong{font-style:normal;font-weight:600;background:rgba(235,133,9,.12);padding:1px 4px;}
+.exemple{border-left:2px solid var(--c);padding:6px 0 6px 18px;margin:10px 0;font-style:italic;color:var(--ink-soft);font-size:19px;}
+.exemple strong{font-style:normal;font-weight:600;background:var(--toile-deep);padding:1px 4px;}
 .exemple .ru{display:block;font-size:16px;color:var(--ink-faint);margin-top:4px;}
 
 /* TABLEAU */
 .table-wrap{overflow-x:auto;margin:20px 0;}
 table{width:100%;border-collapse:collapse;font-size:16px;}
-th{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);padding:10px 16px;text-align:left;border-bottom:2px solid var(--line);background:rgba(235,133,9,.05);}
+th{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-soft);padding:10px 16px;text-align:left;border-bottom:2px solid var(--c);background:none;}
 td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--ink-soft);font-style:italic;}
 td strong{font-style:normal;color:var(--ink);}
 tr:hover td{background:var(--paper-warm);}
 
 /* ASTUCE */
-.astuce{background:rgba(235,133,9,.07);border-left:3px solid var(--ochre);padding:16px 20px;margin:20px 0;}
-.astuce-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);margin-bottom:6px;}
+/* L'orange ne suit pas la couleur de section : il signale partout la note
+   du prof, l'aparte. C'est le seul endroit ou il reste. */
+.astuce{background:rgba(235,133,9,.09);border-left:3px solid var(--orange);padding:16px 20px;margin:20px 0;}
+.astuce-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--orange-deep);margin-bottom:6px;}
 .astuce p{font-size:18px;color:var(--ink-soft);font-style:italic;margin:0;}
 
-/* ATELIERS */
-.atelier-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px;}
-.atelier-card{display:flex;align-items:center;gap:16px;background:var(--paper);padding:16px 20px;text-decoration:none;color:var(--ink);transition:background .2s;}
-.atelier-card:hover{background:var(--paper-warm);}
-.atelier-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ochre);opacity:.6;flex-shrink:0;width:28px;text-align:center;}
-.atelier-info{flex:1;}
-.atelier-title{display:block;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ink);margin-bottom:3px;}
-.atelier-sub{display:block;font-family:'Golos Text',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint);}
-.atelier-arrow{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ochre);flex-shrink:0;transition:transform .2s;}
-.atelier-card:hover .atelier-arrow{transform:translateX(4px);}
+/* Les regles .atelier-* ont ete supprimees : aucune liste d ateliers ici. */
 
 footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-index:1;}
 .footer-sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ochre);}
@@ -100,42 +105,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
 
-/* ── TRADUCTION IA ── */
-.trad-params{background:var(--paper-warm);border:1px solid var(--line);padding:28px 28px 24px;}
-.param-row{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:24px;}
-.param-group{display:flex;flex-direction:column;gap:8px;}
-.param-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);}
-.param-ru{font-weight:400;color:var(--ink-faint);letter-spacing:.1em;}
-.toggle-group{display:flex;flex-wrap:wrap;gap:4px;}
-.toggle-btn{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;padding:7px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;transition:all .15s;}
-.toggle-btn:hover{border-color:var(--ochre);color:var(--ochre-deep);}
-.toggle-btn.active{background:var(--ochre);border-color:var(--ochre);color:var(--paper);}
-.btn-generate{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;padding:13px 28px;background:var(--ochre-deep);color:var(--paper);border:none;cursor:pointer;transition:background .2s,transform .15s;}
-.btn-generate:hover{background:var(--ochre);transform:translateY(-1px);}
-.btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-.btn-secondary{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing: .06em;padding:13px 24px;background:none;color:var(--ink-faint);border:1px solid var(--line);cursor:pointer;transition:all .15s;}
-.btn-secondary:hover{border-color:var(--ink);color:var(--ink);}
-.trad-source{border:1px solid var(--line);margin-bottom:24px;}
-.trad-source-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);padding:12px 20px;background:rgba(235,133,9,.07);border-bottom:1px solid var(--line);}
-.trad-source-text{padding:20px 24px;font-size:20px;line-height:1.8;color:var(--ink);font-style:italic;}
-.trad-textarea{width:100%;min-height:140px;border:1px solid var(--line);background:var(--paper);padding:14px 18px;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--ink);line-height:1.65;outline:none;resize:vertical;transition:border-color .2s;}
-.trad-textarea:focus{border-color:var(--ochre);}
-.trad-loading{text-align:center;padding:40px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink-faint);font-size:19px;}
-.corr-header{display:flex;align-items:flex-start;gap:24px;margin-bottom:24px;padding:24px;background:rgba(235,133,9,.07);border:1px solid var(--line);}
-.corr-score{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:56px;line-height:1;color:var(--ochre-deep);flex-shrink:0;}
-.corr-score span{font-size:20px;color:var(--ink-faint);}
-.corr-appreciation{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--ink-soft);line-height:1.7;padding-top:8px;}
-.corr-errors{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px;}
-.corr-error-item{background:var(--paper);padding:18px 20px;}
-.corr-original{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint);margin-bottom:6px;}
-.corr-student-val{font-style:italic;color:var(--rouge);font-size:18px;margin-bottom:6px;}
-.corr-fix{font-style:italic;color:var(--olive);font-size:18px;font-weight:600;margin-bottom:6px;}
-.corr-expl{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--ink-soft);font-style:italic;border-left:2px solid var(--ochre);padding-left:12px;margin-top:8px;}
-.corr-perfect{padding:20px 24px;background:rgba(107,138,16,.08);border:1px solid rgba(107,138,16,.2);color:var(--olive);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;margin-bottom:20px;}
-.corr-reference{border:1px solid var(--line);margin-top:20px;}
-.corr-ref-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);padding:10px 20px;background:rgba(235,133,9,.07);border-bottom:1px solid var(--line);}
-.corr-ref-text{padding:16px 20px;font-style:italic;font-size:19px;color:var(--ink-soft);line-height:1.75;}
-.trad-auth-msg{padding:20px 24px;background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.2);color:var(--rouge);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;}
+/* Les 36 regles de l'outil de traduction ont suivi son balisage. */
 
 @media(max-width:768px){
   .container{padding:0 20px;}
@@ -158,7 +128,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 </nav>
 
 <section class="hero">
-  <div class="hero-ornament">⚙</div>
+  <!-- l ornement, un engrenage geant a 4% d opacite, est neutralise par tokens.css -->
   <div class="container">
     <div class="eyebrow reveal">
       <span class="eyebrow-line"></span>
@@ -172,35 +142,29 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <div class="tools-nav">
   <div class="container">
     <div class="tools-nav-grid reveal">
-      <a href="#accords" class="tool-nav-item active">
-        <span class="tool-nav-icon">I.</span>
+      <a href="#accords" class="tool-nav-item" style="--c:var(--cobalt-vif)">
         <span class="tool-nav-label">Accords</span>
-        <span class="tool-nav-desc">Genre & nombre</span>
+        <span class="tool-nav-desc">Genre &amp; nombre <u>↓</u></span>
       </a>
-      <a href="#pronoms" class="tool-nav-item">
-        <span class="tool-nav-icon">II.</span>
+      <a href="#pronoms" class="tool-nav-item" style="--c:var(--turquoise)">
         <span class="tool-nav-label">Pronoms</span>
-        <span class="tool-nav-desc">Sujets & COD/COI</span>
+        <span class="tool-nav-desc">Sujets &amp; COD/COI <u>↓</u></span>
       </a>
-      <a href="conjugaison.html" class="tool-nav-item">
-        <span class="tool-nav-icon">III.</span>
+      <a href="conjugaison.html" class="tool-nav-item" style="--c:var(--vert-acide)">
         <span class="tool-nav-label">Conjugaison</span>
-        <span class="tool-nav-desc">Express via IA</span>
+        <span class="tool-nav-desc">Un verbe, tous ses temps <u>→</u></span>
       </a>
-      <a href="vocabulaire.html" class="tool-nav-item">
-        <span class="tool-nav-icon">IV.</span>
+      <a href="vocabulaire.html" class="tool-nav-item" style="--c:var(--orange)">
         <span class="tool-nav-label">Vocabulaire</span>
-        <span class="tool-nav-desc">Ateliers thématiques</span>
+        <span class="tool-nav-desc">Ateliers thématiques <u>→</u></span>
       </a>
-      <a href="exercice.html" class="tool-nav-item">
-        <span class="tool-nav-icon">V.</span>
+      <a href="exercice.html" class="tool-nav-item" style="--c:var(--petrole)">
         <span class="tool-nav-label">Exercice</span>
-        <span class="tool-nav-desc">Express via IA</span>
+        <span class="tool-nav-desc">Je vous en fabrique un <u>→</u></span>
       </a>
-      <a href="traduction.html" class="tool-nav-item">
-        <span class="tool-nav-icon">VI.</span>
+      <a href="traduction.html" class="tool-nav-item" style="--c:var(--ink)">
         <span class="tool-nav-label">Traduction</span>
-        <span class="tool-nav-desc">Exercice IA</span>
+        <span class="tool-nav-desc">Un texte, votre version <u>→</u></span>
       </a>
     </div>
   </div>
@@ -209,7 +173,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <!-- SECTION I : ACCORDS -->
 <section class="tool-section" id="accords">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="reveal">
       <span class="section-label">Accords · Согласование</span>
     </div>
     <h2 class="reveal">Genre & <em>nombre.</em></h2>
@@ -217,7 +181,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
     <div class="fiche reveal">
       <div class="fiche-header">
-        <span class="fiche-num">1</span>
         <span class="fiche-title">Les articles <em>définis</em></span>
       </div>
       <div class="fiche-body">
@@ -238,7 +201,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
     <div class="fiche reveal">
       <div class="fiche-header">
-        <span class="fiche-num">2</span>
         <span class="fiche-title">Accord de <em>l'adjectif</em></span>
       </div>
       <div class="fiche-body">
@@ -257,7 +219,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <!-- SECTION II : PRONOMS -->
 <section class="tool-section" id="pronoms">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="reveal">
       <span class="section-label">Pronoms · Местоимения</span>
     </div>
     <h2 class="reveal">Pronoms <em>essentiels.</em></h2>
@@ -265,7 +227,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
     <div class="fiche reveal">
       <div class="fiche-header">
-        <span class="fiche-num">1</span>
         <span class="fiche-title">Pronoms <em>sujets</em></span>
       </div>
       <div class="fiche-body">
@@ -289,7 +250,6 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
     <div class="fiche reveal">
       <div class="fiche-header">
-        <span class="fiche-num">2</span>
         <span class="fiche-title">Pronoms <em>COD</em> — Complément d'objet direct</span>
       </div>
       <div class="fiche-body">
@@ -310,72 +270,9 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   </div>
 </section>
 
-<!-- TRADUCTION IA déplacée → traduction.html -->
-<section style="display:none"><div>
-
-    <!-- PARAMÈTRES -->
-    <div class="trad-params reveal" id="trad-params">
-      <div class="param-row">
-
-        <div class="param-group">
-          <div class="param-label">Sens · <span class="param-ru">Направление</span></div>
-          <div class="toggle-group">
-            <button class="toggle-btn active" data-param="sens" data-val="fr-ru">FR → RU</button>
-            <button class="toggle-btn" data-param="sens" data-val="ru-fr">RU → FR</button>
-          </div>
-        </div>
-
-        <div class="param-group">
-          <div class="param-label">Niveau · <span class="param-ru">Уровень</span></div>
-          <div class="toggle-group">
-            <button class="toggle-btn" data-param="niveau" data-val="A1">A1</button>
-            <button class="toggle-btn active" data-param="niveau" data-val="A2">A2</button>
-            <button class="toggle-btn" data-param="niveau" data-val="B1">B1</button>
-            <button class="toggle-btn" data-param="niveau" data-val="B2">B2</button><button class="toggle-btn" data-param="niveau" data-val="C1">C1</button>
-          </div>
-        </div>
-
-        <div class="param-group">
-          <div class="param-label">Longueur · <span class="param-ru">Длина</span></div>
-          <div class="toggle-group">
-            <button class="toggle-btn" data-param="longueur" data-val="court">Court · Короткий<br><small style="font-size:9px;letter-spacing:.05em;text-transform:none;font-weight:400">1–2 phrases</small></button>
-            <button class="toggle-btn active" data-param="longueur" data-val="moyen">Moyen · Средний<br><small style="font-size:9px;letter-spacing:.05em;text-transform:none;font-weight:400">5–7 phrases</small></button>
-            <button class="toggle-btn" data-param="longueur" data-val="long">Long · Длинный<br><small style="font-size:9px;letter-spacing:.05em;text-transform:none;font-weight:400">~10 phrases</small></button>
-          </div>
-        </div>
-
-      </div>
-      <button class="btn-generate" id="btn-generate">Générer le texte · Создать текст</button>
-      <div id="trad-auth-msg" class="trad-auth-msg" style="display:none;margin-top:14px">Connectez-vous pour utiliser cet outil. · Войдите, чтобы использовать этот инструмент.</div>
-    </div>
-
-    <!-- ÉTAPE 2 : TRADUCTION -->
-    <div id="step-translate" style="display:none;margin-top:32px">
-      <div class="trad-source reveal">
-        <div class="trad-source-label" id="source-label">Texte à traduire en russe · Текст для перевода на русский</div>
-        <div class="trad-source-text" id="source-text"></div>
-      </div>
-      <div class="param-label" style="margin-bottom:10px">Votre traduction · <span class="param-ru">Ваш перевод</span></div>
-      <textarea class="trad-textarea" id="trad-input" placeholder="Écrivez votre traduction ici… · Напишите ваш перевод здесь…"></textarea>
-      <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;">
-        <button class="btn-generate" id="btn-correct">Corriger · Проверить</button>
-        <button class="btn-secondary" id="btn-new-text">← Nouveau texte · Новый текст</button>
-      </div>
-    </div>
-
-    <!-- ÉTAPE 3 : CORRECTION -->
-    <div id="step-correction" style="display:none;margin-top:32px">
-      <div id="correction-result"></div>
-      <button class="btn-secondary" id="btn-restart" style="margin-top:24px">← Recommencer · Начать заново</button>
-    </div>
-
-    <!-- LOADING -->
-    <div class="trad-loading" id="trad-loading" style="display:none">
-      <span id="loading-text">Je prépare votre exercice… · Готовлю упражнение…</span>
-    </div>
-
-  </div>
-</section>
+<!-- L'outil de traduction vit dans traduction.html. Son balisage restait ici,
+     cache par display:none, avec les 190 lignes de script qui le pilotent : la
+     page chargeait Firebase et branchait des ecouteurs sur des boutons invisibles. -->
 
 <footer><div class="footer-sig">Boîte à outils · Français avec Charles</div></footer>
 
@@ -387,192 +284,5 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   reveals.forEach(el => obs.observe(el));
 </script>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-
-const app  = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", authDomain:"francais-avec-charles.firebaseapp.com", projectId:"francais-avec-charles", storageBucket:"francais-avec-charles.firebasestorage.app", messagingSenderId:"782000189020", appId:"1:782000189020:web:910e722b7e4f2524778099" });
-const auth = getAuth(app);
-const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
-
-// ── État ──
-const params = { sens: 'fr-ru', niveau: 'A2', longueur: 'moyen' };
-let currentText = '';
-let authToken = null;
-
-onAuthStateChanged(auth, async user => {
-  if (user) { authToken = await user.getIdToken(); }
-});
-
-// ── Toggle buttons ──
-document.querySelectorAll('.toggle-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const param = btn.dataset.param;
-    document.querySelectorAll(`[data-param="${param}"]`).forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    params[param] = btn.dataset.val;
-  });
-});
-
-// ── Helpers ──
-function setLoading(msg) {
-  document.getElementById('trad-loading').style.display = 'block';
-  document.getElementById('loading-text').textContent = msg;
-  document.getElementById('step-translate').style.display = 'none';
-  document.getElementById('step-correction').style.display = 'none';
-}
-function hideLoading() { document.getElementById('trad-loading').style.display = 'none'; }
-
-function extractJSON(text) {
-  try { return JSON.parse(text); } catch {}
-  try { return JSON.parse(text.replace(/```json|```/g, '').trim()); } catch {}
-  try {
-    const s = text.indexOf('{'), e = text.lastIndexOf('}');
-    if (s !== -1 && e !== -1) return JSON.parse(text.slice(s, e + 1));
-  } catch {}
-  return null;
-}
-
-async function callMistral(messages) {
-  if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
-  if (!authToken) throw new Error('Non connecté');
-  const res = await fetch(MISTRAL_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-    body: JSON.stringify({ messages })
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.');
-  return data.reply;
-}
-
-// ── ÉTAPE 1 : Générer le texte ──
-document.getElementById('btn-generate').addEventListener('click', async () => {
-  if (!auth.currentUser) {
-    document.getElementById('trad-auth-msg').style.display = 'block'; return;
-  }
-  const { sens, niveau, longueur } = params;
-  const longueurDesc = { court: '1 à 2 phrases', moyen: '5 à 7 phrases', long: 'environ 10 phrases' }[longueur];
-  const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
-  const tgtLang = sens === 'fr-ru' ? 'russe'    : 'français';
-
-  const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le texte doit être naturel, adapté au niveau, et aborder un sujet du quotidien. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
-
-  setLoading('Je prépare le texte… · Готовлю текст…');
-  const btn = document.getElementById('btn-generate');
-  btn.disabled = true;
-
-  try {
-    const reply = await callMistral([{ role: 'user', content: prompt }]);
-    const json  = extractJSON(reply);
-    if (!json || !json.text) throw new Error('Réponse invalide');
-    currentText = json.text;
-
-    const srcLabel = sens === 'fr-ru'
-      ? 'Texte à traduire en russe · Текст для перевода на русский'
-      : 'Текст для перевода на французский · Texte à traduire en français';
-    document.getElementById('source-label').textContent = srcLabel;
-    document.getElementById('source-text').textContent  = currentText;
-    document.getElementById('trad-input').value = '';
-
-    hideLoading();
-    document.getElementById('step-translate').style.display = 'block';
-  } catch(e) {
-    hideLoading();
-    alert('Erreur : ' + e.message);
-  }
-  btn.disabled = false;
-});
-
-// ── ÉTAPE 2 : Corriger ──
-document.getElementById('btn-correct').addEventListener('click', async () => {
-  const traduction = document.getElementById('trad-input').value.trim();
-  if (!traduction) { document.getElementById('trad-input').focus(); return; }
-
-  const { sens, niveau } = params;
-  const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
-  const tgtLang = sens === 'fr-ru' ? 'russe'    : 'français';
-
-  const prompt = `Tu es un professeur de français pour russophones. Voici un texte en ${srcLang} (niveau ${niveau}) que l'étudiant devait traduire en ${tgtLang} :
-
-TEXTE ORIGINAL : "${currentText}"
-TRADUCTION DE L'ÉTUDIANT : "${traduction}"
-
-Évalue cette traduction selon DEUX critères séparés :
-1. SENS (0-100) : fidélité au texte original — est-ce que la traduction dit la même chose ? Respecte-t-elle le sens global, les idées, le registre ?
-2. FORME (0-100) : qualité de la langue cible — grammaire, vocabulaire, syntaxe, naturel de l'expression.
-
-Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proche de 0 même si la FORME est élevée.
-
-Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, le tableau errors doit être vide [].`;
-
-  setLoading('Je corrige… · Проверяю…');
-  document.getElementById('btn-correct').disabled = true;
-
-  try {
-    const reply = await callMistral([{ role: 'user', content: prompt }]);
-    const json  = extractJSON(reply);
-    if (!json) throw new Error('Réponse invalide');
-
-    const errorsHtml = json.errors && json.errors.length > 0
-      ? `<div class="corr-errors">${json.errors.map(e => `
-          <div class="corr-error-item">
-            <div class="corr-original">Fragment original · Исходный фрагмент</div>
-            <div style="font-style:italic;margin-bottom:8px;color:var(--ink)">« ${e.fragment_original} »</div>
-            <div class="corr-original" style="color:var(--rouge)">Votre version · Ваш вариант</div>
-            <div class="corr-student-val">${e.traduction_eleve}</div>
-            <div class="corr-original" style="color:var(--olive)">✓ Correction</div>
-            <div class="corr-fix">${e.correction}</div>
-            <div class="corr-expl">${e.explication}</div>
-          </div>`).join('')}</div>`
-      : `<div class="corr-perfect">✓ Aucune erreur — traduction parfaite ! · Ошибок нет — перевод идеален !</div>`;
-
-    const scoreMoyen = Math.round(((json.score_sens || 0) + (json.score_forme || 0)) / 2);
-    document.getElementById('correction-result').innerHTML = `
-      <div class="corr-header">
-        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
-          <div style="display:flex;align-items:baseline;gap:6px">
-            <div class="corr-score">${scoreMoyen}<span>/100</span></div>
-            <span style="font-family:'Golos Text',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing: .06em;color:var(--ink-faint)">Moyenne</span>
-          </div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em">
-              <span style="color:var(--ink-faint);font-weight:400">Sens · Смысл</span> <span style="color:var(--ochre-deep)">${json.score_sens}/100</span>
-            </div>
-            <div style="font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em">
-              <span style="color:var(--ink-faint);font-weight:400">Forme · Форма</span> <span style="color:var(--ochre-deep)">${json.score_forme}/100</span>
-            </div>
-          </div>
-        </div>
-        <div class="corr-appreciation">${json.appreciation}</div>
-      </div>
-      ${errorsHtml}
-      <div class="corr-reference">
-        <div class="corr-ref-label">Traduction de référence · Эталонный перевод</div>
-        <div class="corr-ref-text">${json.reference}</div>
-      </div>`;
-
-    hideLoading();
-    document.getElementById('step-correction').style.display = 'block';
-  } catch(e) {
-    hideLoading();
-    document.getElementById('step-translate').style.display = 'block';
-    alert('Erreur : ' + e.message);
-  }
-  document.getElementById('btn-correct').disabled = false;
-});
-
-// ── Navigation entre étapes ──
-document.getElementById('btn-new-text').addEventListener('click', () => {
-  document.getElementById('step-translate').style.display = 'none';
-  document.getElementById('step-correction').style.display = 'none';
-});
-
-document.getElementById('btn-restart').addEventListener('click', () => {
-  document.getElementById('step-correction').style.display = 'none';
-  document.getElementById('step-translate').style.display = 'none';
-  currentText = '';
-});
-</script>
 </body>
 </html>
