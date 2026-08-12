@@ -240,10 +240,17 @@
      la couleur vient du jeton. Le meme asset servirait en encre ailleurs.
      Il reste sous le contenu (.container est en z-index 1) et l'arbre tient
      entier dans le cadre : aucun bord ne le coupe. */
+  /* Il se tient a GAUCHE de la carte de serie, pas derriere : la carte est
+     opaque et occupe le coin haut droit des qu'un eleve a une serie en cours.
+     Reserve = 32px de padding + 280px de carte + 24px de gouttiere.
+     Ancre sur .container et non sur la section : au-dela de 1080px la
+     section deborde du contenu centre, et l'arbre partait sous la carte.
+     z-index -1 : .container est un contexte d'empilement, l'arbre reste
+     donc derriere son texte sans sortir de la boite. */
   .hero-arbre {
-    position: absolute; top: 52px; right: 32px;
-    width: min(420px, 40%); aspect-ratio: 597 / 418;
-    pointer-events: none; z-index: 0;
+    position: absolute; top: 52px; right: 336px;
+    width: min(320px, 26%); aspect-ratio: 597 / 418;
+    pointer-events: none; z-index: -1;
     /* Le tronc est coupe net par le bas de l'image. Un fondu le dissout au
        lieu de le laisser finir en moignon. Deux elements imbriques plutot
        qu'un mask-composite : celui-ci n'est pas supporte partout, et son
@@ -699,8 +706,8 @@
   <div class="main-area">
 
     <section class="dash-hero">
-      <div class="hero-arbre" aria-hidden="true"><i></i></div>
       <div class="container">
+        <div class="hero-arbre" aria-hidden="true"><i></i></div>
         <div class="hero-layout">
           <div class="hero-left">
             <h1 class="reveal">Bonjour <em id="student-name">…</em>,<br>on reprend où ?</h1>
