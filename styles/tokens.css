@@ -35,11 +35,15 @@
   --orange-deep:  #c4770f;
   --rouge:        #b3261e;   /* erreurs uniquement */
 
-  /* ---- Un niveau = une bande du tableau ---- */
+  /* ---- Un niveau = une bande du tableau ----
+     Quatre bandes pour quatre niveaux. C1 sort du paysage et prend le noir
+     de l'arbre : la silhouette se tient SUR le champ, elle n'est pas une
+     bande de plus. C'est le sommet du parcours. */
   --n-a1: var(--cobalt-vif);
   --n-a2: #2aa9b5;
   --n-b1: var(--vert-acide);
   --n-b2: var(--orange);
+  --n-c1: var(--ink);
 
   /* ---- Traits ---- */
   --line:        rgba(20, 16, 14, 0.16);

@@ -204,7 +204,7 @@
             <option value="A1">A1 — Débutant</option>
             <option value="A2" selected>A2 — Élémentaire</option>
             <option value="B1">B1 — Intermédiaire</option>
-            <option value="B2">B2 — Avancé</option>
+            —— Avancé</option>
           </select>
         </div>
       </div>
@@ -402,7 +402,7 @@ async function loadStudents() {
                 <option value="A1" ${s.level==='A1'?'selected':''}>A1 — Débutant</option>
                 <option value="A2" ${s.level==='A2'?'selected':''}>A2 — Élémentaire</option>
                 <option value="B1" ${s.level==='B1'?'selected':''}>B1 — Intermédiaire</option>
-                <option value="B2" ${s.level==='B2'?'selected':''}>B2 — Avancé</option>
+                <option value="B2" ${s.level==='B2'?'selected':''}>B2 — Avancé</option><option value="C1" ${s.level==='C1'?'selected':''}>C1 — Autonome</option>
               </select>
               <div class="detail-actions">
                 <button class="btn btn-primary btn-sm" data-action="update-level" data-uid="${s.uid}">Mettre à jour</button>

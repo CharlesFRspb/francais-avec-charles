@@ -489,21 +489,25 @@
 .level-badge.lvl-a2{background:var(--n-a2);border-color:var(--n-a2);color:var(--ink);}
 .level-badge.lvl-b1{background:var(--n-b1);border-color:var(--n-b1);color:var(--ink);}
 .level-badge.lvl-b2{background:var(--n-b2);border-color:var(--n-b2);color:var(--ink);}
+.level-badge.lvl-c1{background:var(--n-c1);border-color:var(--n-c1);color:var(--paper);}
 .level-badge.locked{background:var(--paper-warm)!important;border-color:var(--line)!important;color:var(--ink-faint)!important;opacity:.4;box-shadow:none;}
 .level-badge.active{box-shadow:none;outline:3px solid var(--ink);outline-offset:3px;}
 .level-connector.done{opacity:1;}
 .level-connector.lvl-a1{background:var(--n-a1);}
 .level-connector.lvl-a2{background:var(--n-a2);}
 .level-connector.lvl-b1{background:var(--n-b1);}
+.level-connector.lvl-b2{background:var(--n-b2);}
 .level-tag.lvl-a1{background:#0f6cb0;color:var(--paper);}
 .level-tag.lvl-a2{background:var(--n-a2);color:var(--ink);}
 .level-tag.lvl-b1{background:var(--n-b1);color:var(--ink);}
 .level-tag.lvl-b2{background:var(--n-b2);color:var(--ink);}
+.level-tag.lvl-c1{background:var(--n-c1);color:var(--paper);}
 .level-block{border-left:4px solid var(--line);}
 .level-block.lvl-a1{border-left-color:var(--n-a1);}
 .level-block.lvl-a2{border-left-color:var(--n-a2);}
 .level-block.lvl-b1{border-left-color:var(--n-b1);}
 .level-block.lvl-b2{border-left-color:var(--n-b2);}
+.level-block.lvl-c1{border-left-color:var(--n-c1);}
 
 /* un chiffre heros au lieu de cinq cartes egales */
 .figure{display:flex;align-items:flex-end;gap:18px;margin-top:34px;}
@@ -627,7 +631,7 @@
         <button class="sidebar-tab" data-level="A1">A1</button>
         <button class="sidebar-tab" data-level="A2">A2</button>
         <button class="sidebar-tab" data-level="B1">B1</button>
-        <button class="sidebar-tab" data-level="B2">B2</button>
+        <button class="sidebar-tab" data-level="B2">B2</button><button class="sidebar-tab" data-level="C1">C1</button>
       </div>
       <div class="sidebar-lessons-list" id="sidebar-lessons-list">
         <div style="padding:16px 18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-faint)">Chargement… · Загрузка…</div>
@@ -662,7 +666,7 @@
         </div>
         <p class="figure-rest reveal">
           Niveau <strong id="stat-level">—</strong> <span id="stat-level-name"></span> ·
-          <strong id="stat-done">0</strong> leçons terminées sur <span id="stat-total">0</span> ·
+          <strong id="stat-done">0</strong> leçons terminées sur <span id="stat-total">0</span> à votre niveau ·
           score moyen <strong id="stat-score">—</strong> ·
           <strong id="stat-roleplays">0</strong> <span id="stat-roleplays-sub">scénarios joués</span>
         </p>
@@ -672,6 +676,7 @@
             <span style="background:var(--n-a2)"></span>
             <span style="background:var(--n-b1)"></span>
             <span style="background:var(--n-b2)"></span>
+            <span style="background:var(--n-c1)"></span>
           </div>
           <div class="progress-legend">
             <span id="progress-legend-left">Votre progression</span>
@@ -778,8 +783,9 @@
     A2: { name: 'Élémentaire',   ru: 'Элементарный' },
     B1: { name: 'Intermédiaire', ru: 'Средний' },
     B2: { name: 'Avancé',        ru: 'Продвинутый' },
+    C1: { name: 'Autonome',      ru: 'Свободное владение' },
   };
-  const LEVEL_ORDER = ['A1','A2','B1','B2'];
+  const LEVEL_ORDER = ['A1','A2','B1','B2','C1'];
 
   const PROGRESS_ID_MAP = {
     'lessons/a1-articles-definis-indefinis.html': 'a1-articles-definis-indefinis',
@@ -841,7 +847,7 @@
   });
 
   const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
-  const WOTD_PROMPT = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
+  const WOTD_PROMPT = `Tu es un professeur de français pour russophones. Génère un mot ou une expression française utile à apprendre aujourd'hui. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown ni backticks, exactement avec ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2" ou "C1","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Varie les niveaux et les thèmes. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
 
   window.dismissSuggestion = async function(filePath) {
     const uid = auth.currentUser?.uid;
@@ -1194,10 +1200,20 @@
     const completed  = accessible.filter(l => progressMap[getProgressId(l)]?.completed);
     const scores     = completed.filter(l => progressMap[getProgressId(l)]?.score != null).map(l => progressMap[getProgressId(l)].score);
     const avgScore   = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : null;
-    const pct        = accessible.length ? Math.round((completed.length/accessible.length)*100) : 0;
+    // Un élève placé en B2 a franchi A1, A2 et B1 : ces niveaux comptent comme
+    // acquis même s'il n'a jamais ouvert leurs leçons. Seul le niveau courant
+    // se remplit à la main.
+    const acquisSousNiveau = lessons.filter(l => LEVEL_ORDER.indexOf(l.level) < levelIdx).length;
+    const auNiveau         = lessons.filter(l => l.level === level);
+    const auNiveauFaits    = auNiveau.filter(l => progressMap[getProgressId(l)]?.completed);
+    const pct = accessible.length
+      ? Math.round(((acquisSousNiveau + auNiveauFaits.length) / accessible.length) * 100)
+      : 0;
 
-    document.getElementById('stat-done').textContent     = completed.length;
-    document.getElementById('stat-total').textContent    = accessible.length;
+    // Le compte reste factuel et porte sur le niveau courant, pour ne pas
+    // contredire le pourcentage ci-dessus.
+    document.getElementById('stat-done').textContent     = auNiveauFaits.length;
+    document.getElementById('stat-total').textContent    = auNiveau.length;
     document.getElementById('stat-score').textContent    = avgScore !== null ? avgScore+' %' : '—';
 
     // Chiffre héros : compte jusqu'à la valeur
@@ -1218,8 +1234,11 @@
       const segs = bar.querySelectorAll('span');
       LEVEL_ORDER.forEach((lvl, i) => {
         if (!segs[i]) return;
-        const doneAtLevel = completed.filter(l => l.level === lvl).length;
-        const w = Math.round((doneAtLevel / accessible.length) * 100);
+        // niveau franchi : segment plein ; niveau courant : ce qui est fait
+        const compte = i < levelIdx
+          ? lessons.filter(l => l.level === lvl).length
+          : (i === levelIdx ? auNiveauFaits.length : 0);
+        const w = Math.round((compte / accessible.length) * 100);
         setTimeout(() => { segs[i].style.width = w + '%'; }, 180);
       });
       document.getElementById('progress-legend-right').textContent =
