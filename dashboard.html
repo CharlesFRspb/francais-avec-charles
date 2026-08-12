@@ -234,7 +234,31 @@
   .main-area { flex: 1; min-width: 0; }
   .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
 
-  .dash-hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+  .dash-hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+  /* Filigrane : l'arbre du tableau occupe le vide a droite du hero.
+     C'est un MASQUE, pas une image posee : le fichier ne porte que la forme,
+     la couleur vient du jeton. Le meme asset servirait en encre ailleurs.
+     Il reste sous le contenu (.container est en z-index 1) et l'arbre tient
+     entier dans le cadre : aucun bord ne le coupe. */
+  .hero-arbre {
+    position: absolute; top: 52px; right: 32px;
+    width: min(420px, 40%); aspect-ratio: 597 / 418;
+    pointer-events: none; z-index: 0;
+    /* Le tronc est coupe net par le bas de l'image. Un fondu le dissout au
+       lieu de le laisser finir en moignon. Deux elements imbriques plutot
+       qu'un mask-composite : celui-ci n'est pas supporte partout, et son
+       echec afficherait un rectangle creme en plein hero. */
+    -webkit-mask-image: linear-gradient(to top, transparent 0, #000 20%);
+    mask-image: linear-gradient(to top, transparent 0, #000 20%);
+  }
+  .hero-arbre i {
+    display: block; width: 100%; height: 100%;
+    background-color: var(--toile-deep);
+    -webkit-mask-image: url(assets/arbre.webp); mask-image: url(assets/arbre.webp);
+    -webkit-mask-size: contain; mask-size: contain;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+  }
   .hero-layout { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: center; }
   .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .eyebrow-line { width: 28px; height: 1px; background: var(--burgundy); }
@@ -429,6 +453,8 @@
     .container { padding: 0 20px; }
     nav { padding: 0 20px; }
     .hero-layout { grid-template-columns: 1fr; gap: 24px; }
+    /* le hero se met sur une colonne : il n'y a plus de vide a droite */
+    .hero-arbre { display: none; }
     .streak-card { flex-direction: row; text-align: left; align-items: center; gap: 14px; padding: 14px 18px; }
     .streak-card-flame { font-size: 26px; margin-bottom: 0; flex-shrink: 0; }
     .streak-card-count { font-size: 32px; }
@@ -673,6 +699,7 @@
   <div class="main-area">
 
     <section class="dash-hero">
+      <div class="hero-arbre" aria-hidden="true"><i></i></div>
       <div class="container">
         <div class="hero-layout">
           <div class="hero-left">
