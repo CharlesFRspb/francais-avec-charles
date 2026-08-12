@@ -110,7 +110,7 @@ footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-
 <body>
 <div class="horizon"></div>
 
-<div class="loading-screen" id="loading-screen"><p>Chargement…</p></div>
+<div class="loading-screen" id="loading-screen"><p>Chargement… · Загрузка…</p></div>
 
 <nav>
   <div class="container">
@@ -199,7 +199,7 @@ footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-
     <!-- LOADING -->
     <div class="trad-loading" id="trad-loading">
       <div class="loading-dots"><span></span><span></span><span></span></div>
-      <div class="loading-label" id="loading-text">Génération en cours… · Генерация…</div>
+      <div class="loading-label" id="loading-text">Je prépare votre exercice… · Готовлю упражнение…</div>
     </div>
 
   </div>
@@ -323,7 +323,7 @@ async function callMistral(messages) {
     body: JSON.stringify({ messages })
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Erreur Mistral');
+  if (!res.ok) throw new Error(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.');
   return data.reply;
 }
 
@@ -337,7 +337,7 @@ document.getElementById('btn-generate').addEventListener('click', async () => {
   const theme = pickTheme(niveau);
   const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le thème imposé est : "${theme}". Tu ne peux pas changer de thème. Le texte doit être naturel et strictement adapté au niveau ${niveau}. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
 
-  setLoading('Génération du texte… · Создание текста…');
+  setLoading('Je prépare le texte… · Готовлю текст…');
   document.getElementById('btn-generate').disabled = true;
 
   try {
@@ -383,7 +383,7 @@ Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proc
 
 Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, errors doit être [].`;
 
-  setLoading('Correction en cours… · Проверка…');
+  setLoading('Je corrige… · Проверяю…');
   document.getElementById('btn-correct').disabled = true;
 
   try {

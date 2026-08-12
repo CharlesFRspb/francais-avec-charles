@@ -172,7 +172,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(250,241,225,.94);backdrop-
 <body>
 <div class="horizon"></div>
 
-<div class="loading-screen" id="loading-screen"><p>Chargement...</p></div>
+<div class="loading-screen" id="loading-screen"><p>Chargement… · Загрузка…</p></div>
 
 <nav>
   <div class="container nav-inner">
@@ -629,7 +629,7 @@ async function sendMessage(text) {
     const data = await res.json();
     typingDiv.remove();
     if (!res.ok) {
-      appendMessage('ai', '⚠ ' + (data.error || 'Erreur réseau'));
+      appendMessage('ai', '⚠ ' + (data.error || 'Connexion interrompue. Vérifiez votre réseau. · Соединение прервано. Проверьте сеть.'));
       return;
     }
     const reply = data.reply || data.content || data.choices?.[0]?.message?.content || '...';
@@ -670,9 +670,9 @@ document.getElementById('btn-finish').addEventListener('click', async () => {
   }
   showScreen('screen-debrief');
   document.getElementById('debrief-score').textContent = '...';
-  document.getElementById('debrief-objectives').innerHTML = '<p style="color:var(--ink-faint);font-style:italic;">Analyse en cours...</p>';
-  document.getElementById('debrief-strengths').textContent = 'Analyse en cours...';
-  document.getElementById('debrief-progress').textContent = 'Analyse en cours...';
+  document.getElementById('debrief-objectives').innerHTML = '<p style="color:var(--ink-faint);font-style:italic;">Analyse de votre conversation… · Анализирую диалог…</p>';
+  document.getElementById('debrief-strengths').textContent = 'Analyse de votre conversation… · Анализирую диалог…';
+  document.getElementById('debrief-progress').textContent = 'Analyse de votre conversation… · Анализирую диалог…';
   document.getElementById('debrief-errors').innerHTML = '';
 
   await fetchDebrief();
@@ -720,7 +720,7 @@ async function fetchDebrief() {
       body: JSON.stringify({ messages: [{ role: 'user', content: buildDebriefPrompt() }] })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Erreur réseau');
+    if (!res.ok) throw new Error(data.error || 'Connexion interrompue. Vérifiez votre réseau. · Соединение прервано. Проверьте сеть.');
     const raw = data.reply || data.content || data.choices?.[0]?.message?.content || '';
     const debrief = extractJSON(raw);
     if (!debrief) throw new Error('Réponse IA mal formée');

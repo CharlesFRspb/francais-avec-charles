@@ -195,7 +195,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
         <div class="select-wrap">
           <span class="exo-label">Thème · Тема</span>
           <select id="theme-select" class="exo-select" disabled>
-            <option>Chargement…</option>
+            <option>Chargement… · Загрузка…</option>
           </select>
           <span class="select-arrow">▾</span>
         </div>
@@ -326,7 +326,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       });
       select.disabled = false;
     } catch(e) {
-      select.innerHTML = '<option>Erreur de chargement</option>';
+      select.innerHTML = '<option>Chargement impossible · Не удалось загрузить</option>';
     }
   }
 
@@ -453,7 +453,7 @@ JSON attendu (exactement 5 phrases) :
       body:    JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
     });
     const resp = await res.json();
-    if (!res.ok) throw new Error(resp.error || 'Erreur serveur');
+    if (!res.ok) throw new Error(resp.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.');
     return resp.reply;
   }
 

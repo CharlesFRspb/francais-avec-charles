@@ -371,7 +371,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 
     <!-- LOADING -->
     <div class="trad-loading" id="trad-loading" style="display:none">
-      <span id="loading-text">Génération en cours… · Генерация…</span>
+      <span id="loading-text">Je prépare votre exercice… · Готовлю упражнение…</span>
     </div>
 
   </div>
@@ -442,7 +442,7 @@ async function callMistral(messages) {
     body: JSON.stringify({ messages })
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Erreur Mistral');
+  if (!res.ok) throw new Error(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.');
   return data.reply;
 }
 
@@ -458,7 +458,7 @@ document.getElementById('btn-generate').addEventListener('click', async () => {
 
   const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le texte doit être naturel, adapté au niveau, et aborder un sujet du quotidien. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
 
-  setLoading('Génération du texte… · Создание текста…');
+  setLoading('Je prépare le texte… · Готовлю текст…');
   const btn = document.getElementById('btn-generate');
   btn.disabled = true;
 
@@ -506,7 +506,7 @@ Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proc
 
 Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, le tableau errors doit être vide [].`;
 
-  setLoading('Correction en cours… · Проверка…');
+  setLoading('Je corrige… · Проверяю…');
   document.getElementById('btn-correct').disabled = true;
 
   try {

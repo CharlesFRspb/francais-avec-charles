@@ -98,7 +98,7 @@
 <body>
 <div class="horizon"></div>
 
-<div class="loading-screen" id="loading-screen"><p>Chargement…</p></div>
+<div class="loading-screen" id="loading-screen"><p>Chargement… · Загрузка…</p></div>
 
 <nav>
   <a href="index.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
@@ -127,12 +127,12 @@
     <div class="section-header">
       <div>
         <div class="section-title">Mes <em>professeurs</em></div>
-        <div class="section-sub" id="teachers-count">Chargement…</div>
+        <div class="section-sub" id="teachers-count">Chargement… · Загрузка…</div>
       </div>
       <button class="btn-refresh" id="btn-refresh">↺ Actualiser</button>
     </div>
     <div class="teachers-list" id="teachers-list">
-      <div class="empty">Chargement des professeurs…</div>
+      <div class="empty">Chargement des professeurs… · Загрузка преподавателей…</div>
     </div>
   </div>
 </div>
@@ -248,7 +248,7 @@ function formatActivity(ts) {
 
 async function loadTeachers() {
   const list = document.getElementById('teachers-list');
-  list.innerHTML = '<div class="empty">Chargement…</div>';
+  list.innerHTML = '<div class="empty">Chargement… · Загрузка…</div>';
   try {
     const token = await getToken();
     const res = await fetch(`${BASE}/getTeachers`, {
@@ -320,7 +320,7 @@ document.getElementById('btn-create-teacher').addEventListener('click', async ()
       document.getElementById('new-email').value = '';
       document.getElementById('new-password').value = '';
     } else {
-      showMsg('create-msg', data.error || 'Erreur inconnue', false);
+      showMsg('create-msg', data.error || 'Quelque chose a échoué. Réessayez. · Что-то не сработало. Попробуйте ещё раз.', false);
     }
   } catch(e) {
     showMsg('create-msg', 'Erreur réseau : ' + e.message, false);

@@ -930,7 +930,7 @@
 <div class="chat-panel" id="chat-panel">
   <div class="chat-header">
     <span class="chat-header-title">Assistant <em>pédagogique</em></span>
-    <span class="chat-limit" id="chat-limit-label">50 messages/jour</span>
+    <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
   </div>
   <div class="chat-messages" id="chat-messages">
     <div class="chat-msg bot">Bonjour ! Je suis votre assistant pour cette leçon sur le futur simple. Comment puis-je vous aider ?<br><br><em>Здравствуйте! Я ваш ассистент по уроку futur simple. Чем могу помочь?</em></div>
@@ -963,7 +963,7 @@
     appendMsg('user', msg);
     chatHistory.push({ role:'user', content: msg });
     chatRemaining--;
-    document.getElementById('chat-limit-label').textContent = chatRemaining + ' messages/jour';
+    document.getElementById('chat-limit-label').textContent = chatRemaining + ' question' + (chatRemaining > 1 ? 's' : '') + ' restante' + (chatRemaining > 1 ? 's' : '') + ' · осталось ' + chatRemaining;
     document.getElementById('chat-send').disabled = true;
     try {
       const res = await fetch(FUNCTION_URL, {
@@ -976,7 +976,7 @@
       appendMsg('bot', reply);
       chatHistory.push({ role:'assistant', content: reply });
     } catch(e) {
-      appendMsg('error', 'Erreur de connexion.');
+      appendMsg('error', 'Erreur de connexion · Ошибка подключения');
     }
     document.getElementById('chat-send').disabled = false;
   }

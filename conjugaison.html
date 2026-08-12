@@ -348,7 +348,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       document.getElementById('result-area').style.display = 'block';
 
       if (!res.ok) {
-        document.getElementById('result-body').innerHTML = `<div class="result-error">${data.error || 'Erreur serveur · Ошибка сервера'}</div>`;
+        document.getElementById('result-body').innerHTML = `<div class="result-error">${data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.'}</div>`;
         document.getElementById('result-verb').textContent = '';
         document.getElementById('result-tense').textContent = '';
         return;
