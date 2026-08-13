@@ -131,7 +131,10 @@
       <h1>Content de vous<br><em>revoir.</em></h1>
       <p>Рад видеть вас снова.<br>Войдите, чтобы продолжить.</p>
     </div>
-    <div class="login-card reveal">
+    <!-- Un vrai <form> : sans lui, les gestionnaires de mots de passe
+         enregistrent mal, le clavier mobile n'affiche pas « Aller », et il
+         faut ecouter Entree sur tout le document pour que la touche marche. -->
+    <form class="login-card reveal" id="form-login" novalidate>
       <div class="field" id="field-login">
         <div class="field-label"><span class="label-fr">Identifiant</span><span class="label-ru">Имя пользователя</span></div>
         <input type="text" id="input-login" placeholder="votre identifiant · ваш логин" autocomplete="username" spellcheck="false">
@@ -142,19 +145,38 @@
         <input type="password" id="input-password" placeholder="••••••••" autocomplete="current-password">
         <div class="field-error-msg">Mot de passe requis · Введите пароль</div>
       </div>
-      <button class="btn-submit" id="btn-login">
+      <button class="btn-submit" id="btn-login" type="submit">
         <span id="btn-text">Se connecter · Войти</span>
         <span class="spinner"></span>
       </button>
-      <div class="error-banner" id="error-banner"><p>Identifiant ou mot de passe incorrect.<br><span style="opacity:0.8;">Неверный логин или пароль.</span></p></div>
+      <div class="error-banner" id="error-banner"><p id="error-text">Identifiant ou mot de passe incorrect.<br><span style="opacity:0.8;">Неверный логин или пароль.</span></p></div>
       <div class="success-banner" id="success-banner"><p>Connexion réussie… · Вход выполнен…</p></div>
-    </div>
+    </form>
     <p class="bilingual-note reveal">Vos identifiants vous ont été communiqués par Charles.<br><span style="font-size:15px;">Логин и пароль предоставлены Шарлем.</span></p>
   </div>
 </main>
 <footer><div class="painting-credit">« Pin parasol » — © Marc Deudon, 2026</div><div class="footer-sig">Français avec Charles</div></footer>
 </div><!-- /right-col -->
 </div><!-- /split-wrap -->
+
+<!-- Ce script est volontairement classique et sans dependance.
+     L'apparition du formulaire etait pilotee depuis le module Firebase :
+     si gstatic.com etait injoignable — coupure, filtrage — le module ne
+     s'executait jamais et la page restait a opacity 0. Pas de formulaire,
+     pas de message, rien. L'affichage ne doit dependre de rien. -->
+<script>
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+  });
+
+  // Et si le module ne se charge pas, il faut le dire plutot que de laisser
+  // l'eleve appuyer sur un bouton mort.
+  window.__authAttente = setTimeout(() => {
+    document.getElementById('error-text').innerHTML =
+      'Impossible de joindre le serveur de connexion.<br><span style="opacity:0.8;">Не удалось связаться с сервером.</span>';
+    document.getElementById('error-banner').classList.add('visible');
+  }, 9000);
+</script>
 
 <!-- Firebase SDK -->
 <script type="module">
@@ -183,12 +205,23 @@
     else window.location.href = 'dashboard.html';
   }
 
-  // Reveals
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    setTimeout(() => el.classList.add('visible'), 100 + i * 120);
-  });
+  // Le module a fini de charger : on desamorce la surveillance posee plus haut,
+  // sinon un reseau simplement lent afficherait une erreur apres coup.
+  clearTimeout(window.__authAttente);
 
   // Pas d'auto-redirect sur login.html — l'utilisateur connecté peut naviguer librement
+
+  // Les codes que Firebase renvoie quand le mot de passe n'est pas en cause.
+  // Sans ce tri, un élève au bon mot de passe lisait « identifiant ou mot de
+  // passe incorrect » alors que le réseau était coupé — et il écrivait à Charles.
+  const MESSAGES = {
+    'auth/network-request-failed':
+      'Impossible de joindre le serveur. Vérifiez votre connexion.<br><span style="opacity:0.8;">Не удалось связаться с сервером. Проверьте соединение.</span>',
+    'auth/too-many-requests':
+      'Trop de tentatives. Réessayez dans quelques minutes.<br><span style="opacity:0.8;">Слишком много попыток. Повторите через несколько минут.</span>',
+    defaut:
+      'Identifiant ou mot de passe incorrect.<br><span style="opacity:0.8;">Неверный логин или пароль.</span>'
+  };
 
   async function handleLogin() {
     const loginVal = document.getElementById('input-login').value.trim();
@@ -218,17 +251,27 @@
       document.getElementById('success-banner').classList.add('visible');
       setTimeout(() => redirectByRole(cred.user), 1000);
     } catch (error) {
+      const connu = MESSAGES[error.code];
+      document.getElementById('error-text').innerHTML = connu || MESSAGES.defaut;
       document.getElementById('error-banner').classList.add('visible');
-      document.getElementById('input-password').value = '';
-      document.getElementById('input-password').focus();
+      // On ne vide le champ que si le mot de passe est bien ce qui a échoué :
+      // effacer une saisie correcte parce que le réseau a coupé est une punition.
+      if (!connu) {
+        document.getElementById('input-password').value = '';
+        document.getElementById('input-password').focus();
+      }
       btn.disabled = false;
       btn.classList.remove('loading');
       btnText.textContent = 'Se connecter · Войти';
     }
   }
 
-  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
-  document.getElementById('btn-login').addEventListener('click', handleLogin);
+  // Le formulaire porte la soumission : Entrée dans un champ suffit, plus
+  // besoin d'écouter la touche sur tout le document.
+  document.getElementById('form-login').addEventListener('submit', e => {
+    e.preventDefault();
+    handleLogin();
+  });
 </script>
 </body>
 </html>
