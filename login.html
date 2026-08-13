@@ -25,7 +25,10 @@
   }
   .painting-col img { position: absolute; top: 0; left: 14px; right: 0; bottom: 0; width: calc(100% - 14px); height: 100%; object-fit: cover; object-position: -40px center; display: block; }
 
-  /* COLONNE DROITE */
+  /* COLONNE DROITE
+     Les hauteurs sont serrees pour que la nav, le formulaire et le pied de
+     page — credit du tableau compris — tiennent dans une fenetre de 720px
+     sans defilement. C'est la contrainte qui fixe les marges ci-dessous. */
   .right-col { flex: 0 0 50%; display: flex; flex-direction: column; min-height: 100vh; }
   nav { position: relative; z-index: 10; border-bottom: 1px solid var(--line); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; background: rgba(250,241,225,0.95); backdrop-filter: blur(8px); }
   .brand { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
@@ -33,22 +36,15 @@
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--burgundy); display: inline-block; }
   .nav-back { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); text-decoration: none; transition: color 0.2s; }
   .nav-back:hover { color: var(--burgundy); }
-  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 40px; position: relative; z-index: 1; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 40px; position: relative; z-index: 1; }
   .login-wrap { width: 100%; max-width: 440px; }
-  /* La marque : la silhouette du tableau, celle qui sert deja de filigrane au
-     dashboard. Le fichier ne porte que la forme, la couleur vient du masque.
-     Elle remplace un fleuron ❧ qui, pose a 5% d'opacite, s'affichait en fait
-     a 100% : .reveal.visible (deux classes) l'emportait sur .ornament. */
-  .marque { width: 86px; aspect-ratio: 597 / 418; margin-bottom: 24px; background-color: var(--ink);
-    -webkit-mask: url(assets/arbre.webp) no-repeat center / contain;
-    mask: url(assets/arbre.webp) no-repeat center / contain; }
-  .login-header { text-align: left; margin-bottom: 40px; }
+  .login-header { text-align: left; margin-bottom: 28px; }
   .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
   .eyebrow-line { width: 28px; height: 1px; background: var(--burgundy); }
   .eyebrow-text { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--burgundy); }
-  .login-header h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 42px; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); margin-bottom: 12px; }
+  .login-header h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 36px; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); margin-bottom: 12px; }
   .login-header h1 em { color: var(--burgundy); font-style: italic; }
-  .login-header p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 19px; color: var(--ink-faint); line-height: 1.6; }
+  .login-header p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 18px; color: var(--ink-faint); line-height: 1.6; }
   /* Plus de carte : un rectangle cream a 60% pose sur du cream, plus une
      bordure et une barre de 3px — trois elements pour dessiner un cadre
      invisible. Le formulaire se pose directement sur la toile. */
@@ -60,9 +56,9 @@
   .field::after { content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: var(--trait, var(--cobalt-vif)); transition: width 0.55s cubic-bezier(.4,0,.2,1); z-index: 2; }
   .field:focus-within::after { width: 100%; }
   .field input:focus { background: rgba(15,108,176,0.02); }
-  .field { margin-bottom: 32px; }
-  .field:last-of-type { margin-bottom: 40px; }
-  .field-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .field { margin-bottom: 24px; }
+  .field:last-of-type { margin-bottom: 28px; }
+  .field-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .label-fr { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--cobalt); }
   .label-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--ink-faint); }
   .field input { width: 100%; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--ink); background: transparent; border: none; border-bottom: 1px solid rgba(20,16,14,0.35); padding: 10px 0; outline: none; border-radius: 0; transition: border-color 0.2s; }
@@ -90,7 +86,7 @@
   .success-banner { display: none; margin-top: 20px; padding: 14px 18px; border: 1px solid rgba(107,138,16,0.3); background: rgba(107,138,16,0.06); border-left: 3px solid var(--olive); }
   .success-banner p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--olive); }
   .success-banner.visible { display: block; }
-  .bilingual-note { text-align: left; margin-top: 32px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--ink-faint); line-height: 1.7; }
+  .bilingual-note { text-align: left; margin-top: 22px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--ink-faint); line-height: 1.7; }
   footer { position: relative; z-index: 1; border-top: 1px solid var(--line); padding: 20px 32px; background: var(--paper);
     display: flex; align-items: center; justify-content: space-between; }
   .painting-credit { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; color: var(--ink-faint); }
@@ -98,12 +94,26 @@
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
+  /* Ecrans courts (portables 1366x768 : environ 640px de fenetre utile).
+     Plutot que d'amaigrir la page partout, on ne resserre que la ou le pied
+     de page passerait sous la ligne de flottaison. */
+  @media (min-width: 801px) and (max-height: 780px) {
+    nav { padding: 11px 32px; }
+    footer { padding: 11px 32px; }
+    main { padding: 14px 40px; }
+    .login-header { margin-bottom: 20px; }
+    .login-header h1 { font-size: 30px; }
+    .login-header p { font-size: 17px; }
+    .field { margin-bottom: 18px; }
+    .field:last-of-type { margin-bottom: 18px; }
+    .bilingual-note { margin-top: 14px; font-size: 15px; }
+  }
+
   @media (max-width: 800px) {
     .split-wrap { flex-direction: column; }
     .painting-col { display: none; }
     .right-col { flex: 1; min-height: 100vh; }
     main { padding: 24px 16px; align-items: flex-start; }
-    .marque { width: 64px; margin-bottom: 16px; }
     .login-header { margin-bottom: 24px; }
     .login-header h1 { font-size: 30px; }
     .field { margin-bottom: 20px; }
@@ -131,7 +141,6 @@
 </nav>
 <main>
   <div class="login-wrap">
-    <div class="marque reveal" aria-hidden="true"></div>
     <div class="login-header reveal">
       <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Connexion · Вход</span></div>
       <h1>Content de vous<br><em>revoir.</em></h1>
