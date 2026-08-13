@@ -304,11 +304,14 @@ let objectivePacks = null; // [{keywords, expressions, min_match}, ...]
 let objectivesState = [];  // [bool, bool, ...]
 const SUGGEST_FINISH_AFTER = 15;
 
-// Normalise pour le matching : lowercase, sans accents, espaces compactés
+// Normalise pour le matching : sans accents ni apostrophes, espaces compactes.
+// Les espaces sont conserves ici, contrairement aux exercices : le reperage se
+// fait par includes(), et coller les mots ferait matcher a cheval sur deux mots.
 function normalize(s) {
   return s.toLowerCase()
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9\s']/g, ' ')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -550,7 +553,7 @@ ${userMsgs}
 Objectifs à évaluer (booléen pour chaque) :
 ${currentScenario.objectives.map((o, i) => `${i+1}. ${o}`).join('\n')}
 
-Pour chaque objectif, dis si l'étudiant l'a atteint (true) ou non (false) à partir de l'ensemble de ses messages. Sois tolérant : si l'idée est exprimée même imparfaitement, c'est atteint.
+Pour chaque objectif, dis si l'étudiant l'a atteint (true) ou non (false) à partir de l'ensemble de ses messages. Sois tolérant : si l'idée est exprimée même imparfaitement, c'est atteint. Les accents et les apostrophes absents ou erronés ne comptent jamais : « j ai reserve » vaut « j'ai réservé ».
 
 Renvoie UNIQUEMENT : {"achieved":[true,false,true,...]} avec exactement ${currentScenario.objectives.length} valeurs.`;
     const res = await fetch(GROQ_URL, {
@@ -690,7 +693,9 @@ ${currentScenario.objectives.map((o,i) => `${i+1}. ${o}`).join('\n')}
 Conversation complète :
 ${conv}
 
-Analyse UNIQUEMENT les messages de l'étudiant. Renvoie un JSON STRICT valide (sans markdown, sans texte autour) avec exactement cette structure :
+Analyse UNIQUEMENT les messages de l'étudiant.
+
+TOLÉRANCE ORTHOGRAPHIQUE — règle impérative : les accents absents ou erronés et les apostrophes absentes ou mal formées ne sont JAMAIS des erreurs. Elles ne font pas baisser score_global et n'apparaissent pas dans erreurs. Une faute qui change le mot ou la forme grammaticale (parler / parlé / parlais) reste une vraie erreur. Renvoie un JSON STRICT valide (sans markdown, sans texte autour) avec exactement cette structure :
 {
   "score_global": <nombre 0-100>,
   "objectifs_atteints": [<bool>, <bool>, <bool>, <bool>],

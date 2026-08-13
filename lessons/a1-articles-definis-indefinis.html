@@ -773,8 +773,18 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Normalization function
 function normalize(s) {
-  if (!s) return "";
-  return s.toLowerCase().replace(/[.,!?;:'"\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape « j ai » ou « jai » pour « j'ai » a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
 }
 
 // Data store

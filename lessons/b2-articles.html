@@ -877,7 +877,18 @@ const BANNER_MSGS = [
 
 // ── HELPERS ──────────────────────────────────────────────────────────────────
 function norm(s) {
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").trim();
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape « j ai » ou « jai » pour « j'ai » a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
 }
 function setFeedback(id, ok, html) {
   const el = document.getElementById('fb-' + id);

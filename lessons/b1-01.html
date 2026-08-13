@@ -750,7 +750,20 @@ const state = {
   e: {scores: new Array(5).fill(null), total: 5}
 };
 
-function norm(s){ return s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.,!?]/g,''); }
+function norm(s) {
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape « j ai » ou « jai » pour « j'ai » a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
+}
 function bannerMsg(n,t){
   const p=n/t;
   if(p===1) return 'Parfait ! &middot; Отлично !';

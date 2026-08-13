@@ -331,14 +331,17 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
   }
 
   // ── NORMALIZE ─────────────────────────────────────────────────────
-  // Tolère les accents manquants, la ponctuation finale, les espaces et la casse.
-
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. La meme regle que
+  // dans les lecons — un corrige genere par l'IA oublie parfois un accent.
   function normalize(str) {
     return (str || '')
-      .toLowerCase().trim()
-      .replace(/[.,!?;:]+$/, '')
-      .replace(/\s+/g, ' ')
-      .normalize('NFD').replace(/[̀-ͯ]/g, '');
+      .toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/['‘’‛`´ʼ]/g, '')
+      .replace(/[-–—_]/g, '')
+      .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+      .replace(/\s+/g, '');
   }
 
   // ── PROMPTS DE GÉNÉRATION ─────────────────────────────────────────

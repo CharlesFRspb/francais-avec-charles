@@ -875,7 +875,20 @@
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     // Utils
-    function normalize(s) { return s.toLowerCase().replace(/[.,!?;:'"‑\-]/g, '').trim(); }
+    function normalize(s) {
+      // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+      // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+      // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+      // un eleve qui tape « j ai » ou « jai » pour « j'ai » a compris l'exercice.
+      // On ne retire aucune lettre : les reponses en russe restent comparees.
+      return (s || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/['‘’‛`´ʼ]/g, '')
+        .replace(/[-–—_]/g, '')
+        .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+        .replace(/\s+/g, '');
+    }
     
     function getScoreMessage(pct) {
       if (pct === 1)   return { fr: "Parfait !", ru: "Превосходно !", color: "var(--olive)" };

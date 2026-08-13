@@ -381,6 +381,8 @@ TRADUCTION DE L'ÉTUDIANT : "${traduction}"
 
 Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proche de 0 même si la FORME est élevée.
 
+TOLÉRANCE ORTHOGRAPHIQUE — règle impérative : les accents absents ou erronés et les apostrophes absentes ou mal formées ne sont JAMAIS des erreurs. « j ai mange » vaut « j'ai mangé », « a cote » vaut « à côté ». N'en tiens aucun compte dans les scores et ne les fais jamais figurer dans errors ; tu peux au plus les mentionner en une demi-phrase dans l'appréciation. En revanche une faute qui change le mot ou la forme grammaticale (parler / parlé / parlais) reste une vraie erreur.
+
 Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, errors doit être [].`;
 
   setLoading('Je corrige… · Проверяю…');
