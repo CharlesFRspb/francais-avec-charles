@@ -11,7 +11,7 @@
       "scripts/**",
       "prompts/**",
       "**/*.md",
-      "**/*.txt",
+      "themes-traduction.txt",
       "**/*.ps1"
     ],
     "cleanUrls": true,

@@ -1,0 +1,17 @@
+# francaisaveccharles.pro
+
+User-agent: *
+
+# Espaces personnels : ils exigent une connexion et n'ont rien a faire
+# dans les resultats de recherche.
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /teacher
+Disallow: /exercice
+Disallow: /traduction
+Disallow: /roleplay
+Disallow: /404
+# Les lecons renvoient vers la connexion tant que personne n est identifie.
+Disallow: /lessons/
+
+Sitemap: https://francaisaveccharles.pro/sitemap.xml
