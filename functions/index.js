@@ -271,9 +271,14 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   const isCorrection = firstContent.startsWith('Corrige ');
   const isRoleplay   = !!roleplaySystem;
   const isDebrief    = firstContent.startsWith('[DEBRIEF]');
+  // Les deux appels techniques du roleplay : paquets de mots-cles au debut de
+  // la scene, booleens d'objectifs a la fin. Ils tournaient sur Groq avec
+  // llama-3.3-70b-versatile, arrete le 16 aout 2026. Ils rejoignent Mistral,
+  // qui fait deja tourner la conversation elle-meme et le debriefing.
+  const isEval       = firstContent.startsWith('[EVAL]');
 
   // Compteur séparé pour le roleplay (immersion + debrief)
-  const isRoleplayUsage = isRoleplay || isDebrief;
+  const isRoleplayUsage = isRoleplay || isDebrief || isEval;
   const today = new Date().toISOString().slice(0, 10);
   const counterCol = isRoleplayUsage ? "roleplay_limits" : "chat_limits";
   const counterLimit = isRoleplayUsage ? ROLEPLAY_DAILY_LIMIT : DAILY_LIMIT;
@@ -290,7 +295,7 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   }
 
   await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
-  const temperature  = isCorrection ? 0.1 : (isDebrief ? 0.2 : (isRoleplay ? 0.8 : 0.6));
+  const temperature  = (isCorrection || isEval) ? 0.1 : (isDebrief ? 0.2 : (isRoleplay ? 0.8 : 0.6));
   const model        = isExercise ? 'mistral-large-latest' : 'mistral-small-latest';
 
   let systemContent;
@@ -298,6 +303,8 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
     systemContent = roleplaySystem;
   } else if (isDebrief) {
     systemContent = `Tu es un professeur de FLE expérimenté. Tu analyses les performances d'un étudiant russophone après un roleplay et tu renvoies UNIQUEMENT un objet JSON valide, sans markdown, sans backtick, sans texte autour.`;
+  } else if (isEval) {
+    systemContent = `Tu evalues mecaniquement une scene de roleplay FLE. Tu ne commentes pas, tu ne conseilles pas : tu renvoies UNIQUEMENT l'objet JSON demande, sans markdown, sans backtick, sans texte autour.`;
   } else if (isExercise) {
     systemContent = `Tu génères des exercices pédagogiques de français en JSON pur. Retourne UNIQUEMENT l'objet JSON demandé, sans aucun texte avant ou après, sans markdown, sans backtick, sans explication.`;
   } else if (isCorrection) {
@@ -319,9 +326,13 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
 - [B2] Le Subjonctif Passé → lessons/b2-01.html`;
   }
 
+  // Le mode JSON de Mistral, la ou la reponse est parsee par le client. Le
+  // reste du fichier s'en remet a la consigne textuelle seule, ce qui oblige
+  // les pages a rattraper les backticks au parsing.
   const payload = JSON.stringify({
     model,
     temperature,
+    ...(isEval ? { response_format: { type: "json_object" } } : {}),
     messages: [
       { role: "system", content: systemContent },
       ...messages

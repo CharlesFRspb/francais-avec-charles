@@ -316,7 +316,10 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 let sessionStartedAt = null;
 const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
-const GROQ_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/groqChat';
+// Plus d'appel a groqChat : llama-3.3-70b-versatile, le seul modele qu'il
+// servait, est arrete par Groq le 16 aout 2026. Les deux appels techniques du
+// roleplay sont passes sur Mistral, prefixes [EVAL], ou tournent deja la
+// conversation et le debriefing.
 
 const SCENARIOS = ROLEPLAY_SCENARIOS;
 
@@ -503,15 +506,12 @@ Renvoie UNIQUEMENT un JSON STRICT au format :
 
 Le tableau "packs" doit contenir exactement ${currentScenario.objectives.length} éléments dans l'ordre des objectifs.`;
 
-    const res = await fetch(GROQ_URL, {
+    const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: prompt }],
-        systemPrompt: 'Tu génères des packs de vocabulaire pour la détection d\'objectifs en roleplay FLE. Réponds UNIQUEMENT en JSON valide.'
-      })
+      body: JSON.stringify({ messages: [{ role: 'user', content: '[EVAL] ' + prompt }] })
     });
-    if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+    if (!res.ok) throw new Error('Mistral HTTP ' + res.status);
     const data = await res.json();
     const parsed = extractJSON(data.reply || '');
     if (!parsed?.packs || parsed.packs.length !== currentScenario.objectives.length) {
@@ -583,15 +583,12 @@ ${currentScenario.objectives.map((o, i) => `${i+1}. ${o}`).join('\n')}
 Pour chaque objectif, dis si l'étudiant l'a atteint (true) ou non (false) à partir de l'ensemble de ses messages. Sois tolérant : si l'idée est exprimée même imparfaitement, c'est atteint. Les accents et les apostrophes absents ou erronés ne comptent jamais : « j ai reserve » vaut « j'ai réservé ».
 
 Renvoie UNIQUEMENT : {"achieved":[true,false,true,...]} avec exactement ${currentScenario.objectives.length} valeurs.`;
-    const res = await fetch(GROQ_URL, {
+    const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({
-        messages: [{ role: 'user', content: prompt }],
-        systemPrompt: 'Tu évalues l\'atteinte d\'objectifs en roleplay FLE. Réponds UNIQUEMENT en JSON.'
-      })
+      body: JSON.stringify({ messages: [{ role: 'user', content: '[EVAL] ' + prompt }] })
     });
-    if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+    if (!res.ok) throw new Error('Mistral HTTP ' + res.status);
     const data = await res.json();
     const parsed = extractJSON(data.reply || '');
     if (Array.isArray(parsed?.achieved) && parsed.achieved.length === currentScenario.objectives.length) {
