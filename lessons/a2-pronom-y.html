@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le pronom Y · Français avec Charles</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+  <style>
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(235,133,9,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(15,108,176,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 19px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(15,108,176,0.03); }
+    .bilingual-col-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(15,108,176,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 16px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(235,133,9,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-style: italic; }
+    .piege-mark { font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(20,16,14,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(107,138,16,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(179,38,30,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .binary-btn[disabled] { cursor: not-allowed; }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .qcm-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn[disabled] { cursor: not-allowed; opacity: 0.75; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.15); color: var(--olive); font-weight: 600; opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.10); color: var(--rouge); opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); opacity: 1 !important; cursor: not-allowed !important; }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(15,108,176,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(250,241,225,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; color: rgba(250,241,225,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(250,241,225,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(250,241,225,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(15,108,176,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(20,16,14,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Golos Text', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Cormorant Garamond', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(179,38,30,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Golos Text', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  
+</style>
+<script type="module" src="../scripts/lesson-feedback.js"></script>
+</head>
+<body>
+<div class="horizon"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">A2</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">¶</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>Le pronom <em>Y</em></h1>
+    <p class="hero-subtitle">Маленькое слово вместо места и предлога à — и почему его нельзя переставить.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">A2</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">30 min</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION I — INTRODUCTION -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">Un pronom pour éviter la <em>répétition</em></h2>
+    <p class="section-subtitle reveal">Что заменяет Y и почему в русском нет прямого аналога</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Un mot pour ne pas se répéter</div>
+    <p><strong>Y</strong> est un petit mot qui remplace un groupe déjà mentionné, pour éviter de le répéter. Il remplace surtout un <strong>lieu</strong> (« Tu vas à Paris ? — Oui, j'<strong>y</strong> vais ») ou un groupe introduit par la préposition <strong>à</strong>.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Слово, чтобы не повторяться</div>
+    <p><strong>Y</strong> — короткое слово, заменяющее уже названную группу, чтобы не повторять её. Чаще всего оно заменяет <strong>место</strong> (Tu vas à Paris ? — Oui, j'<strong>y</strong> vais) или группу с предлогом <strong>à</strong>.</p>
+  </div>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Le russe n'a pas d'équivalent direct. Là où le français dit « j'<strong>y</strong> vais », le russe répète le lieu ou l'omet : « я <em>туда</em> иду » ou simplement « иду ». Le mot <em>туда</em> aide à comprendre le sens, mais attention : <strong>y</strong> se place <strong>avant le verbe</strong>, pas après.</p>
+  <p>В русском прямого соответствия нет. Там, где французский говорит «j'y vais», русский либо повторяет место, либо опускает его : «я <em>туда</em> иду» или просто «иду». Слово <em>туда</em> помогает понять смысл, но помните : <strong>y</strong> стоит <strong>перед глаголом</strong>, а не после.</p>
+</div>
+
+<div class="example reveal">— Tu vas <strong>au marché</strong> ? — Oui, j'<strong>y</strong> vais maintenant.
+  <span class="tr">— Ты идёшь на рынок? — Да, я туда иду сейчас.</span>
+</div>
+  </div>
+</section>
+
+<!-- SECTION II -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">La place · Место в предложении</span>
+    </div>
+    <h2 class="reveal">Où le <em>placer</em> ?</h2>
+    <p class="section-subtitle reveal">Перед глаголом — и два исключения</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Toujours devant le verbe</div>
+    <p>La règle de place est simple et sans exception au niveau A2 : <strong>y</strong> se met <strong>juste avant le verbe conjugué</strong>. Contrairement au russe, on ne peut pas le déplacer librement dans la phrase.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Всегда перед глаголом</div>
+    <p>Правило места простое и без исключений на уровне A2 : <strong>y</strong> ставится <strong>прямо перед спрягаемым глаголом</strong>. В отличие от русского, его нельзя свободно передвигать по фразе.</p>
+  </div>
+</div>
+
+<div class="formula-visual reveal"><span class="formula-pill main">sujet</span><span class="formula-op">+</span><span class="formula-pill accent">y</span><span class="formula-op">+</span><span class="formula-pill secondary">verbe</span></div>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Situation</th><th>Exemple</th><th>Traduction</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>phrase simple</td><td>J'<strong>y</strong> vais.</td><td class="ru-tr">я туда иду</td></tr>
+    <tr><td>négation</td><td>Je n'<strong>y</strong> vais pas.</td><td class="ru-tr">я туда не иду</td></tr>
+    <tr><td>passé composé</td><td>J'<strong>y</strong> suis allé.</td><td class="ru-tr">я туда ходил</td></tr>
+    <tr><td>deux verbes</td><td>Je vais <strong>y</strong> aller.</td><td class="ru-tr">я туда пойду</td></tr>
+    <tr><td>impératif affirmatif</td><td>Vas-<strong>y</strong> !</td><td class="ru-tr">иди туда!</td></tr>
+    <tr><td>impératif négatif</td><td>N'<strong>y</strong> va pas !</td><td class="ru-tr">не ходи туда!</td></tr>
+  </tbody>
+</table>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Deux cas à mémoriser à part. Avec <strong>deux verbes</strong>, <em>y</em> se place devant l'<strong>infinitif</strong>, pas devant le premier verbe : « je vais <strong>y</strong> aller ». À l'<strong>impératif affirmatif</strong> seulement, <em>y</em> passe <strong>après</strong> le verbe avec un trait d'union : « Vas-y ! », « Allez-y ! ».</p>
+  <p>Два случая нужно запомнить отдельно. При <strong>двух глаголах</strong> <em>y</em> ставится перед <strong>инфинитивом</strong>, а не перед первым глаголом : je vais <strong>y</strong> aller. Только в <strong>утвердительном повелительном</strong> <em>y</em> идёт <strong>после</strong> глагола через дефис : Vas-y ! Allez-y !</p>
+</div>
+
+<h3 class="reveal">Le « s » de « Vas-y »</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Une petite irrégularité</div>
+    <p>À l'impératif, <em>aller</em> s'écrit normalement « Va ! » sans <em>s</em>. Mais devant <em>y</em>, on rajoute un <strong>s</strong> pour faciliter la prononciation : « <strong>Vas</strong>-y ! ».</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Буква «s» в «Vas-y»</div>
+    <p>В повелительном наклонении <em>aller</em> обычно пишется «Va !» без <em>s</em>. Но перед <em>y</em> добавляется <strong>s</strong> для удобства произношения : <strong>Vas</strong>-y ! То же с глаголами на -er : Penses-y !</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- SECTION III -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">III.</span>
+      <span class="section-label">Emplois · Употребление</span>
+    </div>
+    <h2 class="reveal">Que <em>remplace</em>-t-il ?</h2>
+    <p class="section-subtitle reveal">Место, «à + предмет» и устойчивые выражения</p>
+    <h3 class="reveal">Cas 1 — Remplacer un lieu</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">L'emploi principal</div>
+    <p><strong>Y</strong> remplace un lieu introduit par n'importe quelle préposition de lieu : <em>à</em>, <em>en</em>, <em>dans</em>, <em>sur</em>, <em>sous</em>, <em>chez</em>. C'est l'emploi le plus fréquent et le plus facile.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Замена места</div>
+    <p><strong>Y</strong> заменяет место с любым предлогом места : <em>à, en, dans, sur, sous, chez</em>. Это самое частое и самое простое употребление.</p>
+  </div>
+</div>
+
+<div class="example reveal">— Tu habites <strong>en France</strong> ? — Oui, j'<strong>y</strong> habite depuis deux ans.
+  <span class="tr">— Ты живёшь во Франции? — Да, я живу там два года.</span>
+</div>
+
+<div class="example reveal">Mes clés sont <strong>sur la table</strong> ? — Non, elles n'<strong>y</strong> sont pas.
+  <span class="tr">Мои ключи на столе? — Нет, их там нет.</span>
+</div>
+
+<h3 class="reveal">Cas 2 — Remplacer « à + chose »</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Après certains verbes</div>
+    <p>Beaucoup de verbes se construisent avec <strong>à</strong> : <em>penser à</em>, <em>répondre à</em>, <em>participer à</em>, <em>s'intéresser à</em>, <em>jouer à</em>, <em>réfléchir à</em>. Si le complément est une <strong>chose</strong> ou une <strong>idée</strong>, on le remplace par <em>y</em>.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Замена «à + предмет»</div>
+    <p>Многие глаголы требуют предлога <strong>à</strong> : penser à, répondre à, participer à, s'intéresser à, jouer à, réfléchir à. Если дополнение — <strong>предмет</strong> или <strong>идея</strong>, оно заменяется на <em>y</em>.</p>
+  </div>
+</div>
+
+<div class="example reveal">— Tu penses <strong>à ton examen</strong> ? — Oui, j'<strong>y</strong> pense souvent.
+  <span class="tr">— Ты думаешь об экзамене? — Да, я часто о нём думаю.</span>
+</div>
+
+<h3 class="reveal">Cas 3 — Les expressions courantes</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">À apprendre par cœur</div>
+    <p>Certaines expressions avec <em>y</em> sont figées et très fréquentes à l'oral. On ne les analyse pas, on les mémorise telles quelles.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Устойчивые выражения</div>
+    <p>Некоторые выражения с <em>y</em> устойчивы и очень частотны в устной речи. Их не разбирают по правилам — их просто запоминают.</p>
+  </div>
+</div>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Expression</th><th>Sens</th><th>Traduction</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Il y a</strong></td><td>existence</td><td class="ru-tr">есть, имеется</td></tr>
+    <tr><td><strong>Vas-y ! / Allez-y !</strong></td><td>encouragement</td><td class="ru-tr">давай! / вперёд!</td></tr>
+    <tr><td><strong>On y va ?</strong></td><td>proposition de partir</td><td class="ru-tr">пойдём?</td></tr>
+    <tr><td><strong>Ça y est !</strong></td><td>c'est fait, c'est fini</td><td class="ru-tr">готово! вот и всё!</td></tr>
+    <tr><td><strong>J'y suis !</strong></td><td>j'ai compris</td><td class="ru-tr">понял! дошло!</td></tr>
+  </tbody>
+</table>
+  </div>
+</section>
+
+<!-- SECTION IV — PIÈGES ET EXCEPTIONS -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal">Les erreurs à <em>éviter</em></h2>
+    <p class="section-subtitle reveal">Типичные ошибки русскоязычных</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 1 — Y placé après le verbe</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Je vais y.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>J'y vais.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Y se place avant le verbe conjugué, sauf à l'impératif affirmatif.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 1 — Y после глагола</div>
+    <p>Русское «туда» стоит свободно, часто после глагола : «я иду туда». Французское <em>y</em> так не работает : оно всегда перед спрягаемым глаголом. Единственное исключение — утвердительный императив.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 2 — Y pour une personne</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Je pense à Marie. → J'y pense.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Je pense à Marie. → Je pense à elle.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Y ne remplace jamais une personne : pour une personne, on garde à + pronom tonique.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 2 — Y о человеке</div>
+    <p><em>Y</em> никогда не заменяет человека. С глаголом <em>penser à</em> о человеке говорят : je pense <strong>à elle</strong>, à lui, à eux. Для предмета — j'y pense. Разница обязательна.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 3 — Y confondu avec EN</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Je viens de Paris. → J'y viens.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Je viens de Paris. → J'en viens.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Y correspond à la préposition à (destination) ; EN correspond à de (provenance).</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 3 — путаница Y и EN</div>
+    <p><em>Y</em> соответствует предлогу <strong>à</strong> — направление «куда». <em>EN</em> соответствует предлогу <strong>de</strong> — источник «откуда». J'y vais (иду туда) / j'en viens (иду оттуда).</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 4 — Y oublié dans la réponse</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>— Tu vas à Lyon ? — Oui, je vais.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>— Tu vas à Lyon ? — Oui, j'y vais.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> En français, le verbe aller ne peut pas rester seul : il lui faut un complément ou le pronom y.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 4 — пропущенное Y в ответе</div>
+    <p>По-русски можно просто ответить «да, иду». Во французском глагол <em>aller</em> не может стоять один : нужно либо дополнение, либо <em>y</em>. «Oui, je vais» звучит незаконченно.</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- SECTION V — VIDÉO -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">V.</span>
+      <span class="section-label">Vidéo · Видео</span>
+    </div>
+    <h2 class="reveal">La vidéo de la <em>leçon</em></h2>
+    <p class="section-subtitle reveal">Послушайте и закрепите на слух</p>
+
+    <div class="bilingual-block reveal" style="margin-bottom:24px;">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">À propos de la vidéo</div>
+        <p>Cette vidéo reprend les emplois du pronom <em>y</em> avec des dialogues du quotidien. Écoutez bien la liaison entre <em>y</em> et le verbe : à l'oral, « j'y vais » se prononce d'un seul bloc.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">О видео</div>
+        <p>Видео повторяет употребление местоимения <em>y</em> на бытовых диалогах. Прислушайтесь к связке между <em>y</em> и глаголом : в устной речи «j'y vais» произносится слитно.</p>
+      </div>
+    </div>
+
+    <div class="video-wrapper reveal">
+      <iframe src="https://www.youtube.com/embed/ID_VIDEO_A_INSERER" allowfullscreen loading="lazy" title="Le pronom Y en français"></iframe>
+    </div>
+    <p class="video-caption reveal"><em>Le pronom Y : lieu, « à + chose » et expressions · Местоимение Y</em></p>
+  </div>
+</section>
+
+<!-- SECTION VI — EXERCICES -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">VI.</span>
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">Mettez en <em>pratique</em></h2>
+    <p class="section-subtitle reveal">Закрепите знания на практике</p>
+
+    <!-- EXERCICE A — À TROUS (verifyA) -->
+    <div class="exercise-block reveal" id="ex-a">
+      <div class="exercise-header">
+        <span class="exercise-title">A — Remplacer par Y · Замена на Y</span>
+        <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Complétez la réponse en utilisant <em>y</em>. · Дополните ответ, используя <em>y</em>.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-a1">
+  <div class="ex-sentence">— Tu vas au marché ? — Oui, <input type="text" class="ex-input" id="a1-1" placeholder="j' + y + aller…" autocomplete="off"> maintenant.</div>
+  <div class="ex-feedback" id="fb-a1"></div>
+</div>
+<div class="exercise-item" id="item-a2">
+  <div class="ex-sentence">— Elle habite en Espagne ? — Oui, elle <input type="text" class="ex-input" id="a2-1" placeholder="y + habiter…" autocomplete="off"> depuis un an.</div>
+  <div class="ex-feedback" id="fb-a2"></div>
+</div>
+<div class="exercise-item" id="item-a3">
+  <div class="ex-sentence">— Tu penses à ton voyage ? — Oui, <input type="text" class="ex-input" id="a3-1" placeholder="j' + y + penser…" autocomplete="off"> souvent.</div>
+  <div class="ex-feedback" id="fb-a3"></div>
+</div>
+<div class="exercise-item" id="item-a4">
+  <div class="ex-sentence">— Les enfants sont dans le jardin ? — Non, ils <input type="text" class="ex-input" id="a4-1" placeholder="n' + y + être…" autocomplete="off"> pas.</div>
+  <div class="ex-feedback" id="fb-a4"></div>
+</div>
+<div class="exercise-item" id="item-a5">
+  <div class="ex-sentence">— Vous êtes allés à Bordeaux ? — Oui, nous <input type="text" class="ex-input" id="a5-1" placeholder="y + être allés…" autocomplete="off"> en juin.</div>
+  <div class="ex-feedback" id="fb-a5"></div>
+</div>
+<div class="exercise-item" id="item-a6">
+  <div class="ex-sentence">— Tu veux aller à la piscine ? — Oui, je veux <input type="text" class="ex-input" id="a6-1" placeholder="y + aller…" autocomplete="off"> demain.</div>
+  <div class="ex-feedback" id="fb-a6"></div>
+</div>
+        <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-a">
+          <div class="score-banner-text" id="banner-a-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE B — CHOIX BINAIRE (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-b">
+      <div class="exercise-header">
+        <span class="exercise-title">B — Choix binaire · Выбор из двух</span>
+        <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la forme correcte. · Выберите правильную форму.</div>
+      <div class="exercise-body">
+        <div class="binary-item" id="item-b1">
+  <div class="binary-sentence">— Tu vas à Lyon ? — Oui, <em>___</em>.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b1', '', false, this)">je vais y</button>
+    <button class="binary-btn" onclick="checkBinary('b1', '', true, this)">j'y vais</button>
+  </div>
+  <div class="ex-feedback" id="fb-b1"></div>
+</div>
+<div class="binary-item" id="item-b2">
+  <div class="binary-sentence">— Tu penses à Marie ? — Oui, <em>___</em>.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b2', '', true, this)">je pense à elle</button>
+    <button class="binary-btn" onclick="checkBinary('b2', '', false, this)">j'y pense</button>
+  </div>
+  <div class="ex-feedback" id="fb-b2"></div>
+</div>
+<div class="binary-item" id="item-b3">
+  <div class="binary-sentence">— Tu viens de Paris ? — Oui, <em>___</em>.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b3', '', false, this)">j'y viens</button>
+    <button class="binary-btn" onclick="checkBinary('b3', '', true, this)">j'en viens</button>
+  </div>
+  <div class="ex-feedback" id="fb-b3"></div>
+</div>
+<div class="binary-item" id="item-b4">
+  <div class="binary-sentence">Le film commence : <em>___</em> !</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b4', '', true, this)">Vas-y</button>
+    <button class="binary-btn" onclick="checkBinary('b4', '', false, this)">Y va</button>
+  </div>
+  <div class="ex-feedback" id="fb-b4"></div>
+</div>
+<div class="binary-item" id="item-b5">
+  <div class="binary-sentence">— Tu veux aller au cinéma ? — Oui, je veux <em>___</em>.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b5', '', true, this)">y aller</button>
+    <button class="binary-btn" onclick="checkBinary('b5', '', false, this)">aller y</button>
+  </div>
+  <div class="ex-feedback" id="fb-b5"></div>
+</div>
+        <div class="score-banner" id="banner-b">
+          <div class="score-banner-text" id="banner-b-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE C — À TROUS (verifyC) -->
+    <div class="exercise-block reveal" id="ex-c">
+      <div class="exercise-header">
+        <span class="exercise-title">C — Y, EN ou pronom tonique · Y, EN или ударное местоимение</span>
+        <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Attention : <em>y</em> ne convient pas toujours. · Внимание: <em>y</em> подходит не всегда.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-c1">
+  <div class="ex-sentence">— On part ? — Oui, <input type="text" class="ex-input" id="c1-1" placeholder="expression : allons-y / on y va…" autocomplete="off"> !</div>
+  <div class="ex-feedback" id="fb-c1"></div>
+</div>
+<div class="exercise-item" id="item-c2">
+  <div class="ex-sentence">— Tu as répondu à sa lettre ? — Oui, <input type="text" class="ex-input" id="c2-1" placeholder="j' + y + répondre (passé composé)…" autocomplete="off"> hier.</div>
+  <div class="ex-feedback" id="fb-c2"></div>
+</div>
+<div class="exercise-item" id="item-c3">
+  <div class="ex-sentence">— Tu penses à ton frère ? — Oui, je pense <input type="text" class="ex-input" id="c3-1" placeholder="à + pronom tonique…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-c3"></div>
+</div>
+<div class="exercise-item" id="item-c4">
+  <div class="ex-sentence">— Tu vas à la réunion ? — Non, <input type="text" class="ex-input" id="c4-1" placeholder="je + n' + y + aller…" autocomplete="off"> pas.</div>
+  <div class="ex-feedback" id="fb-c4"></div>
+</div>
+<div class="exercise-item" id="item-c5">
+  <div class="ex-sentence">— Tu reviens de la gare ? — Oui, <input type="text" class="ex-input" id="c5-1" placeholder="j' + en + revenir…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-c5"></div>
+</div>
+<div class="exercise-item" id="item-c6">
+  <div class="ex-sentence">N'oublie pas ton rendez-vous : <input type="text" class="ex-input" id="c6-1" placeholder="penser + y (impératif, tu)…" autocomplete="off"> !</div>
+  <div class="ex-feedback" id="fb-c6"></div>
+</div>
+        <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-c">
+          <div class="score-banner-text" id="banner-c-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE D — QCM (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-d">
+      <div class="exercise-header">
+        <span class="exercise-title">D — QCM · Тест с вариантами</span>
+        <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la bonne réponse parmi les quatre propositions. · Выберите правильный ответ из четырёх вариантов.</div>
+      <div class="exercise-body">
+        <div class="qcm-item" id="item-d1">
+  <div class="qcm-sentence">— Tu habites à Marseille ? — Oui, <em>___</em> depuis trois ans.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> je habite y</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'b', true, this)"><span class="qcm-letter">b.</span> j'y habite</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'c', false, this)"><span class="qcm-letter">c.</span> j'habite y</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> y j'habite</button>
+  </div>
+  <div class="ex-feedback" id="fb-d1"></div>
+</div>
+<div class="qcm-item" id="item-d2">
+  <div class="qcm-sentence">— Tu penses à tes parents ? — Oui, je pense <em>___</em>.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d2', 'a', false, this)"><span class="qcm-letter">a.</span> y</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'b', true, this)"><span class="qcm-letter">b.</span> à eux</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'c', false, this)"><span class="qcm-letter">c.</span> en</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'd', false, this)"><span class="qcm-letter">d.</span> à ils</button>
+  </div>
+  <div class="ex-feedback" id="fb-d2"></div>
+</div>
+<div class="qcm-item" id="item-d3">
+  <div class="qcm-sentence">— Tu es allé au musée ? — Non, je <em>___</em> allé.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d3', 'a', false, this)"><span class="qcm-letter">a.</span> y suis pas</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'b', false, this)"><span class="qcm-letter">b.</span> n'y ai pas</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'c', true, this)"><span class="qcm-letter">c.</span> n'y suis pas</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'd', false, this)"><span class="qcm-letter">d.</span> ne suis pas y</button>
+  </div>
+  <div class="ex-feedback" id="fb-d3"></div>
+</div>
+<div class="qcm-item" id="item-d4">
+  <div class="qcm-sentence">— On part maintenant ? — Oui, <em>___</em> !</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d4', 'a', true, this)"><span class="qcm-letter">a.</span> allons-y</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'b', false, this)"><span class="qcm-letter">b.</span> y allons</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'c', false, this)"><span class="qcm-letter">c.</span> allons y</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'd', false, this)"><span class="qcm-letter">d.</span> y-allons</button>
+  </div>
+  <div class="ex-feedback" id="fb-d4"></div>
+</div>
+<div class="qcm-item" id="item-d5">
+  <div class="qcm-sentence">— Tu sors du bureau ? — Oui, <em>___</em> sors.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d5', 'a', false, this)"><span class="qcm-letter">a.</span> j'y</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'b', false, this)"><span class="qcm-letter">b.</span> je y</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'c', true, this)"><span class="qcm-letter">c.</span> j'en</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'd', false, this)"><span class="qcm-letter">d.</span> j'à</button>
+  </div>
+  <div class="ex-feedback" id="fb-d5"></div>
+</div>
+        <div class="score-banner" id="banner-d">
+          <div class="score-banner-text" id="banner-d-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE E — TRADUCTION RU → FR (verifyE) -->
+    <div class="exercise-block reveal" id="ex-e">
+      <div class="exercise-header">
+        <span class="exercise-title">E — Traduction RU → FR · Перевод</span>
+        <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Traduisez en utilisant <em>y</em> quand c'est possible. · Переведите, используя <em>y</em>, где это возможно.</div>
+      <div class="exercise-body">
+        <div class="translation-item" id="item-e1">
+  <div class="translation-source">— Ты идёшь на рынок? — Да, я туда иду.</div>
+  <input type="text" class="tr-input" id="e1" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e1"></div>
+</div>
+<div class="translation-item" id="item-e2">
+  <div class="translation-source">Я часто об этом думаю.</div>
+  <input type="text" class="tr-input" id="e2" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e2"></div>
+</div>
+<div class="translation-item" id="item-e3">
+  <div class="translation-source">Мы там были в июне.</div>
+  <input type="text" class="tr-input" id="e3" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e3"></div>
+</div>
+<div class="translation-item" id="item-e4">
+  <div class="translation-source">Я туда не пойду.</div>
+  <input type="text" class="tr-input" id="e4" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e4"></div>
+</div>
+<div class="translation-item" id="item-e5">
+  <div class="translation-source">Давай, вперёд!</div>
+  <input type="text" class="tr-input" id="e5" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e5"></div>
+</div>
+        <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-e">
+          <div class="score-banner-text" id="banner-e-text"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉCAP FINAL -->
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  CONFIGURATION DE LA LEÇON
+// ─────────────────────────────────────────────────────────────────────────────
+const PROGRESS_ID = 'a2-pronom-y';
+const STORAGE_KEY = 'lesson_progress_' + PROGRESS_ID;
+const RECAP_TOTAL = 27;
+
+// ── SCORES ───────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── MESSAGES DE BILAN (génériques, par palier de réussite) ───────────────────
+const BANNER_MSGS = [
+  'Parfait, aucune faute ! · Отлично, без ошибок!',
+  'Très bien — presque parfait. · Очень хорошо — почти идеально.',
+  'Bien — quelques points à revoir. · Хорошо — есть что повторить.',
+  'À retravailler — relisez la leçon. · Стоит повторить — перечитайте урок.',
+  'Reprenez la section concernée. · Вернитесь к соответствующему разделу.'
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function norm(s) {
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape "j ai" ou "jai" pour "j'ai" a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(letter, score) {
+  const el = document.getElementById('score-' + letter.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + TOTALS[letter];
+}
+function bannerMessage(score, total) {
+  const pct = score / total;
+  if (pct >= 1)    return BANNER_MSGS[0];
+  if (pct >= 0.83) return BANNER_MSGS[1];
+  if (pct >= 0.66) return BANNER_MSGS[2];
+  if (pct >= 0.33) return BANNER_MSGS[3];
+  return BANNER_MSGS[4];
+}
+function showBanner(letter, score) {
+  const low = letter.toLowerCase();
+  const b = document.getElementById('banner-' + low);
+  b.classList.add('visible');
+  document.getElementById('banner-' + low + '-text').textContent =
+    score + '/' + TOTALS[letter] + ' — ' + bannerMessage(score, TOTALS[letter]);
+}
+
+// ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+function verifyFill(letter, data) {
+  let score = 0;
+  data.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      markInput(inp, norm(document.getElementById(inp).value) === item.answers[i]);
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores[letter] = score;
+  done[letter] = true;
+  updateScoreDisplay(letter, score);
+  showBanner(letter, score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+const aData = [
+  { id:'a1', inputs:['a1-1'], answers:["jyvais"],
+    ok:"✓ <em>y</em> devant le verbe conjugué. · y перед спрягаемым глаголом.",
+    err:"✗ Place obligatoire : <span class='fb-correct-form'>j'y vais</span>. · j'y vais." },
+  { id:'a2', inputs:['a2-1'], answers:["yhabite"],
+    ok:"✓ <em>en Espagne</em> est un lieu → <em>y</em>. · Место → y.",
+    err:"✗ On attend <span class='fb-correct-form'>y habite</span>. · elle y habite." },
+  { id:'a3', inputs:['a3-1'], answers:["jypense"],
+    ok:"✓ <em>penser à</em> + chose → <em>y</em>. · penser à + предмет → y.",
+    err:"✗ Le voyage est une chose : <span class='fb-correct-form'>j'y pense</span>. · j'y pense." },
+  { id:'a4', inputs:['a4-1'], answers:["nysont"],
+    ok:"✓ Négation : <em>ne</em> avant <em>y</em>, <em>pas</em> après le verbe. · Отрицание вокруг y + глагол.",
+    err:"✗ Ordre correct : ils <span class='fb-correct-form'>n'y sont</span> pas. · n'y sont pas." },
+  { id:'a5', inputs:['a5-1'], answers:["ysommesalles"],
+    ok:"✓ Au passé composé, <em>y</em> précède l'auxiliaire. · В passé composé y перед вспомогательным.",
+    err:"✗ On attend <span class='fb-correct-form'>y sommes allés</span>. · nous y sommes allés." },
+  { id:'a6', inputs:['a6-1'], answers:["yaller"],
+    ok:"✓ Deux verbes → <em>y</em> devant l'infinitif. · Два глагола → y перед инфинитивом.",
+    err:"✗ Devant l'infinitif : <span class='fb-correct-form'>y aller</span>. · je veux y aller." }
+];
+const cData = [
+  { id:'c1', inputs:['c1-1'], answers:["onyva"],
+    ok:"✓ Expression figée très courante. · Устойчивое разговорное выражение.",
+    err:"✗ On dit <span class='fb-correct-form'>on y va</span> (ou « allons-y »). · on y va." },
+  { id:'c2', inputs:['c2-1'], answers:["jyairepondu"],
+    ok:"✓ <em>répondre à</em> + chose → <em>y</em>, devant l'auxiliaire. · y перед вспомогательным.",
+    err:"✗ Au passé composé : <span class='fb-correct-form'>j'y ai répondu</span>. · j'y ai répondu." },
+  { id:'c3', inputs:['c3-1'], answers:["alui"],
+    ok:"✓ Une personne → pronom tonique, jamais <em>y</em>. · Человек → ударное местоимение.",
+    err:"✗ « ton frère » est une personne : <span class='fb-correct-form'>à lui</span>. · je pense à lui." },
+  { id:'c4', inputs:['c4-1'], answers:["jenyvais"],
+    ok:"✓ <em>ne</em> + <em>y</em> + verbe + <em>pas</em>. · ne + y + глагол + pas.",
+    err:"✗ Ordre correct : <span class='fb-correct-form'>je n'y vais</span> pas. · je n'y vais pas." },
+  { id:'c5', inputs:['c5-1'], answers:["jenreviens"],
+    ok:"✓ Provenance (<em>de</em>) → <em>en</em>, pas <em>y</em>. · «Откуда» → en.",
+    err:"✗ Après <em>de la gare</em> : <span class='fb-correct-form'>j'en reviens</span>. · j'en reviens." },
+  { id:'c6', inputs:['c6-1'], answers:["pensesy"],
+    ok:"✓ Impératif affirmatif : trait d'union et <em>s</em> ajouté. · Императив : дефис и добавленное s.",
+    err:"✗ Comme « Vas-y » : <span class='fb-correct-form'>penses-y</span> ! · penses-y !" }
+];
+function verifyA() { verifyFill('A', aData); }
+function verifyC() { verifyFill('C', cData); }
+
+// ── EXERCICE B — CHOIX BINAIRE ───────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {
+  b1: { ok:"✓ <em>y</em> se place avant le verbe. · y перед глаголом.", err:"✗ Jamais après : <span class='fb-correct-form'>j'y vais</span>. · j'y vais." },
+  b2: { ok:"✓ Marie est une personne → <em>à elle</em>. · Человек → à elle.", err:"✗ <em>y</em> ne remplace pas une personne : <span class='fb-correct-form'>je pense à elle</span>. · à elle." },
+  b3: { ok:"✓ <em>de</em> → <em>en</em> (provenance). · de → en, «откуда».", err:"✗ Provenance → <span class='fb-correct-form'>j'en viens</span>. · j'en viens." },
+  b4: { ok:"✓ Impératif affirmatif : <em>y</em> après le verbe, avec <em>s</em>. · Императив : Vas-y !", err:"✗ Forme figée : <span class='fb-correct-form'>Vas-y</span> ! · Vas-y !" },
+  b5: { ok:"✓ Avec deux verbes, <em>y</em> précède l'infinitif. · Перед инфинитивом.", err:"✗ On attend <span class='fb-correct-form'>y aller</span>. · je veux y aller." }
+};
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  container.querySelectorAll('.binary-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect) b.classList.add('reveal-ok');
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  updateScoreDisplay('B', scores.B);
+  if (Object.keys(bAnswered).length >= TOTALS.B) {
+    done.B = true;
+    showBanner('B', scores.B);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE D — QCM ─────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {
+  d1: { ok:"✓ <em>y</em> devant le verbe, avec élision. · y перед глаголом, с элизией.", err:"✗ Place obligatoire : <span class='fb-correct-form'>j'y habite</span> (b). · j'y habite." },
+  d2: { ok:"✓ Des personnes → <em>à eux</em>. · Люди → à eux.", err:"✗ <em>y</em> ne remplace pas des personnes : <span class='fb-correct-form'>à eux</span> (b). · à eux." },
+  d3: { ok:"✓ <em>ne</em> + <em>y</em> + auxiliaire <em>être</em> + <em>pas</em>. · ne + y + être + pas.", err:"✗ Forme correcte : <span class='fb-correct-form'>je n'y suis pas allé</span> (c). · n'y suis pas." },
+  d4: { ok:"✓ Impératif affirmatif → <em>y</em> après le verbe, avec trait d'union. · Императив через дефис.", err:"✗ On écrit <span class='fb-correct-form'>allons-y</span> (a). · allons-y." },
+  d5: { ok:"✓ <em>du bureau</em> = <em>de</em> → <em>en</em>. · «Откуда» → en.", err:"✗ Provenance, donc <span class='fb-correct-form'>j'en sors</span> (c). · j'en sors." }
+};
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  updateScoreDisplay('D', scores.D);
+  if (Object.keys(dAnswered).length >= TOTALS.D) {
+    done.D = true;
+    showBanner('D', scores.D);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
+const eChecks = [
+  { id:'e1',
+    keys:[["jyvais"]],
+    correct:"— Tu vas au marché ? — Oui, j'y vais.",
+    hint:"« туда » → <em>y</em>, placé avant le verbe. · «Туда» → y перед глаголом." },
+  { id:'e2',
+    keys:[["jypense"],["souvent"]],
+    correct:"J'y pense souvent.",
+    hint:"<em>penser à</em> + chose → <em>y</em>. · penser à + предмет → y." },
+  { id:'e3',
+    keys:[["ysommes"],["juin"]],
+    correct:"Nous y sommes allés en juin.",
+    hint:"Au passé composé, <em>y</em> précède l'auxiliaire. · y перед вспомогательным глаголом." },
+  { id:'e4',
+    keys:[["ny"],["pas"]],
+    correct:"Je n'y vais pas.",
+    hint:"Négation : <em>ne</em> + <em>y</em> + verbe + <em>pas</em>. · ne + y + глагол + pas." },
+  { id:'e5',
+    keys:[["vasy","allezy","allonsy"]],
+    correct:"Vas-y !",
+    hint:"Impératif affirmatif : <em>y</em> après le verbe, avec un <em>s</em>. · Императив : Vas-y !" }
+];
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.disabled = true;
+    setFeedback(item.id, ok, ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`);
+  });
+  scores.E = score;
+  done.E = true;
+  updateScoreDisplay('E', score);
+  showBanner('E', score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+// ── SCORE TOTAL ──────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / RECAP_TOTAL;
+  let msg;
+  if (pct >= 0.92)      msg = 'Excellent ! · Превосходно !';
+  else if (pct >= 0.74) msg = 'Très bien ! · Очень хорошо !';
+  else if (pct >= 0.55) msg = 'Bien ! · Хорошо !';
+  else if (pct >= 0.33) msg = 'Continuez à pratiquer. · Продолжайте практиковать.';
+  else                  msg = 'Recommencez la leçon. · Пройдите урок заново.';
+  document.getElementById('recap-message').innerHTML =
+    `<strong>${msg}</strong><br><em>Score : ${total} / ${RECAP_TOTAL}</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RECOMMENCER ──────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── SAUVEGARDE LOCALE ────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('nav-resume-badge').style.display = 'inline-block';
+    }
+  } catch(e) {}
+});
+
+// ── ANIMATIONS REVEAL ────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('revealed'); revealObs.unobserve(el); });
+}, 200);
+
+// ── AUTO-SAUVEGARDE ──────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'a2-pronom-y'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+</script>
+
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+  const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 50;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  });
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        addChatMessage(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.', 'error');
+      } else {
+        addChatMessage(data.reply, 'bot');
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatRemaining = data.remaining;
+        document.getElementById('chat-limit-label').textContent = chatRemaining + ' question' + (chatRemaining > 1 ? 's' : '') + ' restante' + (chatRemaining > 1 ? 's' : '') + ' · осталось ' + chatRemaining;
+      }
+    } catch(e) {
+      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>
