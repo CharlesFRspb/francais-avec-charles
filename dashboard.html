@@ -20,8 +20,26 @@
   body::after { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 60% 50% at 0% 0%, rgba(235,133,9,0.07) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 100% 100%, rgba(15,108,176,0.05) 0%, transparent 70%); pointer-events: none; z-index: 0; }
 
   .loading-screen { position: fixed; inset: 0; background: var(--paper); display: flex; align-items: center; justify-content: center; z-index: 500; }
+  .loading-screen > div { text-align: center; }
   .loading-screen p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--ink-faint); }
   .loading-screen.hidden { display: none; }
+  /* L'ATTENTE SE REMPLIT : l'arbre du tableau se remplit du bas vers le haut
+     pendant le chargement. Meme fichier que le filigrane du hero et le
+     favicon — un masque en degrade, pas un trace anime. */
+  .arbre-attente { position: relative; width: 124px; aspect-ratio: 597 / 418; margin: 0 auto 22px; }
+  .arbre-attente i, .arbre-attente u { position: absolute; inset: 0; display: block;
+    -webkit-mask: url(assets/arbre.webp) no-repeat center/contain;
+            mask: url(assets/arbre.webp) no-repeat center/contain; }
+  .arbre-attente i { background-color: var(--ink); opacity: .14; }
+  .arbre-attente u { background-color: var(--cobalt); animation: arbre-monte 2.8s ease-in-out infinite; }
+  @keyframes arbre-monte {
+    0% { clip-path: inset(100% 0 0 0); opacity: 1; }
+    65% { clip-path: inset(0 0 0 0); opacity: 1; }
+    100% { clip-path: inset(0 0 0 0); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arbre-attente u { animation: none; clip-path: inset(45% 0 0 0); }
+  }
 
   nav { position: sticky; top: 0; z-index: 200; background: rgba(250,241,225,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 0 32px; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
   .brand { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
@@ -618,7 +636,10 @@
 <div class="horizon"><div class="horizon-marker" id="horizon-marker" style="left:0"></div></div>
 
 <div class="loading-screen" id="loading-screen">
-  <p>Chargement… · Загрузка…</p>
+  <div>
+    <div class="arbre-attente" aria-hidden="true"><i></i><u></u></div>
+    <p>Chargement… · Загрузка…</p>
+  </div>
 </div>
 
 <nav>
@@ -1515,6 +1536,25 @@
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
   }
+</script>
+<script>
+/* Fondu de page : intercepte les liens internes, attend le fondu de
+   sortie avant de naviguer. Le fondu d'entree est gere en CSS (tokens.css). */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    document.body.classList.add('fc-fade-out');
+    setTimeout(() => { location.href = a.href; }, 150);
+  });
+})();
 </script>
 </body>
 </html>

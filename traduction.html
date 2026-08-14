@@ -19,6 +19,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 .container{max-width:860px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
 
 .loading-screen{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:500;}
+.loading-screen>div{text-align:center;}
 .loading-screen p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ink-faint);}
 .loading-screen.hidden{display:none;}
 
@@ -93,6 +94,9 @@ h1 em{color:var(--ochre-deep);font-style:italic;}
 @media (prefers-reduced-motion:reduce){
   .arbre-attente u{animation:none;clip-path:inset(45% 0 0 0);}
 }
+/* plein ecran : l arbre peut etre plus grand. Cette surcharge doit venir
+   APRES le bloc commun, sinon la largeur de 82px l emporte. */
+.loading-screen .arbre-attente{width:124px;margin-bottom:22px;}
 
 .loading-dots{display:inline-flex;gap:6px;}
 .loading-dots span{width:8px;height:8px;background:var(--ochre);border-radius:50%;animation:pulse 1.2s infinite ease-in-out;}
@@ -134,7 +138,7 @@ footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-
 <body>
 <div class="horizon"></div>
 
-<div class="loading-screen" id="loading-screen"><p>Chargement… · Загрузка…</p></div>
+<div class="loading-screen" id="loading-screen"><div><div class="arbre-attente" aria-hidden="true"><i></i><u></u></div><p>Chargement… · Загрузка…</p></div></div>
 
 <nav>
   <div class="container">
@@ -473,6 +477,25 @@ document.getElementById('btn-restart').addEventListener('click', () => {
   document.getElementById('step-translate').style.display = 'none';
   currentText = '';
 });
+</script>
+<script>
+/* Fondu de page : intercepte les liens internes, attend le fondu de
+   sortie avant de naviguer. Le fondu d'entree est gere en CSS (tokens.css). */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    document.body.classList.add('fc-fade-out');
+    setTimeout(() => { location.href = a.href; }, 150);
+  });
+})();
 </script>
 </body>
 </html>

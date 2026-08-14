@@ -816,5 +816,24 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 </script>
+<script>
+/* Fondu de page : intercepte les liens internes, attend le fondu de
+   sortie avant de naviguer. Le fondu d'entree est gere en CSS (tokens.css). */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    document.body.classList.add('fc-fade-out');
+    setTimeout(() => { location.href = a.href; }, 150);
+  });
+})();
+</script>
 </body>
 </html>

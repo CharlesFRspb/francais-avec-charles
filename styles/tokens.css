@@ -81,3 +81,15 @@
 body::before,
 body::after { display: none !important; }
 .hero-ornament { display: none !important; }
+
+/* ---- Transition entre pages : la page se pose, elle n'arrive pas ----
+   Fondu d'entrée systématique (déclaratif, aucun JS requis) et classe
+   .fc-fade-out posée par l'intercepteur de clics des pages qui l'utilisent
+   avant de naviguer. Meme duree (150ms) dans les deux sens. */
+body { animation: fc-page-in .15s ease both; }
+body.fc-fade-out { animation: fc-page-out .15s ease both; }
+@keyframes fc-page-in  { from { opacity: 0; } to   { opacity: 1; } }
+@keyframes fc-page-out { from { opacity: 1; } to   { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  body, body.fc-fade-out { animation: none; }
+}
