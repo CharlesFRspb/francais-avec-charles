@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les pronoms relatifs simples · Français avec Charles</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+  <style>
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(235,133,9,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(15,108,176,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 19px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(15,108,176,0.03); }
+    .bilingual-col-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(15,108,176,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 16px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(235,133,9,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-style: italic; }
+    .piege-mark { font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(20,16,14,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(107,138,16,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(179,38,30,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .binary-btn[disabled] { cursor: not-allowed; }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .qcm-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn[disabled] { cursor: not-allowed; opacity: 0.75; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.15); color: var(--olive); font-weight: 600; opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.10); color: var(--rouge); opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); opacity: 1 !important; cursor: not-allowed !important; }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(15,108,176,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(250,241,225,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; color: rgba(250,241,225,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(250,241,225,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(250,241,225,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(15,108,176,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(20,16,14,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Golos Text', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Cormorant Garamond', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(179,38,30,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Golos Text', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  
+</style>
+<script type="module" src="../scripts/lesson-feedback.js"></script>
+</head>
+<body>
+<div class="horizon"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">B1</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">¶</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>Les pronoms relatifs <em>simples</em></h1>
+    <p class="hero-subtitle">Qui, que, où, dont : четыре слова вместо одного «который».</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">B1</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">35 min</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION I — INTRODUCTION -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">Relier deux phrases en <em>une</em></h2>
+    <p class="section-subtitle reveal">Русское склонение против французского выбора слова</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Relier deux phrases en une seule</div>
+    <p>Un <strong>pronom relatif</strong> évite de répéter un nom en soudant deux phrases : « Je connais un homme. Cet homme parle russe. » → « Je connais un homme <strong>qui</strong> parle russe. » Le nom remplacé s'appelle l'<strong>antécédent</strong> ; il se trouve juste avant le pronom.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Соединить две фразы в одну</div>
+    <p><strong>Относительное местоимение</strong> позволяет не повторять существительное, соединяя две фразы : «Je connais un homme. Cet homme parle russe.» → «Je connais un homme <strong>qui</strong> parle russe.» Заменяемое существительное называется <strong>антецедентом</strong> и стоит непосредственно перед местоимением.</p>
+  </div>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Voici la différence décisive avec le russe. Le russe emploie <strong>un seul mot</strong>, «который», qu'il <strong>décline</strong> selon la fonction : котор<em>ый</em>, котор<em>ого</em>, котор<em>ому</em>, о котор<em>ом</em>. Le français n'a pas de cas : il change de <strong>mot</strong> — <em>qui</em>, <em>que</em>, <em>où</em>, <em>dont</em>. Choisir, ce n'est donc pas trouver un cas, c'est identifier une <strong>fonction</strong>.</p>
+  <p>Вот решающее отличие от русского. Русский использует <strong>одно слово</strong> «который», <strong>склоняя</strong> его по функции : который, которого, которому, о котором. Во французском падежей нет : меняется само <strong>слово</strong> — qui, que, où, dont. Поэтому выбор — это не подбор падежа, а определение <strong>функции</strong> в придаточном.</p>
+</div>
+
+<div class="example reveal">Je connais un homme <strong>qui</strong> parle russe et <strong>que</strong> tout le monde apprécie.
+  <span class="tr">Я знаю человека, который говорит по-русски и которого все ценят.</span>
+</div>
+  </div>
+</section>
+
+<!-- SECTION II -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">Le choix · Выбор формы</span>
+    </div>
+    <h2 class="reveal">Comment <em>choisir</em> ?</h2>
+    <p class="section-subtitle reveal">Функция в придаточном решает всё</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Une seule question à se poser</div>
+    <p>Pour choisir, regardez la <strong>fonction du pronom dans la subordonnée</strong>, jamais le genre ni le nombre de l'antécédent. Posez-vous la question : le verbe qui suit a-t-il déjà un sujet ?</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Один вопрос — и выбор сделан</div>
+    <p>Чтобы выбрать, смотрите на <strong>функцию местоимения в придаточном</strong>, а не на род и число антецедента. Задайте вопрос : есть ли у следующего глагола подлежащее?</p>
+  </div>
+</div>
+
+<div class="formula-visual reveal"><span class="formula-pill main">sujet</span><span class="formula-op">→</span><span class="formula-pill accent">qui</span><span class="formula-op">·</span><span class="formula-pill main">COD</span><span class="formula-op">→</span><span class="formula-pill accent">que</span></div>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Fonction dans la subordonnée</th><th>Pronom</th><th>Exemple</th><th>Traduction</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>sujet du verbe</td><td><strong>qui</strong></td><td>Le train <em>qui</em> part à midi.</td><td class="ru-tr">который отправляется</td></tr>
+    <tr><td>complément d'objet direct</td><td><strong>que</strong></td><td>Le livre <em>que</em> j'ai lu.</td><td class="ru-tr">которую я прочитал</td></tr>
+    <tr><td>lieu ou temps</td><td><strong>où</strong></td><td>La ville <em>où</em> je suis né.</td><td class="ru-tr">где я родился</td></tr>
+    <tr><td>complément avec <em>de</em></td><td><strong>dont</strong></td><td>Le film <em>dont</em> je parle.</td><td class="ru-tr">о котором я говорю</td></tr>
+  </tbody>
+</table>
+
+<h3 class="reveal">Qui et que : le test infaillible</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Compter les sujets</div>
+    <p>Après le pronom, regardez le mot suivant. Si c'est <strong>directement un verbe</strong>, il manque un sujet → <em>qui</em>. Si c'est un <strong>nom ou un pronom sujet</strong> (je, tu, Marie…), le verbe a déjà son sujet → <em>que</em>.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Безошибочная проверка</div>
+    <p>Посмотрите на слово сразу после местоимения. Если это <strong>сразу глагол</strong>, подлежащего не хватает → <em>qui</em>. Если это <strong>существительное или местоимение-подлежащее</strong> (je, tu, Marie…), подлежащее уже есть → <em>que</em>.</p>
+  </div>
+</div>
+
+<div class="example reveal">Le train <strong>qui</strong> part. (qui + verbe) · Le train <strong>que</strong> je prends. (que + sujet + verbe)
+  <span class="tr">Поезд, который отправляется. · Поезд, на который я сажусь.</span>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p><strong>Qui</strong> ne s'élide <strong>jamais</strong> : on écrit « l'ami <em>qui</em> arrive », jamais « qu'arrive ». En revanche <em>que</em> s'élide devant une voyelle : « le livre <strong>qu'</strong>il a écrit ». Donc <em>qu'il</em> vient toujours de <em>que</em>, jamais de <em>qui</em>.</p>
+  <p><strong>Qui</strong> <strong>никогда</strong> не подвергается элизии : пишем «l'ami qui arrive», но не «qu'arrive». А <em>que</em> перед гласной сокращается : «le livre <strong>qu'</strong>il a écrit». Значит, <em>qu'il</em> всегда происходит от <em>que</em>, никогда от <em>qui</em>.</p>
+</div>
+
+<h3 class="reveal">Où : le lieu, mais aussi le temps</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Un emploi que le russe ne prévoit pas</div>
+    <p><em>Où</em> marque évidemment le lieu. Mais il marque aussi le <strong>temps</strong> : « le jour <strong>où</strong> », « l'année <strong>où</strong> », « le moment <strong>où</strong> ». Après un nom de temps, on n'emploie jamais <em>quand</em>.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">«Où» : место и время</div>
+    <p><em>Où</em> обозначает место — это очевидно. Но оно обозначает и <strong>время</strong> : le jour <strong>où</strong>, l'année <strong>où</strong>, le moment <strong>où</strong>. После существительного со значением времени <em>quand</em> не употребляется никогда. Русское «в день, когда» подталкивает к ошибке.</p>
+  </div>
+</div>
+
+<h3 class="reveal">Dont : tout ce qui se construit avec « de »</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Trois emplois à reconnaître</div>
+    <p><em>Dont</em> remplace un groupe introduit par <strong>de</strong> : après un verbe (<em>parler de</em>, <em>avoir besoin de</em>, <em>rêver de</em>), après un adjectif (<em>fier de</em>, <em>content de</em>), ou pour marquer la <strong>possession</strong> (« l'ami <strong>dont</strong> le père est médecin »).</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">«Dont» : всё, что строится с «de»</div>
+    <p><em>Dont</em> заменяет группу с предлогом <strong>de</strong> : после глагола (parler de, avoir besoin de, rêver de), после прилагательного (fier de, content de) или для выражения <strong>принадлежности</strong> : l'ami <strong>dont</strong> le père est médecin — «друг, отец которого врач».</p>
+  </div>
+</div>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Construction</th><th>Phrase de départ</th><th>Avec dont</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>verbe + <em>de</em></td><td>Je parle <em>de</em> ce film.</td><td>Le film <strong>dont</strong> je parle.</td></tr>
+    <tr><td>adjectif + <em>de</em></td><td>Je suis fier <em>de</em> ce projet.</td><td>Le projet <strong>dont</strong> je suis fier.</td></tr>
+    <tr><td>possession</td><td>Le père <em>de</em> cet ami est médecin.</td><td>L'ami <strong>dont</strong> le père est médecin.</td></tr>
+  </tbody>
+</table>
+  </div>
+</section>
+
+<!-- SECTION III -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">III.</span>
+      <span class="section-label">Emplois · Употребление</span>
+    </div>
+    <h2 class="reveal">À quoi ça <em>sert</em> ?</h2>
+    <p class="section-subtitle reveal">Уточнение, место и время, согласование причастия</p>
+    <h3 class="reveal">Cas 1 — Identifier une personne ou une chose</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">L'emploi le plus courant</div>
+    <p>La relative sert à préciser de qui ou de quoi on parle. Sans elle, la phrase resterait vague.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Уточнение предмета или лица</div>
+    <p>Придаточное уточняет, о ком или о чём идёт речь. Без него фраза осталась бы расплывчатой.</p>
+  </div>
+</div>
+
+<div class="example reveal">La femme <strong>qui</strong> habite au troisième est professeur. Le vélo <strong>que</strong> j'ai acheté est rouge.
+  <span class="tr">Женщина, которая живёт на третьем этаже, — преподаватель. Велосипед, который я купил, красный.</span>
+</div>
+
+<h3 class="reveal">Cas 2 — Situer dans l'espace et dans le temps</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Deux valeurs d'un même mot</div>
+    <p><em>Où</em> répond à « à quel endroit » mais aussi à « à quel moment ». Les deux emplois sont également fréquents.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Место и время</div>
+    <p><em>Où</em> отвечает на вопрос «где» и одновременно «когда». Оба употребления одинаково частотны.</p>
+  </div>
+</div>
+
+<div class="example reveal">Le café <strong>où</strong> nous nous sommes rencontrés a fermé. Je me souviens du jour <strong>où</strong> tu es arrivé.
+  <span class="tr">Кафе, где мы познакомились, закрылось. Я помню день, когда ты приехал.</span>
+</div>
+
+<h3 class="reveal">Cas 3 — L'accord du participe passé après « que »</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Une conséquence directe</div>
+    <p>Quand <em>que</em> représente un COD placé <strong>avant</strong> le verbe, le participe passé <strong>s'accorde</strong> avec l'antécédent : « les lettres <strong>que</strong> j'ai <strong>écrites</strong> ».</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Согласование причастия после «que»</div>
+    <p>Когда <em>que</em> представляет прямое дополнение, стоящее <strong>перед</strong> глаголом, причастие <strong>согласуется</strong> с антецедентом : les lettres <strong>que</strong> j'ai <strong>écrites</strong>. После <em>qui</em> такого согласования не бывает.</p>
+  </div>
+</div>
+
+<div class="example reveal">Voici les photos <strong>que</strong> j'ai <strong>prises</strong> pendant le voyage.
+  <span class="tr">Вот фотографии, которые я сделал во время поездки.</span>
+</div>
+
+<h3 class="reveal">Cas 4 — Enchaîner deux relatives</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Construire des phrases plus riches</div>
+    <p>On peut coordonner plusieurs relatives portant sur le même antécédent. Chaque pronom se choisit selon sa <strong>propre</strong> fonction.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Несколько придаточных подряд</div>
+    <p>Можно соединять несколько придаточных, относящихся к одному антецеденту. Каждое местоимение выбирается по <strong>своей собственной</strong> функции.</p>
+  </div>
+</div>
+
+<div class="example reveal">C'est un collègue <strong>qui</strong> travaille ici depuis dix ans et <strong>dont</strong> j'apprécie beaucoup le sérieux.
+  <span class="tr">Это коллега, который работает здесь десять лет и серьёзность которого я очень ценю.</span>
+</div>
+  </div>
+</section>
+
+<!-- SECTION IV — PIÈGES ET EXCEPTIONS -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal">Les erreurs à <em>éviter</em></h2>
+    <p class="section-subtitle reveal">Типичные ошибки русскоязычных</p>
+    <div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 1 — « qui » et « que » confondus</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>L'homme que habite ici. / Le livre qui j'ai lu.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>L'homme qui habite ici. / Le livre que j'ai lu.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> qui est sujet du verbe qui suit ; que est son complément d'objet direct.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 1 — смешение «qui» и «que»</div>
+    <p>Русское «который» меняет только окончание, и на слух разница почти теряется. Проверка простая : если сразу после местоимения идёт глагол — <em>qui</em>; если существительное или местоимение-подлежащее — <em>que</em>.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 2 — « qui » élidé</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>C'est un ami qu'habite à Lyon.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>C'est un ami qui habite à Lyon.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> qui ne s'élide jamais devant une voyelle ; seul que devient qu'.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 2 — элизия «qui»</div>
+    <p><em>Qui</em> никогда не сокращается : «qu'habite» невозможно. Сокращается только <em>que</em>. Практическое следствие : форма <em>qu'il</em> всегда восходит к <em>que</em>, а не к <em>qui</em>.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 3 — « quand » après un nom de temps</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Je me souviens du jour quand nous sommes partis.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Je me souviens du jour où nous sommes partis.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> Après un nom exprimant le temps, le relatif est où, jamais quand.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 3 — «quand» после существительного времени</div>
+    <p>Русское «в день, когда» напрямую подсказывает <em>quand</em> — и это ошибка. После le jour, l'année, le moment, l'époque во французском ставится <em>où</em>.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 4 — Le possessif en trop après « dont »</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>C'est un ami dont son père est médecin.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>C'est un ami dont le père est médecin.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> dont contient déjà l'idée de possession : on emploie ensuite un article défini, pas un possessif.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 4 — лишнее притяжательное после «dont»</div>
+    <p><em>Dont</em> уже содержит значение принадлежности («чей»), поэтому дальше идёт определённый артикль, а не притяжательное : dont <strong>le</strong> père, а не dont son père.</p>
+  </div>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Récapitulatif du choix : le verbe suivant n'a pas de sujet → <strong>qui</strong> ; il en a un et le pronom est COD → <strong>que</strong> ; le verbe ou l'adjectif se construit avec <em>de</em>, ou il s'agit d'une possession → <strong>dont</strong> ; l'antécédent exprime un lieu ou un temps → <strong>où</strong>. Si une <strong>autre préposition</strong> intervient (<em>avec</em>, <em>sur</em>, <em>pour</em>), ces quatre pronoms ne suffisent plus : il faut les relatifs composés.</p>
+  <p>Итог выбора : у следующего глагола нет подлежащего → <strong>qui</strong>; есть, а местоимение — прямое дополнение → <strong>que</strong>; глагол или прилагательное требует <em>de</em>, либо речь о принадлежности → <strong>dont</strong>; антецедент обозначает место или время → <strong>où</strong>. Если появляется <strong>другой предлог</strong> (avec, sur, pour), этих четырёх форм уже недостаточно — нужны сложные относительные местоимения.</p>
+</div>
+  </div>
+</section>
+
+<!-- SECTION V — VIDÉO -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">V.</span>
+      <span class="section-label">Vidéo · Видео</span>
+    </div>
+    <h2 class="reveal">La vidéo de la <em>leçon</em></h2>
+    <p class="section-subtitle reveal">Послушайте и закрепите на слух</p>
+
+    <div class="bilingual-block reveal" style="margin-bottom:24px;">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">À propos de la vidéo</div>
+        <p>Cette vidéo reprend les quatre relatifs simples avec de nombreux exemples. Écoutez surtout les phrases avec <em>dont</em> : c'est le pronom le plus difficile à placer pour un russophone, car il correspond à plusieurs constructions russes différentes.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">О видео</div>
+        <p>Видео повторяет четыре простых относительных местоимения на многочисленных примерах. Особенно прислушайтесь к фразам с <em>dont</em> : это самое трудное для русскоязычных местоимение, поскольку ему соответствуют сразу несколько русских конструкций.</p>
+      </div>
+    </div>
+
+    <div class="video-wrapper reveal">
+      <iframe src="https://www.youtube.com/embed/ID_VIDEO_A_INSERER" allowfullscreen loading="lazy" title="Les pronoms relatifs qui, que, où, dont"></iframe>
+    </div>
+    <p class="video-caption reveal"><em>Qui, que, où, dont : les relatifs simples · Простые относительные местоимения</em></p>
+  </div>
+</section>
+
+<!-- SECTION VI — EXERCICES -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">VI.</span>
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">Mettez en <em>pratique</em></h2>
+    <p class="section-subtitle reveal">Закрепите знания на практике</p>
+
+    <!-- EXERCICE A — À TROUS (verifyA) -->
+    <div class="exercise-block reveal" id="ex-a">
+      <div class="exercise-header">
+        <span class="exercise-title">A — Les quatre pronoms · Четыре местоимения</span>
+        <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Complétez avec <em>qui</em>, <em>que</em>, <em>où</em> ou <em>dont</em>. · Вставьте qui, que, où или dont.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-a1">
+  <div class="ex-sentence">C'est le train <input type="text" class="ex-input" id="a1-1" placeholder="relatif…" autocomplete="off"> part à midi précises.</div>
+  <div class="ex-feedback" id="fb-a1"></div>
+</div>
+<div class="exercise-item" id="item-a2">
+  <div class="ex-sentence">Voici le livre <input type="text" class="ex-input" id="a2-1" placeholder="relatif…" autocomplete="off"> Marie m'a offert pour mon anniversaire.</div>
+  <div class="ex-feedback" id="fb-a2"></div>
+</div>
+<div class="exercise-item" id="item-a3">
+  <div class="ex-sentence">La ville <input type="text" class="ex-input" id="a3-1" placeholder="relatif…" autocomplete="off"> je suis né est très petite.</div>
+  <div class="ex-feedback" id="fb-a3"></div>
+</div>
+<div class="exercise-item" id="item-a4">
+  <div class="ex-sentence">C'est le film <input type="text" class="ex-input" id="a4-1" placeholder="relatif…" autocomplete="off"> tout le monde parle en ce moment.</div>
+  <div class="ex-feedback" id="fb-a4"></div>
+</div>
+<div class="exercise-item" id="item-a5">
+  <div class="ex-sentence">Je connais la femme <input type="text" class="ex-input" id="a5-1" placeholder="relatif…" autocomplete="off"> travaille à la bibliothèque.</div>
+  <div class="ex-feedback" id="fb-a5"></div>
+</div>
+<div class="exercise-item" id="item-a6">
+  <div class="ex-sentence">Le jour <input type="text" class="ex-input" id="a6-1" placeholder="relatif…" autocomplete="off"> nous sommes partis, il pleuvait sans arrêt.</div>
+  <div class="ex-feedback" id="fb-a6"></div>
+</div>
+        <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-a">
+          <div class="score-banner-text" id="banner-a-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE B — CHOIX BINAIRE (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-b">
+      <div class="exercise-header">
+        <span class="exercise-title">B — Choix binaire · Выбор из двух</span>
+        <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la forme correcte. · Выберите правильную форму.</div>
+      <div class="exercise-body">
+        <div class="binary-item" id="item-b1">
+  <div class="binary-sentence">C'est un ami <em>___</em> habite à Lyon depuis dix ans.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b1', '', true, this)">qui</button>
+    <button class="binary-btn" onclick="checkBinary('b1', '', false, this)">qu'</button>
+  </div>
+  <div class="ex-feedback" id="fb-b1"></div>
+</div>
+<div class="binary-item" id="item-b2">
+  <div class="binary-sentence">Le vélo <em>___</em> j'ai acheté hier est déjà cassé.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b2', '', true, this)">que</button>
+    <button class="binary-btn" onclick="checkBinary('b2', '', false, this)">qui</button>
+  </div>
+  <div class="ex-feedback" id="fb-b2"></div>
+</div>
+<div class="binary-item" id="item-b3">
+  <div class="binary-sentence">Je me souviens du jour <em>___</em> tu es arrivé.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b3', '', false, this)">quand</button>
+    <button class="binary-btn" onclick="checkBinary('b3', '', true, this)">où</button>
+  </div>
+  <div class="ex-feedback" id="fb-b3"></div>
+</div>
+<div class="binary-item" id="item-b4">
+  <div class="binary-sentence">C'est le projet <em>___</em> je suis le plus fier.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b4', '', false, this)">que</button>
+    <button class="binary-btn" onclick="checkBinary('b4', '', true, this)">dont</button>
+  </div>
+  <div class="ex-feedback" id="fb-b4"></div>
+</div>
+<div class="binary-item" id="item-b5">
+  <div class="binary-sentence">La personne <em>___</em> a téléphoné n'a pas laissé de nom.</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b5', '', true, this)">qui</button>
+    <button class="binary-btn" onclick="checkBinary('b5', '', false, this)">que</button>
+  </div>
+  <div class="ex-feedback" id="fb-b5"></div>
+</div>
+        <div class="score-banner" id="banner-b">
+          <div class="score-banner-text" id="banner-b-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE C — À TROUS (verifyC) -->
+    <div class="exercise-block reveal" id="ex-c">
+      <div class="exercise-header">
+        <span class="exercise-title">C — Dont, où et accords · Dont, où и согласование</span>
+        <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Attention à la possession, au temps et à l'accord du participe. · Следите за принадлежностью, временем и согласованием причастия.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-c1">
+  <div class="ex-sentence">C'est un ami <input type="text" class="ex-input" id="c1-1" placeholder="relatif…" autocomplete="off"> le frère habite à Bordeaux.</div>
+  <div class="ex-feedback" id="fb-c1"></div>
+</div>
+<div class="exercise-item" id="item-c2">
+  <div class="ex-sentence">La lettre que j'ai <input type="text" class="ex-input" id="c2-1" placeholder="écrire, participe accordé…" autocomplete="off"> hier est déjà partie.</div>
+  <div class="ex-feedback" id="fb-c2"></div>
+</div>
+<div class="exercise-item" id="item-c3">
+  <div class="ex-sentence">Voilà l'année <input type="text" class="ex-input" id="c3-1" placeholder="relatif…" autocomplete="off"> tout a changé pour nous.</div>
+  <div class="ex-feedback" id="fb-c3"></div>
+</div>
+<div class="exercise-item" id="item-c4">
+  <div class="ex-sentence">C'est exactement le livre <input type="text" class="ex-input" id="c4-1" placeholder="relatif…" autocomplete="off"> j'avais besoin.</div>
+  <div class="ex-feedback" id="fb-c4"></div>
+</div>
+<div class="exercise-item" id="item-c5">
+  <div class="ex-sentence">Les photos que tu m'as <input type="text" class="ex-input" id="c5-1" placeholder="montrer, participe accordé…" autocomplete="off"> sont magnifiques.</div>
+  <div class="ex-feedback" id="fb-c5"></div>
+</div>
+<div class="exercise-item" id="item-c6">
+  <div class="ex-sentence">Les étudiants <input type="text" class="ex-input" id="c6-1" placeholder="relatif…" autocomplete="off"> le professeur a félicités sont partis.</div>
+  <div class="ex-feedback" id="fb-c6"></div>
+</div>
+        <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-c">
+          <div class="score-banner-text" id="banner-c-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE D — QCM (auto, pas de bouton) -->
+    <div class="exercise-block reveal" id="ex-d">
+      <div class="exercise-header">
+        <span class="exercise-title">D — QCM · Тест с вариантами</span>
+        <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la bonne réponse parmi les quatre propositions. · Выберите правильный ответ из четырёх вариантов.</div>
+      <div class="exercise-body">
+        <div class="qcm-item" id="item-d1">
+  <div class="qcm-sentence">C'est la personne <em>___</em> m'a aidé à déménager.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> que</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'b', true, this)"><span class="qcm-letter">b.</span> qui</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'c', false, this)"><span class="qcm-letter">c.</span> dont</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> où</button>
+  </div>
+  <div class="ex-feedback" id="fb-d1"></div>
+</div>
+<div class="qcm-item" id="item-d2">
+  <div class="qcm-sentence">C'est le pays <em>___</em> je rêve depuis mon enfance.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d2', 'a', false, this)"><span class="qcm-letter">a.</span> que</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'b', false, this)"><span class="qcm-letter">b.</span> où</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'c', true, this)"><span class="qcm-letter">c.</span> dont</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'd', false, this)"><span class="qcm-letter">d.</span> qui</button>
+  </div>
+  <div class="ex-feedback" id="fb-d2"></div>
+</div>
+<div class="qcm-item" id="item-d3">
+  <div class="qcm-sentence">La maison <em>___</em> nous habitons date du siècle dernier.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d3', 'a', false, this)"><span class="qcm-letter">a.</span> que</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'b', false, this)"><span class="qcm-letter">b.</span> dont</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'c', false, this)"><span class="qcm-letter">c.</span> qui</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'd', true, this)"><span class="qcm-letter">d.</span> où</button>
+  </div>
+  <div class="ex-feedback" id="fb-d3"></div>
+</div>
+<div class="qcm-item" id="item-d4">
+  <div class="qcm-sentence">Voici les fleurs <em>___</em> j'ai achetées ce matin.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d4', 'a', true, this)"><span class="qcm-letter">a.</span> que</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'b', false, this)"><span class="qcm-letter">b.</span> qui</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'c', false, this)"><span class="qcm-letter">c.</span> dont</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'd', false, this)"><span class="qcm-letter">d.</span> où</button>
+  </div>
+  <div class="ex-feedback" id="fb-d4"></div>
+</div>
+<div class="qcm-item" id="item-d5">
+  <div class="qcm-sentence">C'est un homme <em>___</em> la réputation est excellente.</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d5', 'a', false, this)"><span class="qcm-letter">a.</span> que</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'b', false, this)"><span class="qcm-letter">b.</span> qui</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'c', true, this)"><span class="qcm-letter">c.</span> dont</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'd', false, this)"><span class="qcm-letter">d.</span> où</button>
+  </div>
+  <div class="ex-feedback" id="fb-d5"></div>
+</div>
+        <div class="score-banner" id="banner-d">
+          <div class="score-banner-text" id="banner-d-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCICE E — TRADUCTION RU → FR (verifyE) -->
+    <div class="exercise-block reveal" id="ex-e">
+      <div class="exercise-header">
+        <span class="exercise-title">E — Traduction RU → FR · Перевод</span>
+        <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Traduisez en choisissant le bon relatif. · Переведите, выбрав правильное относительное местоимение.</div>
+      <div class="exercise-body">
+        <div class="translation-item" id="item-e1">
+  <div class="translation-source">Это поезд, который отправляется в полдень.</div>
+  <input type="text" class="tr-input" id="e1" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e1"></div>
+</div>
+<div class="translation-item" id="item-e2">
+  <div class="translation-source">Вот книга, которую мне подарила Мари.</div>
+  <input type="text" class="tr-input" id="e2" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e2"></div>
+</div>
+<div class="translation-item" id="item-e3">
+  <div class="translation-source">Город, где я родился, очень маленький.</div>
+  <input type="text" class="tr-input" id="e3" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e3"></div>
+</div>
+<div class="translation-item" id="item-e4">
+  <div class="translation-source">Это фильм, о котором все говорят.</div>
+  <input type="text" class="tr-input" id="e4" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e4"></div>
+</div>
+<div class="translation-item" id="item-e5">
+  <div class="translation-source">В день, когда мы уехали, шёл дождь.</div>
+  <input type="text" class="tr-input" id="e5" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e5"></div>
+</div>
+        <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-e">
+          <div class="score-banner-text" id="banner-e-text"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RÉCAP FINAL -->
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  CONFIGURATION DE LA LEÇON
+// ─────────────────────────────────────────────────────────────────────────────
+const PROGRESS_ID = 'b1-pronoms-relatifs-simples';
+const STORAGE_KEY = 'lesson_progress_' + PROGRESS_ID;
+const RECAP_TOTAL = 27;
+
+// ── SCORES ───────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── MESSAGES DE BILAN (génériques, par palier de réussite) ───────────────────
+const BANNER_MSGS = [
+  'Parfait, aucune faute ! · Отлично, без ошибок!',
+  'Très bien — presque parfait. · Очень хорошо — почти идеально.',
+  'Bien — quelques points à revoir. · Хорошо — есть что повторить.',
+  'À retravailler — relisez la leçon. · Стоит повторить — перечитайте урок.',
+  'Reprenez la section concernée. · Вернитесь к соответствующему разделу.'
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function norm(s) {
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape "j ai" ou "jai" pour "j'ai" a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(letter, score) {
+  const el = document.getElementById('score-' + letter.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + TOTALS[letter];
+}
+function bannerMessage(score, total) {
+  const pct = score / total;
+  if (pct >= 1)    return BANNER_MSGS[0];
+  if (pct >= 0.83) return BANNER_MSGS[1];
+  if (pct >= 0.66) return BANNER_MSGS[2];
+  if (pct >= 0.33) return BANNER_MSGS[3];
+  return BANNER_MSGS[4];
+}
+function showBanner(letter, score) {
+  const low = letter.toLowerCase();
+  const b = document.getElementById('banner-' + low);
+  b.classList.add('visible');
+  document.getElementById('banner-' + low + '-text').textContent =
+    score + '/' + TOTALS[letter] + ' — ' + bannerMessage(score, TOTALS[letter]);
+}
+
+// ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+function verifyFill(letter, data) {
+  let score = 0;
+  data.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      markInput(inp, norm(document.getElementById(inp).value) === item.answers[i]);
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores[letter] = score;
+  done[letter] = true;
+  updateScoreDisplay(letter, score);
+  showBanner(letter, score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+const aData = [
+  { id:'a1', inputs:['a1-1'], answers:["qui"],
+    ok:"✓ Suivi directement d'un verbe → sujet. · Сразу глагол → подлежащее.",
+    err:"✗ « part » n'a pas de sujet : <span class='fb-correct-form'>qui</span>. · le train qui part." },
+  { id:'a2', inputs:['a2-1'], answers:["que"],
+    ok:"✓ « Marie » est déjà sujet → COD. · Подлежащее уже есть → прямое дополнение.",
+    err:"✗ Le verbe a son sujet : <span class='fb-correct-form'>que</span>. · que Marie m'a offert." },
+  { id:'a3', inputs:['a3-1'], answers:["ou"],
+    ok:"✓ Antécédent de lieu. · Антецедент места.",
+    err:"✗ Pour un lieu : <span class='fb-correct-form'>où</span>. · la ville où je suis né." },
+  { id:'a4', inputs:['a4-1'], answers:["dont"],
+    ok:"✓ <em>parler de</em> → <em>dont</em>. · parler de → dont.",
+    err:"✗ Le verbe se construit avec <em>de</em> : <span class='fb-correct-form'>dont</span>. · dont tout le monde parle." },
+  { id:'a5', inputs:['a5-1'], answers:["qui"],
+    ok:"✓ Sujet de « travaille ». · Подлежащее при travaille.",
+    err:"✗ Le verbe manque de sujet : <span class='fb-correct-form'>qui</span>. · qui travaille." },
+  { id:'a6', inputs:['a6-1'], answers:["ou"],
+    ok:"✓ Antécédent de temps → <em>où</em>, jamais <em>quand</em>. · Время → où.",
+    err:"✗ Après « le jour » : <span class='fb-correct-form'>où</span>. · le jour où." }
+];
+const cData = [
+  { id:'c1', inputs:['c1-1'], answers:["dont"],
+    ok:"✓ Possession : <em>le frère de cet ami</em>. · Принадлежность.",
+    err:"✗ Idée de possession : <span class='fb-correct-form'>dont</span> le frère. · dont le frère." },
+  { id:'c2', inputs:['c2-1'], answers:["ecrite"],
+    ok:"✓ COD antéposé féminin → accord. · Прямое дополнение перед глаголом → согласование.",
+    err:"✗ « la lettre » précède : <span class='fb-correct-form'>écrite</span>. · que j'ai écrite." },
+  { id:'c3', inputs:['c3-1'], answers:["ou"],
+    ok:"✓ « l'année » exprime le temps. · «l'année» — время.",
+    err:"✗ Nom de temps : <span class='fb-correct-form'>où</span>. · l'année où." },
+  { id:'c4', inputs:['c4-1'], answers:["dont"],
+    ok:"✓ <em>avoir besoin de</em> → <em>dont</em>. · avoir besoin de → dont.",
+    err:"✗ Le verbe exige <em>de</em> : <span class='fb-correct-form'>dont</span>. · dont j'avais besoin." },
+  { id:'c5', inputs:['c5-1'], answers:["montrees"],
+    ok:"✓ « les photos » est COD antéposé féminin pluriel. · Женский род мн. ч.",
+    err:"✗ Accord obligatoire : <span class='fb-correct-form'>montrées</span>. · que tu m'as montrées." },
+  { id:'c6', inputs:['c6-1'], answers:["que"],
+    ok:"✓ « le professeur » est sujet → le relatif est COD. · Подлежащее есть → que.",
+    err:"✗ Le verbe a son sujet : <span class='fb-correct-form'>que</span>. · que le professeur a félicités." }
+];
+function verifyA() { verifyFill('A', aData); }
+function verifyC() { verifyFill('C', cData); }
+
+// ── EXERCICE B — CHOIX BINAIRE ───────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {
+  b1: { ok:"✓ <em>qui</em> ne s'élide jamais. · qui никогда не сокращается.", err:"✗ Pas d'élision possible : <span class='fb-correct-form'>qui habite</span>. · qui habite." },
+  b2: { ok:"✓ « j' » est sujet → le relatif est COD. · Подлежащее есть → прямое дополнение.", err:"✗ Le verbe a déjà un sujet : <span class='fb-correct-form'>que</span>. · que j'ai acheté." },
+  b3: { ok:"✓ Nom de temps → <em>où</em>. · Существительное времени → où.", err:"✗ Jamais <em>quand</em> après un nom : <span class='fb-correct-form'>le jour où</span>. · le jour où." },
+  b4: { ok:"✓ <em>être fier de</em> → <em>dont</em>. · être fier de → dont.", err:"✗ L'adjectif se construit avec <em>de</em> : <span class='fb-correct-form'>dont</span>. · dont je suis fier." },
+  b5: { ok:"✓ Sujet de « a téléphoné ». · Подлежащее при a téléphoné.", err:"✗ Le verbe manque de sujet : <span class='fb-correct-form'>qui</span>. · qui a téléphoné." }
+};
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  container.querySelectorAll('.binary-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect) b.classList.add('reveal-ok');
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  updateScoreDisplay('B', scores.B);
+  if (Object.keys(bAnswered).length >= TOTALS.B) {
+    done.B = true;
+    showBanner('B', scores.B);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE D — QCM ─────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {
+  d1: { ok:"✓ Sujet de « a aidé ». · Подлежащее при a aidé.", err:"✗ Le verbe manque de sujet : <span class='fb-correct-form'>qui</span> (b). · qui m'a aidé." },
+  d2: { ok:"✓ <em>rêver de</em> → <em>dont</em>. · rêver de → dont.", err:"✗ Le verbe se construit avec <em>de</em> : <span class='fb-correct-form'>dont</span> (c). · dont je rêve." },
+  d3: { ok:"✓ <em>habiter</em> + lieu → <em>où</em>. · Место → où.", err:"✗ Antécédent de lieu : <span class='fb-correct-form'>où</span> (d). · où nous habitons." },
+  d4: { ok:"✓ COD antéposé, d'où l'accord « achetées ». · Прямое дополнение перед глаголом.", err:"✗ Le verbe a son sujet : <span class='fb-correct-form'>que</span> (a). · que j'ai achetées." },
+  d5: { ok:"✓ Possession : la réputation <em>de</em> cet homme. · Принадлежность.", err:"✗ Idée de possession : <span class='fb-correct-form'>dont</span> (c). · dont la réputation." }
+};
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  updateScoreDisplay('D', scores.D);
+  if (Object.keys(dAnswered).length >= TOTALS.D) {
+    done.D = true;
+    showBanner('D', scores.D);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
+const eChecks = [
+  { id:'e1',
+    keys:[["quipart"],["midi"]],
+    correct:"C'est le train qui part à midi.",
+    hint:"Sujet du verbe subordonné → <em>qui</em>. · Подлежащее → qui." },
+  { id:'e2',
+    keys:[["que"],["offert"]],
+    correct:"Voici le livre que Marie m'a offert.",
+    hint:"« Marie » est sujet → le relatif est COD. · Подлежащее есть → que." },
+  { id:'e3',
+    keys:[["oujesuisne"]],
+    correct:"La ville où je suis né est très petite.",
+    hint:"Antécédent de lieu → <em>où</em>. · Место → où." },
+  { id:'e4',
+    keys:[["dont"],["parle"]],
+    correct:"C'est le film dont tout le monde parle.",
+    hint:"<em>parler de</em> → <em>dont</em>. · parler de → dont." },
+  { id:'e5',
+    keys:[["jourou"],["pleuvait"]],
+    correct:"Le jour où nous sommes partis, il pleuvait.",
+    hint:"Nom de temps → <em>où</em>, jamais <em>quand</em>. · Время → où, не quand." }
+];
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.disabled = true;
+    setFeedback(item.id, ok, ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`);
+  });
+  scores.E = score;
+  done.E = true;
+  updateScoreDisplay('E', score);
+  showBanner('E', score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+// ── SCORE TOTAL ──────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / RECAP_TOTAL;
+  let msg;
+  if (pct >= 0.92)      msg = 'Excellent ! · Превосходно !';
+  else if (pct >= 0.74) msg = 'Très bien ! · Очень хорошо !';
+  else if (pct >= 0.55) msg = 'Bien ! · Хорошо !';
+  else if (pct >= 0.33) msg = 'Continuez à pratiquer. · Продолжайте практиковать.';
+  else                  msg = 'Recommencez la leçon. · Пройдите урок заново.';
+  document.getElementById('recap-message').innerHTML =
+    `<strong>${msg}</strong><br><em>Score : ${total} / ${RECAP_TOTAL}</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RECOMMENCER ──────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── SAUVEGARDE LOCALE ────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('nav-resume-badge').style.display = 'inline-block';
+    }
+  } catch(e) {}
+});
+
+// ── ANIMATIONS REVEAL ────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('revealed'); revealObs.unobserve(el); });
+}, 200);
+
+// ── AUTO-SAUVEGARDE ──────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'b1-pronoms-relatifs-simples'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+</script>
+
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+  const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 50;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  });
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        addChatMessage(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.', 'error');
+      } else {
+        addChatMessage(data.reply, 'bot');
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatRemaining = data.remaining;
+        document.getElementById('chat-limit-label').textContent = chatRemaining + ' question' + (chatRemaining > 1 ? 's' : '') + ' restante' + (chatRemaining > 1 ? 's' : '') + ' · осталось ' + chatRemaining;
+      }
+    } catch(e) {
+      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>

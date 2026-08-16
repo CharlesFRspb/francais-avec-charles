@@ -317,19 +317,10 @@
   .stat-value em { color: var(--burgundy); font-style: italic; }
   .stat-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
 
-  .progress-section { padding: 40px 0 48px; border-bottom: 1px solid var(--line); }
   .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; }
   .section-numeral { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 13px; color: var(--burgundy); }
   .section-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); }
 
-  .level-path { display: flex; align-items: center; }
-  .level-node { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .level-badge { width: 56px; height: 56px; border: 2px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: center; font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-faint); }
-  .level-badge.done { border-color: var(--olive); color: var(--olive); background: rgba(107,138,16,0.06); }
-  .level-badge.active { border-color: var(--burgundy); color: var(--paper); background: var(--burgundy); box-shadow: 0 4px 16px rgba(15,108,176,0.2); }
-  .level-badge.locked { opacity: 0.35; }
-  .level-name { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); white-space: nowrap; }
-  .level-connector { flex: 1; height: 2px; background: var(--line); margin-bottom: 24px; }
   .level-connector.done { background: var(--olive); opacity: 0.4; }
 
   .lessons-section { padding: 48px 0 80px; }
@@ -381,20 +372,20 @@
   .coming-soon { border: 1px dashed rgba(20,16,14,0.2); padding: 32px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-faint); font-size: 18px; }
 
   /* MOT DU JOUR */
-  .wotd-section { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .wotd-section { padding: 20px 0; border-bottom: 1px solid var(--line); }
   .wotd-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); position: relative; overflow: hidden; }
   .wotd-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--ochre); }
-  .wotd-left { background: var(--paper); padding: 28px 32px 28px 36px; }
-  .wotd-right { background: rgba(235,133,9,.04); padding: 28px 32px; }
-  .wotd-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .wotd-left { background: var(--paper); padding: 16px 24px 16px 26px; }
+  .wotd-right { background: rgba(235,133,9,.04); padding: 16px 24px; }
+  .wotd-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .wotd-day-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); }
   .wotd-type-pill { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); background: var(--paper-deep); padding: 2px 8px; }
   .wotd-level-pill { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--paper); background: var(--burgundy); padding: 2px 8px; }
-  .wotd-word { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(26px,3.5vw,42px); letter-spacing: -.025em; color: var(--ink); margin-bottom: 8px; font-style: italic; }
-  .wotd-def { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ink-soft); line-height: 1.6; }
-  .wotd-example { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--ink); border-left: 2px solid var(--ochre); padding-left: 16px; margin-bottom: 16px; line-height: 1.6; }
-  .wotd-translation { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-bottom: 6px; }
-  .wotd-example-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--ink-faint); padding-left: 18px; line-height: 1.6; }
+  .wotd-word { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(22px,2.2vw,28px); letter-spacing: -.02em; color: var(--ink); margin-bottom: 4px; font-style: italic; }
+  .wotd-def { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+  .wotd-example { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--ink); border-left: 2px solid var(--ochre); padding-left: 13px; margin-bottom: 10px; line-height: 1.5; }
+  .wotd-translation { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-bottom: 4px; }
+  .wotd-example-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); padding-left: 15px; line-height: 1.5; }
 
   /* DEVOIR & OBJECTIF */
   .homework-section { padding: 32px 0; border-bottom: 1px solid var(--line); }
@@ -410,6 +401,25 @@
   .suggest-link:hover { color: var(--ochre-deep); }
   .suggest-dismiss { background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 20px; line-height: 1; padding: 0 4px; transition: color .15s; flex-shrink: 0; }
   .suggest-dismiss:hover { color: var(--rouge); }
+
+  /* SUIVI : séances & devoirs passés */
+  .suivi-block { margin-top: 22px; }
+  .suivi-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); }
+  .suivi-tab { background: none; border: none; cursor: pointer; padding: 0 0 10px; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+  .suivi-tab:hover { color: var(--ink); }
+  .suivi-tab.active { color: var(--ochre-deep); border-bottom-color: var(--ochre); }
+  .suivi-tab[hidden] { display: none; }
+  .suivi-pane { display: none; padding-top: 18px; }
+  .suivi-pane.active { display: block; }
+  .suivi-entry { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .suivi-entry:last-child { border-bottom: none; }
+  .suivi-date { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-bottom: 5px; }
+  .suivi-body { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--ink); line-height: 1.5; }
+  .suivi-sub { font-family: 'Golos Text', sans-serif; font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+  @media (max-width: 700px) {
+    .suivi-tabs { gap: 16px; }
+    .suivi-tab { font-size: 10px; }
+  }
 
   /* STREAK PANEL */
   .streak-panel { overflow: hidden; max-height: 0; transition: max-height .45s ease; }
@@ -492,18 +502,12 @@
     .stats-row { grid-template-columns: 1fr 1fr; }
     .stat-card { padding: 18px 16px; }
     .stat-value { font-size: 30px; }
-    .level-path { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; align-items: start; }
-    .level-connector { display: none; }
-    .level-node { width: 100%; }
-    .level-badge { width: 100%; height: 48px; }
-    .level-name { white-space: normal; text-align: center; font-size: 8px; letter-spacing: .1em; }
     .lesson-card { min-width: 85%; }
     .nav-student, .level-block-ru { display: none; }
     .wotd-card { grid-template-columns: 1fr; }
     .hw-grid { grid-template-columns: 1fr; }
     .wotd-eyebrow { flex-wrap: wrap; gap: 6px; }
     .dash-hero { padding: 32px 0 28px; }
-    .progress-section { padding: 28px 0; }
     .streak-q { padding: 14px 16px; }
     .streak-choice { font-size: 12px; padding: 7px 10px; }
     .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
@@ -779,6 +783,21 @@
       </div>
     </section>
 
+    <section class="homework-section" id="suivi-section" style="display:none">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-label">Votre suivi · Ваш прогресс</span></div>
+        <div class="hw-grid reveal" id="hw-grid"></div>
+        <div class="suivi-block reveal" id="suivi-block" style="display:none">
+          <div class="suivi-tabs" id="suivi-tabs">
+            <button class="suivi-tab" data-pane="sessions" id="suivi-tab-sessions">Ce que nous avons fait · Что мы прошли</button>
+            <button class="suivi-tab" data-pane="devoirs"  id="suivi-tab-devoirs">Devoirs passés · Прошлые задания</button>
+          </div>
+          <div class="suivi-pane" id="pane-sessions"><div id="session-log-list"></div></div>
+          <div class="suivi-pane" id="pane-devoirs"><div id="hw-history-list"></div></div>
+        </div>
+      </div>
+    </section>
+
     <section class="wotd-section" id="wotd-section" style="display:none">
       <div class="container">
         <div class="wotd-card reveal">
@@ -797,20 +816,6 @@
             <div class="wotd-example-ru" id="wotd-example-ru"></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="homework-section" id="homework-section" style="display:none">
-      <div class="container">
-        <div class="section-header reveal"><span class="section-label">Ce que je vous ai laissé · Задание от Шарля</span></div>
-        <div class="hw-grid reveal" id="hw-grid"></div>
-      </div>
-    </section>
-
-    <section class="progress-section">
-      <div class="container">
-        <div class="section-header reveal"><span class="section-label">Votre parcours · Ваш путь</span></div>
-        <div class="level-path reveal" id="level-path"></div>
       </div>
     </section>
 
@@ -903,6 +908,7 @@
     'lessons/c1-subjonctif-imparfait-pqp.html': 'c1-subjonctif-imparfait-pqp',
     'lessons/b2-pronoms-relatifs-composes.html': 'b2-pronoms-relatifs-composes',
     'lessons/c1-inversion-stylistique.html': 'c1-inversion-stylistique',
+    'lessons/b1-pronoms-relatifs-simples.html': 'b1-pronoms-relatifs-simples',
     'lessons/a1-imperatif-present.html': 'a1-imperatif-present',
     'lessons/a1-verbes-pronominaux.html': 'a1-verbes-pronominaux',
     'lessons/a2-superlatif.html': 'a2-superlatif',
@@ -939,7 +945,92 @@
     renderSidebarLessons(lessons, progressMap);
     loadWordOfDay(user);
     loadStreak(user.uid, profile);
+    loadHomeworkHistory(user.uid);
+    loadSessionLog(user.uid);
   });
+
+  // Les deux listes se chargent indépendamment : chacune signale si elle a du
+  // contenu, et les onglets ne s'affichent que pour ce qui existe vraiment.
+  const _suivi = { sessions: false, devoirs: false };
+
+  function showSuiviPane(name) {
+    document.querySelectorAll('.suivi-tab').forEach(t => t.classList.toggle('active', t.dataset.pane === name));
+    document.querySelectorAll('.suivi-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
+  }
+
+  function refreshSuivi() {
+    if (!_suivi.sessions && !_suivi.devoirs) return;
+    document.getElementById('suivi-section').style.display = '';
+    document.getElementById('suivi-block').style.display = '';
+    // pas de devoir en cours : la grille vide ne doit pas laisser de filet
+    const grid = document.getElementById('hw-grid');
+    if (grid && !grid.children.length) grid.style.display = 'none';
+    document.getElementById('suivi-tab-sessions').hidden = !_suivi.sessions;
+    document.getElementById('suivi-tab-devoirs').hidden  = !_suivi.devoirs;
+    // rien d'actif encore : on ouvre le premier onglet qui a du contenu
+    if (!document.querySelector('.suivi-pane.active')) {
+      showSuiviPane(_suivi.sessions ? 'sessions' : 'devoirs');
+    }
+  }
+
+  document.getElementById('suivi-tabs').addEventListener('click', e => {
+    const tab = e.target.closest('.suivi-tab');
+    if (tab) showSuiviPane(tab.dataset.pane);
+  });
+
+  async function loadSessionLog(uid) {
+    try {
+      const snap = await getDocs(collection(db, 'profiles', uid, 'session_log'));
+      if (snap.empty) return;
+      const entries = [];
+      snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+      entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('session-log-list').innerHTML = entries.map(e => {
+        const date = e.date
+          ? new Date(e.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+          : '';
+        return `<div class="suivi-entry">
+          <div class="suivi-date">${date}</div>
+          <div class="suivi-body">${e.content || ''}</div>
+        </div>`;
+      }).join('');
+      _suivi.sessions = true;
+      refreshSuivi();
+    } catch (e) {
+      // silencieux : le journal n'est pas critique pour l'affichage principal
+    }
+  }
+
+  async function loadHomeworkHistory(uid) {
+    try {
+      const snap = await getDocs(collection(db, 'profiles', uid, 'homework_history'));
+      if (snap.empty) return;
+      const entries = [];
+      snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+      entries.sort((a, b) => {
+        const ta = a.created_at?.seconds || 0;
+        const tb = b.created_at?.seconds || 0;
+        return tb - ta;
+      });
+      // Le devoir le plus récent est déjà affiché en carte au-dessus des onglets
+      const past = entries.slice(1);
+      if (past.length === 0) return;
+      document.getElementById('hw-history-list').innerHTML = past.map(e => {
+        const date = e.created_at?.toDate
+          ? e.created_at.toDate().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+          : '';
+        return `<div class="suivi-entry">
+          <div class="suivi-date">${date}</div>
+          ${e.homework ? `<div class="suivi-body">${e.homework}</div>` : ''}
+          ${e.objective ? `<div class="suivi-sub">Objectif : ${e.objective}</div>` : ''}
+        </div>`;
+      }).join('');
+      _suivi.devoirs = true;
+      refreshSuivi();
+    } catch (e) {
+      // silencieux : l'historique n'est pas critique pour l'affichage principal
+    }
+  }
 
   document.getElementById('btn-logout').addEventListener('click', async () => {
     await signOut(auth);
@@ -1261,7 +1352,7 @@
     const hasSuggestion = suggestions.length > 0;
 
     if (hasHomework || hasObjective || hasSuggestion) {
-      document.getElementById('homework-section').style.display = '';
+      document.getElementById('suivi-section').style.display = '';
       const grid = document.getElementById('hw-grid');
       grid.innerHTML = '';
       if (hasHomework || hasObjective) {
@@ -1392,23 +1483,6 @@
         document.getElementById('stat-roleplays-sub').textContent = rpAvg !== null ? `scénarios joués, ${rpAvg} % de moyenne` : 'scénarios joués';
       } catch(e) { console.warn('roleplays stats:', e); }
     })();
-
-    // Parcours
-    const pathEl = document.getElementById('level-path');
-    pathEl.innerHTML = '';
-    LEVEL_ORDER.forEach((lvl, i) => {
-      const node  = document.createElement('div'); node.className = 'level-node';
-      const state = i < levelIdx ? 'done' : i === levelIdx ? 'active' : 'locked';
-      const lvlClass = 'lvl-' + lvl.toLowerCase();
-      node.innerHTML = `<div class="level-badge ${state === 'locked' ? '' : lvlClass} ${state}">${lvl}</div><span class="level-name">${LEVELS_META[lvl].name}</span>`;
-      pathEl.appendChild(node);
-      if (i < LEVEL_ORDER.length-1) {
-        const conn = document.createElement('div');
-        // le connecteur prend la couleur du niveau qu'il quitte, s'il est franchi
-        conn.className = `level-connector ${i < levelIdx ? 'done ' + lvlClass : ''}`;
-        pathEl.appendChild(conn);
-      }
-    });
 
     // Leçons du niveau
     const container = document.getElementById('lessons-container');
