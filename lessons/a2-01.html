@@ -286,7 +286,7 @@ ul li::before{content:'—';position:absolute;left:0;color:var(--burgundy);font-
       </div>
       <div class="meta-item">
         <span class="meta-label">Exercices &middot; &Ucy;&pcy;&rcy;&acy;&zcy;&ncy;&ecy;&ncy;&icy;&yacy;</span>
-        <span class="meta-value">5 types &middot; 22 questions</span>
+        <span class="meta-value">5 types &middot; 27 questions</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Format</span>
@@ -1046,20 +1046,17 @@ function ansD(gid,btn,isOk,msg){
 // ── EX E TRADUCTION ────────────────────────────────
 const answersE=[
   {id:'e1',correct:['elle est partie','elle est partie tot','elle est partie le matin','elle est partie tot le matin'],msg:'<em>Elle est partie</em> &mdash; partir &rarr; &ecirc;tre; elle = f&eacute;m. &rarr; partie'},
-  {id:'e2',correct:["je l'ai lue deux fois","je l ai lue deux fois"],msg:"<em>Je l'ai lue deux fois</em> &mdash; l' = livre [masc.?] Attention : 'livre' est masculin &rarr; lu. Mais ici 'ce livre' = COD f&eacute;m. si on dit 'cette phrase'. Acceptons lu et lue."},
+  {id:'e2',correct:["je l'ai lu deux fois","je l ai lu deux fois"],msg:"<em>Je l'ai lu deux fois</em> &mdash; l' = ce livre, masculin &rarr; lu (pas de f&eacute;minin ici)."},
   {id:'e3',correct:['ils se sont leves','ils se sont lev&eacute;s'],msg:'<em>Ils se sont lev&eacute;s</em> &mdash; se lever &rarr; &ecirc;tre; ils = masc. plur. &rarr; lev&eacute;s'},
   {id:'e4',correct:["il a sorti le chien","il a sorti le chien le soir"],msg:'<em>Il a sorti le chien</em> &mdash; transitif (COD = le chien) &rarr; avoir'},
   {id:'e5',correct:["je les ai prises","je les ai prises hier"],msg:'<em>Je les ai prises</em> &mdash; les = photos [f&eacute;m. plur.] &rarr; prises'}
 ];
-// e2 special: livre = masc, lue OR lu acceptable
 function checkE(){
   let ok=0;
   answersE.forEach((q,i)=>{
     const inp=document.getElementById(q.id);
     const val=inp.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?]/g,'');
     let isOk=q.correct.some(a=>a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===val);
-    // e2 special
-    if(q.id==='e2' && (val.includes('lu') && val.includes('fois'))) isOk=true;
     inp.classList.remove('correct','incorrect');
     inp.classList.add(isOk?'correct':'incorrect');
     const fb=document.getElementById('fb-'+q.id);

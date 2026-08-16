@@ -653,12 +653,12 @@
       <div class="exercise-instructions">Choisissez l'option grammaticalement correcte. Attention aux verbes indirects ! · Выберите грамматически правильный вариант. Осторожно с косвенными глаголами!</div>
       <div class="exercise-body">
         <div class="qcm-item" id="item-d1">
-          <div class="qcm-sentence">1. Pierre <em>___</em> par son ami hier soir.</div>
+          <div class="qcm-sentence">1. Comment reformuler correctement "Quelqu'un a répondu à Pierre hier soir" ?</div>
           <div class="qcm-options">
-            <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> a été répondu</button>
-            <button class="qcm-btn" onclick="checkQCM('d1', 'b', true, this)"><span class="qcm-letter">b.</span> a reçu une réponse</button>
-            <button class="qcm-btn" onclick="checkQCM('d1', 'c', false, this)"><span class="qcm-letter">c.</span> était répondu</button>
-            <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> a répondu</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> Pierre a été répondu par son ami hier soir.</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'b', true, this)"><span class="qcm-letter">b.</span> Pierre a reçu une réponse de son ami hier soir.</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'c', false, this)"><span class="qcm-letter">c.</span> Pierre était répondu par son ami hier soir.</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> Pierre a répondu à son ami hier soir.</button>
           </div>
           <div class="ex-feedback" id="fb-d1"></div>
         </div>
@@ -860,21 +860,21 @@ function verifyFill(letter, data) {
 }
 
 const aData = [
-  { "id": "a1", "inputs": ["a1-1"], "answers": ["sont fermees"], "ok": "✓ Bravo ! \"Les fenêtres\" est féminin pluriel, le participe s'accorde.", "err": "✗ Attention à l'accord au féminin pluriel. La réponse correcte est : sont fermées." },
-  { "id": "a2", "inputs": ["a2-1"], "answers": ["est signe"], "ok": "✓ Parfait ! Masculin singulier, pas de marque spécifique.", "err": "✗ Le verbe être doit être au présent et le participe au masculin singulier : est signé." },
-  { "id": "a3", "inputs": ["a3-1"], "answers": ["sont guides"], "ok": "✓ Correct ! Masculin pluriel.", "err": "✗ \"Les touristes\" commande l'accord au masculin pluriel : sont guidés." },
-  { "id": "a4", "inputs": ["a4-1"], "answers": ["est nettoyee"], "ok": "✓ Très bien, accord au féminin singulier respecté.", "err": "✗ \"La table\" est féminin singulier : est nettoyée." },
-  { "id": "a5", "inputs": ["a5-1"], "answers": ["sont peintes"], "ok": "✓ Excellent ! Le participe passé de peindre est irrégulier (peint) et s'accorde au féminin pluriel.", "err": "✗ Attention au participe irrégulier de peindre au féminin pluriel : sont peintes." },
-  { "id": "a6", "inputs": ["a6-1"], "answers": ["est attrapee"], "ok": "✓ Bravo, la souris subit l'action au féminin singulier.", "err": "✗ La souris est féminin singulier : est attrapée." }
+  { "id": "a1", "inputs": ["a1-1"], "answers": ["sontfermees"], "ok": "✓ Bravo ! \"Les fenêtres\" est féminin pluriel, le participe s'accorde.", "err": "✗ Attention à l'accord au féminin pluriel. La réponse correcte est : sont fermées." },
+  { "id": "a2", "inputs": ["a2-1"], "answers": ["estsigne"], "ok": "✓ Parfait ! Masculin singulier, pas de marque spécifique.", "err": "✗ Le verbe être doit être au présent et le participe au masculin singulier : est signé." },
+  { "id": "a3", "inputs": ["a3-1"], "answers": ["sontguides"], "ok": "✓ Correct ! Masculin pluriel.", "err": "✗ \"Les touristes\" commande l'accord au masculin pluriel : sont guidés." },
+  { "id": "a4", "inputs": ["a4-1"], "answers": ["estnettoyee"], "ok": "✓ Très bien, accord au féminin singulier respecté.", "err": "✗ \"La table\" est féminin singulier : est nettoyée." },
+  { "id": "a5", "inputs": ["a5-1"], "answers": ["sontpeintes"], "ok": "✓ Excellent ! Le participe passé de peindre est irrégulier (peint) et s'accorde au féminin pluriel.", "err": "✗ Attention au participe irrégulier de peindre au féminin pluriel : sont peintes." },
+  { "id": "a6", "inputs": ["a6-1"], "answers": ["estattrapee"], "ok": "✓ Bravo, la souris subit l'action au féminin singulier.", "err": "✗ La souris est féminin singulier : est attrapée." }
 ];
 
 const cData = [
-  { "id": "c1", "inputs": ["c1-1"], "answers": ["a ete detruite"], "ok": "✓ Super ! Passé composé passif féminin singulier.", "err": "✗ À l'actif c'est le passé composé, au passif il faut \"a été\" + participe accordé : a été détruite." },
-  { "id": "c2", "inputs": ["c2-1"], "answers": ["etait dirigee"], "ok": "✓ Bravo, l'imparfait exprime la durée ou l'état passé.", "err": "✗ L'actif est à l'imparfait, le passif doit utiliser \"était\" + participe : était dirigée." },
-  { "id": "c3", "inputs": ["c3-1"], "answers": ["a ete construite"], "ok": "✓ Parfait. Action ponctuelle et achevée dans le passé.", "err": "✗ C'est une action achevée (passé composé) : a été construite." },
-  { "id": "c4", "inputs": ["c4-1"], "answers": ["etait surveille"], "ok": "✓ Correct, l'imparfait de description est conservé.", "err": "✗ L'action exprime un arrière-plan à l'imparfait : était surveillé." },
-  { "id": "c5", "inputs": ["c5-1"], "answers": ["ont ete interceptes"], "ok": "✓ Excellent. Accord au masculin pluriel avec \"les courriels\".", "err": "✗ Masculin pluriel au passé composé : ont été interceptés." },
-  { "id": "c6", "inputs": ["c6-1"], "answers": ["avaient ete prevenus"], "ok": "✓ Magnifique ! Plus-que-parfait passif au masculin pluriel.", "err": "✗ Le plus-que-parfait actif devient un plus-que-parfait passif : avaient été prévenus." }
+  { "id": "c1", "inputs": ["c1-1"], "answers": ["aetedetruite"], "ok": "✓ Super ! Passé composé passif féminin singulier.", "err": "✗ À l'actif c'est le passé composé, au passif il faut \"a été\" + participe accordé : a été détruite." },
+  { "id": "c2", "inputs": ["c2-1"], "answers": ["etaitdirigee"], "ok": "✓ Bravo, l'imparfait exprime la durée ou l'état passé.", "err": "✗ L'actif est à l'imparfait, le passif doit utiliser \"était\" + participe : était dirigée." },
+  { "id": "c3", "inputs": ["c3-1"], "answers": ["aeteconstruite"], "ok": "✓ Parfait. Action ponctuelle et achevée dans le passé.", "err": "✗ C'est une action achevée (passé composé) : a été construite." },
+  { "id": "c4", "inputs": ["c4-1"], "answers": ["etaitsurveille"], "ok": "✓ Correct, l'imparfait de description est conservé.", "err": "✗ L'action exprime un arrière-plan à l'imparfait : était surveillé." },
+  { "id": "c5", "inputs": ["c5-1"], "answers": ["onteteinterceptes"], "ok": "✓ Excellent. Accord au masculin pluriel avec \"les courriels\".", "err": "✗ Masculin pluriel au passé composé : ont été interceptés." },
+  { "id": "c6", "inputs": ["c6-1"], "answers": ["avaienteteprevenus"], "ok": "✓ Magnifique ! Plus-que-parfait passif au masculin pluriel.", "err": "✗ Le plus-que-parfait actif devient un plus-que-parfait passif : avaient été prévenus." }
 ];
 
 function verifyA() { verifyFill('A', aData); }
@@ -942,11 +942,11 @@ function checkQCM(itemId, letter, isCorrect, btn) {
 
 // ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
 const eChecks = [
-  { "id": "e1", "keys": [["ce livre"], ["a ete ecrit"], ["par"], ["auteur"]], "correct": "Ce livre a été écrit par un auteur célèbre.", "hint": "Utilisez le passé composé pour une action historique achevée et la préposition \"par\"." },
-  { "id": "e2", "keys": [["professeur"], ["est respecte"], ["de tous"]], "correct": "Notre professeur est respecté de tous.", "hint": "En français, utilisez la voix passive au présent avec la préposition \"de\" pour exprimer ce sentiment." },
-  { "id": "e3", "keys": [["documents"], ["seront verifies"], ["par"]], "correct": "Les documents seront vérifiés par l'avocat demain.", "hint": "Utilisez le futur simple de l'auxiliaire être et accordez le participe au masculin pluriel." },
-  { "id": "e4", "keys": [["piece"], ["etait entouree"], ["policiers"]], "correct": "Quand je suis entré, la pièce était entourée par des policiers.", "hint": "\"Être entouré\" s'accorde au féminin singulier avec la pièce. L'imparfait sert de description." },
-  { "id": "e5", "keys": [["on"], ["a pas repondu"], ["lettre"]], "correct": "On n'a pas répondu à cette lettre.", "hint": "Piège ! On ne peut pas faire de passif avec le verbe \"répondre\". Utilisez le pronom actif \"on\"." }
+  { "id": "e1", "keys": [["celivre"], ["aeteecrit"], ["par"], ["auteur"]], "correct": "Ce livre a été écrit par un auteur célèbre.", "hint": "Utilisez le passé composé pour une action historique achevée et la préposition \"par\"." },
+  { "id": "e2", "keys": [["professeur"], ["estrespecte"], ["detous"]], "correct": "Notre professeur est respecté de tous.", "hint": "En français, utilisez la voix passive au présent avec la préposition \"de\" pour exprimer ce sentiment." },
+  { "id": "e3", "keys": [["documents"], ["serontverifies"], ["par"]], "correct": "Les documents seront vérifiés par l'avocat demain.", "hint": "Utilisez le futur simple de l'auxiliaire être et accordez le participe au masculin pluriel." },
+  { "id": "e4", "keys": [["piece"], ["etaitentouree"], ["policiers"]], "correct": "Quand je suis entré, la pièce était entourée par des policiers.", "hint": "\"Être entouré\" s'accorde au féminin singulier avec la pièce. L'imparfait sert de description." },
+  { "id": "e5", "keys": [["on"], ["apasrepondu"], ["lettre"]], "correct": "On n'a pas répondu à cette lettre.", "hint": "Piège ! On ne peut pas faire de passif avec le verbe \"répondre\". Utilisez le pronom actif \"on\"." }
 ];
 function verifyE() {
   let score = 0;
