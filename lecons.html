@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toutes les leçons · Français avec Charles</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex, follow">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.65;position:relative;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(235,133,9,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(15,108,176,.06) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.container{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+/* ===== CHARGEMENT ===== */
+.loading-screen{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:900;}
+.loading-screen.hidden{display:none;}
+.loading-screen p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ink-faint);text-align:center;}
+.arbre-attente{position:relative;width:124px;aspect-ratio:597/418;margin:0 auto 22px;}
+.arbre-attente i,.arbre-attente u{position:absolute;inset:0;display:block;
+  -webkit-mask:url(assets/arbre.webp) no-repeat center/contain;
+          mask:url(assets/arbre.webp) no-repeat center/contain;}
+.arbre-attente i{background-color:var(--ink);opacity:.14;}
+.arbre-attente u{background-color:var(--cobalt);animation:arbre-monte 2.8s ease-in-out infinite;}
+@keyframes arbre-monte{0%{clip-path:inset(100% 0 0 0);opacity:1;}65%{clip-path:inset(0 0 0 0);opacity:1;}100%{clip-path:inset(0 0 0 0);opacity:0;}}
+@media(prefers-reduced-motion:reduce){.arbre-attente u{animation:none;clip-path:inset(45% 0 0 0);}}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:500;background:rgba(250,241,225,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
+.nav-brand em{color:var(--burgundy);font-style:italic;}
+.nav-right{display:flex;align-items:center;gap:18px;}
+.nav-level{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--paper);background:var(--burgundy);padding:4px 12px;}
+.nav-back{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);text-decoration:none;transition:color .2s;}
+.nav-back:hover{color:var(--cobalt);}
+
+/* ===== HERO ===== */
+.hero{padding:64px 0 40px;position:relative;}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.eyebrow-line{width:32px;height:1px;background:var(--cobalt);}
+.eyebrow-text{font-family:'Golos Text',sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--cobalt);}
+h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,68px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:14px;}
+h1 em{color:var(--cobalt);font-style:italic;}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:19px;color:var(--ink-soft);max-width:620px;}
+
+/* ===== BARRE DE FILTRES =====
+   Collante sous la nav : avec une trentaine de leçons, on filtre encore
+   après avoir descendu la page. Le fond est opaque, sinon les cartes
+   defilent en transparence derriere les pastilles. */
+.filterbar{position:sticky;top:57px;z-index:400;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:26px;}
+.filter-group{display:flex;align-items:center;gap:8px;}
+.filter-group + .filter-group{margin-top:10px;}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:0;}
+.filter-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);width:74px;flex-shrink:0;}
+.filter-pill{font-family:'Golos Text',sans-serif;font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .2s,border-color .2s,color .2s;display:inline-flex;align-items:center;gap:7px;}
+.filter-pill:hover{border-color:var(--ochre);color:var(--ochre-deep);}
+.filter-pill.active{background:var(--burgundy);border-color:var(--burgundy);color:var(--paper);}
+/* La couleur du niveau se porte en pastille, jamais en fond de texte :
+   --n-a1 (cobalt vif) et --n-b2 (orange) ne tiennent pas le contraste. */
+.pill-dot{width:9px;height:9px;flex-shrink:0;background:var(--band,var(--line-strong));}
+.filter-count{font-family:'Golos Text',sans-serif;font-size:11px;color:var(--ink-faint);margin-left:auto;white-space:nowrap;}
+.search-wrap{position:relative;flex:1;min-width:180px;max-width:280px;}
+.search-input{width:100%;font-family:'Golos Text',sans-serif;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:20px;padding:6px 30px 6px 14px;transition:border-color .2s;}
+.search-input:focus{outline:none;border-color:var(--cobalt);}
+.search-input::placeholder{color:var(--ink-faint);}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--ink-faint);font-size:16px;line-height:1;cursor:pointer;padding:0 2px;display:none;}
+.search-wrap.filled .search-clear{display:block;}
+.search-clear:hover{color:var(--rouge);}
+
+/* ===== FAMILLES ===== */
+.catalogue{padding:44px 0 80px;}
+.famille{margin-bottom:48px;}
+.famille.hidden{display:none;}
+.famille-header{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line-strong);margin-bottom:20px;}
+.famille-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27px;letter-spacing:-.02em;color:var(--ink);}
+.famille-ru{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--ink-faint);}
+.famille-count{font-family:'Golos Text',sans-serif;font-size:11px;color:var(--ink-faint);margin-left:auto;white-space:nowrap;}
+
+.lecon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;}
+.lecon-card{position:relative;display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);padding:16px 20px 16px 30px;text-decoration:none;color:var(--ink);transition:background .2s,border-color .2s;}
+.lecon-card.hidden{display:none;}
+.lecon-card:hover{background:var(--paper-warm);border-color:var(--line-strong);}
+.lecon-band{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--band,var(--n-a1));transition:width .2s;}
+.lecon-card:hover .lecon-band{width:13px;}
+.lecon-info{flex:1;min-width:0;}
+.lecon-title{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;line-height:1.3;}
+.lecon-ru{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--ink-faint);margin-top:3px;}
+.lecon-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.lecon-lvl{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);}
+.lecon-state{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;white-space:nowrap;}
+.state-done{color:var(--vert-deep);background:rgba(107,138,16,.1);}
+.state-new{color:var(--cobalt-deep);background:rgba(15,108,176,.08);}
+.state-locked{color:var(--ink-soft);background:var(--paper-deep);}
+/* Terminée : la carte se retire vers le fond, elle n'a plus rien à demander. */
+.lecon-card.done{background:rgba(107,138,16,.028);}
+.lecon-card.done .lecon-title{color:var(--ink-soft);}
+/* Verrouillée : le trait pointillé et la bande grise disent l'indisponibilité.
+   Un simple opacity:.42 faisait tomber le titre à 2,7:1 — illisible. */
+.lecon-card.locked{background:transparent;border-style:dashed;pointer-events:none;}
+.lecon-card.locked .lecon-band{background:var(--line-strong);}
+.lecon-card.locked .lecon-title{color:var(--ink-faint);font-weight:400;}
+.lecon-card.locked .lecon-ru{color:var(--ink-faint);}
+
+.empty{border-top:1px solid var(--line);padding-top:24px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--ink-faint);}
+.empty.hidden{display:none;}
+.empty button{font-family:'Golos Text',sans-serif;font-size:12px;color:var(--cobalt);background:none;border:none;border-bottom:1px solid var(--cobalt);cursor:pointer;padding:0;margin-left:6px;}
+
+footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-index:1;}
+.footer-sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--ochre);}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+@media(max-width:768px){
+  .container{padding:0 20px;}
+  /* Empilées, les trois rangées de filtres montaient à 312px : collante, la
+     barre aurait mangé plus d'un tiers de l'écran. Elle défile donc avec la
+     page, et chaque rangée de pastilles glisse horizontalement sur une ligne. */
+  .filterbar{position:static;padding:12px 0;}
+  .filter-group{flex-direction:column;align-items:stretch;gap:5px;}
+  .filter-label{width:auto;}
+  .filter-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+  .filter-pills::-webkit-scrollbar{display:none;}
+  .filter-pill{flex-shrink:0;}
+  .filter-count{margin-left:0;}
+  .search-wrap{max-width:none;}
+  .lecon-grid{grid-template-columns:1fr;}
+  .famille-count{width:100%;margin-left:0;}
+  .famille-header{flex-wrap:wrap;gap:8px;}
+}
+
+</style>
+</head>
+<body>
+<div class="horizon"></div>
+
+<div class="loading-screen" id="loading-screen">
+  <div>
+    <div class="arbre-attente" aria-hidden="true"><i></i><u></u></div>
+    <p>Chargement… · Загрузка…</p>
+  </div>
+</div>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+      <div class="nav-right">
+        <span class="nav-level" id="nav-level">—</span>
+        <a href="dashboard.html" class="nav-back">← Mon espace</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow reveal"><span class="eyebrow-line"></span><span class="eyebrow-text">Catalogue · Каталог</span></div>
+    <h1 class="reveal">Toutes les <em>leçons.</em></h1>
+    <p class="hero-subtitle reveal">Rangées par famille de notions, pas seulement par niveau : on peut suivre le programme, ou reprendre une notion d'un bout à l'autre. · Уроки сгруппированы по темам, а не только по уровням.</p>
+  </div>
+</section>
+
+<div class="filterbar">
+  <div class="container">
+    <div class="filter-group">
+      <span class="filter-label">Niveau</span>
+      <div class="filter-pills" id="level-filters"></div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Notion</span>
+      <div class="filter-pills" id="cat-filters"></div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Recherche</span>
+      <div class="search-wrap" id="search-wrap">
+        <input type="search" class="search-input" id="search" placeholder="Un mot du titre…" aria-label="Rechercher une leçon">
+        <button class="search-clear" id="search-clear" aria-label="Effacer la recherche">×</button>
+      </div>
+      <span class="filter-count" id="filter-count"></span>
+    </div>
+  </div>
+</div>
+
+<main class="catalogue">
+  <div class="container">
+    <div id="familles"></div>
+    <div class="empty hidden" id="empty">
+      Aucune leçon ne correspond. · Ничего не найдено.
+      <button id="reset-filters">Tout afficher</button>
+    </div>
+  </div>
+</main>
+
+<footer><div class="footer-sig">Français avec Charles</div></footer>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { LEVEL_ORDER, CATEGORIES, CATEGORY_ORDER, getProgressId, loadLessons } from './js/lessons-meta.js';
+
+const app  = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", authDomain:"francais-avec-charles.firebaseapp.com", projectId:"francais-avec-charles", storageBucket:"francais-avec-charles.firebasestorage.app", messagingSenderId:"782000189020", appId:"1:782000189020:web:910e722b7e4f2524778099" });
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+let LESSONS = [], PROGRESS = {}, LEVEL_IDX = 0;
+const filters = { level: 'all', cat: 'all', q: '' };
+
+/* Recherche insensible aux accents et à la casse, côté français comme russe. */
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+function categoryOf(lesson) {
+  return CATEGORIES[lesson.category] ? lesson.category : 'syntaxe';
+}
+
+function buildFilters() {
+  const levels = document.getElementById('level-filters');
+  levels.innerHTML = `<button class="filter-pill active" data-level="all">Tous</button>` +
+    LEVEL_ORDER.map(l => `<button class="filter-pill" data-level="${l}"><span class="pill-dot" style="--band:var(--n-${l.toLowerCase()})"></span>${l}</button>`).join('');
+
+  const cats = document.getElementById('cat-filters');
+  cats.innerHTML = `<button class="filter-pill active" data-cat="all">Toutes</button>` +
+    CATEGORY_ORDER.map(c => `<button class="filter-pill" data-cat="${c}">${CATEGORIES[c].fr}</button>`).join('');
+
+  levels.querySelectorAll('.filter-pill').forEach(b => b.addEventListener('click', () => {
+    filters.level = b.dataset.level;
+    levels.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  cats.querySelectorAll('.filter-pill').forEach(b => b.addEventListener('click', () => {
+    filters.cat = b.dataset.cat;
+    cats.querySelectorAll('.filter-pill').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+}
+
+/* Les cartes sont écrites une fois puis masquées/affichées : filtrer ne
+   reconstruit pas le DOM, donc pas de scintillement à chaque clic. */
+function buildCatalogue() {
+  const host = document.getElementById('familles');
+  host.innerHTML = CATEGORY_ORDER.map(cat => {
+    const list = LESSONS.filter(l => categoryOf(l) === cat);
+    if (!list.length) return '';
+    const cards = list.map(lesson => {
+      const prog   = PROGRESS[getProgressId(lesson)];
+      const done   = !!prog?.completed;
+      const locked = LEVEL_ORDER.indexOf(lesson.level) > LEVEL_IDX;
+      const lvl    = (lesson.level || 'A1').toLowerCase();
+      const state  = locked ? `<span class="lecon-state state-locked">Verrouillé</span>`
+                   : done   ? `<span class="lecon-state state-done">✓${prog.score != null ? ' ' + prog.score + ' %' : ''}</span>`
+                            : `<span class="lecon-state state-new">Nouveau</span>`;
+      const tag = locked ? 'span' : 'a';
+      const href = locked ? '' : ` href="${lesson.file_path}"`;
+      return `<${tag}${href} class="lecon-card${done ? ' done' : ''}${locked ? ' locked' : ''}"
+          data-level="${lesson.level}" data-cat="${cat}"
+          data-search="${norm(lesson.title_fr + ' ' + (lesson.title_ru || ''))}">
+        <span class="lecon-band" style="--band:var(--n-${lvl})"></span>
+        <span class="lecon-info">
+          <span class="lecon-title">${lesson.title_fr}</span>
+          <span class="lecon-ru">${lesson.title_ru || ''}</span>
+        </span>
+        <span class="lecon-side">
+          <span class="lecon-lvl">${lesson.level}</span>
+          ${state}
+        </span>
+      </${tag}>`;
+    }).join('');
+    const doneCount = list.filter(l => PROGRESS[getProgressId(l)]?.completed).length;
+    return `<section class="famille reveal" data-cat="${cat}">
+      <div class="famille-header">
+        <h2 class="famille-title">${CATEGORIES[cat].fr}</h2>
+        <span class="famille-ru">${CATEGORIES[cat].ru}</span>
+        <span class="famille-count" data-role="count">${doneCount} / ${list.length} terminées</span>
+      </div>
+      <div class="lecon-grid">${cards}</div>
+    </section>`;
+  }).join('');
+}
+
+function apply() {
+  let shown = 0;
+  document.querySelectorAll('.famille').forEach(fam => {
+    let visibleInFam = 0;
+    fam.querySelectorAll('.lecon-card').forEach(card => {
+      const okLevel = filters.level === 'all' || card.dataset.level === filters.level;
+      const okCat   = filters.cat   === 'all' || card.dataset.cat   === filters.cat;
+      const okQuery = !filters.q || card.dataset.search.includes(filters.q);
+      const ok = okLevel && okCat && okQuery;
+      card.classList.toggle('hidden', !ok);
+      if (ok) visibleInFam++;
+    });
+    fam.classList.toggle('hidden', visibleInFam === 0);
+    shown += visibleInFam;
+  });
+  document.getElementById('empty').classList.toggle('hidden', shown > 0);
+  const label = shown === 0 ? 'aucune leçon'
+              : shown === 1 ? '1 leçon affichée'
+              : `${shown} leçons affichées`;
+  document.getElementById('filter-count').textContent = label;
+}
+
+function resetFilters() {
+  filters.level = 'all'; filters.cat = 'all'; filters.q = '';
+  document.getElementById('search').value = '';
+  document.getElementById('search-wrap').classList.remove('filled');
+  document.querySelectorAll('#level-filters .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.level === 'all'));
+  document.querySelectorAll('#cat-filters .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  apply();
+}
+
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  filters.q = norm(search.value.trim());
+  document.getElementById('search-wrap').classList.toggle('filled', search.value.length > 0);
+  apply();
+});
+document.getElementById('search-clear').addEventListener('click', () => {
+  search.value = ''; filters.q = '';
+  document.getElementById('search-wrap').classList.remove('filled');
+  apply(); search.focus();
+});
+document.getElementById('reset-filters').addEventListener('click', resetFilters);
+
+/* Le niveau et la notion peuvent arriver par l'URL : le dashboard renvoie
+   ici avec ?notion=conjugaison quand on clique sur une famille. */
+function readUrlFilters() {
+  const p = new URLSearchParams(location.search);
+  const lvl = (p.get('niveau') || '').toUpperCase();
+  const cat = p.get('notion');
+  if (LEVEL_ORDER.includes(lvl)) {
+    filters.level = lvl;
+    document.querySelectorAll('#level-filters .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.level === lvl));
+  }
+  if (CATEGORIES[cat]) {
+    filters.cat = cat;
+    document.querySelectorAll('#cat-filters .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  try {
+    const [profileSnap, progressSnap, lessons] = await Promise.all([
+      getDoc(doc(db, 'profiles', user.uid)),
+      getDocs(collection(db, 'users', user.uid, 'progress')),
+      loadLessons(getDocs, collection, db),
+    ]);
+    const profile = profileSnap.exists() ? profileSnap.data() : {};
+    const level = profile.level || 'A1';
+    LEVEL_IDX = Math.max(0, LEVEL_ORDER.indexOf(level));
+    document.getElementById('nav-level').textContent = level;
+    progressSnap.forEach(d => { PROGRESS[d.id] = d.data(); });
+    LESSONS = lessons;
+
+    buildFilters();
+    buildCatalogue();
+    readUrlFilters();
+    apply();
+  } catch (e) {
+    console.error('Chargement du catalogue :', e);
+    document.getElementById('familles').innerHTML =
+      `<p class="empty">Les leçons n'ont pas pu être chargées. Rechargez la page. · Не удалось загрузить уроки.</p>`;
+  }
+  document.getElementById('loading-screen').classList.add('hidden');
+  document.querySelectorAll('.reveal').forEach((el, i) => setTimeout(() => el.classList.add('visible'), i * 60));
+});
+</script>
+</body>
+</html>

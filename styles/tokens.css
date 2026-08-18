@@ -31,6 +31,7 @@
   --turquoise:    #7fcdd9;
   --vert-acide:   #b4d806;
   --vert:         #6b8a10;   /* version assombrie, pour le texte */
+  --vert-deep:    #4f6a0c;   /* texte sur fond teinte olive : 5,6:1 la ou --vert tombe a 3,1:1 */
   --orange:       #eb8509;   /* JAMAIS de texte dessus : 2,6:1 max */
   --orange-deep:  #c4770f;
   --rouge:        #b3261e;   /* erreurs uniquement */

@@ -324,52 +324,42 @@
   .level-connector.done { background: var(--olive); opacity: 0.4; }
 
   .lessons-section { padding: 48px 0 80px; }
+
+  /* ===== BLOC DE REPRISE =====
+     Trois cartes au plus, une décision par carte. La bande de gauche porte
+     le niveau, comme sur les cartes du catalogue et de la boîte à outils :
+     le niveau se voit avant d'être lu. */
+  .reprise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: 14px; }
+  .reprise-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); padding: 22px 24px 20px 34px; text-decoration: none; color: var(--ink); transition: background .2s, border-color .2s, transform .2s; }
+  .reprise-card:hover { background: var(--paper-warm); border-color: var(--line-strong); transform: translateY(-2px); }
+  .reprise-band { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--band, var(--n-a1)); transition: width .2s; }
+  .reprise-card:hover .reprise-band { width: 13px; }
+  .reprise-role { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--cobalt); margin-bottom: 12px; }
+  .reprise-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 23px; line-height: 1.22; letter-spacing: -.01em; }
+  .reprise-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--ink-faint); margin-top: 4px; }
+  .reprise-meta { font-family: 'Golos Text', sans-serif; font-size: 11px; color: var(--ink-faint); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .reprise-meta b { font-weight: 700; color: var(--ink-soft); }
+  .reprise-card-empty { cursor: default; }
+  .reprise-card-empty:hover { background: var(--paper); border-color: var(--line); transform: none; }
+  .reprise-card-empty .reprise-role { color: var(--olive); }
+
+  /* ===== ACCÈS AU CATALOGUE ===== */
+  .catalogue-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .catalogue-link { text-decoration: none; color: var(--ink); }
+  .catalogue-link-main { font-family: 'Cormorant Garamond', serif; font-size: 21px; color: var(--cobalt); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .catalogue-link-main::after { content: ' →'; }
+  .catalogue-link:hover .catalogue-link-main { border-bottom-color: var(--cobalt); }
+  .catalogue-link-ru { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+  .notion-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .notion-link { font-family: 'Golos Text', sans-serif; font-size: 12px; color: var(--ink-soft); text-decoration: none; border: 1px solid var(--line); border-radius: 20px; padding: 6px 13px; display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s, color .2s; }
+  .notion-link:hover { border-color: var(--ochre); color: var(--ochre-deep); }
+  .notion-link-count { font-size: 11px; color: var(--ink-faint); }
+
   h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px,3.5vw,40px); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px; }
   h2 em { color: var(--burgundy); font-style: italic; }
   .section-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--ink-faint); margin-bottom: 40px; }
 
-  .level-block { margin-bottom: 56px; }
-  .level-block-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .level-tag { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 5px 14px; }
-  .level-tag.active { background: var(--burgundy); color: var(--paper); }
-  .level-tag.locked { background: var(--paper-deep); color: var(--ink-faint); }
-  .level-tag.done { background: rgba(107,138,16,0.12); color: var(--olive); }
-  .level-block-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; color: var(--ink); }
-  .level-block-title em { color: var(--burgundy); font-style: italic; }
-  .level-block-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--ink-faint); margin-left: auto; }
 
-  .lessons-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; border: 1px solid var(--line); }
-  .lessons-grid::-webkit-scrollbar { display: none; }
-  .lesson-card { min-width: 33.333%; flex-shrink: 0; background: var(--paper); padding: 28px; position: relative; transition: background 0.2s, transform 0.2s; text-decoration: none; color: var(--ink); display: block; scroll-snap-align: start; border-right: 1px solid var(--line); }
-  .lesson-card:last-child { border-right: none; }
-  .carousel-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-  .carousel-dots { display: flex; gap: 6px; align-items: center; }
-  .carousel-dot { width: 6px; height: 6px; background: var(--line); border: none; cursor: pointer; padding: 0; transition: background 0.2s, width 0.2s; flex-shrink: 0; }
-  .carousel-dot.active { background: var(--burgundy); width: 16px; }
-  .carousel-arrows { display: flex; gap: 6px; }
-  .carousel-btn { font-family: 'Cormorant Garamond', serif; font-size: 16px; width: 34px; height: 34px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
-  .carousel-btn:hover:not(:disabled) { background: var(--burgundy); color: var(--paper); border-color: var(--burgundy); }
-  .carousel-btn:disabled { opacity: 0.22; cursor: not-allowed; }
-  .lesson-card.available:hover { background: var(--paper-warm); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(20,16,14,0.07); z-index: 2; position: relative; }
-  .lesson-card.available::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--burgundy); transition: height 0.3s ease; }
-  .lesson-card.available:hover::before { height: 100%; }
-  .lesson-card.completed { background: rgba(107,138,16,0.04); }
-  .lesson-card.completed::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--olive); opacity: 0.5; }
-  .lesson-card.locked { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
-  .lesson-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-  .lesson-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 36px; color: var(--ink); opacity: 0.15; line-height: 1; }
-  .lesson-status { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; }
-  .status-done { color: var(--olive); background: rgba(107,138,16,0.1); }
-  .status-new { color: var(--burgundy); background: rgba(15,108,176,0.08); }
-  .lesson-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 18px; letter-spacing: -0.01em; margin-bottom: 6px; }
-  .lesson-card h3 em { color: var(--burgundy); font-style: italic; }
-  .lesson-card-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--ink-faint); }
-  .lesson-score { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .score-label { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
-  .score-bar-wrap { flex: 1; height: 3px; background: var(--paper-deep); }
-  .score-bar { height: 100%; background: var(--olive); }
-  .score-val { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; color: var(--olive); }
-  .coming-soon { border: 1px dashed rgba(20,16,14,0.2); padding: 32px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--ink-faint); font-size: 18px; }
 
   /* MOT DU JOUR */
   .wotd-section { padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -502,8 +492,7 @@
     .stats-row { grid-template-columns: 1fr 1fr; }
     .stat-card { padding: 18px 16px; }
     .stat-value { font-size: 30px; }
-    .lesson-card { min-width: 85%; }
-    .nav-student, .level-block-ru { display: none; }
+    .nav-student { display: none; }
     .wotd-card { grid-template-columns: 1fr; }
     .hw-grid { grid-template-columns: 1fr; }
     .wotd-eyebrow { flex-wrap: wrap; gap: 6px; }
@@ -555,17 +544,6 @@
 .level-connector.lvl-a2{background:var(--n-a2);}
 .level-connector.lvl-b1{background:var(--n-b1);}
 .level-connector.lvl-b2{background:var(--n-b2);}
-.level-tag.lvl-a1{background:#0f6cb0;color:var(--paper);}
-.level-tag.lvl-a2{background:var(--n-a2);color:var(--ink);}
-.level-tag.lvl-b1{background:var(--n-b1);color:var(--ink);}
-.level-tag.lvl-b2{background:var(--n-b2);color:var(--ink);}
-.level-tag.lvl-c1{background:var(--n-c1);color:var(--paper);}
-.level-block{border-left:4px solid var(--line);}
-.level-block.lvl-a1{border-left-color:var(--n-a1);}
-.level-block.lvl-a2{border-left-color:var(--n-a2);}
-.level-block.lvl-b1{border-left-color:var(--n-b1);}
-.level-block.lvl-b2{border-left-color:var(--n-b2);}
-.level-block.lvl-c1{border-left-color:var(--n-c1);}
 
 /* un chiffre heros au lieu de cinq cartes egales */
 .figure{display:flex;align-items:flex-end;gap:18px;margin-top:34px;}
@@ -715,7 +693,17 @@
 
       <div class="sidebar-divider"></div>
 
-      <div class="sidebar-section-label">Toutes les leçons · Все уроки</div>
+      <a href="lecons.html" class="sidebar-tool" title="Catalogue des leçons">
+        <span class="sidebar-tool-icon">☰</span>
+        <span class="sidebar-tool-text">
+          <span class="sidebar-tool-label">Catalogue des leçons</span>
+          <span class="sidebar-tool-sub">Все уроки по темам</span>
+        </span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section-label">Accès rapide · Быстрый доступ</div>
       <div class="sidebar-level-tabs">
         <button class="sidebar-tab active" data-level="all">Tout</button>
         <button class="sidebar-tab" data-level="A1">A1</button>
@@ -822,9 +810,17 @@
     <section class="lessons-section">
       <div class="container">
         <div class="section-header reveal"><span class="section-label">Leçons · Уроки</span></div>
-        <h2 class="reveal">Vos <em>leçons.</em></h2>
-        <p class="section-subtitle reveal">Celles de votre niveau sont ouvertes. Les suivantes arrivent quand vous serez prêt. · Уроки вашего уровня открыты. Следующие появятся, когда вы будете готовы.</p>
-        <div id="lessons-container"></div>
+        <h2 class="reveal">On <em>reprend ?</em></h2>
+        <p class="section-subtitle reveal">Trois pistes plutôt qu'un catalogue : la suite du programme, et ce qui mérite un second passage. · Три предложения вместо длинного списка.</p>
+        <div class="reprise-grid reveal" id="reprise-grid"></div>
+
+        <div class="catalogue-cta reveal">
+          <a href="lecons.html" class="catalogue-link">
+            <span class="catalogue-link-main">Toutes les leçons <span id="catalogue-count"></span></span>
+            <span class="catalogue-link-ru">Все уроки — по темам и уровням</span>
+          </a>
+          <div class="notion-links" id="notion-links"></div>
+        </div>
       </div>
     </section>
 
@@ -855,6 +851,7 @@
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
   import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
   import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+  import { LEVEL_ORDER, LEVELS_META, CATEGORIES, CATEGORY_ORDER, getProgressId, loadLessons, pickReprise } from './js/lessons-meta.js';
 
   const firebaseConfig = {
     apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -873,53 +870,8 @@
   let _streakExo  = null;
   let _streakDone = false;
 
-  const LEVELS_META = {
-    A1: { name: 'Débutant',      ru: 'Начальный' },
-    A2: { name: 'Élémentaire',   ru: 'Элементарный' },
-    B1: { name: 'Intermédiaire', ru: 'Средний' },
-    B2: { name: 'Avancé',        ru: 'Продвинутый' },
-    C1: { name: 'Autonome',      ru: 'Свободное владение' },
-  };
-  const LEVEL_ORDER = ['A1','A2','B1','B2','C1'];
-
-  const PROGRESS_ID_MAP = {
-    'lessons/a1-articles-definis-indefinis.html': 'a1-articles-definis-indefinis',
-    'lessons/a1-01.html': 'a1-present',
-    'lessons/a1-cod-coi-bases.html': 'a1-cod-coi-bases',
-    'lessons/a1-groupe-nominal.html': 'a1-groupe-nominal',
-    'lessons/a2-01.html': 'a2-pc-avance',
-    'lessons/a2-02.html': 'a2-imparfait',
-    'lessons/a2-03.html': 'a2-futur-proche',
-    'lessons/a2-futur-simple.html': 'a2-futur-simple',
-    'lessons/b1-01.html': 'b1-passe-simple',
-    'lessons/b1-02.html': 'b1-accord-adjectifs',
-    'lessons/b1-03.html': 'b1-transitifs-intransitifs',
-    'lessons/b1-subjonctif.html': 'b1-subjonctif',
-    'lessons/b2-01.html': 'b2-subjonctif-passe',
-    'lessons/b2-02.html': 'b2-futur-anterieur',
-    'lessons/tools-vocabulaire-travail.html': 'b1-vocab-travail',
-    'lessons/b1-conditionnel-present.html': 'b1-conditionnel-present',
-    'lessons/b1-plus-que-parfait.html': 'b1-plus-que-parfait',
-    'lessons/b2-voix-passive.html': 'b2-voix-passive',
-    'lessons/b2-conditionnel-passe.html': 'b2-conditionnel-passe',
-    'lessons/b2-articles.html': 'b2-articles',
-    'lessons/a2-pronom-y.html': 'a2-pronom-y',
-    'lessons/a2-pronoms-toniques.html': 'a2-pronoms-toniques',
-    'lessons/c1-subjonctif-imparfait-pqp.html': 'c1-subjonctif-imparfait-pqp',
-    'lessons/b2-pronoms-relatifs-composes.html': 'b2-pronoms-relatifs-composes',
-    'lessons/c1-inversion-stylistique.html': 'c1-inversion-stylistique',
-    'lessons/b1-pronoms-relatifs-simples.html': 'b1-pronoms-relatifs-simples',
-    'lessons/c1-phrase-complexe.html': 'c1-phrase-complexe',
-    'lessons/b1-discours-indirect-present.html': 'b1-discours-indirect-present',
-    'lessons/a1-imperatif-present.html': 'a1-imperatif-present',
-    'lessons/a1-verbes-pronominaux.html': 'a1-verbes-pronominaux',
-    'lessons/a2-superlatif.html': 'a2-superlatif',
-    'lessons/b1-concordance-des-temps.html': 'b1-concordance-des-temps',
-    'lessons/c1-discours-rapporte-modalisation.html': 'c1-discours-rapporte-modalisation',
-  };
-  function getProgressId(lesson) {
-    return PROGRESS_ID_MAP[lesson.file_path] || lesson.id;
-  }
+  // LEVEL_ORDER, LEVELS_META, PROGRESS_ID_MAP et getProgressId vivent
+  // desormais dans js/lessons-meta.js, partages avec lecons.html.
 
   onAuthStateChanged(auth, async user => {
     if (!user) { window.location.href = 'login.html'; return; }
@@ -932,10 +884,7 @@
 
     updateDoc(doc(db, 'profiles', user.uid), { lastLoginAt: serverTimestamp() }).catch(() => {});
 
-    const lessonsSnap = await getDocs(collection(db, 'lessons'));
-    const lessons = [];
-    lessonsSnap.forEach(d => { const data = { id: d.id, ...d.data() }; if (!data.file_path?.includes('/tools-')) lessons.push(data); });
-    lessons.sort((a,b) => a.order_num - b.order_num);
+    const lessons = await loadLessons(getDocs, collection, db);
 
     const progressSnap = await getDocs(collection(db, 'users', user.uid, 'progress'));
     const progressMap = {};
@@ -1270,45 +1219,6 @@
   }
   // ——— END STREAK ———
 
-  function makeCarousel(track) {
-    const cards = track.querySelectorAll('.lesson-card');
-    if (cards.length <= 3) return null;
-    const nav = document.createElement('div'); nav.className = 'carousel-nav';
-    const dots = document.createElement('div'); dots.className = 'carousel-dots';
-    const arrows = document.createElement('div'); arrows.className = 'carousel-arrows';
-    const prevBtn = document.createElement('button'); prevBtn.className = 'carousel-btn'; prevBtn.innerHTML = '←'; prevBtn.disabled = true;
-    const nextBtn = document.createElement('button'); nextBtn.className = 'carousel-btn'; nextBtn.innerHTML = '→';
-    let currentIdx = 0;
-    const total = cards.length;
-    for (let i = 0; i < total; i++) {
-      const dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.addEventListener('click', () => scrollTo(i));
-      dots.appendChild(dot);
-    }
-    function getCardWidth() { return cards[0]?.offsetWidth || track.clientWidth / 3; }
-    function updateUI(idx) {
-      prevBtn.disabled = idx === 0; nextBtn.disabled = idx >= total - 3;
-      dots.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-    }
-    function scrollTo(idx) {
-      currentIdx = Math.max(0, Math.min(idx, total - 1));
-      track.scrollTo({ left: currentIdx * getCardWidth(), behavior: 'smooth' });
-      updateUI(currentIdx);
-    }
-    function onScroll() {
-      const idx = Math.round(track.scrollLeft / (getCardWidth() || 1));
-      if (idx !== currentIdx) { currentIdx = idx; updateUI(idx); }
-    }
-    prevBtn.addEventListener('click', () => scrollTo(currentIdx - 1));
-    nextBtn.addEventListener('click', () => scrollTo(currentIdx + 1));
-    track.addEventListener('scroll', onScroll, { passive: true });
-    arrows.appendChild(prevBtn); arrows.appendChild(nextBtn);
-    nav.appendChild(dots); nav.appendChild(arrows);
-    return nav;
-  }
-
-  // ——— SIDEBAR LESSONS ———
   function renderSidebarLessons(lessons, progressMap) {
     let activeFilter = 'all';
 
@@ -1486,43 +1396,49 @@
       } catch(e) { console.warn('roleplays stats:', e); }
     })();
 
-    // Leçons du niveau
-    const container = document.getElementById('lessons-container');
-    container.innerHTML = '';
-    LEVEL_ORDER.forEach((lvl, i) => {
-      const isAccessible = i <= levelIdx;
-      const isDoneLevel  = i < levelIdx;
-      const lvlLessons   = lessons.filter(l => l.level === lvl);
-      const lvlCls = 'lvl-' + lvl.toLowerCase();
-      const block = document.createElement('div');
-      block.className = 'level-block reveal' + (isAccessible ? ' ' + lvlCls : '');
-      const tagClass = isDoneLevel ? 'done' : isAccessible ? 'active' : 'locked';
-      const tagLabel = isDoneLevel ? 'Complété' : isAccessible ? 'En cours · Текущий' : 'Verrouillé · Заблокировано';
-      block.innerHTML = `<div class="level-block-header"><span class="level-tag ${isAccessible ? lvlCls : ''} ${tagClass}">${lvl}</span><span class="level-block-title">${LEVELS_META[lvl].name} — <em>${LEVELS_META[lvl].ru}</em></span><span class="level-block-ru">${tagLabel}</span></div>`;
+    // ===== BLOC DE REPRISE =====
+    // Le dashboard ne liste plus le catalogue : il propose une décision.
+    // Le catalogue complet vit sur lecons.html. Le choix des cartes est dans
+    // js/lessons-meta.js (pickReprise), pour être testable hors navigateur.
+    const isDone = l => !!progressMap[getProgressId(l)]?.completed;
+    // Firestore n'enregistre que les leçons terminées ; une leçon commencée
+    // ne se voit que par sa sauvegarde locale (même origine, même navigateur).
+    const isStarted = l => {
+      try { return !!localStorage.getItem('lesson_progress_' + getProgressId(l)); }
+      catch(e) { return false; }
+    };
+    const cartes = pickReprise(lessons, progressMap, level, isStarted);
 
-      if (!isAccessible) {
-        block.innerHTML += `<div class="coming-soon">Ce niveau se débloque après ${LEVEL_ORDER[i-1]}.<br><span style="font-size:14px;">Уровень откроется после ${LEVEL_ORDER[i-1]}.</span></div>`;
-      } else if (lvlLessons.length === 0) {
-        block.innerHTML += `<div class="coming-soon">Les leçons arrivent bientôt · Уроки скоро появятся</div>`;
-      } else {
-        const grid = document.createElement('div'); grid.className = 'lessons-grid';
-        lvlLessons.forEach((lesson, j) => {
-          const prog = progressMap[getProgressId(lesson)];
-          const isCompleted = prog?.completed;
-          const card = document.createElement('a');
-          card.className = `lesson-card ${isCompleted ? 'completed' : 'available'}`;
-          card.href = lesson.file_path;
-          const scoreHTML = isCompleted && prog.score != null
-            ? `<div class="lesson-score"><span class="score-label">Score</span><div class="score-bar-wrap"><div class="score-bar" style="width:${prog.score}%"></div></div><span class="score-val">${prog.score}%</span></div>` : '';
-          card.innerHTML = `<div class="lesson-card-top"><span class="lesson-num">0${j+1}</span><span class="lesson-status ${isCompleted ? 'status-done' : 'status-new'}">${isCompleted ? 'Complété' : 'Nouveau · Новый'}</span></div><h3>${lesson.title_fr}</h3><div class="lesson-card-ru">${lesson.title_ru}</div>${scoreHTML}`;
-          grid.appendChild(card);
-        });
-        block.appendChild(grid);
-        const carouselNav = makeCarousel(grid);
-        if (carouselNav) block.appendChild(carouselNav);
-      }
-      container.appendChild(block);
-    });
+    const grid = document.getElementById('reprise-grid');
+    if (cartes.length === 0) {
+      // Tout est fait : on ne fabrique pas une carte vide pour meubler.
+      grid.innerHTML = `<div class="reprise-card reprise-card-empty">
+        <span class="reprise-band" style="--band:var(--n-${level.toLowerCase()})"></span>
+        <span class="reprise-role">Niveau ${level} terminé · Уровень пройден</span>
+        <span class="reprise-title">Tout est fait à votre niveau.</span>
+        <span class="reprise-ru">Charles vous ouvrira la suite. · Шарль откроет следующий уровень.</span>
+      </div>`;
+    } else {
+      grid.innerHTML = cartes.map(({ lesson, role, roleRu, note }) => `
+        <a href="${lesson.file_path}" class="reprise-card">
+          <span class="reprise-band" style="--band:var(--n-${lesson.level.toLowerCase()})"></span>
+          <span class="reprise-role">${role} · ${roleRu}</span>
+          <span class="reprise-title">${lesson.title_fr}</span>
+          <span class="reprise-ru">${lesson.title_ru || ''}</span>
+          <span class="reprise-meta"><b>${lesson.level}</b> · ${note}</span>
+        </a>`).join('');
+    }
+
+    // Raccourcis par notion, avec l'avancement de chacune.
+    const totalDone = lessons.filter(isDone).length;
+    document.getElementById('catalogue-count').textContent = `(${totalDone} / ${lessons.length})`;
+    document.getElementById('notion-links').innerHTML = CATEGORY_ORDER.map(cat => {
+      const list = lessons.filter(l => (CATEGORIES[l.category] ? l.category : 'syntaxe') === cat);
+      if (!list.length) return '';
+      return `<a href="lecons.html?notion=${cat}" class="notion-link">
+        ${CATEGORIES[cat].fr}<span class="notion-link-count">${list.filter(isDone).length}/${list.length}</span>
+      </a>`;
+    }).join('');
 
     setTimeout(() => {
       document.querySelectorAll('.reveal').forEach((el, i) => {
