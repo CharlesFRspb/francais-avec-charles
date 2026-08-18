@@ -29,6 +29,18 @@ export const CATEGORIES = {
 
 export const CATEGORY_ORDER = ['conjugaison', 'pronoms', 'groupe-nominal', 'syntaxe'];
 
+/* Libellés bilingues de l'interface. Le site affiche systématiquement
+   « français · русский » ; les regrouper ici evite qu'une page en oublie un. */
+export const UI = {
+  tous:       { fr: 'Tous',       ru: 'Все' },
+  toutes:     { fr: 'Toutes',     ru: 'Все' },
+  niveau:     { fr: 'Niveau',     ru: 'Уровень' },
+  notion:     { fr: 'Notion',     ru: 'Тема' },
+  recherche:  { fr: 'Recherche',  ru: 'Поиск' },
+  nouveau:    { fr: 'Nouveau',    ru: 'Новый' },
+  verrouille: { fr: 'Verrouillé', ru: 'Закрыто' },
+};
+
 /* La progression est classée par identifiant pédagogique, pas par ID de
    document : `users/{uid}/progress/{progress_id}`. Le lien se fait sur
    file_path, seul champ stable quand un doc Firestore est renommé. */
@@ -105,19 +117,19 @@ export function pickReprise(lessons, progressMap, level, isStarted = () => false
   const duNiveau = ouvertes.filter(l => l.level === level);
 
   const cartes = [], pris = new Set();
-  const prendre = (lesson, role, roleRu, note) => {
+  const prendre = (lesson, role, roleRu, note, noteRu) => {
     if (!lesson || pris.has(lesson.file_path)) return;
     pris.add(lesson.file_path);
-    cartes.push({ lesson, role, roleRu, note });
+    cartes.push({ lesson, role, roleRu, note, noteRu });
   };
 
   // 1. Une leçon ouverte et laissée en plan passe avant tout le reste.
   prendre(ouvertes.find(l => isStarted(l) && !isDone(l)),
-          'Reprendre', 'Продолжить', 'Vous l’aviez commencée');
+          'Reprendre', 'Продолжить', 'Vous l’aviez commencée', 'Вы её начали');
 
   // 2. La suite du programme, au niveau courant.
   prendre(duNiveau.find(l => !isDone(l)),
-          'La suite', 'Дальше', 'Prochaine leçon de votre niveau');
+          'La suite', 'Дальше', 'Prochaine leçon de votre niveau', 'Следующий урок вашего уровня');
 
   // 3. Ce qui mérite un second passage : le score le plus bas sous 80 %,
   //    sinon une leçon d'un niveau déjà franchi jamais ouverte.
@@ -125,10 +137,11 @@ export function pickReprise(lessons, progressMap, level, isStarted = () => false
     .filter(l => isDone(l) && (scoreOf(l) ?? 100) < 80)
     .sort((a, b) => scoreOf(a) - scoreOf(b));
   if (faibles.length) {
-    prendre(faibles[0], 'À consolider', 'Повторить', `Score de ${scoreOf(faibles[0])} % la première fois`);
+    prendre(faibles[0], 'À consolider', 'Повторить',
+            `Score de ${scoreOf(faibles[0])} % la première fois`, `${scoreOf(faibles[0])} % с первого раза`);
   } else {
     prendre(ouvertes.find(l => LEVEL_ORDER.indexOf(l.level) < levelIdx && !isDone(l)),
-            'À rattraper', 'Наверстать', 'Jamais ouverte, d’un niveau déjà acquis');
+            'À rattraper', 'Наверстать', 'Jamais ouverte, d’un niveau déjà acquis', 'Не открывался, уровень уже пройден');
   }
   return cartes;
 }

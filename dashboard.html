@@ -339,6 +339,7 @@
   .reprise-ru { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--ink-faint); margin-top: 4px; }
   .reprise-meta { font-family: 'Golos Text', sans-serif; font-size: 11px; color: var(--ink-faint); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
   .reprise-meta b { font-weight: 700; color: var(--ink-soft); }
+  .reprise-meta i { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; margin-top: 2px; }
   .reprise-card-empty { cursor: default; }
   .reprise-card-empty:hover { background: var(--paper); border-color: var(--line); transform: none; }
   .reprise-card-empty .reprise-role { color: var(--olive); }
@@ -353,6 +354,8 @@
   .notion-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .notion-link { font-family: 'Golos Text', sans-serif; font-size: 12px; color: var(--ink-soft); text-decoration: none; border: 1px solid var(--line); border-radius: 20px; padding: 6px 13px; display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s, color .2s; }
   .notion-link:hover { border-color: var(--ochre); color: var(--ochre-deep); }
+  .notion-link-text i { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; color: var(--ink-faint); line-height: 1.2; }
+  .notion-link { align-items: center; line-height: 1.25; }
   .notion-link-count { font-size: 11px; color: var(--ink-faint); }
 
   h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px,3.5vw,40px); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px; }
@@ -1419,13 +1422,13 @@
         <span class="reprise-ru">Charles vous ouvrira la suite. · Шарль откроет следующий уровень.</span>
       </div>`;
     } else {
-      grid.innerHTML = cartes.map(({ lesson, role, roleRu, note }) => `
+      grid.innerHTML = cartes.map(({ lesson, role, roleRu, note, noteRu }) => `
         <a href="${lesson.file_path}" class="reprise-card">
           <span class="reprise-band" style="--band:var(--n-${lesson.level.toLowerCase()})"></span>
           <span class="reprise-role">${role} · ${roleRu}</span>
           <span class="reprise-title">${lesson.title_fr}</span>
           <span class="reprise-ru">${lesson.title_ru || ''}</span>
-          <span class="reprise-meta"><b>${lesson.level}</b> · ${note}</span>
+          <span class="reprise-meta"><b>${lesson.level}</b> · ${note}<i>${noteRu}</i></span>
         </a>`).join('');
     }
 
@@ -1436,7 +1439,8 @@
       const list = lessons.filter(l => (CATEGORIES[l.category] ? l.category : 'syntaxe') === cat);
       if (!list.length) return '';
       return `<a href="lecons.html?notion=${cat}" class="notion-link">
-        ${CATEGORIES[cat].fr}<span class="notion-link-count">${list.filter(isDone).length}/${list.length}</span>
+        <span class="notion-link-text">${CATEGORIES[cat].fr}<i>${CATEGORIES[cat].ru}</i></span>
+        <span class="notion-link-count">${list.filter(isDone).length}/${list.length}</span>
       </a>`;
     }).join('');
 

@@ -59,7 +59,18 @@ h1 em{color:var(--cobalt);font-style:italic;}
 .filter-group{display:flex;align-items:center;gap:8px;}
 .filter-group + .filter-group{margin-top:10px;}
 .filter-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;min-width:0;}
-.filter-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);width:74px;flex-shrink:0;}
+.filter-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);width:92px;flex-shrink:0;line-height:1.35;}
+.filter-label i{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;text-transform:none;letter-spacing:0;}
+/* Le russe se met sous le francais dans la pastille : cote a cote, les
+   pastilles devenaient trop longues pour tenir sur un rang. Il lui faut son
+   propre conteneur en colonne — un <i> pose directement dans la pastille
+   devient un element flex et se range A COTE du francais, ecrase. */
+.pill-txt{display:flex;flex-direction:column;align-items:center;line-height:1.2;}
+.pill-txt i{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;opacity:.75;}
+/* Sur la pastille active (creme sur cobalt), le .75 fait tomber le russe a
+   3,47:1 : il reprend son opacite pleine, soit 4,94:1. */
+.filter-pill.active .pill-txt i{opacity:1;}
+.filter-pill{padding:5px 14px;}
 .filter-pill{font-family:'Golos Text',sans-serif;font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .2s,border-color .2s,color .2s;display:inline-flex;align-items:center;gap:7px;}
 .filter-pill:hover{border-color:var(--ochre);color:var(--ochre-deep);}
 .filter-pill.active{background:var(--burgundy);border-color:var(--burgundy);color:var(--paper);}
@@ -173,17 +184,17 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <div class="filterbar">
   <div class="container">
     <div class="filter-group">
-      <span class="filter-label">Niveau</span>
+      <span class="filter-label">Niveau<i>Уровень</i></span>
       <div class="filter-pills" id="level-filters"></div>
     </div>
     <div class="filter-group">
-      <span class="filter-label">Notion</span>
+      <span class="filter-label">Notion<i>Тема</i></span>
       <div class="filter-pills" id="cat-filters"></div>
     </div>
     <div class="filter-group">
-      <span class="filter-label">Recherche</span>
+      <span class="filter-label">Recherche<i>Поиск</i></span>
       <div class="search-wrap" id="search-wrap">
-        <input type="search" class="search-input" id="search" placeholder="Un mot du titre…" aria-label="Rechercher une leçon">
+        <input type="search" class="search-input" id="search" placeholder="Un mot du titre… · Слово из названия…" aria-label="Rechercher une leçon">
         <button class="search-clear" id="search-clear" aria-label="Effacer la recherche">×</button>
       </div>
       <span class="filter-count" id="filter-count"></span>
@@ -196,7 +207,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     <div id="familles"></div>
     <div class="empty hidden" id="empty">
       Aucune leçon ne correspond. · Ничего не найдено.
-      <button id="reset-filters">Tout afficher</button>
+      <button id="reset-filters">Tout afficher · Показать все</button>
     </div>
   </div>
 </main>
@@ -207,7 +218,7 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
-import { LEVEL_ORDER, CATEGORIES, CATEGORY_ORDER, getProgressId, loadLessons } from './js/lessons-meta.js';
+import { LEVEL_ORDER, CATEGORIES, CATEGORY_ORDER, UI, getProgressId, loadLessons } from './js/lessons-meta.js';
 
 const app  = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", authDomain:"francais-avec-charles.firebaseapp.com", projectId:"francais-avec-charles", storageBucket:"francais-avec-charles.firebasestorage.app", messagingSenderId:"782000189020", appId:"1:782000189020:web:910e722b7e4f2524778099" });
 const auth = getAuth(app);
@@ -225,12 +236,12 @@ function categoryOf(lesson) {
 
 function buildFilters() {
   const levels = document.getElementById('level-filters');
-  levels.innerHTML = `<button class="filter-pill active" data-level="all">Tous</button>` +
+  levels.innerHTML = `<button class="filter-pill active" data-level="all"><span class="pill-txt">${UI.tous.fr}<i>${UI.tous.ru}</i></span></button>` +
     LEVEL_ORDER.map(l => `<button class="filter-pill" data-level="${l}"><span class="pill-dot" style="--band:var(--n-${l.toLowerCase()})"></span>${l}</button>`).join('');
 
   const cats = document.getElementById('cat-filters');
-  cats.innerHTML = `<button class="filter-pill active" data-cat="all">Toutes</button>` +
-    CATEGORY_ORDER.map(c => `<button class="filter-pill" data-cat="${c}">${CATEGORIES[c].fr}</button>`).join('');
+  cats.innerHTML = `<button class="filter-pill active" data-cat="all"><span class="pill-txt">${UI.toutes.fr}<i>${UI.toutes.ru}</i></span></button>` +
+    CATEGORY_ORDER.map(c => `<button class="filter-pill" data-cat="${c}"><span class="pill-txt">${CATEGORIES[c].fr}<i>${CATEGORIES[c].ru}</i></span></button>`).join('');
 
   levels.querySelectorAll('.filter-pill').forEach(b => b.addEventListener('click', () => {
     filters.level = b.dataset.level;
@@ -256,9 +267,9 @@ function buildCatalogue() {
       const done   = !!prog?.completed;
       const locked = LEVEL_ORDER.indexOf(lesson.level) > LEVEL_IDX;
       const lvl    = (lesson.level || 'A1').toLowerCase();
-      const state  = locked ? `<span class="lecon-state state-locked">Verrouillé</span>`
+      const state  = locked ? `<span class="lecon-state state-locked">${UI.verrouille.fr} · ${UI.verrouille.ru}</span>`
                    : done   ? `<span class="lecon-state state-done">✓${prog.score != null ? ' ' + prog.score + ' %' : ''}</span>`
-                            : `<span class="lecon-state state-new">Nouveau</span>`;
+                            : `<span class="lecon-state state-new">${UI.nouveau.fr} · ${UI.nouveau.ru}</span>`;
       const tag = locked ? 'span' : 'a';
       const href = locked ? '' : ` href="${lesson.file_path}"`;
       return `<${tag}${href} class="lecon-card${done ? ' done' : ''}${locked ? ' locked' : ''}"
@@ -280,7 +291,7 @@ function buildCatalogue() {
       <div class="famille-header">
         <h2 class="famille-title">${CATEGORIES[cat].fr}</h2>
         <span class="famille-ru">${CATEGORIES[cat].ru}</span>
-        <span class="famille-count" data-role="count">${doneCount} / ${list.length} terminées</span>
+        <span class="famille-count" data-role="count">${doneCount} / ${list.length} terminées · пройдено</span>
       </div>
       <div class="lecon-grid">${cards}</div>
     </section>`;
@@ -303,9 +314,9 @@ function apply() {
     shown += visibleInFam;
   });
   document.getElementById('empty').classList.toggle('hidden', shown > 0);
-  const label = shown === 0 ? 'aucune leçon'
-              : shown === 1 ? '1 leçon affichée'
-              : `${shown} leçons affichées`;
+  const label = shown === 0 ? 'aucune leçon · ничего не найдено'
+              : shown === 1 ? '1 leçon affichée · 1 урок'
+              : `${shown} leçons affichées · ${shown} уроков`;
   document.getElementById('filter-count').textContent = label;
 }
 
