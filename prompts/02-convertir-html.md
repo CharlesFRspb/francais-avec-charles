@@ -314,10 +314,20 @@ Ces étapes sont à faire par Charles ; la conversion seule ne suffit pas à met
 
 1. **Vidéo** — si `VIDEO_YOUTUBE_ID` vaut encore `ID_VIDEO_A_INSERER`, trouver une vidéo
    (requête `RECHERCHE_SUGGEREE` de la fiche) et coller son identifiant dans l'`<iframe>`.
-2. **dashboard.html** — ajouter une entrée dans `PROGRESS_ID_MAP` (~ ligne 690) :
+2. **`js/lessons-meta.js`** — ajouter une entrée dans `PROGRESS_ID_MAP` :
    `'lessons/{progress_id}.html': '{progress_id}',`
-3. **Firestore** — injecter le document `lessons/{id}` (champs `title_fr`, `title_ru`, `level`,
-   `file_path`, `order_num`, `active: true`, `category`) via le pattern REST PowerShell du projet.
-4. **Relecture** — ouvrir la page, faire les 5 exercices, vérifier le score `/27` et la
+   ⚠️ Depuis le 2026-08-18 cette table a quitté `dashboard.html` pour ce module partagé
+   (dashboard + catalogue). Ne plus toucher à dashboard.html pour ça.
+3. **Firestore** — injecter le document `lessons/{id}` — **l'ID du doc doit être le slug du
+   fichier** — avec `title_fr`, `title_ru`, `level`, `file_path`, `order_num`, `active: true`
+   et **`category`**, via le pattern REST PowerShell du projet.
+   `category` vaut obligatoirement l'une de ces valeurs : `conjugaison`, `pronoms`,
+   `groupe-nominal`, `syntaxe` (ou `vocabulaire` pour une leçon `tools-*`). Elle décide de la
+   famille sous laquelle la leçon apparaît dans `lecons.html` ; **si elle manque, la leçon est
+   rangée dans « Syntaxe » sans le moindre avertissement**.
+4. **Audit** — `.\scripts\check-lessons.ps1` : contrôle en lecture seule que l'ID vaut le slug,
+   que le fichier existe, que `category` est valide et que l'entrée `PROGRESS_ID_MAP` est là.
+5. **Relecture** — ouvrir la page, faire les 5 exercices, vérifier le score `/27` et la
    sauvegarde Firebase.
-5. **Déploiement** — `git add` + `commit` + `push` ; GitHub Pages publie en ~1 min.
+6. **Déploiement** — `git add` + `commit` + `push` sur `main` ; GitHub Actions déploie sur
+   Firebase Hosting en ~1-2 min.
