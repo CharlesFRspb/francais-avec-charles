@@ -447,11 +447,11 @@
 <div class="bilingual-block reveal">
   <div class="bilingual-col fr">
     <div class="bilingual-col-label">Alléger la phrase</div>
-    <p>L'inversion nominale est fréquente dans les relatives et les circonstancielles, pour éviter de séparer le verbe de son complément : « le livre <strong>que m'a offert mon frère</strong> » sonne mieux que « que mon frère m'a offert » lorsque le sujet est long.</p>
+    <p>L'inversion nominale est fréquente dans les relatives et les circonstancielles : elle rejette en fin de proposition le groupe le plus lourd, au lieu de laisser le sujet s'intercaler entre le relatif et son verbe. Plus le sujet est long, plus elle s'impose : « le livre <strong>que m'a offert le frère aîné de ma mère</strong> » passe mieux que « que le frère aîné de ma mère m'a offert ». Avec un sujet court, les deux ordres se valent.</p>
   </div>
   <div class="bilingual-col ru">
     <div class="bilingual-col-label">Облегчение фразы</div>
-    <p>Именная инверсия часто встречается в придаточных — определительных и обстоятельственных, — чтобы не отрывать глагол от дополнения : «le livre <strong>que m'a offert mon frère</strong>» звучит легче, чем «que mon frère m'a offert», особенно если подлежащее длинное.</p>
+    <p>Именная инверсия часто встречается в придаточных — определительных и обстоятельственных: она отправляет в конец предложения самую тяжёлую группу, вместо того чтобы вставлять подлежащее между относительным местоимением и глаголом. Чем длиннее подлежащее, тем естественнее инверсия: «le livre <strong>que m'a offert le frère aîné de ma mère</strong>» звучит легче, чем «que le frère aîné de ma mère m'a offert». При коротком подлежащем оба порядка равноценны.</p>
   </div>
 </div>
 
@@ -598,7 +598,7 @@
   <div class="ex-feedback" id="fb-a2"></div>
 </div>
 <div class="exercise-item" id="item-a3">
-  <div class="ex-sentence">À peine <input type="text" class="ex-input" id="a3-1" placeholder="arriver — elle, passé simple…" autocomplete="off"> qu'il se mit à pleuvoir.</div>
+  <div class="ex-sentence">À peine <input type="text" class="ex-input" id="a3-1" placeholder="arriver — elle, passé antérieur…" autocomplete="off"> qu'il se mit à pleuvoir.</div>
   <div class="ex-feedback" id="fb-a3"></div>
 </div>
 <div class="exercise-item" id="item-a4">
@@ -912,13 +912,18 @@ function showBanner(letter, score) {
 }
 
 // ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+// Une reponse attendue peut etre une chaine unique ou un tableau de formes
+// egalement correctes (ex. passe anterieur ou plus-que-parfait apres "a peine").
+function matches(expected, given) {
+  return Array.isArray(expected) ? expected.includes(given) : expected === given;
+}
 function verifyFill(letter, data) {
   let score = 0;
   data.forEach(item => {
-    const allOk = item.inputs.every((inp, i) => norm(document.getElementById(inp).value) === item.answers[i]);
+    const allOk = item.inputs.every((inp, i) => matches(item.answers[i], norm(document.getElementById(inp).value)));
     if (allOk) score++;
     item.inputs.forEach((inp, i) => {
-      markInput(inp, norm(document.getElementById(inp).value) === item.answers[i]);
+      markInput(inp, matches(item.answers[i], norm(document.getElementById(inp).value)));
     });
     setFeedback(item.id, allOk, allOk ? item.ok : item.err);
   });
@@ -937,9 +942,9 @@ const aData = [
   { id:'a2', inputs:['a2-1'], answers:["atelle"],
     ok:"✓ <em>a</em> + <em>elle</em> → <em>-t-</em> obligatoire. · a + elle → нужно -t-.",
     err:"✗ On écrit <span class='fb-correct-form'>a-t-elle</span>. · sans doute a-t-elle raison." },
-  { id:'a3', inputs:['a3-1'], answers:["arrivatelle"],
-    ok:"✓ <em>à peine</em> déclenche l'inversion. · à peine требует инверсии.",
-    err:"✗ Forme attendue : <span class='fb-correct-form'>arriva-t-elle</span>. · à peine arriva-t-elle." },
+  { id:'a3', inputs:['a3-1'], answers:[["futellearrivee","etaitellearrivee"]],
+    ok:"✓ <em>à peine</em> + temps composé inversé. · à peine + инвертированное сложное время.",
+    err:"✗ <em>à peine</em> marque l'antériorité immédiate : <span class='fb-correct-form'>fut-elle arrivée</span> (ou <em>était-elle arrivée</em>). · à peine fut-elle arrivée." },
   { id:'a4', inputs:['a4-1'], answers:["parlaitil"],
     ok:"✓ Pas de <em>-t-</em> : le verbe finit déjà par <em>-t</em>. · Глагол уже на -t.",
     err:"✗ Simple trait d'union : <span class='fb-correct-form'>parlait-il</span>. · ainsi parlait-il." },
@@ -1044,17 +1049,17 @@ const eChecks = [
     correct:"« Je refuse », répondit Marie.",
     hint:"Incise → inversion obligatoire. · Ремарка → обязательная инверсия." },
   { id:'e3',
-    keys:[["surlatable"],["vase"]],
+    keys:[["surlatable"],["tronaitunvase","setrouvaitunvase","sedressaitunvase","reposaitunvase"]],
     correct:"Sur la table trônait un vase de cristal.",
     hint:"Circonstanciel en tête + verbe de position → inversion nominale. · Именная инверсия." },
   { id:'e4',
-    keys:[["apeine"],["entre"]],
+    keys:[["apeine"],["etaitilentre","futilentre"],["telephone"]],
     correct:"À peine était-il entré que le téléphone sonna.",
     hint:"<em>à peine</em> déclenche l'inversion. · à peine требует инверсии." },
   { id:'e5',
-    keys:[["offert"],["frere"]],
+    keys:[["livre"],["maoffertmonfrere","madonnemonfrere"]],
     correct:"Voici le livre que m'a offert mon frère.",
-    hint:"Relative : inversion nominale pour alléger. · Именная инверсия в придаточном." }
+    hint:"Relative : c'est l'inversion qui est demandée ici — l'ordre canonique reste correct par ailleurs. · Здесь требуется инверсия; обычный порядок сам по себе не ошибка." }
 ];
 function verifyE() {
   let score = 0;
