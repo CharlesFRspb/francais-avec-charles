@@ -26,6 +26,18 @@ service cloud.firestore {
           .affectedKeys().hasOnly(['lastLoginAt', 'wotd', 'suggested_lesson', 'daily_streak', 'daily_exercise']);
     }
 
+    // Historique des devoirs envoyés à un étudiant
+    match /profiles/{uid}/homework_history/{entryId} {
+      allow read: if isOwner(uid) || isTeacher() || isAdmin();
+      allow write: if isTeacher() || isAdmin();
+    }
+
+    // Journal des séances : ce qui a été fait avec l'étudiant
+    match /profiles/{uid}/session_log/{entryId} {
+      allow read: if isOwner(uid) || isTeacher() || isAdmin();
+      allow write: if isTeacher() || isAdmin();
+    }
+
     // Leçons — lecture publique pour tout utilisateur connecté
     match /lessons/{lessonId} {
       allow read: if request.auth != null;

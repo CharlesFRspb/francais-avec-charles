@@ -99,11 +99,19 @@ exports.setHomework = onRequest({ cors: true }, async (req, res) => {
   if (!uid) return res.status(400).json({ error: "UID manquant." });
 
   try {
+    const now = FieldValue.serverTimestamp();
     await db.collection("profiles").doc(uid).update({
       homework: homework || "",
       objective: objective || "",
-      homework_date: FieldValue.serverTimestamp()
+      homework_date: now
     });
+    if ((homework || "").trim() || (objective || "").trim()) {
+      await db.collection("profiles").doc(uid).collection("homework_history").add({
+        homework: homework || "",
+        objective: objective || "",
+        created_at: now
+      });
+    }
     res.json({ message: "Devoir envoyé." });
   } catch (e) {
     res.status(500).json({ error: e.message });
@@ -158,6 +166,10 @@ exports.deleteStudent = onRequest({ cors: true }, async (req, res) => {
 
   try {
     await getAuth().deleteUser(uid);
+    const historySnap = await db.collection("profiles").doc(uid).collection("homework_history").get();
+    await Promise.all(historySnap.docs.map(d => d.ref.delete()));
+    const sessionSnap = await db.collection("profiles").doc(uid).collection("session_log").get();
+    await Promise.all(sessionSnap.docs.map(d => d.ref.delete()));
     await db.collection("profiles").doc(uid).delete();
     await db.collection("teacher_notes").doc(uid).delete();
     res.json({ message: "Compte supprimé." });
@@ -464,6 +476,9 @@ exports.chatPrive = onRequest(async (req, res) => {
     return res.status(400).json({ error: "messages manquant" });
   }
 
+  // mistral-large-latest gère nativement le texte et les images
+  // (capabilities.vision = true). Pixtral a été retiré du catalogue Mistral :
+  // plus aucun identifiant "pixtral-*" n'existe, d'où l'absence de branche.
   const payload = JSON.stringify({
     model: "mistral-large-latest",
     temperature: 0.7,
@@ -474,7 +489,7 @@ exports.chatPrive = onRequest(async (req, res) => {
     hostname: "api.mistral.ai",
     path: "/v1/chat/completions",
     method: "POST",
-    timeout: 25000,
+    timeout: 50000,
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${process.env.MISTRAL_KEY}`

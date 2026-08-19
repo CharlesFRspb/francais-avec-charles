@@ -240,7 +240,7 @@
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, updateDoc, getDocs, collection } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
@@ -455,6 +455,22 @@ async function loadStudents() {
               </div>
               <div class="form-msg" id="hw-msg-${s.uid}"></div>
               <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
+                <div class="detail-block-title">Ce qui a été fait · Что пройдено</div>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <input type="date" class="level-select" id="session-date-${s.uid}" style="flex:0 0 140px;">
+                </div>
+                <textarea id="session-text-${s.uid}" placeholder="Ex : passé composé, exercices p. 42, conversation sur les voyages…" style="min-height:56px;margin-top:8px;"></textarea>
+                <div class="detail-actions">
+                  <button class="btn btn-primary btn-sm" data-action="add-session" data-uid="${s.uid}">Ajouter</button>
+                </div>
+                <div class="form-msg" id="session-msg-${s.uid}"></div>
+                <div id="session-list-${s.uid}" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-faint);margin-top:10px;">Chargement… · Загрузка…</div>
+              </div>
+              <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
+                <div class="detail-block-title">Historique des devoirs · История заданий</div>
+                <div id="hw-history-${s.uid}" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-faint);margin-top:6px;">Chargement… · Загрузка…</div>
+              </div>
+              <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
                 <div class="detail-block-title">Suggérer des leçons · Рекомендовать <span style="font-weight:400;color:var(--ink-faint);font-size:9px;">(max 3)</span></div>
                 <div id="suggestions-list-${s.uid}" style="margin:8px 0;display:flex;flex-direction:column;gap:6px;"></div>
                 <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
@@ -503,6 +519,8 @@ async function loadStudents() {
         if (action === 'delete-student')    deleteStudent(uid, actionBtn.dataset.name);
         if (action === 'suggest-lesson')    suggestLesson(uid);
         if (action === 'remove-suggestion') removeSuggestion(uid, parseInt(actionBtn.dataset.idx));
+        if (action === 'add-session')       addSession(uid);
+        if (action === 'delete-session')    deleteSession(uid, actionBtn.dataset.entry);
         return;
       }
       const mainEl = e.target.closest('.student-main');
@@ -512,7 +530,7 @@ async function loadStudents() {
         const opening = !detail.classList.contains('open');
         detail.classList.toggle('open');
         document.getElementById('chev-' + uid).classList.toggle('open');
-        if (opening) loadFeedback(uid);
+        if (opening) { loadFeedback(uid); loadHomeworkHistory(uid); loadSessions(uid); }
       }
     });
 
@@ -549,6 +567,104 @@ async function loadFeedback(uid) {
     }).join('');
   } catch(e) {
     el.textContent = 'Le chargement a échoué. · Не удалось загрузить.';
+  }
+}
+
+async function loadHomeworkHistory(uid) {
+  const el = document.getElementById('hw-history-' + uid);
+  if (!el || el.dataset.loaded) return;
+  el.dataset.loaded = '1';
+  try {
+    const snap = await getDocs(collection(db, 'profiles', uid, 'homework_history'));
+    if (snap.empty) {
+      el.textContent = 'Aucun devoir envoyé pour l\'instant.';
+      return;
+    }
+    const entries = [];
+    snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+    entries.sort((a, b) => {
+      const ta = a.created_at?.seconds || 0;
+      const tb = b.created_at?.seconds || 0;
+      return tb - ta;
+    });
+    el.innerHTML = entries.map(e => {
+      const date = e.created_at?.toDate
+        ? e.created_at.toDate().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+        : '';
+      return `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);">
+        <div style="font-family:'Golos Text',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--bleu);margin-bottom:3px;">${date}</div>
+        ${e.homework ? `<div style="font-size:14px;color:var(--ink)">${e.homework}</div>` : ''}
+        ${e.objective ? `<div style="font-size:12px;color:var(--ink-faint);margin-top:2px;">Objectif : ${e.objective}</div>` : ''}
+      </div>`;
+    }).join('');
+  } catch(e) {
+    el.textContent = 'Le chargement a échoué. · Не удалось загрузить.';
+  }
+}
+
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+async function loadSessions(uid) {
+  const dateEl = document.getElementById('session-date-' + uid);
+  if (dateEl && !dateEl.value) dateEl.value = todayISO();
+  const el = document.getElementById('session-list-' + uid);
+  if (!el) return;
+  try {
+    const snap = await getDocs(collection(db, 'profiles', uid, 'session_log'));
+    if (snap.empty) {
+      el.textContent = 'Rien de noté pour l\'instant.';
+      return;
+    }
+    const entries = [];
+    snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+    entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    el.innerHTML = entries.map(e => {
+      const date = e.date
+        ? new Date(e.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
+        : '';
+      return `<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);">
+        <div style="flex:1;">
+          <div style="font-family:'Golos Text',sans-serif;font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--olive);margin-bottom:3px;">${date}</div>
+          <div style="font-size:14px;color:var(--ink)">${e.content || ''}</div>
+        </div>
+        <button class="btn btn-danger btn-sm" data-action="delete-session" data-uid="${uid}" data-entry="${e.id}" style="padding:3px 10px;line-height:1;">×</button>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    el.textContent = 'Le chargement a échoué. · Не удалось загрузить.';
+  }
+}
+
+async function addSession(uid) {
+  const dateEl = document.getElementById('session-date-' + uid);
+  const textEl = document.getElementById('session-text-' + uid);
+  const content = textEl.value.trim();
+  if (!content) { showMsg('session-msg-' + uid, 'Écrivez ce qui a été fait.', false); return; }
+  try {
+    await addDoc(collection(db, 'profiles', uid, 'session_log'), {
+      date: dateEl.value || todayISO(),
+      content,
+      created_at: serverTimestamp()
+    });
+    textEl.value = '';
+    dateEl.value = todayISO();
+    showMsg('session-msg-' + uid, 'Ajouté ✓', true);
+    await loadSessions(uid);
+  } catch(e) {
+    showMsg('session-msg-' + uid, 'Erreur : ' + e.message, false);
+  }
+}
+
+async function deleteSession(uid, entryId) {
+  if (!confirm('Supprimer cette entrée ?')) return;
+  try {
+    await deleteDoc(doc(db, 'profiles', uid, 'session_log', entryId));
+    await loadSessions(uid);
+  } catch(e) {
+    showMsg('session-msg-' + uid, 'Erreur : ' + e.message, false);
   }
 }
 
