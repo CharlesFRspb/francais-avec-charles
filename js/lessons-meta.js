@@ -73,6 +73,7 @@ export const PROGRESS_ID_MAP = {
   'lessons/b2-conditionnel-passe.html': 'b2-conditionnel-passe',
   'lessons/b2-pronoms-relatifs-composes.html': 'b2-pronoms-relatifs-composes',
   'lessons/b2-voix-passive.html': 'b2-voix-passive',
+  'lessons/b2-accord-participe-passe-complexe.html': 'b2-accord-participe-passe-complexe',
   'lessons/c1-discours-rapporte-modalisation.html': 'c1-discours-rapporte-modalisation',
   'lessons/c1-inversion-stylistique.html': 'c1-inversion-stylistique',
   'lessons/c1-phrase-complexe.html': 'c1-phrase-complexe',
