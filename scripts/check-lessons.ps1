@@ -71,6 +71,18 @@ foreach ($d in $docs) {
     Write-Host ("  ! {0} : active n'est pas true (la lecon reste pourtant visible : aucun filtre sur ce champ)" -f $id) -ForegroundColor Yellow
   }
 
+  # 6. La lecon est branchee sur js/lesson-sync.js (progression synchronisee).
+  #    Sans cet appel elle n enregistre plus rien : depuis la migration du
+  #    2026-08-22, saveProgressToFirebase est definie par le module partage
+  #    et non plus par la page.
+  $chemin = if ($fp) { Join-Path $root $fp.Replace("/", "\") } else { $null }
+  if ($chemin -and (Test-Path $chemin)) {
+    $html = Get-Content $chemin -Raw -Encoding UTF8
+    if ($html -notmatch "initLessonSync") {
+      Probleme $id "n appelle pas initLessonSync - relancer: node scripts/add-lesson-sync.js --apply"; $ok = $false
+    }
+  }
+
   if ($ok) { Write-Host ("  OK {0}" -f $id) -ForegroundColor DarkGray }
 }
 

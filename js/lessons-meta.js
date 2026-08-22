@@ -147,3 +147,35 @@ export function pickReprise(lessons, progressMap, level, isStarted = () => false
   }
   return cartes;
 }
+
+/* ============================================================
+   Modèle d'oubli.
+
+   Écrit par js/lesson-sync.js à chaque complétion, encore lu par
+   personne : ces dates se remplissent dès maintenant pour que la
+   révision espacée trouve un historique le jour où elle sera branchée
+   sur la troisième carte de reprise.
+
+   Palier initial selon le score, puis doublement à chaque révision
+   réussie, plafonné à 120 jours. Ce n'est pas SM-2 : quelques lignes
+   captent l'essentiel de l'effet, sans table de facteurs à régler.
+   Fonctions pures, testables en node comme pickReprise.
+   ============================================================ */
+
+const PALIERS = [
+  { min: 90, jours: 21 },
+  { min: 80, jours: 14 },
+  { min: 70, jours:  7 },
+  { min:  0, jours:  3 },
+];
+
+export function nextReviewAt(score, reviews = 0, from = new Date()) {
+  const base = PALIERS.find(p => score >= p.min).jours;
+  const d = new Date(from);
+  d.setDate(d.getDate() + Math.min(base * Math.pow(2, reviews), 120));
+  return d.toISOString().slice(0, 10);
+}
+
+export function isDue(entry, today = new Date().toISOString().slice(0, 10)) {
+  return !!(entry && entry.completed && entry.reviewAt && entry.reviewAt <= today);
+}

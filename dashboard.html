@@ -1404,9 +1404,12 @@
     // Le catalogue complet vit sur lecons.html. Le choix des cartes est dans
     // js/lessons-meta.js (pickReprise), pour être testable hors navigateur.
     const isDone = l => !!progressMap[getProgressId(l)]?.completed;
-    // Firestore n'enregistre que les leçons terminées ; une leçon commencée
-    // ne se voit que par sa sauvegarde locale (même origine, même navigateur).
+    // Une leçon commencée est désormais enregistrée dans Firestore par
+    // js/lesson-sync.js (state: 'started'), donc visible depuis n'importe
+    // quel appareil. La sauvegarde locale reste consultée en second : elle
+    // couvre les brouillons ouverts avant cette bascule.
     const isStarted = l => {
+      if (progressMap[getProgressId(l)]?.state === 'started') return true;
       try { return !!localStorage.getItem('lesson_progress_' + getProgressId(l)); }
       catch(e) { return false; }
     };
