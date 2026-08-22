@@ -78,6 +78,7 @@ export const PROGRESS_ID_MAP = {
   'lessons/c1-inversion-stylistique.html': 'c1-inversion-stylistique',
   'lessons/c1-phrase-complexe.html': 'c1-phrase-complexe',
   'lessons/c1-subjonctif-imparfait-pqp.html': 'c1-subjonctif-imparfait-pqp',
+  'lessons/c1-passe-simple-imparfait-narratif.html': 'c1-passe-simple-imparfait-narratif',
   'lessons/tools-vocabulaire-travail.html': 'b1-vocab-travail',
 };
 

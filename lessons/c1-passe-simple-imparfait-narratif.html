@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le passé simple — emploi approfondi · Français avec Charles</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(235,133,9,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(15,108,176,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 19px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(15,108,176,0.03); }
+    .bilingual-col-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(15,108,176,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 16px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(235,133,9,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-style: italic; }
+    .piege-mark { font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(20,16,14,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(107,138,16,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(179,38,30,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .binary-btn[disabled] { cursor: not-allowed; }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .qcm-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn[disabled] { cursor: not-allowed; opacity: 0.75; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.15); color: var(--olive); font-weight: 600; opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.10); color: var(--rouge); opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); opacity: 1 !important; cursor: not-allowed !important; }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(15,108,176,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(250,241,225,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; color: rgba(250,241,225,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(250,241,225,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(250,241,225,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(15,108,176,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(20,16,14,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Golos Text', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Cormorant Garamond', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(179,38,30,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Golos Text', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  </style>
+<script type="module" src="../scripts/lesson-feedback.js"></script>
+</head>
+<body>
+<div class="horizon"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">C1</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="hero">
+  <div class="hero-ornament">§</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>Le <em>passé simple</em> — emploi approfondi</h1>
+    <p class="hero-subtitle">Чередование passé simple и imparfait: планы повествования</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">C1</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">45 min</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ I. INTRODUCTION ═══ -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">Deux <em>plans</em>, pas deux sens</h2>
+    <p class="section-subtitle reveal">Два плана, а не два значения</p>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Ce que fait le passé simple</div>
+        <p>Le passé simple n'est pas « le passé composé en plus littéraire ». C'est le temps du récit écrit : il présente l'événement comme un bloc achevé, vu de l'extérieur, sans aucun lien avec le moment où l'on parle.</p>
+        <p>L'imparfait, lui, regarde l'action de l'intérieur, sans en montrer ni le début ni la fin.</p>
+        <p>Les deux temps ne se choisissent donc pas l'un contre l'autre selon le sens du verbe, mais selon le <em>plan du récit</em> : ce qui avance, ou ce qui entoure. Le premier plan est au passé simple, l'arrière-plan à l'imparfait.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Что делает passé simple</div>
+        <p>Passé simple — не «более литературный passé composé». Это время письменного повествования: оно подаёт событие как завершённый блок, увиденный снаружи, без всякой связи с моментом речи.</p>
+        <p>Imparfait, напротив, смотрит на действие изнутри, не показывая ни его начала, ни конца.</p>
+        <p>Поэтому выбор между ними зависит не от значения глагола, а от <em>плана повествования</em>: что движет рассказ вперёд, а что его окружает. Первый план — passé simple, фон — imparfait.</p>
+      </div>
+    </div>
+
+    <div class="nota-bene reveal">
+      <div class="nota-bene-label">Nota bene · Важно</div>
+      <p>Le russophone dispose d'un outil qui ressemble beaucoup à cette opposition : l'aspect perfectif et imperfectif. La correspondance fonctionne souvent — <em>постучал</em> donne <em>frappa</em>, <em>стучал</em> donne <em>frappait</em> — et c'est précisément ce qui la rend dangereuse. Elle échoue sur trois points au moins : le français met au passé simple des actions répétées dès qu'elles sont comptées, met à l'imparfait des événements ponctuels quand le récit veut les mettre en relief, et interdit le passé simple à l'oral, ce que l'aspect russe ne prévoit nulle part.</p>
+      <p>У русскоговорящего есть инструмент, очень похожий на это противопоставление, — совершенный и несовершенный вид. Соответствие часто работает, и именно поэтому оно опасно. Оно даёт сбой минимум в трёх точках: французский ставит в passé simple повторяющиеся действия, если они сосчитаны; ставит в imparfait точечные события, когда повествование хочет их выделить; и не допускает passé simple в устной речи, чего русский вид не предусматривает вовсе.</p>
+    </div>
+
+    <div class="example reveal">La nuit <strong>tombait</strong>. Le voyageur <strong>poussa</strong> la porte de l'auberge.
+      <span class="tr">Наступала ночь. Путник толкнул дверь трактира. — описание задаёт фон, действие движет рассказ.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ II. LE SYSTÈME ═══ -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">Le système · Система</span>
+    </div>
+    <h2 class="reveal">Les formes, puis l'<em>opposition</em></h2>
+    <p class="section-subtitle reveal">Сначала формы, затем противопоставление</p>
+
+    <h3 class="reveal">Les quatre séries</h3>
+
+    <table class="conj-table reveal">
+      <thead>
+        <tr><th>Série</th><th>Infinitif</th><th>3ᵉ sing. / 3ᵉ plur.</th><th>Traduction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>en -a</strong></td><td>chanter</td><td class="form">il <em>chanta</em> / ils <em>chantèrent</em></td><td class="ru-tr">он спел</td></tr>
+        <tr><td><strong>en -i</strong></td><td>prendre, partir</td><td class="form">il <em>prit</em> / ils <em>prirent</em></td><td class="ru-tr">он взял</td></tr>
+        <tr><td><strong>en -u</strong></td><td>mourir, courir</td><td class="form">il <em>mourut</em> / ils <em>moururent</em></td><td class="ru-tr">он умер</td></tr>
+        <tr><td><strong>en -in</strong></td><td>venir, tenir</td><td class="form">il <em>vint</em> / ils <em>vinrent</em></td><td class="ru-tr">он пришёл</td></tr>
+      </tbody>
+    </table>
+
+    <p class="reveal">Formes à mémoriser, que le niveau B1 laisse de côté : <em>il naquit</em>, <em>il vainquit</em>, <em>il s'assit</em>, <em>il plut</em>, <em>ils tinrent</em>, <em>ils vécurent</em>.</p>
+
+    <div class="nota-bene reveal">
+      <div class="nota-bene-label">L'accent change de mode · Циркумфлекс меняет наклонение</div>
+      <p><em>Il vint</em> est un passé simple ; <em>il vînt</em> est un subjonctif imparfait. De même <em>il fut</em> et <em>il fût</em>, <em>il eut</em> et <em>il eût</em>. À l'oral, les deux se prononcent de la même façon : seule l'orthographe distingue le récit de la subordonnée littéraire.</p>
+      <p><em>Il vint</em> — простое прошедшее время; <em>il vînt</em> — сослагательное наклонение прошедшего времени. То же самое с <em>il fut</em> и <em>il fût</em>, <em>il eut</em> и <em>il eût</em>. В устной речи они звучат одинаково: различает их только написание.</p>
+    </div>
+
+    <h3 class="reveal">L'opposition d'aspect, en quatre lignes</h3>
+
+    <table class="conj-table reveal">
+      <thead>
+        <tr><th>Valeur</th><th>Temps</th><th>Exemple</th><th>Traduction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>premier plan</strong></td><td>passé simple</td><td class="form">Il <em>ferma</em> la porte.</td><td class="ru-tr">он закрыл дверь</td></tr>
+        <tr><td><strong>décor</strong></td><td>imparfait</td><td class="form">La nuit <em>tombait</em>.</td><td class="ru-tr">наступала ночь</td></tr>
+        <tr><td><strong>habitude</strong></td><td>imparfait</td><td class="form">Chaque soir, il <em>lisait</em>.</td><td class="ru-tr">каждый вечер он читал</td></tr>
+        <tr><td><strong>répétition comptée</strong></td><td>passé simple</td><td class="form">Trois fois il <em>frappa</em>.</td><td class="ru-tr">трижды он постучал</td></tr>
+      </tbody>
+    </table>
+
+    <div class="formula-visual reveal">
+      <span class="formula-pill main">ce qui avance</span>
+      <span class="formula-op">→</span>
+      <span class="formula-pill accent">passé simple</span>
+      <span class="formula-op">·</span>
+      <span class="formula-pill main">ce qui entoure</span>
+      <span class="formula-op">→</span>
+      <span class="formula-pill secondary">imparfait</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ III. EMPLOIS ═══ -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">III.</span>
+      <span class="section-label">Emplois · Употребление</span>
+    </div>
+    <h2 class="reveal">Quatre <em>configurations</em> de récit</h2>
+    <p class="section-subtitle reveal">Четыре повествовательные конфигурации</p>
+
+    <h3 class="reveal">Cas 1 — Premier plan et arrière-plan · Первый план и фон</h3>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Changer de temps, c'est changer de plan</div>
+        <p>Dans un récit, l'imparfait installe le décor, l'état des lieux, la situation ; le passé simple y fait survenir les événements, l'un après l'autre.</p>
+        <p>Changer de temps, c'est changer de plan, pas changer de sens.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Смена времени — смена плана</div>
+        <p>В повествовании imparfait создаёт декорации, состояние дел, обстановку; passé simple вводит в них события, одно за другим.</p>
+        <p>Смена времени — это смена плана, а не смена значения.</p>
+      </div>
+    </div>
+
+    <div class="formula-visual reveal">
+      <span class="formula-pill secondary">imparfait = décor</span>
+      <span class="formula-op">+</span>
+      <span class="formula-pill accent">passé simple</span>
+      <span class="formula-op">+</span>
+      <span class="formula-pill accent">passé simple</span>
+    </div>
+
+    <div class="example reveal">Le vent <strong>soufflait</strong> sur la lande. Un cavalier <strong>parut</strong>, <strong>descendit</strong> de cheval et <strong>frappa</strong> à la porte.
+      <span class="tr">Ветер дул над пустошью. Появился всадник, спешился и постучал в дверь.</span>
+    </div>
+
+    <h3 class="reveal">Cas 2 — Le passé simple et la durée · Passé simple и длительность</h3>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Long n'est pas ouvert</div>
+        <p>Contrairement à une idée répandue, le passé simple n'est pas réservé aux actions brèves. Il accepte parfaitement une durée, même très longue, à condition que celle-ci soit délimitée : le récit en montre le début et la fin.</p>
+        <p>Avec un complément de durée chiffré, l'imparfait devient impossible.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Долгое не значит открытое</div>
+        <p>Вопреки распространённому мнению, passé simple не ограничен краткими действиями. Он вполне допускает длительность, даже очень большую, при условии, что она ограничена: повествование показывает её начало и конец.</p>
+        <p>При числовом обстоятельстве длительности imparfait становится невозможным.</p>
+      </div>
+    </div>
+
+    <div class="example reveal">Ce souverain <strong>régna</strong> cinquante-quatre ans.
+      <span class="tr">Этот государь правил пятьдесят четыре года.</span>
+    </div>
+    <div class="example reveal">Elle <strong>vécut</strong> vingt ans à Bordeaux, puis regagna Paris.
+      <span class="tr">Она прожила двадцать лет в Бордо, потом вернулась в Париж.</span>
+    </div>
+
+    <h3 class="reveal">Cas 3 — La répétition comptée · Сосчитанное повторение</h3>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Compter, c'est borner</div>
+        <p>Une action répétée va normalement à l'imparfait. Mais dès que le récit compte les occurrences ou en fixe le terme, l'ensemble redevient un bloc et passe au passé simple.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Сосчитать значит ограничить</div>
+        <p>Повторяющееся действие обычно идёт в imparfait. Но как только повествование считает повторения или задаёт им предел, всё снова становится блоком и переходит в passé simple.</p>
+      </div>
+    </div>
+
+    <div class="example reveal">Chaque matin, elle <strong>descendait</strong> au village.
+      <span class="tr">Каждое утро она спускалась в деревню. — несосчитанная привычка.</span>
+    </div>
+    <div class="example reveal">Trois fois elle <strong>descendit</strong> au village, puis renonça.
+      <span class="tr">Трижды она спустилась в деревню, потом отказалась. — сосчитанное повторение.</span>
+    </div>
+
+    <h3 class="reveal">Cas 4 — L'imparfait narratif · Нарративный imparfait</h3>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Un événement mis en relief</div>
+        <p>C'est l'emploi le plus littéraire du chapitre. Un événement ponctuel, qui appellerait le passé simple, est mis à l'imparfait pour être mis en relief : le récit s'arrête sur lui et le donne à voir comme un tableau, ou comme l'aboutissement de ce qui précède.</p>
+        <p>Deux conditions le rendent lisible : un repère temporel précis, et un verbe d'action ponctuelle. La presse et la biographie en font un large usage.</p>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Выделенное событие</div>
+        <p>Это самое литературное употребление всей темы. Точечное событие, которое требовало бы passé simple, ставится в imparfait, чтобы быть выделенным: повествование останавливается на нём и показывает его как картину или как итог предыдущего.</p>
+        <p>Читаемым его делают два условия: точная временная привязка и глагол точечного действия. Пресса и биографии пользуются им широко.</p>
+      </div>
+    </div>
+
+    <div class="example reveal">Le 3 septembre 1939, la France <strong>entrait</strong> en guerre.
+      <span class="tr">3 сентября 1939 года Франция вступала в войну.</span>
+    </div>
+    <div class="example reveal">Deux ans plus tard, il <strong>publiait</strong> son premier roman.
+      <span class="tr">Двумя годами позже он публиковал свой первый роман.</span>
+    </div>
+
+    <div class="nota-bene reveal">
+      <div class="nota-bene-label">Ce n'est pas une variante libre · Это не свободный вариант</div>
+      <p>Hors de ces deux conditions, le même imparfait est lu comme une faute d'aspect. L'imparfait narratif se choisit ; il ne remplace pas le passé simple par commodité.</p>
+      <p>Вне этих двух условий тот же imparfait читается как видовая ошибка. Нарративный imparfait выбирают сознательно; он не заменяет passé simple ради удобства.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IV. PIÈGES ═══ -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal">Quatre <em>calques</em> à désamorcer</h2>
+    <p class="section-subtitle reveal">Четыре кальки, которые нужно обезвредить</p>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Piège 1 — l'aspect russe plaqué sur le temps français</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Il régnait quarante ans.</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Il régna quarante ans.</em></span></div>
+        <div class="piege-rule"><strong>Règle :</strong> un complément de durée chiffré délimite l'action — passé simple, quelle que soit la longueur de la durée.</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Откуда берётся ошибка</div>
+        <p>Русская структура: <em>он правил сорок лет</em> — вид несовершенный, значит imparfait, заключает учащийся.</p>
+        <p>Но во французском языке решает не вид глагола, а наличие границы. Число лет и есть эта граница.</p>
+      </div>
+    </div>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Piège 2 — la répétition mise d'office à l'imparfait</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Trois fois il frappait à la porte, puis il entra.</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Trois fois il frappa à la porte, puis il entra.</em></span></div>
+        <div class="piege-rule"><strong>Règle :</strong> répétition comptée ou close, passé simple ; habitude ouverte, imparfait.</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Откуда берётся ошибка</div>
+        <p>Русская структура: <em>трижды он постучал</em> — повторение не мешает совершенному виду. Но учащийся применяет школьное правило уровня A2: «повторение — значит imparfait».</p>
+        <p>Проверка: если повторения сосчитаны, перед вами один завершённый блок.</p>
+      </div>
+    </div>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Piège 3 — le passé simple hors de son registre</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>— Hier, je dînai chez des amis.</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>— Hier, j'ai dîné chez des amis.</em></span></div>
+        <div class="piege-rule"><strong>Règle :</strong> le passé simple appartient au récit écrit. À l'oral, dans une lettre, dans un message, on emploie le passé composé. Les personnes <em>je</em> et <em>nous</em> sont d'ailleurs évitées même à l'écrit.</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Откуда берётся ошибка</div>
+        <p>Русский язык использует одно и то же прошедшее время везде — и в устной речи, и на письме. Ничто не предупреждает учащегося, что он меняет регистр.</p>
+        <p>Passé simple звучит в разговоре примерно так же, как летописный оборот в бытовой беседе.</p>
+      </div>
+    </div>
+
+    <div class="bilingual-block reveal">
+      <div class="bilingual-col fr">
+        <div class="bilingual-col-label">Piège 4 — l'accent circonflexe pris pour une variante</div>
+        <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Il vînt le lendemain matin.</em></span></div>
+        <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Il vint le lendemain matin.</em></span></div>
+        <div class="piege-rule"><strong>Règle :</strong> l'accent circonflexe fait passer au subjonctif imparfait, qui ne s'emploie qu'en subordonnée. Dans un récit, à la principale, jamais d'accent.</div>
+      </div>
+      <div class="bilingual-col ru">
+        <div class="bilingual-col-label">Откуда берётся ошибка</div>
+        <p>В русском языке нет сослагательного наклонения прошедшего времени, и учащийся читает <em>fût</em>, <em>vînt</em>, <em>eût</em> как просто книжные написания passé simple.</p>
+        <p>Проверка: если перед вами главное предложение, циркумфлекса быть не может.</p>
+      </div>
+    </div>
+
+    <div class="nota-bene reveal">
+      <div class="nota-bene-label">Règle de sécurité · Правило безопасности</div>
+      <p>En cas d'hésitation entre les deux temps, poser la question : est-ce que cela fait avancer l'histoire ? Si l'on peut supprimer la phrase sans que la suite devienne incompréhensible, c'est du décor, donc l'imparfait. Si sa suppression casse la chaîne des événements, c'est le passé simple. Et si le texte n'est pas un récit écrit, la question ne se pose pas : c'est le passé composé.</p>
+      <p>Если колеблетесь между двумя временами, задайте вопрос: продвигает ли это историю вперёд? Если фразу можно убрать и продолжение останется понятным, это фон, то есть imparfait. Если её удаление разрывает цепь событий, нужен passé simple. А если перед вами не письменное повествование, вопрос вообще не стоит: нужен passé composé.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ V. EXERCICES ═══ -->
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">V.</span>
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">À vous de <em>raconter</em></h2>
+    <p class="section-subtitle reveal">Теперь ваша очередь рассказывать</p>
+
+    <div class="exercise-block reveal" id="ex-a">
+      <div class="exercise-header">
+        <span class="exercise-title">A — Les formes du récit · Формы повествования</span>
+        <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Complétez avec la forme attendue. · Вставьте нужную форму.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-a1">
+          <div class="ex-sentence">Le messager <input type="text" class="ex-input" id="a1-1" placeholder="venir — il, passé simple" autocomplete="off"> à la nuit tombée, épuisé par la route.</div>
+          <div class="ex-feedback" id="fb-a1"></div>
+        </div>
+        <div class="exercise-item" id="item-a2">
+          <div class="ex-sentence">Elle <input type="text" class="ex-input" id="a2-1" placeholder="naître — elle, passé simple" autocomplete="off"> dans une petite ville du Sud.</div>
+          <div class="ex-feedback" id="fb-a2"></div>
+        </div>
+        <div class="exercise-item" id="item-a3">
+          <div class="ex-sentence">Ils <input type="text" class="ex-input" id="a3-1" placeholder="mourir — ils, passé simple" autocomplete="off"> tous deux la même année.</div>
+          <div class="ex-feedback" id="fb-a3"></div>
+        </div>
+        <div class="exercise-item" id="item-a4">
+          <div class="ex-sentence">Il <input type="text" class="ex-input" id="a4-1" placeholder="s'asseoir — il, passé simple" autocomplete="off"> près de la fenêtre sans dire un mot.</div>
+          <div class="ex-feedback" id="fb-a4"></div>
+        </div>
+        <div class="exercise-item" id="item-a5">
+          <div class="ex-sentence">Les troupes <input type="text" class="ex-input" id="a5-1" placeholder="vaincre — elles, passé simple" autocomplete="off"> après trois jours de siège.</div>
+          <div class="ex-feedback" id="fb-a5"></div>
+        </div>
+        <div class="exercise-item" id="item-a6">
+          <div class="ex-sentence">Ils <input type="text" class="ex-input" id="a6-1" placeholder="tenir — ils, passé simple" autocomplete="off"> conseil avant de répondre à l'ambassadeur.</div>
+          <div class="ex-feedback" id="fb-a6"></div>
+        </div>
+        <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-a">
+          <div class="score-banner-text" id="banner-a-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-block reveal" id="ex-b">
+      <div class="exercise-header">
+        <span class="exercise-title">B — Choix binaire · Выбор из двух</span>
+        <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la construction correcte. · Выберите правильную конструкцию.</div>
+      <div class="exercise-body">
+        <div class="binary-item" id="item-b1">
+          <div class="binary-sentence"><em>Ce souverain ___ jusqu'en 1715.</em></div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b1', '', false, this)">régnait</button>
+            <button class="binary-btn" onclick="checkBinary('b1', '', true, this)">régna</button>
+          </div>
+          <div class="ex-feedback" id="fb-b1"></div>
+        </div>
+        <div class="binary-item" id="item-b2">
+          <div class="binary-sentence"><em>Dans un message adressé à un ami, on écrit :</em></div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b2', '', true, this)">Hier, je suis allé au marché.</button>
+            <button class="binary-btn" onclick="checkBinary('b2', '', false, this)">Hier, j'allai au marché.</button>
+          </div>
+          <div class="ex-feedback" id="fb-b2"></div>
+        </div>
+        <div class="binary-item" id="item-b3">
+          <div class="binary-sentence"><em>Il ___ le premier à comprendre ce qui se passait.</em></div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b3', '', false, this)">fût</button>
+            <button class="binary-btn" onclick="checkBinary('b3', '', true, this)">fut</button>
+          </div>
+          <div class="ex-feedback" id="fb-b3"></div>
+        </div>
+        <div class="binary-item" id="item-b4">
+          <div class="binary-sentence"><em>Elle lisait quand soudain quelqu'un ___ à la porte.</em></div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b4', '', true, this)">frappa</button>
+            <button class="binary-btn" onclick="checkBinary('b4', '', false, this)">frappait</button>
+          </div>
+          <div class="ex-feedback" id="fb-b4"></div>
+        </div>
+        <div class="binary-item" id="item-b5">
+          <div class="binary-sentence"><em>Pendant que les autres dormaient, il ___ ses affaires et partit.</em></div>
+          <div class="binary-options">
+            <button class="binary-btn" onclick="checkBinary('b5', '', false, this)">rassemblait</button>
+            <button class="binary-btn" onclick="checkBinary('b5', '', true, this)">rassembla</button>
+          </div>
+          <div class="ex-feedback" id="fb-b5"></div>
+        </div>
+        <div class="score-banner" id="banner-b">
+          <div class="score-banner-text" id="banner-b-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-block reveal" id="ex-c">
+      <div class="exercise-header">
+        <span class="exercise-title">C — Premier plan et arrière-plan · Первый план и фон</span>
+        <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+      </div>
+      <div class="exercise-instructions">Choisissez entre passé simple et imparfait, puis écrivez la forme. · Выберите между passé simple и imparfait и напишите форму.</div>
+      <div class="exercise-body">
+        <div class="exercise-item" id="item-c1">
+          <div class="ex-sentence">Ce jour-là, la pluie <input type="text" class="ex-input" id="c1-1" placeholder="tomber — passé simple ou imparfait" autocomplete="off"> sans discontinuer pendant six heures.</div>
+          <div class="ex-feedback" id="fb-c1"></div>
+        </div>
+        <div class="exercise-item" id="item-c2">
+          <div class="ex-sentence">Le ciel <input type="text" class="ex-input" id="c2-1" placeholder="être — passé simple ou imparfait" autocomplete="off"> gris et le vent soufflait lorsqu'il arriva.</div>
+          <div class="ex-feedback" id="fb-c2"></div>
+        </div>
+        <div class="exercise-item" id="item-c3">
+          <div class="ex-sentence">Trois fois il <input type="text" class="ex-input" id="c3-1" placeholder="frapper — passé simple ou imparfait" autocomplete="off"> à la porte, puis il entra.</div>
+          <div class="ex-feedback" id="fb-c3"></div>
+        </div>
+        <div class="exercise-item" id="item-c4">
+          <div class="ex-sentence">Ce roi <input type="text" class="ex-input" id="c4-1" placeholder="régner — passé simple ou imparfait" autocomplete="off"> cinquante-quatre ans.</div>
+          <div class="ex-feedback" id="fb-c4"></div>
+        </div>
+        <div class="exercise-item" id="item-c5">
+          <div class="ex-sentence">Chaque matin, elle <input type="text" class="ex-input" id="c5-1" placeholder="descendre — passé simple ou imparfait" autocomplete="off"> au village chercher le pain.</div>
+          <div class="ex-feedback" id="fb-c5"></div>
+        </div>
+        <div class="exercise-item" id="item-c6">
+          <div class="ex-sentence">Il <input type="text" class="ex-input" id="c6-1" placeholder="vivre — passé simple ou imparfait" autocomplete="off"> vingt ans à Bordeaux, puis il regagna Paris.</div>
+          <div class="ex-feedback" id="fb-c6"></div>
+        </div>
+        <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-c">
+          <div class="score-banner-text" id="banner-c-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-block reveal" id="ex-d">
+      <div class="exercise-header">
+        <span class="exercise-title">D — QCM · Тест с вариантами</span>
+        <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Choisissez la bonne réponse parmi les quatre propositions. · Выберите правильный ответ из четырёх вариантов.</div>
+      <div class="exercise-body">
+        <div class="qcm-item" id="item-d1">
+          <div class="qcm-sentence">Passé simple de <em>tenir</em>, troisième personne du pluriel :</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> tenirent</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'b', true, this)"><span class="qcm-letter">b.</span> tinrent</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'c', false, this)"><span class="qcm-letter">c.</span> tinssent</button>
+            <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> tenurent</button>
+          </div>
+          <div class="ex-feedback" id="fb-d1"></div>
+        </div>
+        <div class="qcm-item" id="item-d2">
+          <div class="qcm-sentence">Laquelle de ces phrases relève de l'imparfait narratif ?</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d2', 'a', false, this)"><span class="qcm-letter">a.</span> Il pleuvait doucement ce matin-là.</button>
+            <button class="qcm-btn" onclick="checkQCM('d2', 'b', false, this)"><span class="qcm-letter">b.</span> Chaque été, il partait en Bretagne.</button>
+            <button class="qcm-btn" onclick="checkQCM('d2', 'c', true, this)"><span class="qcm-letter">c.</span> Le 3 septembre 1939, la France entrait en guerre.</button>
+            <button class="qcm-btn" onclick="checkQCM('d2', 'd', false, this)"><span class="qcm-letter">d.</span> Il était fatigué et se coucha tôt.</button>
+          </div>
+          <div class="ex-feedback" id="fb-d2"></div>
+        </div>
+        <div class="qcm-item" id="item-d3">
+          <div class="qcm-sentence">Dans un récit littéraire, l'imparfait sert normalement à…</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d3', 'a', false, this)"><span class="qcm-letter">a.</span> faire avancer l'action</button>
+            <button class="qcm-btn" onclick="checkQCM('d3', 'b', false, this)"><span class="qcm-letter">b.</span> marquer l'antériorité d'un fait sur un autre</button>
+            <button class="qcm-btn" onclick="checkQCM('d3', 'c', false, this)"><span class="qcm-letter">c.</span> exprimer le futur vu du passé</button>
+            <button class="qcm-btn" onclick="checkQCM('d3', 'd', true, this)"><span class="qcm-letter">d.</span> poser le décor et l'arrière-plan</button>
+          </div>
+          <div class="ex-feedback" id="fb-d3"></div>
+        </div>
+        <div class="qcm-item" id="item-d4">
+          <div class="qcm-sentence">Laquelle de ces formes est un subjonctif imparfait, et non un passé simple ?</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d4', 'a', true, this)"><span class="qcm-letter">a.</span> il vînt</button>
+            <button class="qcm-btn" onclick="checkQCM('d4', 'b', false, this)"><span class="qcm-letter">b.</span> il vint</button>
+            <button class="qcm-btn" onclick="checkQCM('d4', 'c', false, this)"><span class="qcm-letter">c.</span> il tint</button>
+            <button class="qcm-btn" onclick="checkQCM('d4', 'd', false, this)"><span class="qcm-letter">d.</span> il prit</button>
+          </div>
+          <div class="ex-feedback" id="fb-d4"></div>
+        </div>
+        <div class="qcm-item" id="item-d5">
+          <div class="qcm-sentence">Elle ___ la lettre, la lut, puis la déchira.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM('d5', 'a', false, this)"><span class="qcm-letter">a.</span> ouvrait</button>
+            <button class="qcm-btn" onclick="checkQCM('d5', 'b', false, this)"><span class="qcm-letter">b.</span> ouvrira</button>
+            <button class="qcm-btn" onclick="checkQCM('d5', 'c', true, this)"><span class="qcm-letter">c.</span> ouvrit</button>
+            <button class="qcm-btn" onclick="checkQCM('d5', 'd', false, this)"><span class="qcm-letter">d.</span> ouvrît</button>
+          </div>
+          <div class="ex-feedback" id="fb-d5"></div>
+        </div>
+        <div class="score-banner" id="banner-d">
+          <div class="score-banner-text" id="banner-d-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-block reveal" id="ex-e">
+      <div class="exercise-header">
+        <span class="exercise-title">E — Traduction RU → FR · Перевод</span>
+        <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+      </div>
+      <div class="exercise-instructions">Traduisez en respectant le temps du récit. · Переведите, соблюдая время повествования.</div>
+      <div class="exercise-body">
+        <div class="translation-item" id="item-e1">
+          <div class="translation-source">Он вошёл, сел и открыл книгу.</div>
+          <input type="text" class="tr-input" id="e1" placeholder="Votre traduction… · Ваш перевод…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e1"></div>
+        </div>
+        <div class="translation-item" id="item-e2">
+          <div class="translation-source">Каждое утро она спускалась в деревню за хлебом.</div>
+          <input type="text" class="tr-input" id="e2" placeholder="Votre traduction… · Ваш перевод…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e2"></div>
+        </div>
+        <div class="translation-item" id="item-e3">
+          <div class="translation-source">Он правил сорок лет.</div>
+          <input type="text" class="tr-input" id="e3" placeholder="Votre traduction… · Ваш перевод…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e3"></div>
+        </div>
+        <div class="translation-item" id="item-e4">
+          <div class="translation-source">Пока другие спали, он собрал вещи и ушёл.</div>
+          <input type="text" class="tr-input" id="e4" placeholder="Votre traduction… · Ваш перевод…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e4"></div>
+        </div>
+        <div class="translation-item" id="item-e5">
+          <div class="translation-source">Три раза он постучал в дверь, потом вошёл в комнату.</div>
+          <input type="text" class="tr-input" id="e5" placeholder="Votre traduction… · Ваш перевод…" autocomplete="off">
+          <div class="ex-feedback" id="fb-e5"></div>
+        </div>
+        <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+        <div class="score-banner" id="banner-e">
+          <div class="score-banner-text" id="banner-e-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  CONFIGURATION DE LA LEÇON
+// ─────────────────────────────────────────────────────────────────────────────
+const PROGRESS_ID = 'c1-passe-simple-imparfait-narratif';
+const STORAGE_KEY = 'lesson_progress_' + PROGRESS_ID;
+const RECAP_TOTAL = 27;
+
+// ── SCORES ───────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── MESSAGES DE BILAN (génériques, par palier de réussite) ───────────────────
+const BANNER_MSGS = [
+  'Parfait, aucune faute ! · Отлично, без ошибок!',
+  'Très bien — presque parfait. · Очень хорошо — почти идеально.',
+  'Bien — quelques points à revoir. · Хорошо — есть что повторить.',
+  'À retravailler — relisez la leçon. · Стоит повторить — перечитайте урок.',
+  'Reprenez la section concernée. · Вернитесь к соответствующему разделу.'
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function norm(s) {
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape "j ai" ou "jai" pour "j'ai" a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(letter, score) {
+  const el = document.getElementById('score-' + letter.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + TOTALS[letter];
+}
+function bannerMessage(score, total) {
+  const pct = score / total;
+  if (pct >= 1)    return BANNER_MSGS[0];
+  if (pct >= 0.83) return BANNER_MSGS[1];
+  if (pct >= 0.66) return BANNER_MSGS[2];
+  if (pct >= 0.33) return BANNER_MSGS[3];
+  return BANNER_MSGS[4];
+}
+function showBanner(letter, score) {
+  const low = letter.toLowerCase();
+  const b = document.getElementById('banner-' + low);
+  b.classList.add('visible');
+  document.getElementById('banner-' + low + '-text').textContent =
+    score + '/' + TOTALS[letter] + ' — ' + bannerMessage(score, TOTALS[letter]);
+}
+
+// ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+// Une reponse attendue peut etre une chaine unique ou un tableau de formes
+// egalement correctes (ex. passe anterieur ou plus-que-parfait apres "a peine").
+function matches(expected, given) {
+  return Array.isArray(expected) ? expected.includes(given) : expected === given;
+}
+function verifyFill(letter, data) {
+  let score = 0;
+  data.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => matches(item.answers[i], norm(document.getElementById(inp).value)));
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      markInput(inp, matches(item.answers[i], norm(document.getElementById(inp).value)));
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores[letter] = score;
+  done[letter] = true;
+  updateScoreDisplay(letter, score);
+  showBanner(letter, score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+const aData = [
+  { id:'a1', inputs:['a1-1'], answers:["vint"],
+    ok:"✓ Série irrégulière de <em>venir</em> et <em>tenir</em>. · неправильный ряд глаголов venir и tenir.",
+    err:"✗ Forme attendue : <span class='fb-correct-form'>vint</span>, sans accent. · il vint." },
+  { id:'a2', inputs:['a2-1'], answers:["naquit"],
+    ok:"✓ Radical en <em>naqu-</em> au passé simple. · основа naqu- в passé simple.",
+    err:"✗ Forme attendue : <span class='fb-correct-form'>naquit</span>. · elle naquit." },
+  { id:'a3', inputs:['a3-1'], answers:["moururent"],
+    ok:"✓ Série en <em>-u</em> : mourut, moururent. · ряд на -u.",
+    err:"✗ Forme attendue : <span class='fb-correct-form'>moururent</span>. · ils moururent." },
+  { id:'a4', inputs:['a4-1'], answers:["sassit"],
+    ok:"✓ Passé simple de <em>s'asseoir</em>, série en <em>-i</em>. · ряд на -i.",
+    err:"✗ Forme attendue : <span class='fb-correct-form'>s'assit</span>. · il s'assit." },
+  { id:'a5', inputs:['a5-1'], answers:["vainquirent"],
+    ok:"✓ Radical en <em>vainqu-</em>. · основа vainqu-.",
+    err:"✗ Forme attendue : <span class='fb-correct-form'>vainquirent</span>. · elles vainquirent." },
+  { id:'a6', inputs:['a6-1'], answers:["tinrent"],
+    ok:"✓ Comme <em>venir</em> : tint, tinrent. · как venir.",
+    err:"✗ Forme attendue : <span class='fb-correct-form'>tinrent</span>, non « tenirent ». · ils tinrent." }
+];
+const cData = [
+  { id:'c1', inputs:['c1-1'], answers:["tomba"],
+    ok:"✓ Durée chiffrée et close : le passé simple s'impose. · ограниченная длительность.",
+    err:"✗ La durée est bornée : <span class='fb-correct-form'>tomba</span>. · elle tomba pendant six heures." },
+  { id:'c2', inputs:['c2-1'], answers:["etait"],
+    ok:"✓ Description du cadre : arrière-plan, donc imparfait. · описание фона.",
+    err:"✗ C'est le décor : <span class='fb-correct-form'>était</span>. · le ciel était gris." },
+  { id:'c3', inputs:['c3-1'], answers:["frappa"],
+    ok:"✓ Répétition comptée : le bloc est clos. · сосчитанное повторение.",
+    err:"✗ Répétition comptée : <span class='fb-correct-form'>frappa</span>. · trois fois il frappa." },
+  { id:'c4', inputs:['c4-1'], answers:["regna"],
+    ok:"✓ Une longue durée reste bornée si elle est chiffrée. · длительность ограничена числом.",
+    err:"✗ Durée chiffrée : <span class='fb-correct-form'>régna</span>. · il régna cinquante-quatre ans." },
+  { id:'c5', inputs:['c5-1'], answers:["descendait"],
+    ok:"✓ Habitude ouverte, non comptée : imparfait. · несосчитанная привычка.",
+    err:"✗ Habitude : <span class='fb-correct-form'>descendait</span>. · chaque matin elle descendait." },
+  { id:'c6', inputs:['c6-1'], answers:["vecut"],
+    ok:"✓ Vingt ans, puis un terme explicite : bloc clos. · закрытый блок.",
+    err:"✗ Durée bornée : <span class='fb-correct-form'>vécut</span>. · il vécut vingt ans à Bordeaux." }
+];
+function verifyA() { verifyFill('A', aData); }
+function verifyC() { verifyFill('C', cData); }
+
+// ── EXERCICE B — CHOIX BINAIRE ───────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {
+  b1: { ok:"✓ Terme explicite : le règne est borné. · есть предел, значит passé simple.", err:"✗ Le terme est donné : <span class='fb-correct-form'>régna</span>. · il régna jusqu'en 1715." },
+  b2: { ok:"✓ Hors récit écrit, c'est le passé composé. · вне повествования — passé composé.", err:"✗ Le passé simple ne s'emploie pas ici : <span class='fb-correct-form'>je suis allé</span>. · нужен passé composé." },
+  b3: { ok:"✓ Principale, donc passé simple sans accent. · главное предложение, без циркумфлекса.", err:"✗ Sans accent : <span class='fb-correct-form'>fut</span>. · <em>fût</em> est un subjonctif imparfait." },
+  b4: { ok:"✓ Événement qui survient sur un fond : passé simple. · событие на фоне.", err:"✗ L'événement rompt le fond : <span class='fb-correct-form'>frappa</span>. · quelqu'un frappa." },
+  b5: { ok:"✓ Le fond est déjà posé par <em>dormaient</em> : la suite avance. · фон уже задан.", err:"✗ Le récit avance : <span class='fb-correct-form'>rassembla</span>. · il rassembla ses affaires." }
+};
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  container.querySelectorAll('.binary-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect) b.classList.add('reveal-ok');
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  updateScoreDisplay('B', scores.B);
+  if (Object.keys(bAnswered).length >= TOTALS.B) {
+    done.B = true;
+    showBanner('B', scores.B);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE D — QCM ─────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {
+  d1: { ok:"✓ Série irrégulière en <em>-in</em>. · неправильный ряд на -in.", err:"✗ Forme correcte : <span class='fb-correct-form'>tinrent</span> (b). · <em>tinssent</em> est un subjonctif imparfait." },
+  d2: { ok:"✓ Repère daté + événement ponctuel : imparfait narratif. · точная дата и точечное событие.", err:"✗ Seule la phrase (c) réunit les deux conditions : <span class='fb-correct-form'>repère daté et événement ponctuel</span>. · остальные — описание, привычка, состояние." },
+  d3: { ok:"✓ C'est le temps de l'arrière-plan. · это время фона.", err:"✗ Réponse : <span class='fb-correct-form'>poser le décor</span> (d). · антериорность даёт plus-que-parfait, будущее в прошедшем — conditionnel." },
+  d4: { ok:"✓ L'accent circonflexe marque le subjonctif imparfait. · циркумфлекс — признак сослагательного наклонения.", err:"✗ Réponse : <span class='fb-correct-form'>il vînt</span> (a). · les trois autres sont des passés simples." },
+  d5: { ok:"✓ Chaîne d'événements au passé simple. · цепь событий в passé simple.", err:"✗ Forme attendue : <span class='fb-correct-form'>ouvrit</span> (c). · <em>ouvrît</em> est un subjonctif imparfait." }
+};
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  updateScoreDisplay('D', scores.D);
+  if (Object.keys(dAnswered).length >= TOTALS.D) {
+    done.D = true;
+    showBanner('D', scores.D);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
+const eChecks = [
+  { id:'e1',
+    keys:[["entrasassit"],["ouvritle","ouvritun","ouvritson"]],
+    correct:"Il entra, s'assit et ouvrit le livre.",
+    hint:"Chaîne de trois passés simples : le récit avance. · три passé simple подряд: рассказ движется." },
+  { id:'e2',
+    keys:[["descendait"]],
+    correct:"Chaque matin, elle descendait au village chercher le pain.",
+    hint:"Habitude ouverte : imparfait. · открытая привычка требует imparfait." },
+  { id:'e3',
+    keys:[["regnaquarante","regnapendantquarante"]],
+    correct:"Il régna quarante ans.",
+    hint:"Durée chiffrée, donc bornée : passé simple. · числовая длительность ограничена." },
+  { id:'e4',
+    keys:[["dormaient"],["rassemblases","reunitses","emballases","fitses","ramassases","preparases"],["partit"]],
+    correct:"Pendant que les autres dormaient, il rassembla ses affaires et partit.",
+    hint:"Fond à l'imparfait, événements au passé simple. · фон в imparfait, события в passé simple." },
+  { id:'e5',
+    keys:[["frappaa","frappasur"],["entradans"]],
+    correct:"Trois fois il frappa à la porte, puis il entra dans la pièce.",
+    hint:"Répétition comptée : passé simple. · сосчитанное повторение." }
+];
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.disabled = true;
+    setFeedback(item.id, ok, ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`);
+  });
+  scores.E = score;
+  done.E = true;
+  updateScoreDisplay('E', score);
+  showBanner('E', score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+// ── SCORE TOTAL ──────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / RECAP_TOTAL;
+  let msg;
+  if (pct >= 0.92)      msg = 'Excellent ! · Превосходно !';
+  else if (pct >= 0.74) msg = 'Très bien ! · Очень хорошо !';
+  else if (pct >= 0.55) msg = 'Bien ! · Хорошо !';
+  else if (pct >= 0.33) msg = 'Continuez à pratiquer. · Продолжайте практиковать.';
+  else                  msg = 'Recommencez la leçon. · Пройдите урок заново.';
+  document.getElementById('recap-message').innerHTML =
+    `<strong>${msg}</strong><br><em>Score : ${total} / ${RECAP_TOTAL}</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RECOMMENCER ──────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── SAUVEGARDE LOCALE ────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('nav-resume-badge').style.display = 'inline-block';
+    }
+  } catch(e) {}
+});
+
+// ── ANIMATIONS REVEAL ────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('revealed'); revealObs.unobserve(el); });
+}, 200);
+
+// ── AUTO-SAUVEGARDE ──────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window.saveProgressToFirebase = async function(scorePct) {
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    await setDoc(doc(db, 'users', user.uid, 'progress', 'c1-passe-simple-imparfait-narratif'), {
+      completed: true,
+      score: scorePct,
+      completedAt: new Date().toISOString()
+    });
+    const status = document.getElementById('nav-save-status');
+    if (status) { status.style.opacity = '1'; setTimeout(() => status.style.opacity = '0', 3000); }
+  } catch(e) { console.error('Erreur sauvegarde:', e); }
+};
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+</script>
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 50;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  });
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        addChatMessage(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.', 'error');
+      } else {
+        addChatMessage(data.reply, 'bot');
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatRemaining = data.remaining;
+        document.getElementById('chat-limit-label').textContent = chatRemaining + ' question' + (chatRemaining > 1 ? 's' : '') + ' restante' + (chatRemaining > 1 ? 's' : '') + ' · осталось ' + chatRemaining;
+      }
+    } catch(e) {
+      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
