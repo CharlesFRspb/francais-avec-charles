@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les propositions : typologie · Français avec Charles</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 0% 0%, rgba(235,133,9,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, rgba(15,108,176,0.06) 0%, transparent 70%);
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 100; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .nav-brand .dot { display: inline-block; width: 7px; height: 7px; background: var(--burgundy); border-radius: 50%; }
+    .nav-brand em { font-style: italic; color: var(--burgundy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    #nav-save-status { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--olive); opacity: 0; transition: opacity 0.4s; }
+    .nav-level { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); border: 1px solid var(--burgundy); padding: 3px 10px; }
+    .nav-espace { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-espace:hover { color: var(--burgundy); }
+    #nav-resume-badge { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); border: 1px solid var(--bleu); padding: 3px 10px; cursor: pointer; transition: all 0.2s; display: none; }
+    #nav-resume-badge:hover { background: var(--bleu); color: var(--paper); }
+
+    /* HERO */
+    .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero-ornament { position: absolute; right: -10px; top: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 240px; color: var(--ink); opacity: 0.05; pointer-events: none; line-height: 1; user-select: none; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow-line { width: 32px; height: 1px; background: var(--burgundy); }
+    .eyebrow-text { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--burgundy); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 8vw, 96px); letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    h1 em { font-style: italic; color: var(--burgundy); }
+    .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 20px; color: var(--ink-faint); margin-bottom: 36px; }
+    .hero-meta { border-top: 1px solid var(--line); padding-top: 24px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .hero-meta-value { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 16px; color: var(--ink); }
+
+    /* SECTIONS */
+    section.lesson-section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-numeral { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; font-weight: 400; color: var(--burgundy); }
+    .section-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); margin-bottom: 10px; }
+    h2 em { font-style: italic; color: var(--burgundy); }
+    h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 21px; color: var(--ink); margin: 36px 0 14px; }
+    .section-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 19px; color: var(--ink-faint); margin-bottom: 32px; }
+    p { margin-bottom: 16px; color: var(--ink-soft); }
+
+    /* BILINGUAL BLOCK */
+    .bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 28px 0; border: 1px solid var(--line); }
+    .bilingual-col { padding: 22px 26px; }
+    .bilingual-col.fr { border-left: 3px solid var(--line-strong); border-right: 1px solid var(--line); }
+    .bilingual-col.ru { border-left: 3px solid var(--burgundy); background: rgba(15,108,176,0.03); }
+    .bilingual-col-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+    .bilingual-col p { font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+
+    /* FORMULA */
+    .formula-visual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; padding: 16px 20px; background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--ochre); }
+    .formula-pill { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 12px; border: 1px solid currentColor; }
+    .formula-pill.main { color: var(--ink); border-color: var(--line-strong); }
+    .formula-pill.accent { color: var(--burgundy); border-color: var(--burgundy); background: rgba(15,108,176,0.06); }
+    .formula-pill.secondary { color: var(--ochre-deep); border-color: var(--ochre); }
+    .formula-op { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink-faint); }
+
+    /* TABLE */
+    .conj-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15.5px; }
+    .conj-table th { font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--line-strong); background: var(--paper-warm); }
+    .conj-table td { padding: 9px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table td:first-child { font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); width: 110px; }
+    .conj-table .form { font-weight: 600; color: var(--ink); }
+    .conj-table .form em { font-style: italic; color: var(--burgundy); }
+    .conj-table .termi { color: var(--burgundy); font-weight: 700; }
+    .conj-table .ru-tr { font-style: italic; color: var(--ink-faint); font-size: 16px; }
+
+    /* EXAMPLES */
+    .example { border-left: 2px solid var(--line-strong); padding: 9px 18px; margin: 10px 0; font-style: italic; color: var(--ink-soft); font-size: 16.5px; }
+    .example strong { font-style: normal; background: rgba(235,133,9,0.13); padding: 1px 3px; }
+    .example .tr { display: block; font-size: 14px; color: var(--ink-faint); margin-top: 3px; font-style: italic; }
+
+    /* NOTA BENE */
+    .nota-bene { background: var(--paper-warm); border: 1px solid var(--line); border-left: 3px solid var(--bleu); padding: 18px 22px; margin: 24px 0; }
+    .nota-bene-label { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu); margin-bottom: 10px; }
+    .nota-bene p { font-size: 15.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .nota-bene p:last-child { margin-bottom: 0; }
+
+    /* PIÈGE */
+    .piege-row { margin: 14px 0; display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-style: italic; }
+    .piege-mark { font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .piege-mark.ok { color: var(--olive); }
+    .piege-mark.err { color: var(--rouge); }
+    .piege-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-style: normal; }
+
+    /* VIDEO */
+    .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--line); margin: 28px 0 14px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-caption { text-align: center; font-style: italic; font-size: 14.5px; color: var(--ink-faint); }
+
+    /* EXERCISES */
+    .exercise-block { margin: 40px 0; border: 1px solid var(--line); background: var(--paper-warm); position: relative; }
+    .exercise-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--burgundy); }
+    .exercise-header { padding: 18px 26px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .exercise-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; color: var(--ink); }
+    .exercise-score-display { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ochre-deep); }
+    .exercise-instructions { padding: 12px 26px; border-bottom: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--ink-soft); background: rgba(20,16,14,0.02); }
+    .exercise-body { padding: 22px 26px; }
+    .exercise-item { margin: 18px 0; }
+    .ex-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); line-height: 1.65; }
+    .ex-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16.5px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 2px 4px; color: var(--ink); width: 160px; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+    .ex-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.05); }
+    .ex-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.06); color: var(--olive); }
+    .ex-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.06); color: var(--rouge); }
+    .ex-feedback { display: none; font-size: 14px; line-height: 1.55; margin-top: 7px; padding: 7px 10px; }
+    .ex-feedback.ok { display: block; color: var(--olive); background: rgba(107,138,16,0.05); border-left: 2px solid var(--olive); }
+    .ex-feedback.err { display: block; color: var(--rouge); background: rgba(179,38,30,0.05); border-left: 2px solid var(--rouge); }
+    .fb-correct-form { font-style: italic; font-weight: 700; color: var(--ink); }
+    .btn-verify { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 11px 26px; background: var(--burgundy); color: var(--paper); border: none; cursor: pointer; transition: background 0.2s; margin-top: 18px; }
+    .btn-verify:hover { background: var(--burgundy-soft); }
+    .score-banner { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--ochre); background: var(--paper-deep); }
+    .score-banner.visible { display: block; }
+    .score-banner-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--ink); }
+
+    /* BINARY */
+    .binary-item { margin: 18px 0; }
+    .binary-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 10px; }
+    .binary-options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .binary-btn { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; padding: 8px 20px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+    .binary-btn:hover:not([disabled]) { border-color: var(--burgundy); color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .binary-btn[disabled] { cursor: not-allowed; }
+    .binary-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); color: var(--olive); }
+    .binary-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.08); color: var(--rouge); }
+    .binary-btn.reveal-ok { border-color: var(--olive); color: var(--olive); }
+
+    /* QCM */
+    .qcm-item { margin: 22px 0; }
+    .qcm-sentence { font-style: italic; font-size: 16.5px; color: var(--ink); margin-bottom: 12px; }
+    .qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qcm-btn { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; padding: 10px 14px; background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; transition: all 0.2s; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .qcm-btn:hover:not([disabled]) { border-color: var(--burgundy); background: rgba(15,108,176,0.04); }
+    .qcm-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--burgundy); flex-shrink: 0; }
+    .qcm-btn[disabled] { cursor: not-allowed; opacity: 0.75; }
+    .qcm-btn.chosen-ok { border-color: var(--olive); background: rgba(107,138,16,0.15); color: var(--olive); font-weight: 600; opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.chosen-err { border-color: var(--rouge); background: rgba(179,38,30,0.10); color: var(--rouge); opacity: 1 !important; cursor: default !important; }
+    .qcm-btn.reveal-ok { border-color: var(--olive); background: rgba(107,138,16,0.08); opacity: 1 !important; cursor: not-allowed !important; }
+
+    /* TRANSLATION */
+    .translation-item { margin: 22px 0; }
+    .translation-source { font-style: italic; font-size: 18px; color: var(--ink-soft); margin-bottom: 10px; padding: 10px 14px; background: rgba(15,108,176,0.04); border-left: 2px solid var(--burgundy); }
+    .tr-input { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); outline: none; padding: 6px 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s; }
+    .tr-input:focus { border-bottom-color: var(--burgundy); background: rgba(235,133,9,0.04); }
+    .tr-input.ok { border-bottom-color: var(--olive); background: rgba(107,138,16,0.04); }
+    .tr-input.err { border-bottom-color: var(--rouge); background: rgba(179,38,30,0.04); }
+
+    /* RECAP */
+    .recap-section { background: var(--ink); padding: 100px 0; text-align: center; position: relative; z-index: 1; }
+    .recap-score-label { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(250,241,225,0.35); margin-bottom: 16px; }
+    .recap-score-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(80px, 14vw, 160px); letter-spacing: -0.04em; line-height: 1; color: var(--paper); margin-bottom: 10px; }
+    .recap-score-number span { color: var(--ochre); }
+    .recap-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; color: rgba(250,241,225,0.7); margin: 16px auto 40px; max-width: 560px; line-height: 1.55; }
+    .recap-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-restart { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: var(--ochre); color: var(--ink); border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+    .btn-restart:hover { opacity: 0.85; }
+    .btn-espace-dark { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 13px 30px; background: transparent; color: var(--paper); border: 1px solid rgba(250,241,225,0.3); text-decoration: none; transition: border-color 0.2s; }
+    .btn-espace-dark:hover { border-color: rgba(250,241,225,0.8); }
+
+    /* FOOTER */
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--line); }
+    .footer-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--burgundy); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); animation: revealFade 0.7s ease 0.15s forwards; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes revealFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-espace { display: none; }
+      section.lesson-section { padding: 60px 0; }
+      .hero { padding: 56px 0 44px; }
+      .hero-ornament { display: none; }
+      .hero-meta { gap: 22px; }
+      .bilingual-block { grid-template-columns: 1fr; }
+      .bilingual-col.fr { border-right: none; border-bottom: 1px solid var(--line); }
+      .qcm-options { grid-template-columns: 1fr; }
+      .recap-section { padding: 70px 0; }
+      .exercise-block::before { width: 3px; }
+    }
+    /* CHAT */
+  .chat-btn { position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; background: var(--burgundy); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200; box-shadow: 0 4px 20px rgba(15,108,176,0.3); transition: transform 0.2s, background 0.2s; }
+  .chat-btn:hover { background: var(--burgundy-soft); transform: translateY(-2px); }
+  .chat-btn svg { width: 24px; height: 24px; fill: var(--paper); }
+  .chat-panel { position: fixed; bottom: 104px; right: 32px; width: 360px; max-height: 520px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 48px rgba(20,16,14,0.14); display: flex; flex-direction: column; z-index: 200; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+  .chat-panel.open { opacity: 1; transform: translateY(0); pointer-events: all; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .chat-header-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; }
+  .chat-header-title em { color: var(--burgundy); font-style: italic; }
+  .chat-limit { font-family: 'Golos Text', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 17px; line-height: 1.55; }
+  .chat-msg.user { background: var(--burgundy); color: var(--paper); align-self: flex-end; font-family: 'Golos Text', sans-serif; }
+  .chat-msg.bot { background: var(--paper-warm); color: var(--ink); align-self: flex-start; font-family: 'Cormorant Garamond', serif; font-style: italic; border-left: 3px solid var(--burgundy); }
+  .chat-msg.error { background: rgba(179,38,30,0.08); color: var(--rouge); align-self: flex-start; font-family: 'Golos Text', sans-serif; font-size: 13px; }
+  .chat-input-row { display: flex; border-top: 1px solid var(--line); }
+  .chat-input { flex: 1; border: none; background: transparent; padding: 14px 16px; font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink); outline: none; resize: none; height: 52px; }
+  .chat-send { background: var(--burgundy); border: none; color: var(--paper); padding: 0 18px; cursor: pointer; font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background 0.2s; }
+  .chat-send:hover { background: var(--burgundy-soft); }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+  @media (max-width: 768px) { .chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; } .chat-btn { right: 16px; bottom: 16px; } }
+  </style>
+<script type="module" src="../scripts/lesson-feedback.js"></script>
+</head>
+
+
+<body>
+<div class="horizon"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../index.html">
+      <span class="dot"></span>Français <em>avec</em> Charles
+    </a>
+    <div class="nav-right">
+      <span id="nav-save-status">✓ Sauvegardé</span>
+      <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
+      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <span class="nav-level">C1</span>
+    </div>
+  </div>
+</nav>
+
+
+<main>
+<div class="hero">
+  <div class="hero-ornament">¶</div>
+  <div class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Grammaire · Грамматика</span>
+    </div>
+    <h1>Les <em>propositions</em> : typologie</h1>
+    <p class="hero-subtitle">Полная классификация: придаточные, инфинитивные, причастные.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Niveau</span>
+        <span class="hero-meta-value">C1</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Durée</span>
+        <span class="hero-meta-value">45 min</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Exercices</span>
+        <span class="hero-meta-value">5 types · 27 questions</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Format</span>
+        <span class="hero-meta-value">Interactif bilingue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">I.</span>
+      <span class="section-label">Introduction · Введение</span>
+    </div>
+    <h2 class="reveal">Analyser, c'est <em>délimiter</em></h2>
+    <p class="section-subtitle reveal">Глагольные ядра и точки расхождения с русским</p>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Compter les noyaux verbaux</div>
+    <p>Une <strong>proposition</strong> est un ensemble organisé autour d'un <strong>noyau verbal</strong>. Une phrase contient autant de propositions qu'elle contient de tels noyaux. Analyser une phrase complexe, c'est <strong>délimiter</strong> ces noyaux, dire <strong>comment</strong> ils sont reliés, puis préciser <strong>quelle fonction</strong> chacun remplit.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Считать глагольные ядра</div>
+    <p><strong>Proposition</strong> — единица, организованная вокруг <strong>глагольного ядра</strong>. Во фразе столько предложений, сколько таких ядер. Разобрать сложную фразу — значит <strong>выделить</strong> ядра, определить, <strong>как</strong> они связаны, и уточнить <strong>функцию</strong> каждого.</p>
+  </div>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>La classification russe recoupe largement la française: <strong>изъяснительные</strong> répondent aux complétives, <strong>определительные</strong> aux relatives, <strong>обстоятельственные</strong> aux circonstancielles. Le décalage porte sur les propositions <strong>sans conjonction</strong>: le français possède une <strong>infinitive</strong> sans équivalent russe direct, et sa <strong>participiale</strong> obéit à une règle de sujet inverse de celle du déepričastie.</p>
+  <p>Русская классификация во многом совпадает с французской: <strong>изъяснительные</strong> соответствуют complétives, <strong>определительные</strong> — relatives, <strong>обстоятельственные</strong> — circonstancielles. Расхождение — в предложениях <strong>без союза</strong>: во французском есть <strong>инфинитивное</strong> предложение без прямого русского аналога, а его <strong>причастное</strong> подчиняется правилу подлежащего, обратному правилу деепричастного оборота.</p>
+</div>
+
+<div class="example reveal"><strong>Je pense</strong> / <strong>que l'homme</strong> / <strong>qui parle</strong> / <strong>a raison</strong>: trois propositions.
+  <span class="tr">Я думаю, что человек, который говорит, прав — три предложения.</span>
+</div>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">II.</span>
+      <span class="section-label">Le système · Система</span>
+    </div>
+    <h2 class="reveal">La <em>classification</em> complète</h2>
+    <p class="section-subtitle reveal">Связь, типы придаточных, наклонения и предложения без союза</p>
+
+<h3 class="reveal">Les trois modes de liaison</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Avant de classer, situer</div>
+    <p>Deux propositions peuvent être <strong>juxtaposées</strong> (ponctuation seule), <strong>coordonnées</strong> (<em>mais, ou, et, donc, or, ni, car</em>) ou <strong>subordonnées</strong> (l'une dépend de l'autre). Seule la subordination crée une hiérarchie et se prête à un classement.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Три способа связи</div>
+    <p>Два предложения могут быть <strong>соположены</strong> (только знак препинания), <strong>сочинены</strong> (mais, ou, et, donc, or, ni, car) или <strong>подчинены</strong>. Иерархию создаёт только подчинение — только оно поддаётся классификации.</p>
+  </div>
+</div>
+
+<div class="formula-visual reveal"><span class="formula-pill main">juxtaposition</span><span class="formula-op">·</span><span class="formula-pill main">coordination</span><span class="formula-op">·</span><span class="formula-pill accent">subordination</span></div>
+
+<h3 class="reveal">Les subordonnées introduites par un mot subordonnant</h3>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Type</th><th>Introduite par</th><th>Fonction</th><th>Exemple</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>complétive</strong></td><td><em>que</em></td><td>COD, sujet, complément du nom ou de l'adjectif</td><td>Je crois <em>qu'il viendra</em>.</td></tr>
+    <tr><td><strong>interrogative indirecte</strong></td><td><em>si</em>, mot interrogatif</td><td>COD</td><td>Il demande <em>si je viens</em>.</td></tr>
+    <tr><td><strong>relative</strong></td><td><em>qui, que, dont, où, lequel</em></td><td>complément de l'antécédent</td><td>L'homme <em>qui parle</em>…</td></tr>
+    <tr><td><strong>circonstancielle</strong></td><td>conjonction ou locution</td><td>complément circonstanciel</td><td><em>Quand il arrivera</em>, nous partirons.</td></tr>
+  </tbody>
+</table>
+
+<h3 class="reveal">Les circonstancielles et leur mode</h3>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Valeur</th><th>Conjonctions</th><th>Mode</th><th>Traduction</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>temps (postériorité)</td><td>quand, lorsque, dès que, après que</td><td>indicatif</td><td class="ru-tr">время</td></tr>
+    <tr><td>temps (antériorité)</td><td>avant que, jusqu'à ce que</td><td><strong>subjonctif</strong></td><td class="ru-tr">время</td></tr>
+    <tr><td>cause</td><td>parce que, puisque, comme</td><td>indicatif</td><td class="ru-tr">причина</td></tr>
+    <tr><td>conséquence</td><td>si bien que, de sorte que</td><td>indicatif</td><td class="ru-tr">следствие</td></tr>
+    <tr><td>but</td><td>pour que, afin que, de peur que</td><td><strong>subjonctif</strong></td><td class="ru-tr">цель</td></tr>
+    <tr><td>concession</td><td>bien que, quoique</td><td><strong>subjonctif</strong></td><td class="ru-tr">уступка</td></tr>
+    <tr><td>opposition</td><td>alors que, tandis que</td><td>indicatif</td><td class="ru-tr">противопоставление</td></tr>
+    <tr><td>condition</td><td>si</td><td>indicatif</td><td class="ru-tr">условие</td></tr>
+    <tr><td>condition</td><td>à condition que, pourvu que</td><td><strong>subjonctif</strong></td><td class="ru-tr">условие</td></tr>
+    <tr><td>comparaison</td><td>comme, ainsi que, de même que</td><td>indicatif</td><td class="ru-tr">сравнение</td></tr>
+  </tbody>
+</table>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Le mode ne se devine pas: il se retient <strong>avec la conjonction</strong>. Retenez le contraste à l'intérieur d'une même valeur: <em>après que</em> demande l'indicatif (le fait est acquis), <em>avant que</em> le subjonctif (le fait n'est pas réalisé); <em>si bien que</em> l'indicatif (conséquence effective), <em>pour que</em> le subjonctif (conséquence visée).</p>
+  <p>Наклонение не угадывается — оно запоминается <strong>вместе с союзом</strong>. Обратите внимание на противопоставление внутри одного значения: <em>après que</em> требует изъявительного (факт состоялся), <em>avant que</em> — сослагательного (факт не наступил); <em>si bien que</em> — изъявительного, <em>pour que</em> — сослагательного.</p>
+</div>
+
+<h3 class="reveal">Les propositions sans mot subordonnant</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Une condition stricte: un sujet propre</div>
+    <p>L'<strong>infinitive</strong> et la <strong>participiale</strong> n'ont ni conjonction ni verbe conjugué. Ce qui en fait des propositions, c'est que leur verbe possède un <strong>sujet propre, exprimé et distinct</strong> de celui du verbe principal. Sans ce sujet distinct, il n'y a qu'un infinitif complément ou un participe apposé.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Строгое условие: собственное подлежащее</div>
+    <p><strong>Инфинитивное</strong> и <strong>причастное</strong> предложения не имеют ни союза, ни спрягаемого глагола. Предложениями их делает <strong>собственное, выраженное и отличное</strong> подлежащее их глагола. Без него это лишь инфинитив-дополнение или обособленное причастие.</p>
+  </div>
+</div>
+
+<table class="conj-table reveal">
+  <thead>
+    <tr><th>Type</th><th>Condition</th><th>Exemple</th><th>Contre-exemple</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>infinitive</strong></td><td>infinitif + sujet propre, après un verbe de perception, <em>faire</em> ou <em>laisser</em></td><td>Je vois <em>les enfants jouer</em>.</td><td>Je veux <em>partir</em>. (même sujet)</td></tr>
+    <tr><td><strong>participiale</strong></td><td>participe + sujet propre non repris dans la principale</td><td><em>Le repas terminé</em>, nous sortîmes.</td><td><em>Étant fatigué</em>, il rentra. (même sujet)</td></tr>
+  </tbody>
+</table>
+
+<div class="example reveal">Je regarde <strong>les enfants courir</strong>. · <strong>La nuit tombant</strong>, nous avons pressé le pas.
+  <span class="tr">Я смотрю, как дети бегают. · Когда спускалась ночь, мы ускорили шаг.</span>
+</div>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">III.</span>
+      <span class="section-label">Emplois · Употребление</span>
+    </div>
+    <h2 class="reveal">Fonctions et cas <em>délicats</em></h2>
+    <p class="section-subtitle reveal">Функции, запятые, соотносительные и вводные конструкции</p>
+
+<h3 class="reveal">Cas 1 — Les fonctions de la complétive</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Plus que le COD</div>
+    <p>La complétive est le plus souvent <strong>COD</strong>, mais elle peut être <strong>sujet</strong> (<em>Qu'il parte m'étonne</em>), <strong>complément du nom</strong> (<em>l'idée qu'il parte</em>) ou <strong>complément de l'adjectif</strong> (<em>content qu'il vienne</em>). Le mode dépend du mot recteur, non de la fonction.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Функции дополнительного придаточного</div>
+    <p>Дополнительное придаточное чаще всего — <strong>прямое дополнение</strong>, но может быть <strong>подлежащим</strong> (Qu'il parte m'étonne), <strong>определением к существительному</strong> (l'idée qu'il parte) или <strong>дополнением к прилагательному</strong> (content qu'il vienne). Наклонение зависит от управляющего слова, а не от функции.</p>
+  </div>
+</div>
+
+<div class="example reveal"><strong>Qu'il ait réussi</strong> ne surprend personne. · J'ai l'impression <strong>qu'il ment</strong>.
+  <span class="tr">То, что он преуспел, никого не удивляет. · У меня впечатление, что он лжёт.</span>
+</div>
+
+<h3 class="reveal">Cas 2 — Relative déterminative ou explicative</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">La virgule change le sens</div>
+    <p>Sans virgule, la relative <strong>restreint</strong> l'antécédent: «Les élèves <em>qui étaient fatigués</em> sont partis» (ceux-là seulement). Entre virgules, elle <strong>ajoute</strong> une information sur la totalité: «Les élèves, <em>qui étaient fatigués</em>, sont partis» (tous l'étaient). Ce n'est pas une nuance de style, mais une différence de sens.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ограничивающее или пояснительное</div>
+    <p>Без запятой придаточное <strong>ограничивает</strong> антецедент: «Les élèves qui étaient fatigués sont partis» (только те). В запятых оно <strong>добавляет</strong> сведения обо всех: «Les élèves, qui étaient fatigués, sont partis» (устали все). Это не стилистика, а различие смысла.</p>
+  </div>
+</div>
+
+<h3 class="reveal">Cas 3 — Les corrélatives</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Deux éléments qui s'appellent</div>
+    <p>Un terme de la principale annonce la subordonnée: <em>si… que</em>, <em>tel… que</em>, <em>tellement… que</em>, <em>assez… pour que</em>, <em>d'autant plus… que</em>. Le type <em>plus… plus</em> est particulier: les deux membres sont simplement <strong>juxtaposés</strong>, sans conjonction.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Соотносительные конструкции</div>
+    <p>Слово главного предложения анонсирует придаточное: si… que, tel… que, tellement… que, assez… pour que, d'autant plus… que. Тип <em>plus… plus</em> особый: обе части просто <strong>соположены</strong>, без союза.</p>
+  </div>
+</div>
+
+<div class="example reveal">Il est <strong>si</strong> convaincant <strong>qu'</strong>on le croit. · <strong>Plus</strong> il travaille, <strong>plus</strong> il progresse.
+  <span class="tr">Он настолько убедителен, что ему верят. · Чем больше он работает, тем больше продвигается.</span>
+</div>
+
+<h3 class="reveal">Cas 4 — Incises et incidentes</h3>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Insérées, non subordonnées</div>
+    <p>L'<strong>incise</strong> rapporte des paroles avec inversion (<em>dit-il</em>, <em>répondit Marie</em>). L'<strong>incidente</strong> insère un commentaire du locuteur (<em>je crois</em>, <em>semble-t-il</em>). Aucune des deux n'est subordonnée: elles sont <strong>intercalées</strong>.</p>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Вводные конструкции</div>
+    <p><strong>Incise</strong> вводит прямую речь с инверсией (dit-il, répondit Marie). <strong>Incidente</strong> вставляет замечание говорящего (je crois, semble-t-il). Ни та, ни другая не является придаточной: они просто <strong>вставлены</strong>.</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">IV.</span>
+      <span class="section-label">Pièges et exceptions · Ловушки и исключения</span>
+    </div>
+    <h2 class="reveal">Les erreurs d'<em>analyse</em></h2>
+    <p class="section-subtitle reveal">Ошибки разбора и построения</p>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 1 — L'infinitif pris pour une infinitive</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>«Je veux partir» contient une proposition infinitive.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>«Je veux partir» contient un simple infinitif complément.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> il n'y a proposition infinitive que si l'infinitif a un sujet propre, exprimé et distinct: Je vois les enfants jouer.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 1 — инфинитив, принятый за инфинитивное предложение</div>
+    <p>Инфинитивное предложение возникает только при <strong>собственном, выраженном и отличном</strong> подлежащем: Je vois <em>les enfants</em> jouer. В «Je veux partir» подлежащее то же, поэтому это просто инфинитив-дополнение.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 2 — La complétive après «faire» ou «laisser»</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Je fais que les enfants travaillent.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Je fais travailler les enfants.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> faire et laisser se construisent avec une infinitive, jamais avec une complétive en que.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 2 — придаточное после «faire» и «laisser»</div>
+    <p>Русское «Я делаю так, чтобы дети работали» толкает к конструкции с <em>que</em>. Французские <em>faire</em> и <em>laisser</em> строятся только с инфинитивной конструкцией: faire travailler les enfants, laisser son fils sortir.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 3 — Le participe sans sujet correspondant</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>En arrivant à la gare, la pluie a commencé à tomber.</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>En arrivant à la gare, j'ai vu la pluie commencer à tomber.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> le sujet du gérondif ou du participe apposé doit être celui de la principale.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 3 — причастие без соответствующего подлежащего</div>
+    <p>Правило здесь <strong>совпадает</strong> с русским: подлежащее деепричастного оборота должно быть подлежащим главного предложения. «Подъезжая к станции, у меня слетела шляпа» ошибочно и по-русски, и по-французски.</p>
+  </div>
+</div>
+
+<div class="bilingual-block reveal">
+  <div class="bilingual-col fr">
+    <div class="bilingual-col-label">Piège 4 — Les virgules de la relative</div>
+    <div class="piege-row"><span class="piege-mark err">✗</span><span><em>Les élèves qui étaient fatigués sont partis. (pour dire: tous étaient fatigués)</em></span></div>
+    <div class="piege-row"><span class="piege-mark ok">✓</span><span><em>Les élèves, qui étaient fatigués, sont partis.</em></span></div>
+    <div class="piege-rule"><strong>Règle :</strong> sans virgules la relative restreint l'antécédent; entre virgules elle porte sur sa totalité.</div>
+  </div>
+  <div class="bilingual-col ru">
+    <div class="bilingual-col-label">Ловушка 4 — запятые при определительном придаточном</div>
+    <p>Русский ставит запятую перед «который» <strong>всегда</strong>, поэтому различие исчезает. Во французском отсутствие запятых <strong>ограничивает</strong> антецедент, а запятые распространяют высказывание на всю группу.</p>
+  </div>
+</div>
+
+<div class="nota-bene reveal">
+  <div class="nota-bene-label">Nota bene · Важно</div>
+  <p>Méthode d'analyse en quatre temps: <strong>1)</strong> repérer les noyaux verbaux, sans oublier les infinitifs et participes pourvus d'un sujet propre; <strong>2)</strong> identifier le mode de liaison; <strong>3)</strong> nommer le type de chaque subordonnée d'après son mot introducteur; <strong>4)</strong> préciser sa fonction. Les classifications varient d'une grammaire à l'autre: l'essentiel est d'appliquer la vôtre avec cohérence.</p>
+  <p>Метод разбора в четыре шага: <strong>1)</strong> выделить глагольные ядра, не забывая инфинитивы и причастия с собственным подлежащим; <strong>2)</strong> определить тип связи; <strong>3)</strong> назвать тип каждого придаточного по вводящему слову; <strong>4)</strong> уточнить его функцию. Классификации в разных грамматиках различаются: важно последовательно придерживаться одной.</p>
+</div>
+  </div>
+</section>
+
+<section class="lesson-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-numeral">V.</span>
+      <span class="section-label">Exercices · Упражнения</span>
+    </div>
+    <h2 class="reveal">À vous de <em>jouer</em></h2>
+    <p class="section-subtitle reveal">27 заданий: определение типа, наклонение, перевод</p>
+
+<div class="exercise-block reveal" id="ex-a">
+  <div class="exercise-header">
+    <span class="exercise-title">A — Nommer le type · Определить тип</span>
+    <span class="exercise-score-display" id="score-a-display">Score : 0 / 6</span>
+  </div>
+  <div class="exercise-instructions">Écrivez le nom du type de proposition. · Напишите название типа предложения.</div>
+  <div class="exercise-body">
+<div class="exercise-item" id="item-a1">
+  <div class="ex-sentence">«Je crois qu'il viendra demain.» → subordonnée <input type="text" class="ex-input" id="a1-1" placeholder="type en -ive…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-a1"></div>
+</div>
+<div class="exercise-item" id="item-a2">
+  <div class="ex-sentence">«L'homme qui parle est mon frère.» → subordonnée <input type="text" class="ex-input" id="a2-1" placeholder="type en -ive…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-a2"></div>
+</div>
+<div class="exercise-item" id="item-a3">
+  <div class="ex-sentence">«Quand il arrivera, nous partirons.» → circonstancielle de <input type="text" class="ex-input" id="a3-1" placeholder="valeur…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-a3"></div>
+</div>
+<div class="exercise-item" id="item-a4">
+  <div class="ex-sentence">«Je vois les enfants jouer dans la cour.» → proposition <input type="text" class="ex-input" id="a4-1" placeholder="type en -ive…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-a4"></div>
+</div>
+<div class="exercise-item" id="item-a5">
+  <div class="ex-sentence">«Le repas terminé, nous sommes sortis.» → proposition <input type="text" class="ex-input" id="a5-1" placeholder="type en -iale…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-a5"></div>
+</div>
+<div class="exercise-item" id="item-a6">
+  <div class="ex-sentence">«Il demande si je viens.» → interrogative <input type="text" class="ex-input" id="a6-1" placeholder="adjectif…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-a6"></div>
+</div>
+    <button class="btn-verify" onclick="verifyA()">Vérifier tout · Проверить всё</button>
+    <div class="score-banner" id="banner-a">
+      <div class="score-banner-text" id="banner-a-text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-block reveal" id="ex-b">
+  <div class="exercise-header">
+    <span class="exercise-title">B — Choix binaire · Выбор из двух</span>
+    <span class="exercise-score-display" id="score-b-display">Score : 0 / 5</span>
+  </div>
+  <div class="exercise-instructions">Choisissez l'analyse correcte. · Выберите правильный разбор.</div>
+  <div class="exercise-body">
+<div class="binary-item" id="item-b1">
+  <div class="binary-sentence">«Je vois les enfants jouer» contient…</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b1', '', false, this)">une complétive</button>
+    <button class="binary-btn" onclick="checkBinary('b1', '', true, this)">une infinitive</button>
+  </div>
+  <div class="ex-feedback" id="fb-b1"></div>
+</div>
+<div class="binary-item" id="item-b2">
+  <div class="binary-sentence">«Je veux partir» contient…</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b2', '', false, this)">une proposition infinitive</button>
+    <button class="binary-btn" onclick="checkBinary('b2', '', true, this)">un simple infinitif complément</button>
+  </div>
+  <div class="ex-feedback" id="fb-b2"></div>
+</div>
+<div class="binary-item" id="item-b3">
+  <div class="binary-sentence">«Le repas terminé, nous sortîmes» contient…</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b3', '', true, this)">une participiale</button>
+    <button class="binary-btn" onclick="checkBinary('b3', '', false, this)">un participe apposé</button>
+  </div>
+  <div class="ex-feedback" id="fb-b3"></div>
+</div>
+<div class="binary-item" id="item-b4">
+  <div class="binary-sentence">Quelle phrase est correcte&nbsp;?</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b4', '', false, this)">Je fais que les enfants travaillent.</button>
+    <button class="binary-btn" onclick="checkBinary('b4', '', true, this)">Je fais travailler les enfants.</button>
+  </div>
+  <div class="ex-feedback" id="fb-b4"></div>
+</div>
+<div class="binary-item" id="item-b5">
+  <div class="binary-sentence">«Les élèves, qui étaient fatigués, sont partis» signifie…</div>
+  <div class="binary-options">
+    <button class="binary-btn" onclick="checkBinary('b5', '', true, this)">tous les élèves étaient fatigués</button>
+    <button class="binary-btn" onclick="checkBinary('b5', '', false, this)">seuls certains élèves l'étaient</button>
+  </div>
+  <div class="ex-feedback" id="fb-b5"></div>
+</div>
+    <div class="score-banner" id="banner-b">
+      <div class="score-banner-text" id="banner-b-text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-block reveal" id="ex-c">
+  <div class="exercise-header">
+    <span class="exercise-title">C — Le mode selon la conjonction · Наклонение по союзу</span>
+    <span class="exercise-score-display" id="score-c-display">Score : 0 / 6</span>
+  </div>
+  <div class="exercise-instructions">Mettez le verbe au mode qu'impose la conjonction. · Поставьте глагол в наклонение, требуемое союзом.</div>
+  <div class="exercise-body">
+<div class="exercise-item" id="item-c1">
+  <div class="ex-sentence">Je veux qu'il <input type="text" class="ex-input" id="c1-1" placeholder="venir…" autocomplete="off"> avant midi.</div>
+  <div class="ex-feedback" id="fb-c1"></div>
+</div>
+<div class="exercise-item" id="item-c2">
+  <div class="ex-sentence">Je pense qu'il <input type="text" class="ex-input" id="c2-1" placeholder="avoir…" autocomplete="off"> raison sur ce point.</div>
+  <div class="ex-feedback" id="fb-c2"></div>
+</div>
+<div class="exercise-item" id="item-c3">
+  <div class="ex-sentence">Bien qu'il <input type="text" class="ex-input" id="c3-1" placeholder="être…" autocomplete="off"> fatigué, il continue de travailler.</div>
+  <div class="ex-feedback" id="fb-c3"></div>
+</div>
+<div class="exercise-item" id="item-c4">
+  <div class="ex-sentence">Il travaille si bien qu'il <input type="text" class="ex-input" id="c4-1" placeholder="réussir, présent…" autocomplete="off"> toujours ses examens.</div>
+  <div class="ex-feedback" id="fb-c4"></div>
+</div>
+<div class="exercise-item" id="item-c5">
+  <div class="ex-sentence">Il parle assez fort pour que tout le monde l'<input type="text" class="ex-input" id="c5-1" placeholder="entendre…" autocomplete="off">.</div>
+  <div class="ex-feedback" id="fb-c5"></div>
+</div>
+<div class="exercise-item" id="item-c6">
+  <div class="ex-sentence">Il est parti avant que je <input type="text" class="ex-input" id="c6-1" placeholder="pouvoir…" autocomplete="off"> lui parler.</div>
+  <div class="ex-feedback" id="fb-c6"></div>
+</div>
+    <button class="btn-verify" onclick="verifyC()">Vérifier tout · Проверить всё</button>
+    <div class="score-banner" id="banner-c">
+      <div class="score-banner-text" id="banner-c-text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-block reveal" id="ex-d">
+  <div class="exercise-header">
+    <span class="exercise-title">D — QCM · Тест с вариантами</span>
+    <span class="exercise-score-display" id="score-d-display">Score : 0 / 5</span>
+  </div>
+  <div class="exercise-instructions">Choisissez la bonne réponse parmi les quatre propositions. · Выберите правильный ответ из четырёх вариантов.</div>
+  <div class="exercise-body">
+<div class="qcm-item" id="item-d1">
+  <div class="qcm-sentence">Combien de propositions dans «Je pense que l'homme qui parle a raison»&nbsp;?</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d1', 'a', false, this)"><span class="qcm-letter">a.</span> une</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'b', false, this)"><span class="qcm-letter">b.</span> deux</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'c', true, this)"><span class="qcm-letter">c.</span> trois</button>
+    <button class="qcm-btn" onclick="checkQCM('d1', 'd', false, this)"><span class="qcm-letter">d.</span> quatre</button>
+  </div>
+  <div class="ex-feedback" id="fb-d1"></div>
+</div>
+<div class="qcm-item" id="item-d2">
+  <div class="qcm-sentence">«Il faut que tu partes»: la subordonnée est…</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d2', 'a', true, this)"><span class="qcm-letter">a.</span> complétive</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'b', false, this)"><span class="qcm-letter">b.</span> relative</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'c', false, this)"><span class="qcm-letter">c.</span> circonstancielle</button>
+    <button class="qcm-btn" onclick="checkQCM('d2', 'd', false, this)"><span class="qcm-letter">d.</span> infinitive</button>
+  </div>
+  <div class="ex-feedback" id="fb-d2"></div>
+</div>
+<div class="qcm-item" id="item-d3">
+  <div class="qcm-sentence">«Plus il travaille, plus il progresse»: les deux membres sont…</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d3', 'a', false, this)"><span class="qcm-letter">a.</span> coordonnés par une conjonction</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'b', false, this)"><span class="qcm-letter">b.</span> en subordination classique</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'c', true, this)"><span class="qcm-letter">c.</span> corrélatifs, simplement juxtaposés</button>
+    <button class="qcm-btn" onclick="checkQCM('d3', 'd', false, this)"><span class="qcm-letter">d.</span> une relative substantive</button>
+  </div>
+  <div class="ex-feedback" id="fb-d3"></div>
+</div>
+<div class="qcm-item" id="item-d4">
+  <div class="qcm-sentence">«La nuit tombant, il rentra» contient une proposition…</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d4', 'a', false, this)"><span class="qcm-letter">a.</span> gérondive</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'b', false, this)"><span class="qcm-letter">b.</span> relative</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'c', false, this)"><span class="qcm-letter">c.</span> infinitive</button>
+    <button class="qcm-btn" onclick="checkQCM('d4', 'd', true, this)"><span class="qcm-letter">d.</span> participiale</button>
+  </div>
+  <div class="ex-feedback" id="fb-d4"></div>
+</div>
+<div class="qcm-item" id="item-d5">
+  <div class="qcm-sentence">Quelle phrase est incohérente&nbsp;?</div>
+  <div class="qcm-options">
+    <button class="qcm-btn" onclick="checkQCM('d5', 'a', false, this)"><span class="qcm-letter">a.</span> En arrivant à la gare, j'ai vu Marie.</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'b', true, this)"><span class="qcm-letter">b.</span> En arrivant à la gare, la pluie a commencé.</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'c', false, this)"><span class="qcm-letter">c.</span> Le repas fini, nous sommes sortis.</button>
+    <button class="qcm-btn" onclick="checkQCM('d5', 'd', false, this)"><span class="qcm-letter">d.</span> Je regarde les enfants courir.</button>
+  </div>
+  <div class="ex-feedback" id="fb-d5"></div>
+</div>
+    <div class="score-banner" id="banner-d">
+      <div class="score-banner-text" id="banner-d-text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="exercise-block reveal" id="ex-e">
+  <div class="exercise-header">
+    <span class="exercise-title">E — Traduction RU → FR · Перевод</span>
+    <span class="exercise-score-display" id="score-e-display">Score : 0 / 5</span>
+  </div>
+  <div class="exercise-instructions">Traduisez en employant la structure indiquée. · Переведите, используя указанную конструкцию.</div>
+  <div class="exercise-body">
+<div class="translation-item" id="item-e1">
+  <div class="translation-source">Я вижу, как дети играют во дворе. (инфинитивная конструкция)</div>
+  <input type="text" class="tr-input" id="e1" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e1"></div>
+</div>
+<div class="translation-item" id="item-e2">
+  <div class="translation-source">Я хочу, чтобы он пришёл.</div>
+  <input type="text" class="tr-input" id="e2" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e2"></div>
+</div>
+<div class="translation-item" id="item-e3">
+  <div class="translation-source">Когда обед закончился, мы вышли. (причастная конструкция)</div>
+  <input type="text" class="tr-input" id="e3" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e3"></div>
+</div>
+<div class="translation-item" id="item-e4">
+  <div class="translation-source">Хотя он устал, он продолжает работать.</div>
+  <input type="text" class="tr-input" id="e4" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e4"></div>
+</div>
+<div class="translation-item" id="item-e5">
+  <div class="translation-source">Чем больше он работает, тем больше он продвигается.</div>
+  <input type="text" class="tr-input" id="e5" placeholder="Votre traduction…" autocomplete="off">
+  <div class="ex-feedback" id="fb-e5"></div>
+</div>
+    <button class="btn-verify" onclick="verifyE()">Vérifier tout · Проверить всё</button>
+    <div class="score-banner" id="banner-e">
+      <div class="score-banner-text" id="banner-e-text"></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="recap-section" id="recap">
+  <div class="container">
+    <div class="recap-score-label">Score total · Итоговый счёт</div>
+    <div class="recap-score-number" id="recap-score"><span id="recap-num">—</span> / 27</div>
+    <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
+    <div class="recap-buttons">
+      <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
+      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-sig">Français <em>avec</em> Charles</p>
+  </div>
+</footer>
+
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  CONFIGURATION DE LA LEÇON
+// ─────────────────────────────────────────────────────────────────────────────
+const PROGRESS_ID = 'c1-typologie-propositions';
+const STORAGE_KEY = 'lesson_progress_' + PROGRESS_ID;
+const RECAP_TOTAL = 27;
+
+// ── SCORES ───────────────────────────────────────────────────────────────────
+const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+const done   = { A: false, B: false, C: false, D: false, E: false };
+const TOTALS = { A: 6, B: 5, C: 6, D: 5, E: 5 };
+
+// ── MESSAGES DE BILAN (génériques, par palier de réussite) ───────────────────
+const BANNER_MSGS = [
+  'Parfait, aucune faute ! · Отлично, без ошибок!',
+  'Très bien — presque parfait. · Очень хорошо — почти идеально.',
+  'Bien — quelques points à revoir. · Хорошо — есть что повторить.',
+  'À retravailler — relisez la leçon. · Стоит повторить — перечитайте урок.',
+  'Reprenez la section concernée. · Вернитесь к соответствующему разделу.'
+];
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function norm(s) {
+  // Comparaison tolerante : ni les accents, ni les apostrophes, ni les traits
+  // d'union, ni la ponctuation, ni les espaces ne comptent. Deux raisons : des
+  // corriges de reference sont eux-memes ecrits sans accent ni apostrophe, et
+  // un eleve qui tape "j ai" ou "jai" pour "j'ai" a compris l'exercice.
+  // On ne retire aucune lettre : les reponses en russe restent comparees.
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/['‘’‛`´ʼ]/g, '')
+    .replace(/[-–—_]/g, '')
+    .replace(/[.,!?;:«»"“”()\[\]]/g, '')
+    .replace(/\s+/g, '');
+}
+function setFeedback(id, ok, html) {
+  const el = document.getElementById('fb-' + id);
+  if (!el) return;
+  el.className = 'ex-feedback ' + (ok ? 'ok' : 'err');
+  el.innerHTML = html;
+}
+function markInput(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok','err');
+  el.classList.add(ok ? 'ok' : 'err');
+  el.disabled = true;
+}
+function updateScoreDisplay(letter, score) {
+  const el = document.getElementById('score-' + letter.toLowerCase() + '-display');
+  if (el) el.textContent = 'Score : ' + score + ' / ' + TOTALS[letter];
+}
+function bannerMessage(score, total) {
+  const pct = score / total;
+  if (pct >= 1)    return BANNER_MSGS[0];
+  if (pct >= 0.83) return BANNER_MSGS[1];
+  if (pct >= 0.66) return BANNER_MSGS[2];
+  if (pct >= 0.33) return BANNER_MSGS[3];
+  return BANNER_MSGS[4];
+}
+function showBanner(letter, score) {
+  const low = letter.toLowerCase();
+  const b = document.getElementById('banner-' + low);
+  b.classList.add('visible');
+  document.getElementById('banner-' + low + '-text').textContent =
+    score + '/' + TOTALS[letter] + ' — ' + bannerMessage(score, TOTALS[letter]);
+}
+
+// ── EXERCICES À TROUS (A et C) ───────────────────────────────────────────────
+// Une reponse attendue peut etre une chaine unique ou un tableau de formes
+// egalement correctes (ex. passe anterieur ou plus-que-parfait apres "a peine").
+function matches(expected, given) {
+  return Array.isArray(expected) ? expected.includes(given) : expected === given;
+}
+function verifyFill(letter, data) {
+  let score = 0;
+  data.forEach(item => {
+    const allOk = item.inputs.every((inp, i) => matches(item.answers[i], norm(document.getElementById(inp).value)));
+    if (allOk) score++;
+    item.inputs.forEach((inp, i) => {
+      markInput(inp, matches(item.answers[i], norm(document.getElementById(inp).value)));
+    });
+    setFeedback(item.id, allOk, allOk ? item.ok : item.err);
+  });
+  scores[letter] = score;
+  done[letter] = true;
+  updateScoreDisplay(letter, score);
+  showBanner(letter, score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+const aData = [
+  { id:'a1', inputs:['a1-1'], answers:["completive"],
+    ok:"✓ Introduite par <em>que</em>, fonction COD. · Вводится que, функция — прямое дополнение.",
+    err:"✗ Subordonnée <span class='fb-correct-form'>complétive</span>. · дополнительное придаточное." },
+  { id:'a2', inputs:['a2-1'], answers:["relative"],
+    ok:"✓ Introduite par <em>qui</em>, complément de l'antécédent. · Вводится qui, определяет антецедент.",
+    err:"✗ Subordonnée <span class='fb-correct-form'>relative</span>. · определительное придаточное." },
+  { id:'a3', inputs:['a3-1'], answers:["temps"],
+    ok:"✓ <em>quand</em> situe l'action dans le temps. · quand указывает на время.",
+    err:"✗ Circonstancielle de <span class='fb-correct-form'>temps</span>. · придаточное времени." },
+  { id:'a4', inputs:['a4-1'], answers:["infinitive"],
+    ok:"✓ <em>les enfants</em> est le sujet propre de <em>jouer</em>. · У jouer своё подлежащее.",
+    err:"✗ Proposition <span class='fb-correct-form'>infinitive</span>. · инфинитивное предложение." },
+  { id:'a5', inputs:['a5-1'], answers:["participiale"],
+    ok:"✓ <em>le repas</em> est le sujet propre de <em>terminé</em>. · У terminé своё подлежащее.",
+    err:"✗ Proposition <span class='fb-correct-form'>participiale</span>. · причастное предложение." },
+  { id:'a6', inputs:['a6-1'], answers:["indirecte"],
+    ok:"✓ Question rapportée, sans inversion ni point d'interrogation. · Косвенный вопрос.",
+    err:"✗ Interrogative <span class='fb-correct-form'>indirecte</span>. · косвенный вопрос." }
+];
+const cData = [
+  { id:'c1', inputs:['c1-1'], answers:["vienne"],
+    ok:"✓ Verbe de volonté → complétive au subjonctif. · Глагол воли → сослагательное.",
+    err:"✗ Après <em>vouloir que</em>: <span class='fb-correct-form'>vienne</span>. · qu'il vienne." },
+  { id:'c2', inputs:['c2-1'], answers:["a"],
+    ok:"✓ Verbe d'opinion affirmatif → indicatif. · Глагол мнения → изъявительное.",
+    err:"✗ Après <em>penser que</em> affirmatif: <span class='fb-correct-form'>a</span>. · qu'il a raison." },
+  { id:'c3', inputs:['c3-1'], answers:["soit"],
+    ok:"✓ <em>bien que</em> → subjonctif, toujours. · bien que → всегда сослагательное.",
+    err:"✗ Concession: <span class='fb-correct-form'>soit</span>. · bien qu'il soit." },
+  { id:'c4', inputs:['c4-1'], answers:["reussit"],
+    ok:"✓ <em>si bien que</em>: conséquence effective → indicatif. · Реальное следствие → изъявительное.",
+    err:"✗ Conséquence réalisée: <span class='fb-correct-form'>réussit</span>. · si bien qu'il réussit." },
+  { id:'c5', inputs:['c5-1'], answers:["entende"],
+    ok:"✓ <em>pour que</em>: conséquence visée → subjonctif. · Цель → сослагательное.",
+    err:"✗ Après <em>pour que</em>: <span class='fb-correct-form'>entende</span>. · pour que tout le monde l'entende." },
+  { id:'c6', inputs:['c6-1'], answers:["puisse"],
+    ok:"✓ <em>avant que</em> → subjonctif; <em>après que</em> → indicatif. · avant que → сослагательное.",
+    err:"✗ Le fait n'est pas réalisé: <span class='fb-correct-form'>puisse</span>. · avant que je puisse." }
+];
+function verifyA() { verifyFill('A', aData); }
+function verifyC() { verifyFill('C', cData); }
+
+// ── EXERCICE B — CHOIX BINAIRE ───────────────────────────────────────────────
+const bAnswered = {};
+const bFeedbacks = {
+  b1: { ok:"✓ <em>les enfants</em> est sujet de <em>jouer</em>. · У jouer своё подлежащее.", err:"✗ Il n'y a pas de <em>que</em>: c'est <span class='fb-correct-form'>une infinitive</span>. · инфинитивное предложение." },
+  b2: { ok:"✓ Même sujet, donc pas de proposition. · То же подлежащее — не предложение.", err:"✗ L'infinitif n'a pas de sujet propre: <span class='fb-correct-form'>un simple infinitif complément</span>. · инфинитив-дополнение." },
+  b3: { ok:"✓ <em>le repas</em> est un sujet propre, non repris. · Собственное подлежащее.", err:"✗ Le participe a son propre sujet: <span class='fb-correct-form'>une participiale</span>. · причастное предложение." },
+  b4: { ok:"✓ <em>faire</em> se construit avec une infinitive. · faire требует инфинитивной конструкции.", err:"✗ Jamais de complétive après <em>faire</em>: <span class='fb-correct-form'>Je fais travailler les enfants</span>. · faire travailler." },
+  b5: { ok:"✓ Relative explicative: elle porte sur la totalité. · Пояснительное — обо всех.", err:"✗ Entre virgules, la relative est explicative: <span class='fb-correct-form'>tous les élèves étaient fatigués</span>. · устали все." }
+};
+function checkBinary(itemId, value, isCorrect, btn) {
+  if (bAnswered[itemId]) return;
+  bAnswered[itemId] = true;
+  const container = btn.closest('.binary-item');
+  container.querySelectorAll('.binary-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect) b.classList.add('reveal-ok');
+  });
+  const fb = bFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.B++;
+  updateScoreDisplay('B', scores.B);
+  if (Object.keys(bAnswered).length >= TOTALS.B) {
+    done.B = true;
+    showBanner('B', scores.B);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE D — QCM ─────────────────────────────────────────────────────────
+const dAnswered = {};
+const dFeedbacks = {
+  d1: { ok:"✓ «Je pense» + la complétive + la relative enchâssée. · Главное + дополнительное + определительное.", err:"✗ On compte <span class='fb-correct-form'>trois</span> noyaux verbaux (c). · три глагольных ядра." },
+  d2: { ok:"✓ Introduite par <em>que</em>, sujet réel de <em>il faut</em>. · Вводится que.", err:"✗ C'est une <span class='fb-correct-form'>complétive</span> (a). · дополнительное придаточное." },
+  d3: { ok:"✓ Structure corrélative sans conjonction. · Соотносительная конструкция без союза.", err:"✗ Les deux membres sont <span class='fb-correct-form'>corrélatifs, simplement juxtaposés</span> (c). · без союза." },
+  d4: { ok:"✓ <em>la nuit</em> est le sujet propre de <em>tombant</em>. · Своё подлежащее.", err:"✗ Participe + sujet propre → <span class='fb-correct-form'>participiale</span> (d). · причастное предложение." },
+  d5: { ok:"✓ Le sujet du gérondif doit être celui de la principale. · Подлежащее должно совпадать.", err:"✗ La pluie n'arrive pas à la gare: <span class='fb-correct-form'>phrase b</span>. · несогласованное подлежащее." }
+};
+function checkQCM(itemId, letter, isCorrect, btn) {
+  if (dAnswered[itemId]) return;
+  dAnswered[itemId] = true;
+  const container = btn.closest('.qcm-item');
+  container.querySelectorAll('.qcm-btn').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'chosen-ok' : 'chosen-err');
+    else if (!isCorrect && b.getAttribute('onclick').includes(', true,')) b.classList.add('reveal-ok');
+  });
+  const fb = dFeedbacks[itemId];
+  setFeedback(itemId, isCorrect, isCorrect ? fb.ok : fb.err);
+  if (isCorrect) scores.D++;
+  updateScoreDisplay('D', scores.D);
+  if (Object.keys(dAnswered).length >= TOTALS.D) {
+    done.D = true;
+    showBanner('D', scores.D);
+    saveToLocalStorage();
+    updateTotalScore();
+  }
+}
+
+// ── EXERCICE E — TRADUCTION ──────────────────────────────────────────────────
+const eChecks = [
+  { id:'e1',
+    keys:[["lesenfantsjouer"]],
+    correct:"Je vois les enfants jouer dans la cour.",
+    hint:"Le russe emploie «как» + verbe conjugué; le français, une infinitive. · Русское «как» + глагол → французская инфинитивная конструкция." },
+  { id:'e2',
+    keys:[["quilvienne"]],
+    correct:"Je veux qu'il vienne.",
+    hint:"Verbe de volonté → complétive au subjonctif. · Глагол воли → сослагательное." },
+  { id:'e3',
+    keys:[["lerepastermine","lerepasfini"]],
+    correct:"Le repas terminé, nous sommes sortis.",
+    hint:"Participiale: sujet propre, sans conjonction. · Причастное предложение со своим подлежащим." },
+  { id:'e4',
+    keys:[["bienquilsoit","quoiquilsoit"],["continue"]],
+    correct:"Bien qu'il soit fatigué, il continue de travailler.",
+    hint:"<em>bien que</em> → subjonctif obligatoire. · bien que → обязательное сослагательное." },
+  { id:'e5',
+    keys:[["plusiltravaille"],["plusilprogresse"]],
+    correct:"Plus il travaille, plus il progresse.",
+    hint:"Corrélative juxtaposée, sans conjonction. · Соотносительная конструкция без союза." }
+];
+function verifyE() {
+  let score = 0;
+  eChecks.forEach(item => {
+    const val = norm(document.getElementById(item.id).value);
+    const ok = item.keys.every(group => group.some(k => val.includes(k)));
+    if (ok) score++;
+    const el = document.getElementById(item.id);
+    el.classList.remove('ok','err');
+    el.classList.add(ok ? 'ok' : 'err');
+    el.disabled = true;
+    setFeedback(item.id, ok, ok
+      ? `✓ ${item.hint}`
+      : `✗ ${item.hint}<br>Réponse attendue · Ожидаемый ответ : <span class='fb-correct-form'>${item.correct}</span>`);
+  });
+  scores.E = score;
+  done.E = true;
+  updateScoreDisplay('E', score);
+  showBanner('E', score);
+  saveToLocalStorage();
+  updateTotalScore();
+}
+
+// ── SCORE TOTAL ──────────────────────────────────────────────────────────────
+function updateTotalScore() {
+  const allDone = Object.values(done).every(Boolean);
+  const total = scores.A + scores.B + scores.C + scores.D + scores.E;
+  document.getElementById('recap-num').textContent = allDone ? total : '—';
+  if (!allDone) return;
+  const pct = total / RECAP_TOTAL;
+  let msg;
+  if (pct >= 0.92)      msg = 'Excellent ! · Превосходно !';
+  else if (pct >= 0.74) msg = 'Très bien ! · Очень хорошо !';
+  else if (pct >= 0.55) msg = 'Bien ! · Хорошо !';
+  else if (pct >= 0.33) msg = 'Continuez à pratiquer. · Продолжайте практиковать.';
+  else                  msg = 'Recommencez la leçon. · Пройдите урок заново.';
+  document.getElementById('recap-message').innerHTML =
+    `<strong>${msg}</strong><br><em>Score : ${total} / ${RECAP_TOTAL}</em>`;
+  if (typeof saveProgressToFirebase === 'function') saveProgressToFirebase(Math.round(pct * 100));
+}
+
+// ── RECOMMENCER ──────────────────────────────────────────────────────────────
+function restartLesson() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ── SAUVEGARDE LOCALE ────────────────────────────────────────────────────────
+function saveToLocalStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => { data[inp.id] = inp.value; });
+    data['scores'] = scores;
+    data['done']   = done;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+function restoreProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.ex-input, .tr-input').forEach(inp => {
+      if (data[inp.id] !== undefined) inp.value = data[inp.id];
+    });
+    document.getElementById('nav-resume-badge').style.display = 'none';
+  } catch(e) {}
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) {
+      document.getElementById('nav-resume-badge').style.display = 'inline-block';
+    }
+  } catch(e) {}
+});
+
+// ── ANIMATIONS REVEAL ────────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('revealed'); revealObs.unobserve(el); });
+}, 200);
+
+// ── AUTO-SAUVEGARDE ──────────────────────────────────────────────────────────
+let saveTimer;
+document.addEventListener('input', e => {
+  if (e.target.matches('.ex-input, .tr-input')) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveToLocalStorage, 800);
+  }
+});
+
+</script>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { initLessonSync } from '../js/lesson-sync.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
+  authDomain: "francais-avec-charles.firebaseapp.com",
+  projectId: "francais-avec-charles",
+  storageBucket: "francais-avec-charles.firebasestorage.app",
+  messagingSenderId: "782000189020",
+  appId: "1:782000189020:web:910e722b7e4f2524778099"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// Progression : brouillon synchronise entre appareils + ecriture de
+// completion. Tout est dans js/lesson-sync.js, y compris la fonction
+// globale saveProgressToFirebase que cette lecon appelle a la fin.
+initLessonSync({ auth, db, progressId: 'c1-typologie-propositions', total: 27 });
+
+onAuthStateChanged(auth, user => {
+  if (!user) window.location.href = '../login.html';
+});
+
+</script>
+
+<!-- CHAT WIDGET -->
+<button class="chat-btn" id="chat-toggle" title="Assistant pédagogique">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
+</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <span class="chat-header-title">Assistant <em>pédagogique</em></span>
+    <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
+    <button class="chat-send" id="chat-send">Envoyer</button>
+  </div>
+</div>
+
+<script>
+const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
+  const chatHistory = [];
+  let chatRemaining = 50;
+
+  document.getElementById('chat-toggle').addEventListener('click', () => {
+    document.getElementById('chat-panel').classList.toggle('open');
+  });
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+  });
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatMessage(text, 'user');
+    chatHistory.push({ role: 'user', content: text });
+    input.value = '';
+    const sendBtn = document.getElementById('chat-send');
+    sendBtn.disabled = true; sendBtn.textContent = '...';
+    try {
+      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+      const token = await getAuth().currentUser.getIdToken();
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ messages: chatHistory })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        addChatMessage(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.', 'error');
+      } else {
+        addChatMessage(data.reply, 'bot');
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatRemaining = data.remaining;
+        document.getElementById('chat-limit-label').textContent = chatRemaining + ' question' + (chatRemaining > 1 ? 's' : '') + ' restante' + (chatRemaining > 1 ? 's' : '') + ' · осталось ' + chatRemaining;
+      }
+    } catch(e) {
+      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
+    }
+    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
+  }
+
+  function addChatMessage(text, type) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+</script>
+
+</body>
+</html>
