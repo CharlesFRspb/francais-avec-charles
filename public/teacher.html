@@ -420,7 +420,7 @@ async function loadStudents() {
       const hwDate = s.homework_date ? new Date(s.homework_date._seconds * 1000).toLocaleDateString('fr-FR') : '';
       const activity = formatActivity(s.lastLoginAt);
       row.innerHTML = `
-        <div class="student-main" data-uid="${s.uid}">
+        <div class="student-main" data-uid="${s.uid}" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-${s.uid}">
           <div>
             <div class="student-name">${esc(s.display_name)}</div>
             <div class="student-email">${esc(s.email)}</div>
@@ -547,9 +547,15 @@ async function loadStudents() {
         const detail = document.getElementById('detail-' + uid);
         const opening = !detail.classList.contains('open');
         detail.classList.toggle('open');
+        mainEl.setAttribute('aria-expanded', opening ? 'true' : 'false');
         document.getElementById('chev-' + uid).classList.toggle('open');
         if (opening) { loadFeedback(uid); loadHomeworkHistory(uid); loadSessions(uid); }
       }
+    });
+    // Entrée ou Espace sur une ligne d'élève : même effet qu'un clic.
+    list.addEventListener('keydown', e => {
+      const row = e.target.closest('.student-main');
+      if (row && e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); row.click(); }
     }); }
 
   } catch(e) {

@@ -143,6 +143,10 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
       ? '↩ Reprendre depuis votre téléphone · Продолжить с телефона'
       : '↩ Reprendre depuis votre ordinateur · Продолжить с компьютера';
     badge.style.display = 'inline-block';
+    // Atteignable et activable au clavier (c'est un <span> dans les leçons).
+    badge.setAttribute('role', 'button');
+    badge.tabIndex = 0;
+    badge.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); badge.click(); } };
     badge.onclick = () => {                        // remplace le onclick inline
       setRaw.call(localStorage, storageKey, remote.draft);
       setRaw.call(localStorage, stampKey, remote.updatedAt);
