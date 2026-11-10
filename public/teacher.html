@@ -217,15 +217,15 @@
       <div class="form-grid">
         <div class="form-group">
           <label>Nom complet</label>
-          <input type="text" id="new-name" placeholder="Ex : Ivan Petrov (lettres latines)">
+          <input aria-label="Nom de l’élève · Имя ученика" type="text" id="new-name" placeholder="Ex : Ivan Petrov (lettres latines)">
         </div>
         <div class="form-group">
           <label>Mot de passe</label>
-          <input type="password" id="new-password" placeholder="Minimum 8 caractères" autocomplete="new-password">
+          <input aria-label="Mot de passe · Пароль" type="password" id="new-password" placeholder="Minimum 8 caractères" autocomplete="new-password">
         </div>
         <div class="form-group">
           <label>Niveau initial</label>
-          <select id="new-level">
+          <select aria-label="Niveau initial · Начальный уровень" id="new-level">
             <option value="A1">A1 — Débutant</option>
             <option value="A2" selected>A2 — Élémentaire</option>
             <option value="B1">B1 — Intermédiaire</option>
@@ -444,7 +444,7 @@ async function loadStudents() {
           <div class="detail-grid">
             <div class="detail-block">
               <div class="detail-block-title">Niveau · Уровень</div>
-              <select class="level-select" id="level-${s.uid}">
+              <select aria-label="Niveau de l’élève · Уровень" class="level-select" id="level-${s.uid}">
                 <option value="A1" ${s.level==='A1'?'selected':''}>A1 — Débutant</option>
                 <option value="A2" ${s.level==='A2'?'selected':''}>A2 — Élémentaire</option>
                 <option value="B1" ${s.level==='B1'?'selected':''}>B1 — Intermédiaire</option>
@@ -461,7 +461,7 @@ async function loadStudents() {
               </div>
               <div class="notes-block">
                 <div class="detail-block-title">Notes privées · Личные заметки</div>
-                <textarea id="notes-${s.uid}" placeholder="Nom, prénom, hobbies, points faibles, observations…">${esc(savedNotes)}</textarea>
+                <textarea aria-label="Notes privées · Личные заметки" id="notes-${s.uid}" placeholder="Nom, prénom, hobbies, points faibles, observations…">${esc(savedNotes)}</textarea>
                 <div class="detail-actions">
                   <button class="btn btn-primary btn-sm" data-action="save-notes" data-uid="${s.uid}">Sauvegarder</button>
                 </div>
@@ -470,10 +470,10 @@ async function loadStudents() {
             </div>
             <div class="detail-block">
               <div class="detail-block-title">Devoir · Домашнее задание</div>
-              <textarea id="hw-${s.uid}" placeholder="Rédigez le devoir ici… (remplace le précédent)">${esc(s.homework)}</textarea>
+              <textarea aria-label="Devoir · Домашнее задание" id="hw-${s.uid}" placeholder="Rédigez le devoir ici… (remplace le précédent)">${esc(s.homework)}</textarea>
               ${hwDate ? `<div class="hw-date">Dernier envoi : ${hwDate}</div>` : ''}
               <div class="detail-block-title" style="margin-top:16px;">Objectif en cours · Цель</div>
-              <textarea id="obj-${s.uid}" placeholder="Ex: Maîtriser le passé composé" style="min-height:56px;">${esc(s.objective)}</textarea>
+              <textarea aria-label="Objectif · Цель" id="obj-${s.uid}" placeholder="Ex: Maîtriser le passé composé" style="min-height:56px;">${esc(s.objective)}</textarea>
               <div class="detail-actions">
                 <button class="btn btn-ochre btn-sm" data-action="send-hw" data-uid="${s.uid}">Envoyer le devoir</button>
                 <button class="btn btn-danger btn-sm" data-action="clear-hw" data-uid="${s.uid}">Effacer</button>
@@ -482,9 +482,9 @@ async function loadStudents() {
               <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.08);">
                 <div class="detail-block-title">Ce qui a été fait · Что пройдено</div>
                 <div style="display:flex;gap:8px;margin-top:8px;">
-                  <input type="date" class="level-select" id="session-date-${s.uid}" style="flex:0 0 140px;">
+                  <input aria-label="Date de la séance · Дата занятия" type="date" class="level-select" id="session-date-${s.uid}" style="flex:0 0 140px;">
                 </div>
-                <textarea id="session-text-${s.uid}" placeholder="Ex : passé composé, exercices p. 42, conversation sur les voyages…" style="min-height:56px;margin-top:8px;"></textarea>
+                <textarea aria-label="Ce qui a été fait · Что пройдено" id="session-text-${s.uid}" placeholder="Ex : passé composé, exercices p. 42, conversation sur les voyages…" style="min-height:56px;margin-top:8px;"></textarea>
                 <div class="detail-actions">
                   <button class="btn btn-primary btn-sm" data-action="add-session" data-uid="${s.uid}">Ajouter</button>
                 </div>
@@ -499,7 +499,7 @@ async function loadStudents() {
                 <div class="detail-block-title">Suggérer des leçons · Рекомендовать <span style="font-weight:400;color:var(--ink-faint);font-size:9px;">(max 3)</span></div>
                 <div id="suggestions-list-${s.uid}" style="margin:8px 0;display:flex;flex-direction:column;gap:6px;"></div>
                 <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
-                  <select class="level-select" id="suggest-${s.uid}" style="flex:1;">
+                  <select aria-label="Leçon à suggérer · Рекомендовать урок" class="level-select" id="suggest-${s.uid}" style="flex:1;">
                     <option value="">— Choisir une leçon</option>
                   </select>
                   <button class="btn btn-primary btn-sm" id="suggest-btn-${s.uid}" data-action="suggest-lesson" data-uid="${s.uid}">Ajouter</button>
