@@ -9,6 +9,9 @@
  * onText(texteComplet) est appelé à chaque morceau, pour l'afficher.
  * Résout { text, remaining } ; rejette avec un message lisible.
  */
+// Le texte s'affiche brut : on retire le gras Markdown (**mot**) qui échappe parfois à la consigne.
+const clean = s => s.replace(/\*\*(.+?)\*\*/g, '$1');
+
 const FALLBACK = 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.';
 
 export async function streamReply(url, token, payload, onText) {
@@ -41,10 +44,10 @@ export async function streamReply(url, token, payload, onText) {
       let evt;
       try { evt = JSON.parse(line.slice(5)); } catch { continue; }
       if (evt.error) throw new Error(evt.error);
-      if (typeof evt.t === 'string') { text += evt.t; onText(text); }
+      if (typeof evt.t === 'string') { text += evt.t; onText(clean(text)); }
       if (evt.done) remaining = evt.remaining;
     }
   }
   if (!text.trim()) throw new Error(FALLBACK);
-  return { text: text.trim(), remaining };
+  return { text: clean(text).trim(), remaining };
 }

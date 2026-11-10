@@ -176,6 +176,10 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
   }
 
   const params = { model: "claude-haiku-5-5", max_tokens: 8000, output_config: { effort }, system, messages };
+  // Conversation (chat, roleplay) : pas de réflexion préalable. Le premier mot
+  // arrivait après 2 à 3 s de réflexion ; sans elle, en moins d'une seconde.
+  // Les tâches JSON gardent la réflexion, utile à leur exactitude.
+  if (mode === "chat" || mode === "roleplay") params.thinking = { type: "disabled" };
 
   // ---- Réponse en flux (chat et roleplay) ----
   // Le texte arrive mot à mot (Server-Sent Events) : le premier mot s'affiche
@@ -203,7 +207,9 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
       console.warn("Claude refusal", response.stop_details?.category);
       return res.status(422).json({ error: REFUSED });
     }
-    const reply = textOf(response);
+    let reply = textOf(response);
+    // Le chat affiche du texte brut : on retire le gras Markdown qui échappe à la consigne.
+    if (mode === "chat") reply = reply.replace(/\*\*(.+?)\*\*/g, "$1");
     if (!reply) {
       console.error("Claude réponse vide", response.stop_reason);
       return res.status(502).json({ error: UNAVAILABLE });
