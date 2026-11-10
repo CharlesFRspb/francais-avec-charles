@@ -868,78 +868,7 @@
 </script>
 
 
-<!-- CHAT WIDGET -->
-<button class="chat-btn" id="chat-toggle" title="Assistant pedagogique">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.177 2 11c0 2.5 1.06 4.76 2.75 6.37L4 21l3.75-1.5A10.05 10.05 0 0 0 12 20c5.523 0 10-4.177 10-9S17.523 2 12 2Z"/></svg>
-</button>
-<div class="chat-panel" id="chat-panel">
-  <div class="chat-header">
-    <span class="chat-header-title">Assistant <em>pedagogique</em></span>
-    <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
-  </div>
-  <div class="chat-messages" id="chat-messages">
-    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ?<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
-  </div>
-  <div class="chat-input-row">
-    <textarea class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
-    <button class="chat-send" id="chat-send">Envoyer</button>
-  </div>
-</div>
-
-<script>
-  const FUNCTION_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
-  const chatHistory = [];
-  let chatRemaining = 50;
-
-  document.getElementById('chat-toggle').addEventListener('click', () => {
-    document.getElementById('chat-panel').classList.toggle('open');
-  });
-  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
-  document.getElementById('chat-input').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
-  });
-
-  async function sendChatMessage() {
-    const input = document.getElementById('chat-input');
-    const text = input.value.trim();
-    if (!text) return;
-    addChatMessage(text, 'user');
-    chatHistory.push({ role: 'user', content: text });
-    input.value = '';
-    const sendBtn = document.getElementById('chat-send');
-    sendBtn.disabled = true; sendBtn.textContent = '...';
-    try {
-      const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
-      const token = await getAuth().currentUser.getIdToken();
-      const res = await fetch(FUNCTION_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ messages: chatHistory })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        addChatMessage(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.', 'error');
-      } else {
-        addChatMessage(data.reply, 'bot');
-        chatHistory.push({ role: 'assistant', content: data.reply });
-        chatRemaining = data.remaining;
-        document.getElementById('chat-limit-label').textContent = chatRemaining + ' question' + (chatRemaining > 1 ? 's' : '') + ' restante' + (chatRemaining > 1 ? 's' : '') + ' · осталось ' + chatRemaining;
-      }
-    } catch(e) {
-      addChatMessage('Erreur de connexion · Ошибка подключения', 'error');
-    }
-    sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
-  }
-
-  function addChatMessage(text, type) {
-    const msgs = document.getElementById('chat-messages');
-    const div = document.createElement('div');
-    div.className = 'chat-msg ' + type;
-    div.textContent = text;
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-</script>
+<script type="module" src="../js/lesson-chat.js"></script>
 </body>
 </html>
 
