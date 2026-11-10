@@ -70,4 +70,4 @@ node_modules/
 
 # Sources PNG originales des personnages roleplay (8 Mo chacune)
 # Seules les versions optimisées assets/characters/*.webp sont versionnées
-assets/*.png
+public/assets/*.png
