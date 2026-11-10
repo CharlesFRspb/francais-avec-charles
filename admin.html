@@ -122,7 +122,7 @@
 <div class="loading-screen" id="loading-screen"><div><div class="arbre-attente" aria-hidden="true"><i></i><u></u></div><p>Chargement… · Загрузка…</p></div></div>
 
 <nav>
-  <a href="index.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+  <a href="dashboard.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
   <div class="nav-right">
     <span class="nav-badge">Administrateur</span>
     <button class="nav-logout" id="btn-logout">Déconnexion</button>
@@ -218,7 +218,13 @@ function showMsg(id, text, ok) {
   if (!el) return;
   el.textContent = text;
   el.className = `form-msg show ${ok ? 'ok' : 'err'}`;
-  setTimeout(() => el.classList.remove('show'), 5000);
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+// Échappe toute donnée venant de Firestore avant innerHTML.
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
 // AUTH
@@ -276,6 +282,7 @@ async function loadTeachers() {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
     const teachers = data.teachers || [];
     document.getElementById('teachers-count').textContent =
       `${teachers.length} professeur${teachers.length !== 1 ? 's' : ''} inscrit${teachers.length !== 1 ? 's' : ''}`;
@@ -291,13 +298,13 @@ async function loadTeachers() {
       row.className = 'teacher-row';
       row.innerHTML = `
         <div>
-          <div class="teacher-name">${t.display_name}</div>
-          <div class="teacher-email">${t.email}</div>
+          <div class="teacher-name">${esc(t.display_name)}</div>
+          <div class="teacher-email">${esc(t.email)}</div>
         </div>
         <div class="teacher-meta">Créé le <strong>${formatDate(t.created_at)}</strong></div>
         <div class="teacher-meta">Dernière connexion<br><strong>${formatActivity(t.lastLoginAt)}</strong></div>
-        <button class="btn-migrate" data-action="migrate" data-uid="${t.uid}" data-name="${t.display_name}">Attribuer élèves sans prof</button>
-        <button class="btn btn-danger btn-sm" data-action="delete" data-uid="${t.uid}" data-name="${t.display_name}">Supprimer</button>
+        <button class="btn-migrate" data-action="migrate" data-uid="${t.uid}" data-name="${esc(t.display_name)}">Attribuer élèves sans prof</button>
+        <button class="btn btn-danger btn-sm" data-action="delete" data-uid="${t.uid}" data-name="${esc(t.display_name)}">Supprimer</button>
       `;
       row.querySelector('[data-action="delete"]').addEventListener('click', e => {
         e.stopPropagation();
@@ -310,7 +317,7 @@ async function loadTeachers() {
       list.appendChild(row);
     }
   } catch(e) {
-    list.innerHTML = `<div class="empty">Erreur : ${e.message}</div>`;
+    list.innerHTML = `<div class="empty">Erreur : ${esc(e.message)}</div>`;
   }
 }
 

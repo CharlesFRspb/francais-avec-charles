@@ -628,7 +628,7 @@
 </div>
 
 <nav>
-  <a href="index.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+  <a href="dashboard.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
   <div class="nav-right">
     <span class="nav-student" id="nav-student-name"></span>
     <span class="nav-level" id="nav-level">—</span>
@@ -876,31 +876,53 @@
   // LEVEL_ORDER, LEVELS_META, PROGRESS_ID_MAP et getProgressId vivent
   // desormais dans js/lessons-meta.js, partages avec lecons.html.
 
+  // Échappe toute donnée venant de Firestore avant innerHTML.
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+  // N'accepte comme lien de leçon qu'un chemin interne de la forme lessons/xxx.html.
+  const isLessonPath = fp => typeof fp === 'string' && /^lessons\/[\w-]+\.html$/.test(fp);
+
+  // Si une lecture échoue (réseau coupé, règle refusée), on remplace l'arbre
+  // d'attente par un message et un bouton, au lieu de le laisser tourner.
+  function showLoadError() {
+    const box = document.querySelector('#loading-screen > div');
+    box.innerHTML = '<p>Le chargement a échoué. · Не удалось загрузить.</p>'
+      + '<button type="button" id="btn-retry" style="margin-top:18px;padding:12px 22px;font-family:inherit;font-size:14px;background:var(--cobalt);color:var(--paper);border:0;cursor:pointer;">Réessayer · Повторить</button>';
+    document.getElementById('btn-retry').addEventListener('click', () => location.reload());
+  }
+
   onAuthStateChanged(auth, async user => {
     if (!user) { window.location.href = 'login.html'; return; }
+    try {
+      // Les trois lectures sont indépendantes : on les lance ensemble.
+      const [profileSnap, lessons, progressSnap] = await Promise.all([
+        getDoc(doc(db, 'profiles', user.uid)),
+        loadLessons(getDocs, collection, db),
+        getDocs(collection(db, 'users', user.uid, 'progress'))
+      ]);
+      if (!profileSnap.exists()) { await signOut(auth); window.location.href = 'login.html'; return; }
+      const profile = profileSnap.data();
+      if (profile.role === 'teacher') { window.location.href = 'teacher.html'; return; }
+      if (profile.role === 'admin')   { window.location.href = 'admin.html'; return; }
 
-    const profileSnap = await getDoc(doc(db, 'profiles', user.uid));
-    if (!profileSnap.exists()) { await signOut(auth); window.location.href = 'login.html'; return; }
-    const profile = profileSnap.data();
-    if (profile.role === 'teacher') { window.location.href = 'teacher.html'; return; }
-    if (profile.role === 'admin')   { window.location.href = 'admin.html'; return; }
+      updateDoc(doc(db, 'profiles', user.uid), { lastLoginAt: serverTimestamp() }).catch(() => {});
 
-    updateDoc(doc(db, 'profiles', user.uid), { lastLoginAt: serverTimestamp() }).catch(() => {});
+      const progressMap = {};
+      progressSnap.forEach(d => { progressMap[d.id] = d.data(); });
 
-    const lessons = await loadLessons(getDocs, collection, db);
-
-    const progressSnap = await getDocs(collection(db, 'users', user.uid, 'progress'));
-    const progressMap = {};
-    progressSnap.forEach(d => { progressMap[d.id] = d.data(); });
-
-    _profile = profile;
-    document.getElementById('loading-screen').classList.add('hidden');
-    renderPage(profile, lessons, progressMap);
+      _profile = profile;
+      document.getElementById('loading-screen').classList.add('hidden');
+      renderPage(profile, lessons, progressMap);
     renderSidebarLessons(lessons, progressMap);
     loadWordOfDay(user);
     loadStreak(user.uid, profile);
     loadHomeworkHistory(user.uid);
     loadSessionLog(user.uid);
+    } catch (e) {
+      console.error(e);
+      showLoadError();
+    }
   });
 
   // Les deux listes se chargent indépendamment : chacune signale si elle a du
@@ -945,7 +967,7 @@
           : '';
         return `<div class="suivi-entry">
           <div class="suivi-date">${date}</div>
-          <div class="suivi-body">${e.content || ''}</div>
+          <div class="suivi-body">${esc(e.content)}</div>
         </div>`;
       }).join('');
       _suivi.sessions = true;
@@ -975,8 +997,8 @@
           : '';
         return `<div class="suivi-entry">
           <div class="suivi-date">${date}</div>
-          ${e.homework ? `<div class="suivi-body">${e.homework}</div>` : ''}
-          ${e.objective ? `<div class="suivi-sub">Objectif : ${e.objective}</div>` : ''}
+          ${e.homework ? `<div class="suivi-body">${esc(e.homework)}</div>` : ''}
+          ${e.objective ? `<div class="suivi-sub">Objectif : ${esc(e.objective)}</div>` : ''}
         </div>`;
       }).join('');
       _suivi.devoirs = true;
@@ -1257,7 +1279,8 @@
   }
 
   function renderPage(profile, lessons, progressMap) {
-    const level    = profile.level || 'A1';
+    // Un niveau inconnu (C2, faute de frappe) ferait planter LEVELS_META[level].
+    const level    = LEVEL_ORDER.includes(profile.level) ? profile.level : 'A1';
     const levelIdx = LEVEL_ORDER.indexOf(level);
 
     const hasHomework   = profile.homework  && profile.homework.trim();
@@ -1274,10 +1297,10 @@
         const dateStr = profile.homework_date?.toDate
           ? profile.homework_date.toDate().toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) : '';
         if (hasHomework) {
-          grid.innerHTML += `<div class="hw-card"><div class="hw-card-label">Devoir · Домашнее задание</div><div class="hw-card-body">${profile.homework}</div>${dateStr ? `<div class="hw-card-date">Assigné le ${dateStr}</div>` : ''}</div>`;
+          grid.innerHTML += `<div class="hw-card"><div class="hw-card-label">Devoir · Домашнее задание</div><div class="hw-card-body">${esc(profile.homework)}</div>${dateStr ? `<div class="hw-card-date">Assigné le ${dateStr}</div>` : ''}</div>`;
         }
         if (hasObjective) {
-          grid.innerHTML += `<div class="hw-card"><div class="hw-card-label">Objectif · Цель</div><div class="hw-card-body">${profile.objective}</div></div>`;
+          grid.innerHTML += `<div class="hw-card"><div class="hw-card-label">Objectif · Цель</div><div class="hw-card-body">${esc(profile.objective)}</div></div>`;
         }
         if (!hasHomework || !hasObjective) grid.style.gridTemplateColumns = '1fr';
       } else {
@@ -1286,10 +1309,12 @@
       document.querySelectorAll('.suggest-banner').forEach(b => b.remove());
       if (hasSuggestion) {
         suggestions.forEach(lesson => {
+          if (!lesson || !isLessonPath(lesson.file_path)) return;
           const banner = document.createElement('div');
           banner.className = 'suggest-banner';
           banner.dataset.fp = lesson.file_path;
-          banner.innerHTML = `<span class="suggest-lbl">Charles conseille</span><a href="${lesson.file_path}" class="suggest-link">${lesson.title}</a><button class="suggest-dismiss" onclick="window.dismissSuggestion('${lesson.file_path}')" title="Ignorer">×</button>`;
+          banner.innerHTML = `<span class="suggest-lbl">Charles conseille</span><a href="${esc(lesson.file_path)}" class="suggest-link">${esc(lesson.title)}</a><button type="button" class="suggest-dismiss" title="Ignorer" aria-label="Ignorer">×</button>`;
+          banner.querySelector('.suggest-dismiss').addEventListener('click', () => window.dismissSuggestion(lesson.file_path));
           document.getElementById('hw-grid').insertAdjacentElement('afterend', banner);
         });
       }

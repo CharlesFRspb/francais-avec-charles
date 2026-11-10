@@ -199,7 +199,7 @@
     }
   
 </style>
-<script type="module" src="../scripts/lesson-feedback.js"></script>
+<script type="module" src="../js/lesson-feedback.js"></script>
 </head>
 <body>
 <div class="horizon"></div>
@@ -740,7 +740,7 @@
       const msg = getScoreMsg(pct);
       document.getElementById('recapMessage').innerHTML = msg.fr + '<br><span style="font-size:0.8em;opacity:0.8">' + msg.ru + '</span>';
       if (window.saveProgressToFirebase) window.saveProgressToFirebase(Math.round(pct * 100));
-      try { localStorage.removeItem('fac-a2-futur-simple'); } catch(e) {}
+      try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
     }
   }
 
@@ -874,7 +874,14 @@
   function restartLesson() { location.reload(); }
 
   // LocalStorage progress
-  const STORAGE_KEY = 'fac-a2-futur-simple';
+  // Clé alignée sur js/lesson-sync.js (lesson_progress_<progressId>), sinon le
+  // brouillon ne part jamais vers Firestore. L'ancienne clé est reprise une fois.
+  const STORAGE_KEY = 'lesson_progress_a2-futur-simple';
+  try {
+    const old = localStorage.getItem('fac-a2-futur-simple');
+    if (old && !localStorage.getItem(STORAGE_KEY)) localStorage.setItem(STORAGE_KEY, old);
+    localStorage.removeItem('fac-a2-futur-simple');
+  } catch(e) {}
   function restoreProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
