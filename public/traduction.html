@@ -244,6 +244,10 @@ footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-
 <footer><div class="footer-sig">Exercices de traduction · Français avec Charles</div></footer>
 
 <script type="module">
+// Échappe le texte venu de l'IA ou de Firestore avant de l'insérer en HTML.
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
 import { app, auth, db } from './js/firebase.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 
@@ -454,12 +458,12 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
       ? `<div class="corr-errors">${json.errors.map(e => `
           <div class="corr-error-item">
             <div class="corr-tag">Fragment original · Исходный фрагмент</div>
-            <div class="corr-original-frag">« ${e.fragment_original} »</div>
+            <div class="corr-original-frag">« ${esc(e.fragment_original)} »</div>
             <div class="corr-tag" style="color:var(--rouge)">Votre version · Ваш вариант</div>
-            <div class="corr-student-val">${e.traduction_eleve}</div>
+            <div class="corr-student-val">${esc(e.traduction_eleve)}</div>
             <div class="corr-tag" style="color:var(--olive)">✓ Correction</div>
-            <div class="corr-fix">${e.correction}</div>
-            <div class="corr-expl">${e.explication}</div>
+            <div class="corr-fix">${esc(e.correction)}</div>
+            <div class="corr-expl">${esc(e.explication)}</div>
           </div>`).join('')}</div>`
       : `<div class="corr-perfect">✓ Aucune erreur — traduction parfaite ! · Ошибок нет — перевод идеален !</div>`;
 
@@ -468,8 +472,8 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
         <div class="corr-scores">
           <div class="corr-score-avg">${displayScore}<span>/100</span><small>Moyenne</small></div>
           <div class="corr-subscores">
-            <div class="corr-subscore"><span class="corr-subscore-lbl">Sens · Смысл</span> <span class="corr-subscore-val">${json.score_sens}/100</span></div>
-            <div class="corr-subscore"><span class="corr-subscore-lbl">Forme · Форма</span> <span class="corr-subscore-val">${json.score_forme}/100</span></div>
+            <div class="corr-subscore"><span class="corr-subscore-lbl">Sens · Смысл</span> <span class="corr-subscore-val">${esc(json.score_sens)}/100</span></div>
+            <div class="corr-subscore"><span class="corr-subscore-lbl">Forme · Форма</span> <span class="corr-subscore-val">${esc(json.score_forme)}/100</span></div>
           </div>
         </div>
         <div class="corr-appreciation">${displayAppreciation}</div>
@@ -477,7 +481,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
       ${errorsHtml}
       <div class="corr-reference">
         <div class="corr-ref-label">Traduction de référence · Эталонный перевод</div>
-        <div class="corr-ref-text">${json.reference}</div>
+        <div class="corr-ref-text">${esc(json.reference)}</div>
       </div>`;
 
     hideLoading();

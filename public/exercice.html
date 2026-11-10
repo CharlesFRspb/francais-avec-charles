@@ -278,6 +278,10 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <footer><div class="footer-sig">Exercice express · Français avec Charles</div></footer>
 
 <script type="module">
+// Échappe le texte venu de l'IA ou de Firestore avant de l'insérer en HTML.
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
   import { app, auth, db } from './js/firebase.js';
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
   import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
@@ -535,7 +539,7 @@ JSON attendu (exactement 5 phrases) :
 
   function showError(msg) {
     const el = document.getElementById('error-area');
-    el.innerHTML = `<div class="result-error">${msg}</div>`;
+    el.innerHTML = `<div class="result-error">${esc(msg)}</div>`;
     el.style.display = 'block';
   }
 
@@ -568,12 +572,12 @@ JSON attendu (exactement 5 phrases) :
       block.className = 'qcm-block';
       block.innerHTML = `
         <div class="q-num">Question ${qi + 1} / ${data.questions.length}</div>
-        <div class="qcm-q">${q.q}</div>
+        <div class="qcm-q">${esc(q.q)}</div>
         <div class="qcm-choices">
           ${(q.choices || []).map((c, ci) => `
             <label class="qcm-choice" data-qi="${qi}" data-ci="${ci}">
               <input type="radio" name="qcm_${qi}" value="${ci}">
-              <span>${letters[ci]}. ${c}</span>
+              <span>${letters[ci]}. ${esc(c)}</span>
             </label>
           `).join('')}
         </div>
@@ -591,12 +595,12 @@ JSON attendu (exactement 5 phrases) :
       block.innerHTML = `
         <div class="q-num">Phrase ${si + 1} / ${data.sentences.length}</div>
         <div class="trous-sentence">
-          ${s.before ? `<span>${s.before}</span>` : ''}
+          ${s.before ? `<span>${esc(s.before)}</span>` : ''}
           <input type="text" class="trous-input" id="trous-${si}"
             autocomplete="off" autocorrect="off" spellcheck="false"
             style="width:${inputW}" placeholder="…">
-          ${s.after ? `<span>${s.after}</span>` : ''}
-          ${s.hint  ? `<span class="trous-hint">${s.hint}</span>` : ''}
+          ${s.after ? `<span>${esc(s.after)}</span>` : ''}
+          ${s.hint  ? `<span class="trous-hint">${esc(s.hint)}</span>` : ''}
           <span class="trous-answer-reveal" id="trous-ans-${si}"></span>
         </div>
       `;
@@ -615,7 +619,7 @@ JSON attendu (exactement 5 phrases) :
       block.dataset.si = si;
       block.innerHTML = `
         <div class="q-num">Phrase ${si + 1} / ${data.sentences.length}</div>
-        ${s.translation ? `<div class="ordre-translation">${s.translation}</div>` : ''}
+        ${s.translation ? `<div class="ordre-translation">${esc(s.translation)}</div>` : ''}
         <div class="zone-label">Mots disponibles · Слова</div>
         <div class="word-pool" id="pool-${si}"></div>
         <div class="zone-label">Ta phrase · Твоё предложение</div>
@@ -633,10 +637,10 @@ JSON attendu (exactement 5 phrases) :
     const builderEl = document.getElementById(`builder-${si}`);
     if (!poolEl || !builderEl) return;
     poolEl.innerHTML    = state.pool.map(w =>
-      `<span class="word-chip" data-id="${w.id}" data-si="${si}" data-location="pool">${w.text}</span>`
+      `<span class="word-chip" data-id="${esc(w.id)}" data-si="${si}" data-location="pool">${esc(w.text)}</span>`
     ).join('');
     builderEl.innerHTML = state.builder.map(w =>
-      `<span class="word-chip" data-id="${w.id}" data-si="${si}" data-location="builder">${w.text}</span>`
+      `<span class="word-chip" data-id="${esc(w.id)}" data-si="${si}" data-location="builder">${esc(w.text)}</span>`
     ).join('');
   }
 

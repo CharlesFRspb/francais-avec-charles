@@ -1171,12 +1171,12 @@
   function renderDailyExo(exo, done) {
     const inner = document.getElementById('streak-inner');
     if (!inner || !exo?.questions) return;
-    let html = `<div class="streak-theme">Exercice du jour · ${exo.theme || 'Grammaire'}</div><div class="streak-questions">`;
+    let html = `<div class="streak-theme">Exercice du jour · ${esc(exo.theme || 'Grammaire')}</div><div class="streak-questions">`;
     exo.questions.forEach((q, qi) => {
-      html += `<div class="streak-q"><div class="streak-q-text">${qi+1}. ${q.q}</div><div class="streak-choices">`;
+      html += `<div class="streak-q"><div class="streak-q-text">${qi+1}. ${esc(q.q)}</div><div class="streak-choices">`;
       q.choices.forEach((ch, ci) => {
         const cls = done ? (ci === q.answer ? 'correct' : 'wrong') : '';
-        html += `<button class="streak-choice ${cls}" data-q="${qi}" data-c="${ci}" ${done ? 'disabled' : ''} onclick="window._streakSelectChoice(this)"><span class="streak-choice-letter">${STREAK_LETTERS[ci]}</span>${ch}</button>`;
+        html += `<button class="streak-choice ${cls}" data-q="${qi}" data-c="${ci}" ${done ? 'disabled' : ''} onclick="window._streakSelectChoice(this)"><span class="streak-choice-letter">${STREAK_LETTERS[ci]}</span>${esc(ch)}</button>`;
       });
       html += `</div></div>`;
     });
@@ -1464,12 +1464,12 @@
       </div>`;
     } else {
       grid.innerHTML = cartes.map(({ lesson, role, roleRu, note, noteRu }) => `
-        <a href="${lesson.file_path}" class="reprise-card">
+        <a href="${esc(lesson.file_path)}" class="reprise-card">
           <span class="reprise-band" style="--band:var(--n-${lesson.level.toLowerCase()})"></span>
           <span class="reprise-role">${role} · ${roleRu}</span>
-          <span class="reprise-title">${lesson.title_fr}</span>
-          <span class="reprise-ru">${lesson.title_ru || ''}</span>
-          <span class="reprise-meta"><b>${lesson.level}</b> · ${note}<i>${noteRu}</i></span>
+          <span class="reprise-title">${esc(lesson.title_fr)}</span>
+          <span class="reprise-ru">${esc(lesson.title_ru || '')}</span>
+          <span class="reprise-meta"><b>${esc(lesson.level)}</b> · ${note}<i>${noteRu}</i></span>
         </a>`).join('');
     }
 

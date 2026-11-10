@@ -222,6 +222,10 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <footer><div class="footer-sig">Conjugaison express · Français avec Charles</div></footer>
 
 <script type="module">
+// Échappe le texte venu de l'IA ou de Firestore avant de l'insérer en HTML.
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
   import { app, auth, db } from './js/firebase.js';
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 
@@ -265,29 +269,29 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
     if (NOMINAL_FORMS.includes(tense) || lines.length <= 1) {
       const em = conjText.indexOf(' — ');
       if (em === -1) {
-        html += `<div class="conj-single">${conjText}</div>`;
+        html += `<div class="conj-single">${esc(conjText)}</div>`;
       } else {
         const fr = conjText.slice(0, em).trim();
         const ru = conjText.slice(em + 3).trim();
-        html += `<div class="conj-single">${fr}<span class="conj-ru">${ru}</span></div>`;
+        html += `<div class="conj-single">${esc(fr)}<span class="conj-ru">${esc(ru)}</span></div>`;
       }
     } else {
       html += '<div class="conj-table">';
       lines.forEach(line => {
         const col = line.indexOf(' : ');
         if (col === -1) {
-          html += `<div class="conj-row"><span class="conj-person"></span><span class="conj-form-cell">${line}</span></div>`;
+          html += `<div class="conj-row"><span class="conj-person"></span><span class="conj-form-cell">${esc(line)}</span></div>`;
           return;
         }
         const person = line.slice(0, col).trim();
         const rest   = line.slice(col + 3).trim();
         const em     = rest.indexOf(' — ');
         if (em === -1) {
-          html += `<div class="conj-row"><span class="conj-person">${person}</span><span class="conj-form-cell">${rest}</span></div>`;
+          html += `<div class="conj-row"><span class="conj-person">${esc(person)}</span><span class="conj-form-cell">${esc(rest)}</span></div>`;
         } else {
           const fr = rest.slice(0, em).trim();
           const ru = rest.slice(em + 3).trim();
-          html += `<div class="conj-row"><span class="conj-person">${person}</span><span class="conj-form-cell">${fr}<span class="conj-ru">${ru}</span></span></div>`;
+          html += `<div class="conj-row"><span class="conj-person">${esc(person)}</span><span class="conj-form-cell">${esc(fr)}<span class="conj-ru">${esc(ru)}</span></span></div>`;
         }
       });
       html += '</div>';
@@ -299,11 +303,11 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       exLines.forEach(line => {
         const em = line.indexOf(' — ');
         if (em === -1) {
-          html += `<div class="example-line">${line}</div>`;
+          html += `<div class="example-line">${esc(line)}</div>`;
         } else {
           const fr = line.slice(0, em).trim();
           const ru = line.slice(em + 3).trim();
-          html += `<div class="example-line">${fr}<span class="example-ru">${ru}</span></div>`;
+          html += `<div class="example-line">${esc(fr)}<span class="example-ru">${esc(ru)}</span></div>`;
         }
       });
       html += '</div>';
