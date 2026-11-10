@@ -4,9 +4,9 @@
  * Quand score=100 : affiche un panneau discret en bas de page.
  */
 
-import { getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getApps } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import { getAuth } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const lessonId  = location.pathname.split('/').pop().replace('.html', '');
 const LS_KEY    = 'fb_seen_' + lessonId;

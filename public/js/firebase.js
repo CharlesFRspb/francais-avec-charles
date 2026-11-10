@@ -5,9 +5,9 @@
  * et les widgets (lesson-feedback.js, lesson-next.js) retrouvent la même
  * instance via getApps() : la version du SDK doit rester la même partout.
  */
-import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import { getAuth } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { getFirestore } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 export const firebaseConfig = {
   apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",

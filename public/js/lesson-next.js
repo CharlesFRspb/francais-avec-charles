@@ -6,9 +6,9 @@
  * Si le catalogue ne se charge pas, seul le lien « Toutes les leçons »
  * s'affiche : la leçon ne finit jamais en impasse.
  */
-import { getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getApps } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { loadLessons, LEVEL_ORDER } from './lessons-meta.js';
 
 // Champs d'exercice : les leçons n'ont qu'un placeholder, que les lecteurs
