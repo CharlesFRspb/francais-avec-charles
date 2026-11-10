@@ -80,6 +80,7 @@ export const PROGRESS_ID_MAP = {
   'lessons/c1-subjonctif-imparfait-pqp.html': 'c1-subjonctif-imparfait-pqp',
   'lessons/c1-passe-simple-imparfait-narratif.html': 'c1-passe-simple-imparfait-narratif',
   'lessons/c1-typologie-propositions.html': 'c1-typologie-propositions',
+  'lessons/tools-vocabulaire-parisien.html': 'tools-vocab-parisien',
   'lessons/tools-vocabulaire-travail.html': 'b1-vocab-travail',
 };
 

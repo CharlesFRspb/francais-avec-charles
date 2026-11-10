@@ -486,7 +486,7 @@ window.startSession = (id) => {
 async function fetchObjectivePacks() {
   if (!currentScenario) return;
   try {
-    if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+    if (auth.currentUser) authToken = await auth.currentUser.getIdToken();
     const prompt = `Pour ce scénario de roleplay de français langue étrangère (niveau ${currentScenario.level}), génère pour CHAQUE objectif un pack de mots-clés et expressions que l'étudiant russophone est susceptible d'utiliser en français pour accomplir cet objectif.
 
 Scénario : "${currentScenario.title_fr}"
@@ -572,7 +572,7 @@ document.getElementById('btn-recheck').addEventListener('click', async () => {
   btn.disabled = true;
   btn.textContent = '⏳ Vérification...';
   try {
-    if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+    if (auth.currentUser) authToken = await auth.currentUser.getIdToken();
     const userMsgs = conversation.filter(m => m.role === 'user').map((m, i) => `${i+1}. "${m.content}"`).join('\n');
     const prompt = `Voici les messages d'un étudiant russophone (niveau ${currentScenario.level}) dans un roleplay :
 
@@ -645,7 +645,7 @@ async function sendMessage(text) {
   typingDiv.classList.add('typing');
 
   try {
-    if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+    if (auth.currentUser) authToken = await auth.currentUser.getIdToken();
     const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
@@ -743,7 +743,7 @@ function extractJSON(text) {
 
 async function fetchDebrief() {
   try {
-    if (!authToken && auth.currentUser) authToken = await auth.currentUser.getIdToken();
+    if (auth.currentUser) authToken = await auth.currentUser.getIdToken();
     const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },

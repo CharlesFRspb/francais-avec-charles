@@ -2,84 +2,108 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function myProfile() {
+      return get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data;
+    }
+
     function isTeacher() {
-      return request.auth != null &&
-        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == "teacher";
+      return request.auth != null && myProfile().role == "teacher";
     }
 
     function isAdmin() {
-      return request.auth != null &&
-        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == "admin";
+      return request.auth != null && myProfile().role == "admin";
     }
 
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
 
-    // Profils
-    match /profiles/{uid} {
-      allow read: if isOwner(uid) || isTeacher() || isAdmin();
-      allow write: if isTeacher() || isAdmin();
-      allow create: if isOwner(uid);
-      allow update: if isOwner(uid) &&
-        request.resource.data.diff(resource.data)
-          .affectedKeys().hasOnly(['lastLoginAt', 'wotd', 'suggested_lesson', 'daily_streak', 'daily_exercise']);
+    // Un professeur n'agit que sur SES élèves (teacher_uid posé à la création
+    // par la Cloud Function createStudent).
+    function isTeacherOf(uid) {
+      return isTeacher() &&
+        get(/databases/$(database)/documents/profiles/$(uid)).data.get('teacher_uid', null) == request.auth.uid;
     }
 
-    // Historique des devoirs envoyés à un étudiant
+    function canSeeStudent(uid) {
+      return isOwner(uid) || isTeacherOf(uid) || isAdmin();
+    }
+
+    // Profils
+    // Création et suppression : uniquement via les Cloud Functions (Admin SDK,
+    // qui ignore ces règles) ou par l'admin. Personne ne peut se créer un
+    // profil ni toucher à son propre rôle.
+    match /profiles/{uid} {
+      allow read: if isOwner(uid) || isAdmin() ||
+        (isTeacher() && resource.data.get('teacher_uid', null) == request.auth.uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isOwner(uid) &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['lastLoginAt', 'wotd', 'suggested_lesson', 'suggested_lessons', 'daily_streak', 'daily_exercise']))
+        || (isTeacher() &&
+            resource.data.get('role', null) == 'student' &&
+            resource.data.get('teacher_uid', null) == request.auth.uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['suggested_lessons']));
+    }
+
+    // Historique des devoirs envoyés à un étudiant (écrit par setHomework)
     match /profiles/{uid}/homework_history/{entryId} {
-      allow read: if isOwner(uid) || isTeacher() || isAdmin();
-      allow write: if isTeacher() || isAdmin();
+      allow read: if canSeeStudent(uid);
+      allow write: if isTeacherOf(uid) || isAdmin();
     }
 
     // Journal des séances : ce qui a été fait avec l'étudiant
     match /profiles/{uid}/session_log/{entryId} {
-      allow read: if isOwner(uid) || isTeacher() || isAdmin();
-      allow write: if isTeacher() || isAdmin();
+      allow read: if canSeeStudent(uid);
+      allow write: if isTeacherOf(uid) || isAdmin();
     }
 
-    // Leçons — lecture publique pour tout utilisateur connecté
+    // Leçons : lecture pour tout utilisateur connecté, écriture admin seulement
+    // (aucune page n'écrit dans ce catalogue).
     match /lessons/{lessonId} {
       allow read: if request.auth != null;
-      allow write: if isTeacher() || isAdmin();
+      allow write: if isAdmin();
     }
 
     // Progression des étudiants
     match /users/{uid}/progress/{lessonId} {
-      allow read, write: if isOwner(uid);
-      allow read: if isTeacher() || isAdmin();
+      allow read: if canSeeStudent(uid);
+      allow write: if isOwner(uid);
     }
 
-    // Retours post-leçon
+    // Retours post-leçon : trois champs, texte borné
     match /users/{uid}/lesson_feedback/{lessonId} {
-      allow write: if isOwner(uid);
-      allow read:  if isOwner(uid) || isTeacher() || isAdmin();
+      allow read: if canSeeStudent(uid);
+      allow write: if isOwner(uid) &&
+        request.resource.data.keys().hasOnly(['feedback', 'lesson_title', 'submitted_at']) &&
+        request.resource.data.feedback is string &&
+        request.resource.data.feedback.size() <= 2000 &&
+        (!('lesson_title' in request.resource.data) ||
+          (request.resource.data.lesson_title is string && request.resource.data.lesson_title.size() <= 200));
     }
 
     // Notes privées du professeur sur les étudiants
     match /teacher_notes/{uid} {
-      allow read, write: if isTeacher() || isAdmin();
+      allow read, write: if isTeacherOf(uid) || isAdmin();
     }
 
-    // Limites de chat
+    // Compteurs de quota IA : tenus uniquement par les Cloud Functions.
+    // Aucun client n'a à les lire ni à les écrire.
     match /chat_limits/{docId} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
-
-    // Limites de roleplay (compteur séparé)
     match /roleplay_limits/{docId} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
-
-    // Limites Groq (pack generation + vérification d'objectifs)
     match /groq_limits/{docId} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
 
     // Historique des sessions de roleplay
     match /users/{uid}/roleplays/{sessionId} {
-      allow read, write: if isOwner(uid);
-      allow read: if isTeacher() || isAdmin();
+      allow read: if canSeeStudent(uid);
+      allow write: if isOwner(uid);
     }
   }
 }

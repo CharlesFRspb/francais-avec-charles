@@ -4,6 +4,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
 const https = require("https");
+const crypto = require("crypto");
 
 // Région européenne (Belgique) pour latence minimale depuis la Russie
 setGlobalOptions({ region: "europe-west1" });
@@ -31,6 +32,40 @@ async function requireTeacher(req, res) {
   }
 }
 
+// Niveaux acceptés : ceux que connaissent le tableau de bord et les leçons.
+const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+
+// Texte borné, ou chaîne vide.
+function cleanText(v, max) {
+  return typeof v === "string" ? v.slice(0, max) : "";
+}
+
+// Message renvoyé au client : jamais le détail interne de Firebase, sauf les
+// cas utiles à l'utilisateur.
+function publicError(e) {
+  console.error(e);
+  const known = {
+    "auth/email-already-exists": "Ce nom est déjà utilisé par un autre compte. · Это имя уже занято.",
+    "auth/invalid-email": "Nom invalide pour un identifiant (lettres latines sans accents). · Недопустимое имя.",
+    "auth/invalid-password": "Mot de passe trop court (6 caractères minimum). · Пароль слишком короткий.",
+  };
+  return known[e && e.code] || "Une erreur est survenue. Réessayez. · Произошла ошибка. Попробуйте ещё раз.";
+}
+
+// Vérifie que uid désigne bien un élève de ce professeur. Répond 403 sinon.
+async function requireOwnStudent(teacherUid, uid, res) {
+  if (typeof uid !== "string" || !uid) {
+    res.status(400).json({ error: "UID manquant." });
+    return null;
+  }
+  const snap = await db.collection("profiles").doc(uid).get();
+  if (!snap.exists || snap.data().role !== "student" || snap.data().teacher_uid !== teacherUid) {
+    res.status(403).json({ error: "Cet élève n'est pas rattaché à votre compte." });
+    return null;
+  }
+  return snap;
+}
+
 // Vérifie que l'appelant est un admin
 async function requireAdmin(req, res) {
   const token = (req.headers.authorization || "").replace("Bearer ", "");
@@ -54,14 +89,18 @@ exports.createStudent = onRequest({ cors: true }, async (req, res) => {
   const teacherUid = await requireTeacher(req, res);
   if (!teacherUid) return;
 
-  const { email, password, displayName, level } = req.body;
-  if (!email || !password || !displayName || !level)
+  const { email, password, displayName, level } = req.body || {};
+  if (typeof email !== "string" || typeof password !== "string" || typeof displayName !== "string" || !email || !password || !displayName.trim())
     return res.status(400).json({ error: "Champs manquants." });
+  if (!LEVELS.includes(level))
+    return res.status(400).json({ error: "Niveau invalide." });
+  if (displayName.length > 80 || email.length > 120)
+    return res.status(400).json({ error: "Nom trop long." });
 
   try {
-    const user = await getAuth().createUser({ email, password, displayName });
+    const user = await getAuth().createUser({ email, password, displayName: displayName.trim() });
     await db.collection("profiles").doc(user.uid).set({
-      display_name: displayName,
+      display_name: displayName.trim(),
       email,
       level,
       role: "student",
@@ -70,35 +109,40 @@ exports.createStudent = onRequest({ cors: true }, async (req, res) => {
     });
     res.json({ uid: user.uid, message: "Étudiant créé avec succès." });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(e.code && e.code.startsWith("auth/") ? 400 : 500).json({ error: publicError(e) });
   }
 });
 
 // Met à jour le niveau d'un étudiant
 exports.updateStudentLevel = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
-  if (!await requireTeacher(req, res)) return;
+  const teacherUid = await requireTeacher(req, res);
+  if (!teacherUid) return;
 
-  const { uid, level } = req.body;
-  if (!uid || !level) return res.status(400).json({ error: "Champs manquants." });
+  const { uid, level } = req.body || {};
+  if (!LEVELS.includes(level)) return res.status(400).json({ error: "Niveau invalide." });
 
   try {
+    if (!await requireOwnStudent(teacherUid, uid, res)) return;
     await db.collection("profiles").doc(uid).update({ level });
     res.json({ message: "Niveau mis à jour." });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
 // Envoie un devoir et un objectif à un étudiant
 exports.setHomework = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
-  if (!await requireTeacher(req, res)) return;
+  const teacherUid = await requireTeacher(req, res);
+  if (!teacherUid) return;
 
-  const { uid, homework, objective } = req.body;
-  if (!uid) return res.status(400).json({ error: "UID manquant." });
+  const { uid } = req.body || {};
+  const homework  = cleanText(req.body?.homework, 5000);
+  const objective = cleanText(req.body?.objective, 500);
 
   try {
+    if (!await requireOwnStudent(teacherUid, uid, res)) return;
     const now = FieldValue.serverTimestamp();
     await db.collection("profiles").doc(uid).update({
       homework: homework || "",
@@ -114,7 +158,7 @@ exports.setHomework = onRequest({ cors: true }, async (req, res) => {
     }
     res.json({ message: "Devoir envoyé." });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
@@ -125,17 +169,20 @@ exports.getStudents = onRequest({ cors: true }, async (req, res) => {
   if (!teacherUid) return;
 
   try {
-    const snap = await db.collection("profiles").where("role", "==", "student").get();
-    const docs = snap.docs.filter(d => d.data().teacher_uid === teacherUid);
-    const students = [];
-    for (const doc of docs) {
+    const snap = await db.collection("profiles").where("teacher_uid", "==", teacherUid).get();
+    const docs = snap.docs.filter(d => d.data().role === "student");
+    // Progression de tous les élèves en parallèle.
+    const progressSnaps = await Promise.all(docs.map(d =>
+      db.collection("users").doc(d.id).collection("progress").get()));
+    const students = docs.map((doc, i) => {
       const data = doc.data();
-      const progressSnap = await db.collection("users").doc(doc.id).collection("progress").get();
-      const completed = progressSnap.size;
-      const scores = [];
-      progressSnap.forEach(p => { if (p.data().score != null) scores.push(p.data().score); });
+      // Un document progress existe dès la première saisie (brouillon) :
+      // seules les leçons réellement terminées comptent.
+      const done = progressSnaps[i].docs.map(p => p.data()).filter(p => p.completed === true);
+      const completed = done.length;
+      const scores = done.map(p => p.score).filter(v => typeof v === "number");
       const avgScore = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : null;
-      students.push({
+      return {
         uid: doc.id,
         display_name: data.display_name,
         email: data.email,
@@ -145,36 +192,47 @@ exports.getStudents = onRequest({ cors: true }, async (req, res) => {
         homework_date: data.homework_date || null,
         lastLoginAt: data.lastLoginAt || null,
         suggested_lesson: data.suggested_lesson || null,
+        suggested_lessons: Array.isArray(data.suggested_lessons) ? data.suggested_lessons : [],
         daily_streak: data.daily_streak || null,
         completed,
         avgScore
-      });
-    }
+      };
+    });
+    students.sort((a, b) => String(a.display_name || "").localeCompare(String(b.display_name || ""), "fr"));
     res.json({ students });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
 // Supprime un compte étudiant
 exports.deleteStudent = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
-  if (!await requireTeacher(req, res)) return;
+  const teacherUid = await requireTeacher(req, res);
+  if (!teacherUid) return;
 
-  const { uid } = req.body;
-  if (!uid) return res.status(400).json({ error: "UID manquant." });
+  const { uid } = req.body || {};
 
   try {
-    await getAuth().deleteUser(uid);
-    const historySnap = await db.collection("profiles").doc(uid).collection("homework_history").get();
-    await Promise.all(historySnap.docs.map(d => d.ref.delete()));
-    const sessionSnap = await db.collection("profiles").doc(uid).collection("session_log").get();
-    await Promise.all(sessionSnap.docs.map(d => d.ref.delete()));
+    if (!await requireOwnStudent(teacherUid, uid, res)) return;
+    // Un compte Auth déjà supprimé ne doit pas bloquer le nettoyage du reste.
+    await getAuth().deleteUser(uid).catch(e => { if (e.code !== "auth/user-not-found") throw e; });
+    const subcollections = [
+      db.collection("profiles").doc(uid).collection("homework_history"),
+      db.collection("profiles").doc(uid).collection("session_log"),
+      db.collection("users").doc(uid).collection("progress"),
+      db.collection("users").doc(uid).collection("roleplays"),
+      db.collection("users").doc(uid).collection("lesson_feedback"),
+    ];
+    for (const col of subcollections) {
+      const snap = await col.get();
+      await Promise.all(snap.docs.map(d => d.ref.delete()));
+    }
     await db.collection("profiles").doc(uid).delete();
     await db.collection("teacher_notes").doc(uid).delete();
     res.json({ message: "Compte supprimé." });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
@@ -196,7 +254,7 @@ exports.assignUnattachedStudents = onRequest({ cors: true }, async (req, res) =>
     await batch.commit();
     res.json({ count: unattached.length, message: `${unattached.length} élève(s) attribué(s).` });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
@@ -219,7 +277,7 @@ exports.getTeachers = onRequest({ cors: true }, async (req, res) => {
     });
     res.json({ teachers });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
@@ -228,8 +286,8 @@ exports.createTeacher = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   if (!await requireAdmin(req, res)) return;
 
-  const { email, password, displayName } = req.body;
-  if (!email || !password || !displayName)
+  const { email, password, displayName } = req.body || {};
+  if (typeof email !== "string" || typeof password !== "string" || typeof displayName !== "string" || !email || !password || !displayName.trim())
     return res.status(400).json({ error: "Champs manquants." });
 
   try {
@@ -242,7 +300,7 @@ exports.createTeacher = onRequest({ cors: true }, async (req, res) => {
     });
     res.json({ uid: user.uid, message: "Professeur créé avec succès." });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
@@ -251,15 +309,26 @@ exports.deleteTeacher = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   if (!await requireAdmin(req, res)) return;
 
-  const { uid } = req.body;
-  if (!uid) return res.status(400).json({ error: "UID manquant." });
+  const { uid } = req.body || {};
+  if (typeof uid !== "string" || !uid) return res.status(400).json({ error: "UID manquant." });
 
   try {
-    await getAuth().deleteUser(uid);
+    const target = await db.collection("profiles").doc(uid).get();
+    if (!target.exists || target.data().role !== "teacher")
+      return res.status(400).json({ error: "Ce compte n'est pas un professeur." });
+    await getAuth().deleteUser(uid).catch(e => { if (e.code !== "auth/user-not-found") throw e; });
+    // Ses élèves redeviennent « sans professeur » : assignUnattachedStudents
+    // pourra les rattacher, au lieu qu'ils disparaissent de tous les panels.
+    const students = await db.collection("profiles").where("teacher_uid", "==", uid).get();
+    if (!students.empty) {
+      const batch = db.batch();
+      students.docs.forEach(d => batch.update(d.ref, { teacher_uid: FieldValue.delete() }));
+      await batch.commit();
+    }
     await db.collection("profiles").doc(uid).delete();
     res.json({ message: "Professeur supprimé." });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    res.status(500).json({ error: publicError(e) });
   }
 });
 
@@ -277,9 +346,27 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
     return res.status(401).json({ error: "Non autorisé" });
   }
 
-  const { messages, roleplaySystem } = req.body;
-  const firstContent = (messages?.[0]?.content || '');
-  const isExercise   = firstContent.startsWith('Génère un exercice');
+  const { roleplaySystem } = req.body || {};
+  let messages = req.body?.messages;
+
+  // Validation avant tout décompte : forme, rôles, tailles.
+  const MAX_MSG_CHARS = 20000, MAX_TOTAL_CHARS = 60000, MAX_MESSAGES = 40;
+  if (!Array.isArray(messages) || messages.length === 0 ||
+      !messages.every(m => m && (m.role === "user" || m.role === "assistant") &&
+                           typeof m.content === "string" && m.content.length <= MAX_MSG_CHARS)) {
+    return res.status(400).json({ error: "Requête invalide." });
+  }
+  if (roleplaySystem != null && (typeof roleplaySystem !== "string" || roleplaySystem.length > 30000)) {
+    return res.status(400).json({ error: "Requête invalide." });
+  }
+
+  const firstContent = messages[0].content;
+  // Les conversations longues ne gardent que leurs derniers échanges.
+  messages = messages.map(m => ({ role: m.role, content: m.content })).slice(-MAX_MESSAGES);
+  while (messages.length > 1 && messages.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL_CHARS) messages.shift();
+
+  // « Génère un QCM… » (exercice.html) est un exercice comme les autres.
+  const isExercise   = /^Génère un (exercice|QCM)/.test(firstContent);
   const isCorrection = firstContent.startsWith('Corrige ');
   const isRoleplay   = !!roleplaySystem;
   const isDebrief    = firstContent.startsWith('[DEBRIEF]');
@@ -295,8 +382,20 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
   const counterCol = isRoleplayUsage ? "roleplay_limits" : "chat_limits";
   const counterLimit = isRoleplayUsage ? ROLEPLAY_DAILY_LIMIT : DAILY_LIMIT;
   const counterRef = db.collection(counterCol).doc(`${uid}_${today}`);
-  const counterSnap = await counterRef.get();
-  const count = counterSnap.exists ? counterSnap.data().count : 0;
+  // Lecture et incrément dans une même transaction : des requêtes parallèles
+  // ne peuvent plus dépasser la limite.
+  let count;
+  try {
+    count = await db.runTransaction(async tx => {
+      const snap = await tx.get(counterRef);
+      const c = snap.exists ? (snap.data().count || 0) : 0;
+      if (c < counterLimit) tx.set(counterRef, { count: c + 1 }, { merge: true });
+      return c;
+    });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ error: "Erreur serveur. · Ошибка сервера." });
+  }
 
   if (count >= counterLimit) {
     const kindFr = isRoleplayUsage ? "messages de roleplay" : "messages";
@@ -306,7 +405,6 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
     });
   }
 
-  await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
   const temperature  = (isCorrection || isEval) ? 0.1 : (isDebrief ? 0.2 : (isRoleplay ? 0.8 : 0.6));
   const model        = isExercise ? 'mistral-large-latest' : 'mistral-small-latest';
 
@@ -344,6 +442,7 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
   const payload = JSON.stringify({
     model,
     temperature,
+    max_tokens: 4096,
     ...(isEval ? { response_format: { type: "json_object" } } : {}),
     messages: [
       { role: "system", content: systemContent },
@@ -368,8 +467,13 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
     mistralRes.on("end", () => {
       try {
         const json = JSON.parse(data);
-        const reply = json.choices?.[0]?.message?.content || "Erreur de réponse";
-        const remaining = DAILY_LIMIT - count - 1;
+        const reply = json.choices?.[0]?.message?.content;
+        // Une erreur Mistral (quota, clé, panne) ne doit pas passer pour une réplique.
+        if (mistralRes.statusCode !== 200 || typeof reply !== "string") {
+          console.error("Mistral", mistralRes.statusCode, data.slice(0, 500));
+          return res.status(502).json({ error: "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен." });
+        }
+        const remaining = counterLimit - count - 1;
         res.json({ reply, remaining });
       } catch {
         if (!res.headersSent) res.status(500).json({ error: "Erreur Mistral" });
@@ -386,77 +490,6 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
   mistralReq.end();
 });
 
-// Groq / Llama 3.3 70B — pour les tâches utilitaires structurées (génération de packs, vérification d'objectifs)
-// Soulage Mistral des appels non-conversationnels
-const GROQ_DAILY_LIMIT = 200;
-exports.groqChat = onRequest({ cors: true }, async (req, res) => {
-  if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
-
-  const authHeader = req.headers.authorization || "";
-  const token = authHeader.replace("Bearer ", "");
-  let uid;
-  try {
-    const decoded = await getAuth().verifyIdToken(token);
-    uid = decoded.uid;
-  } catch {
-    return res.status(401).json({ error: "Non autorisé" });
-  }
-
-  const today = new Date().toISOString().slice(0, 10);
-  const counterRef = db.collection("groq_limits").doc(`${uid}_${today}`);
-  const counterSnap = await counterRef.get();
-  const count = counterSnap.exists ? counterSnap.data().count : 0;
-  if (count >= GROQ_DAILY_LIMIT) {
-    return res.status(429).json({ error: `Limite quotidienne Groq atteinte (${GROQ_DAILY_LIMIT}).` });
-  }
-  await counterRef.set({ count: FieldValue.increment(1) }, { merge: true });
-
-  const { messages, systemPrompt } = req.body;
-  if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: "messages manquant" });
-  }
-
-  const finalMessages = systemPrompt
-    ? [{ role: "system", content: systemPrompt }, ...messages]
-    : messages;
-
-  const payload = JSON.stringify({
-    model: "llama-3.3-70b-versatile",
-    temperature: 0.2,
-    messages: finalMessages,
-    response_format: { type: "json_object" }
-  });
-
-  const options = {
-    hostname: "api.groq.com",
-    path: "/openai/v1/chat/completions",
-    method: "POST",
-    timeout: 25000,
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${process.env.GROQ_KEY}`
-    }
-  };
-
-  const groqReq = https.request(options, (groqRes) => {
-    let data = "";
-    groqRes.on("data", chunk => data += chunk);
-    groqRes.on("end", () => {
-      try {
-        const json = JSON.parse(data);
-        const reply = json.choices?.[0]?.message?.content || "";
-        res.json({ reply });
-      } catch {
-        if (!res.headersSent) res.status(500).json({ error: "Erreur Groq" });
-      }
-    });
-  });
-  groqReq.on("timeout", () => { groqReq.destroy(); if (!res.headersSent) res.status(504).json({ error: "Timeout Groq" }); });
-  groqReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau Groq" }); });
-  groqReq.write(payload);
-  groqReq.end();
-});
-
 // Chat privé — Mistral Large, outil personnel (interface HTML locale)
 exports.chatPrive = onRequest(async (req, res) => {
   // CORS explicite : autorise les pages locales (file://, origine "null")
@@ -467,7 +500,12 @@ exports.chatPrive = onRequest(async (req, res) => {
 
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
 
-  if (req.body?.secret !== process.env.CHAT_SECRET) {
+  // Comparaison à temps constant, et refus si le secret n'est pas configuré
+  // (avant : undefined === undefined laissait passer tout le monde).
+  const expected = process.env.CHAT_SECRET;
+  const given = req.body?.secret;
+  const sha = v => crypto.createHash("sha256").update(String(v)).digest();
+  if (!expected || typeof given !== "string" || !crypto.timingSafeEqual(sha(given), sha(expected))) {
     return res.status(401).json({ error: "Non autorisé" });
   }
 

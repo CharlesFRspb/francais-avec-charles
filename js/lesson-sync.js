@@ -38,6 +38,9 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
 
   let timer = null;
   let lastSent = null;
+  // Une fois la leçon terminée, plus aucun brouillon ne doit repartir : sinon
+  // la vidange en quittant la page réécrivait state:'started' par-dessus.
+  let completed = false;
 
   // ── 1. Miroir ────────────────────────────────────────────────────
   // On intercepte l'écriture plutôt que d'ajouter un appel dans les 36
@@ -56,8 +59,7 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
 
   async function push(blob) {
     const user = auth.currentUser;
-    if (!user || blob === lastSent) return;
-    lastSent = blob;
+    if (!user || completed || blob === lastSent) return;
     const payload = {
       state: 'started',
       draft: blob,                 // chaîne opaque : aucune structure imposée
@@ -66,7 +68,10 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
     };
     if (total) payload.total = total;
     // Hors ligne, le SDK Firestore met l'écriture en file et la rejoue.
-    await setDoc(ref(user.uid), payload, { merge: true }).catch(() => {});
+    try {
+      await setDoc(ref(user.uid), payload, { merge: true });
+      lastSent = blob;               // seulement après succès : un échec sera retenté
+    } catch (e) { /* hors ligne ou refus : on retentera au prochain changement */ }
   }
 
   // ── 2. Vidange en quittant la page ───────────────────────────────
@@ -85,6 +90,7 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
   window.saveProgressToFirebase = async function (scorePct) {
     const user = auth.currentUser;
     if (!user) return;
+    completed = true;
     clearTimeout(timer);
     const snap = await getDoc(ref(user.uid)).catch(() => null);
     const reviews = snap && snap.exists() ? (snap.data().reviews ?? 0) : 0;
