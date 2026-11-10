@@ -126,7 +126,7 @@
 <div class="loading-screen" id="loading-screen"><div><div class="arbre-attente" aria-hidden="true"><i></i><u></u></div><p>Chargement… · Загрузка…</p></div></div>
 
 <nav>
-  <a href="dashboard.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+  <a href="dashboard" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
   <div class="nav-right">
     <span class="nav-badge">Administrateur</span>
     <button class="nav-logout" id="btn-logout">Déconnexion</button>
@@ -230,12 +230,12 @@ function showLoadError() {
 }
 
 onAuthStateChanged(auth, async user => {
-  if (!user) { window.location.href = 'login.html'; return; }
+  if (!user) { window.location.href = 'login'; return; }
   let snap;
   try { snap = await getDoc(doc(db, 'profiles', user.uid)); }
   catch (e) { console.error(e); showLoadError(); return; }
   if (!snap.exists() || snap.data().role !== 'admin') {
-    window.location.href = 'dashboard.html'; return;
+    window.location.href = 'dashboard'; return;
   }
   document.getElementById('loading-screen').classList.add('hidden');
   loadTeachers();
@@ -243,7 +243,7 @@ onAuthStateChanged(auth, async user => {
 
 document.getElementById('btn-logout').addEventListener('click', async () => {
   await signOut(auth);
-  window.location.href = 'login.html';
+  window.location.href = 'login';
 });
 
 // TABS

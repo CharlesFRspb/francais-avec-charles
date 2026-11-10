@@ -809,7 +809,7 @@
       <span id="nav-save-status">✓ Sauvegardé</span>
       <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
       <span class="nav-level">Niveau B1</span>
-      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+      <a href="../dashboard" class="nav-back">← Mon espace · Мой кабинет</a>
     </div>
   </nav>
 
@@ -1381,7 +1381,7 @@
         <p class="recap-message" id="recapMessage">Veuillez compléter les exercices pour voir votre résultat global. · Пожалуйста, выполните упражнения для получения общего результата.</p>
         <div class="recap-actions">
           <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
-          <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+          <a href="../dashboard" class="btn-dashboard">← Mon espace · Мой кабинет</a>
         </div>
       </div>
     </section>
@@ -1867,7 +1867,7 @@
     initLessonSync({ auth, db, progressId: 'b1-conditionnel-present' });
 
     onAuthStateChanged(auth, user => {
-      if (!user) window.location.href = '../login.html';
+      if (!user) window.location.href = '../login';
     });
   </script>
 <script type="module" src="../js/lesson-next.js"></script>

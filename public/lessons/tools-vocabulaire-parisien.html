@@ -186,7 +186,7 @@
     <span id="nav-save-status">✓ Sauvegardé</span>
     <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
     <span class="nav-level">Boîte à outils</span>
-    <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    <a href="../dashboard" class="nav-back">← Mon espace · Мой кабинет</a>
   </div>
 </nav>
 
@@ -648,7 +648,7 @@
     <p class="recap-message" id="recapMessage" style="color: var(--paper);">Terminez tous les exercices pour voir votre résultat.</p>
     <div class="recap-actions">
       <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
-      <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      <a href="../dashboard" class="btn-dashboard">← Mon espace · Мой кабинет</a>
     </div>
   </div>
 </section>
@@ -988,7 +988,7 @@
   initLessonSync({ auth, db, progressId: "tools-vocab-parisien" });
 
   onAuthStateChanged(auth, user => {
-    if (!user) window.location.href = "../login.html";
+    if (!user) window.location.href = "../login";
   });
 </script>
 

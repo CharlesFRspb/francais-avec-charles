@@ -21,13 +21,13 @@
 
 <nav>
   <div class="nav-inner">
-    <a class="nav-brand" href="../dashboard.html">
+    <a class="nav-brand" href="../dashboard">
       <span class="dot"></span>Français <em>avec</em> Charles
     </a>
     <div class="nav-right">
       <span id="nav-save-status">✓ Sauvegardé</span>
       <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
-      <a class="nav-espace" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <a class="nav-espace" href="../dashboard">← Mon espace · Мой кабинет</a>
       <span class="nav-level">B1</span>
     </div>
   </div>
@@ -627,7 +627,7 @@
     <p class="recap-message" id="recap-message">Complétez tous les exercices pour voir votre score.<br><em>Выполните все упражнения, чтобы увидеть результат.</em></p>
     <div class="recap-buttons">
       <button class="btn-restart" onclick="restartLesson()">↺ Recommencer · Начать заново</button>
-      <a class="btn-espace-dark" href="../dashboard.html">← Mon espace · Мой кабинет</a>
+      <a class="btn-espace-dark" href="../dashboard">← Mon espace · Мой кабинет</a>
     </div>
   </div>
 </section>
@@ -962,7 +962,7 @@ import { initLessonSync } from '../js/lesson-sync.js';
 initLessonSync({ auth, db, progressId: 'b1-pronoms-relatifs-simples', total: 27 });
 
 onAuthStateChanged(auth, user => {
-  if (!user) window.location.href = '../login.html';
+  if (!user) window.location.href = '../login';
 });
 </script>
 

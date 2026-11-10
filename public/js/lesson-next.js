@@ -20,12 +20,12 @@ function render(next) {
   box.setAttribute('aria-label', 'Suite du parcours');
   box.innerHTML =
     (next
-      ? `<a class="lesson-next-main" href="../${next.file_path}">
+      ? `<a class="lesson-next-main" href="../${next.file_path.replace(/\.html$/, '')}">
            <span class="lesson-next-label">Leçon suivante · Следующий урок</span>
            <span class="lesson-next-title"></span>
          </a>`
       : '') +
-    `<a class="lesson-next-all" href="../lecons.html">Toutes les leçons · Все уроки</a>`;
+    `<a class="lesson-next-all" href="../lecons">Toutes les leçons · Все уроки</a>`;
   if (next) box.querySelector('.lesson-next-title').textContent =
     `${next.level} — ${next.title_fr || next.title || ''}`;
   main.appendChild(box);

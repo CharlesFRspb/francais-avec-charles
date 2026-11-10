@@ -269,7 +269,7 @@
       <span id="nav-save-status">✓ Sauvegardé</span>
       <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
       <span class="nav-level">Niveau A1</span>
-      <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+      <a href="../dashboard" class="nav-back">← Mon espace · Мой кабинет</a>
     </div>
   </nav>
 
@@ -812,7 +812,7 @@
       <p class="recap-message" id="recapMessage" style="color: var(--paper);">Complétez les exercices pour voir votre bilan. · Выполните упражнения.</p>
       <div class="recap-actions">
         <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
-        <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+        <a href="../dashboard" class="btn-dashboard">← Mon espace · Мой кабинет</a>
       </div>
     </div>
   </section>
@@ -1155,7 +1155,7 @@
     onAuthStateChanged(auth, user => {
       if (!user) {
         // Redirection si non connecté
-        window.location.href = '../login.html';
+        window.location.href = '../login';
       }
     });
   </script>

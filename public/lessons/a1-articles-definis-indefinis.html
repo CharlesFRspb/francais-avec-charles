@@ -208,7 +208,7 @@ tr:last-child td { border-bottom: none; }
     <span id="nav-save-status">✓ Sauvegardé</span>
     <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
     <span class="nav-level">Niveau A1</span>
-    <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    <a href="../dashboard" class="nav-back">← Mon espace · Мой кабинет</a>
   </div>
 </nav>
 
@@ -754,7 +754,7 @@ tr:last-child td { border-bottom: none; }
     <p class="recap-message" id="recapMessage">Complétez les exercices pour voir votre score final.</p>
     <div class="recap-actions">
       <button class="btn-restart" onclick="restartLesson()">Recommencer · Начать заново</button>
-      <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      <a href="../dashboard" class="btn-dashboard">← Mon espace · Мой кабинет</a>
     </div>
   </div>
 </section>
@@ -1127,8 +1127,8 @@ initLessonSync({ auth, db, progressId: 'a1-articles-definis-indefinis' });
 
 onAuthStateChanged(auth, user => {
   // Commenté pour tester le fichier localement sans redirection forcée, 
-  // mais la consigne demandait : if (!user) window.location.href = '../login.html';
-  if (!user) window.location.href = '../login.html';
+  // mais la consigne demandait : if (!user) window.location.href = '../login';
+  if (!user) window.location.href = '../login';
 });
 </script>
 </body>
