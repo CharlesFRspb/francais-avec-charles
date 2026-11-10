@@ -81,6 +81,18 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/presentation",
+        "type": 302
+      },
+      {
+        "source": "/index",
+        "destination": "/presentation",
+        "type": 302
+      }
     ]
   },
   "firestore": {

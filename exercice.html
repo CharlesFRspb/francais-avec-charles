@@ -183,15 +183,16 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <body>
 <div class="horizon"></div>
 
-<nav>
-  <div class="container">
-    <div class="nav-inner">
-      <a href="dashboard.html" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
-      <div class="nav-right">
-        <a href="boiteoutil.html" class="nav-back">← Boîte à outils</a>
-        <a href="dashboard.html" class="nav-back">Mon espace</a>
-      </div>
-    </div>
+<nav class="site-nav" aria-label="Navigation principale">
+  <div class="site-nav-inner">
+    <a href="dashboard.html" class="site-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+    <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button>
+    <ul class="site-links" id="site-links">
+      <li><a href="dashboard.html">Mon espace</a></li>
+      <li><a href="lecons.html">Leçons</a></li>
+      <li><a href="boiteoutil.html" aria-current="page">Outils</a></li>
+      <li><a href="roleplay.html">Roleplay</a></li>
+    </ul>
   </div>
 </nav>
 
@@ -860,5 +861,6 @@ JSON attendu (exactement 5 phrases) :
   addEventListener('pageshow', () => document.body.classList.remove('fc-fade-out'));
 })();
 </script>
+<script src="js/site-nav.js" defer></script>
 </body>
 </html>

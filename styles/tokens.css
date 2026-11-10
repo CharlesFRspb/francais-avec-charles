@@ -17,7 +17,7 @@
   /* ---- Encre ---- */
   --ink:          #14100e;   /* noir chaud, accordé aux aquarelles */
   --ink-soft:     #3d362f;
-  --ink-faint:    #7a7066;
+  --ink-faint:    #6b6258;   /* 5,3:1 sur la toile (était #7a7066, 4,3:1) */
 
   /* ---- Accents, prélevés sur le tableau ----
      Deux cobalts : le vif est la valeur réelle du ciel, il ne tient
@@ -30,10 +30,10 @@
   --petrole-deep: #00506d;
   --turquoise:    #7fcdd9;
   --vert-acide:   #b4d806;
-  --vert:         #6b8a10;   /* version assombrie, pour le texte */
+  --vert:         #4f6a0c;   /* texte : 5,5:1 sur la toile (était #6b8a10, 3,6:1) */
   --vert-deep:    #4f6a0c;   /* texte sur fond teinte olive : 5,6:1 la ou --vert tombe a 3,1:1 */
   --orange:       #eb8509;   /* JAMAIS de texte dessus : 2,6:1 max */
-  --orange-deep:  #c4770f;
+  --orange-deep:  #9a5a08;   /* texte orangé : 4,9:1 (était #c4770f, 3,1:1) */
   --rouge:        #b3261e;   /* erreurs uniquement */
 
   /* ---- Un niveau = une bande du tableau ----
@@ -145,4 +145,99 @@ html:not(.js) .reveal {
     transition-delay: 0s !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ============================================================
+   En-tête commun des pages élève (.site-nav)
+   Même structure partout : marque -> Mon espace, Leçons, Outils, Roleplay.
+   Sous 700 px, les liens passent dans un menu (js/site-nav.js).
+   ============================================================ */
+nav.site-nav {
+  position: sticky; top: 0; z-index: 500;
+  background: var(--toile);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  backdrop-filter: none;
+}
+.site-nav-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 32px;
+  min-height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.site-brand {
+  font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 19px;
+  color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.site-brand .dot { width: 7px; height: 7px; background: var(--cobalt); border-radius: 50%; flex-shrink: 0; }
+.site-brand em { color: var(--cobalt); font-style: italic; }
+.site-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+.site-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 500;
+  color: var(--ink-soft); text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.site-links a:hover { color: var(--cobalt); }
+.site-links a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--cobalt); }
+.site-links .nav-level { margin-left: 8px; }
+.site-menu-btn {
+  display: none; min-height: 44px; padding: 0 14px;
+  font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 600;
+  background: none; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer;
+}
+@media (max-width: 700px) {
+  .site-nav-inner { padding: 0 16px; }
+  .site-menu-btn { display: inline-flex; align-items: center; }
+  .site-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--toile); border-bottom: 1px solid var(--line);
+    padding: 4px 16px 12px;
+  }
+  .site-nav.open .site-links { display: flex; }
+  .site-links a { width: 100%; border-bottom: 1px solid var(--line); }
+  .site-links a[aria-current="page"] { border-bottom-color: var(--cobalt); }
+  .site-links .nav-level { margin: 10px 0 0; align-self: flex-start; }
+}
+
+/* ============================================================
+   Lisibilité (audit ergonomie)
+   ============================================================ */
+/* Les champs avaient outline:none sans remplacement : focus clavier visible. */
+:is(input, textarea, select, button, a):focus-visible {
+  outline: 2px solid var(--cobalt) !important;
+  outline-offset: 2px;
+}
+/* Tableaux des leçons : défilent au lieu d'être écrasés sur petit écran. */
+@media (max-width: 700px) {
+  main table { display: block; max-width: 100%; overflow-x: auto !important; }
+}
+
+/* ---- Bas de leçon : suite du parcours (js/lesson-next.js) ---- */
+.lesson-next {
+  max-width: 860px; margin: 48px auto 32px; padding: 0 24px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;
+}
+.lesson-next a { text-decoration: none; font-family: 'Golos Text', sans-serif; }
+.lesson-next-main {
+  flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 22px; background: var(--cobalt); color: var(--toile);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.lesson-next-main:hover { background: var(--cobalt-deep); }
+.lesson-next-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.lesson-next-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; }
+.lesson-next-all {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--line-strong); color: var(--ink); font-size: 13px;
+}
+.lesson-next-all:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+/* ---- Message d'erreur dans la page (remplace les alert()) ---- */
+.page-error {
+  margin: 14px 0; padding: 12px 16px;
+  border-left: 3px solid var(--rouge); background: rgba(179, 38, 30, .06);
+  font-family: 'Golos Text', sans-serif; font-size: 14px; color: var(--rouge);
 }

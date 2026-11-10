@@ -208,7 +208,9 @@
     @media (max-width: 768px) {
       .container { padding: 0 20px; }
       .nav-inner { padding: 0 20px; }
-      .nav-espace { display: none; }
+      .nav-espace { font-size: 0; min-height: 44px; display: inline-flex; align-items: center; }
+      .nav-espace::before { content: '← Espace'; font-size: 12px; }
+      #nav-save-status { display: none; }
       section.lesson-section { padding: 60px 0; }
       .hero { padding: 56px 0 44px; }
       .hero-ornament { display: none; }
@@ -243,6 +245,7 @@
   
 </style>
 <script type="module" src="../js/lesson-feedback.js"></script>
+<script type="module" src="../js/lesson-next.js"></script>
 </head>
 <body>
 <div class="horizon"></div>
