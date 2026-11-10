@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 
 const APPLY = process.argv.includes('--apply');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', 'public');   // racine du site publié
 const LESSONS = path.join(ROOT, 'lessons');
 const MARQUEUR = 'window.saveProgressToFirebase = async function(scorePct)';
 

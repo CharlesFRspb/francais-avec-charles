@@ -1,26 +1,10 @@
 {
   "hosting": {
-    "public": ".",
+    "public": "public",
     "ignore": [
-      "firebase.json",
-      ".firebaserc",
-      "firestore.rules",
       "**/.*",
-      ".git/**",
-      ".github/**",
-      ".claude/**",
-      ".firebase/**",
       "**/node_modules/**",
-      "functions/**",
-      "scripts/**",
-      "prompts/**",
-      "**/*.md",
-      "themes-traduction.txt",
-      "**/*.ps1",
-      "assets/*.png",
-      "dashboard-apercu.html",
-      "presentation-paysage.html",
-      "tools/**"
+      "assets/*.png"
     ],
     "cleanUrls": true,
     "trailingSlash": false,

@@ -11,7 +11,7 @@ Usage : python scripts/convert-characters.py
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent / "public"  # racine du site publié
 SRC = ROOT / "assets"
 DST = ROOT / "assets" / "characters"
 SIZE = 1024       # haute résolution -> visible en grand (modal, card)

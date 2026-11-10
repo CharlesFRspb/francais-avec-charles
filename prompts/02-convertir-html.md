@@ -305,7 +305,7 @@ et distinctives (radical reconnaissable).
 ## SORTIE
 
 Produis **le fichier `.html` complet**. Si tu as accès au système de fichiers, écris-le dans
-`lessons/{{PROGRESS_ID}}.html` (où `{{PROGRESS_ID}}` = `META.PROGRESS_ID`, ex.
+`public/lessons/{{PROGRESS_ID}}.html` (où `{{PROGRESS_ID}}` = `META.PROGRESS_ID`, ex.
 `lessons/a2-imparfait.html`). Sinon, affiche-le intégralement dans un seul bloc de code.
 
 ## APRÈS LA CONVERSION — CHECKLIST DE DÉPLOIEMENT (manuel)
@@ -314,7 +314,7 @@ Ces étapes sont à faire par Charles ; la conversion seule ne suffit pas à met
 
 1. **Vidéo** — si `VIDEO_YOUTUBE_ID` vaut encore `ID_VIDEO_A_INSERER`, trouver une vidéo
    (requête `RECHERCHE_SUGGEREE` de la fiche) et coller son identifiant dans l'`<iframe>`.
-2. **`js/lessons-meta.js`** — ajouter une entrée dans `PROGRESS_ID_MAP` :
+2. **`public/js/lessons-meta.js`** — ajouter une entrée dans `PROGRESS_ID_MAP` :
    `'lessons/{progress_id}.html': '{progress_id}',`
    ⚠️ Depuis le 2026-08-18 cette table a quitté `dashboard.html` pour ce module partagé
    (dashboard + catalogue). Ne plus toucher à dashboard.html pour ça.

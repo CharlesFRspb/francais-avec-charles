@@ -13,7 +13,7 @@
 
 $ErrorActionPreference = 'Stop'
 $proj = 'francais-avec-charles'
-$root = Split-Path $PSScriptRoot -Parent
+$root = Join-Path (Split-Path $PSScriptRoot -Parent) 'public'   # racine du site publie
 
 $token = (Get-Content "$env:USERPROFILE\.config\configstore\firebase-tools.json" -Raw | ConvertFrom-Json).tokens.access_token
 $docs = (Invoke-RestMethod -Uri "https://firestore.googleapis.com/v1/projects/$proj/databases/(default)/documents/lessons?pageSize=100" -Headers @{ Authorization = "Bearer $token" }).documents
