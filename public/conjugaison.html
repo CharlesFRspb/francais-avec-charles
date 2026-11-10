@@ -341,7 +341,7 @@ function esc(v) {
       const res = await fetch(FUNCTION_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+        body: JSON.stringify({ mode: 'tool', messages: [{ role: 'user', content: prompt }] })
       });
 
       const data = await res.json();

@@ -334,6 +334,7 @@ const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.n
 // conversation et le debriefing.
 
 const SCENARIOS = ROLEPLAY_SCENARIOS;
+import { streamReply } from './js/ai-stream.js';
 
 let authToken = null;
 // Vignette 280 px pour le catalogue et la fiche ; l'original 1024 px reste
@@ -545,7 +546,7 @@ Le tableau "packs" doit contenir exactement ${currentScenario.objectives.length}
     const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({ messages: [{ role: 'user', content: '[EVAL] ' + prompt }] })
+      body: JSON.stringify({ mode: 'eval', messages: [{ role: 'user', content: '[EVAL] ' + prompt }] })
     });
     if (!res.ok) throw new Error('Mistral HTTP ' + res.status);
     const data = await res.json();
@@ -622,7 +623,7 @@ Renvoie UNIQUEMENT : {"achieved":[true,false,true,...]} avec exactement ${curren
     const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({ messages: [{ role: 'user', content: '[EVAL] ' + prompt }] })
+      body: JSON.stringify({ mode: 'eval', messages: [{ role: 'user', content: '[EVAL] ' + prompt }] })
     });
     if (!res.ok) throw new Error('Mistral HTTP ' + res.status);
     const data = await res.json();
@@ -681,22 +682,23 @@ async function sendMessage(text) {
 
   try {
     if (auth.currentUser) authToken = await auth.currentUser.getIdToken();
-    const res = await fetch(MISTRAL_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({
-        messages: conversation,
-        roleplaySystem: buildRoleplaySystem(currentScenario)
-      })
-    });
-    const data = await res.json();
-    typingDiv.remove();
-    if (!res.ok) {
-      appendMessage('ai', '⚠ ' + (data.error || 'Connexion interrompue. Vérifiez votre réseau. · Соединение прервано. Проверьте сеть.'));
+    // La réplique du personnage s'écrit au fur et à mesure qu'elle arrive.
+    let reply;
+    try {
+      const area = document.getElementById('chat-area');
+      const r = await streamReply(MISTRAL_URL, authToken,
+        { mode: 'roleplay', messages: conversation, roleplaySystem: buildRoleplaySystem(currentScenario) },
+        t => {
+          typingDiv.classList.remove('typing');
+          typingDiv.querySelector('.msg-bubble').textContent = t;
+          area.scrollTop = area.scrollHeight;
+        });
+      reply = r.text;
+    } catch (err) {
+      typingDiv.remove();
+      appendMessage('ai', '⚠ ' + (err.message || 'Connexion interrompue. Vérifiez votre réseau. · Соединение прервано. Проверьте сеть.'));
       return;
     }
-    const reply = data.reply || data.content || data.choices?.[0]?.message?.content || '...';
-    appendMessage('ai', reply);
     conversation.push({ role: 'assistant', content: reply });
 
     // Suggérer de terminer après 15 messages utilisateur (une seule fois)
@@ -782,7 +784,7 @@ async function fetchDebrief() {
     const res = await fetch(MISTRAL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-      body: JSON.stringify({ messages: [{ role: 'user', content: buildDebriefPrompt() }] })
+      body: JSON.stringify({ mode: 'debrief', messages: [{ role: 'user', content: buildDebriefPrompt() }] })
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Connexion interrompue. Vérifiez votre réseau. · Соединение прервано. Проверьте сеть.');
