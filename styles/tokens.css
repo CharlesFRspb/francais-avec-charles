@@ -94,3 +94,55 @@ body.fc-fade-out { animation: fc-page-out .15s ease both; }
 @media (prefers-reduced-motion: reduce) {
   body, body.fc-fade-out { animation: none; }
 }
+
+/* ============================================================
+   Mouvement : durées et courbes communes
+   À utiliser pour toute nouvelle animation, au lieu de valeurs en dur.
+   ============================================================ */
+:root {
+  --dur-1: 120ms;   /* survol, focus, couleur */
+  --dur-2: 200ms;   /* boutons, pastilles, bandes */
+  --dur-3: 320ms;   /* panneaux, modale, barre latérale, accordéon */
+  --dur-4: 600ms;   /* apparition de contenu */
+  --dur-5: 1000ms;  /* progression, données */
+  --ease-out:   cubic-bezier(.2, .7, .2, 1);   /* entrées */
+  --ease-inout: cubic-bezier(.4, 0, .2, 1);    /* déplacements, progression */
+  --ease-in:    cubic-bezier(.4, 0, 1, 1);     /* sorties */
+  --nav-h: 60px;
+}
+
+/* Les ancres et scrollIntoView ne glissent plus sous la nav collante. */
+html { scroll-padding-top: calc(var(--nav-h) + 12px); }
+
+/* Focus clavier visible partout (les champs gardent leur style au clic). */
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+/* Filet de sécurité : sans JavaScript (réseau filtré, script en erreur),
+   les blocs .reveal restent visibles au lieu de rester à opacity 0.
+   La classe .js est posée sur <html> par une ligne en tête de chaque page. */
+html:not(.js) .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Accordéon sans max-height arbitraire : la hauteur suit le contenu. */
+.u-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-3) var(--ease-inout);
+}
+.u-collapse.open { grid-template-rows: 1fr; }
+.u-collapse > * { overflow: hidden; min-height: 0; }
+
+/* Mouvement réduit : tout s'affiche directement, rien ne boucle. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
