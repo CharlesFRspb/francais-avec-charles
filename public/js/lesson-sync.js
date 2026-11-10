@@ -17,8 +17,8 @@
    applique le blob restauré. Ce module ne fait que le lui donner.
    ============================================================ */
 
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { doc, getDoc, setDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { doc, getDoc, setDoc, deleteField } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { nextReviewAt } from './lessons-meta.js';
 
 /* Assez court pour ne rien perdre d'utile, assez long pour qu'une leçon
