@@ -11,6 +11,20 @@ import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/
 import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import { loadLessons, LEVEL_ORDER } from './lessons-meta.js';
 
+// Champs d'exercice : les leçons n'ont qu'un placeholder, que les lecteurs
+// d'écran n'annoncent pas toujours. On nomme chaque champ sans libellé
+// (« Réponse 3 », ou son placeholder s'il est parlant).
+(function labelFields() {
+  let n = 0;
+  document.querySelectorAll('main input, main textarea, main select').forEach(el => {
+    if (el.type === 'hidden' || el.type === 'radio' || el.type === 'checkbox') return;
+    n++;
+    if (el.getAttribute('aria-label') || el.labels?.length) return;
+    const ph = (el.getAttribute('placeholder') || '').trim();
+    el.setAttribute('aria-label', ph && !/^[.…_\s-]*$/.test(ph) ? ph : `Réponse ${n} · Ответ ${n}`);
+  });
+})();
+
 const here = 'lessons/' + location.pathname.split('/').pop().replace(/\.html$/, '') + '.html';
 
 function render(next) {
