@@ -74,7 +74,19 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
       if (snap.exists && typeof snap.data().reply === "string") {
         return res.json({ reply: snap.data().reply, shared: true });
       }
-      const prompt = mode === "wotd" ? WOTD_PROMPT : dailyExoPrompt(level);
+      let prompt = mode === "wotd" ? WOTD_PROMPT : dailyExoPrompt(level);
+      // Sans contrainte, le modèle retombe sur le même mot d'un jour à l'autre :
+      // on lui donne la date et les mots déjà proposés, à ne pas répéter.
+      if (mode === "wotd") {
+        // Tri seul (index automatique), filtrage en mémoire : pas d'index composite à créer.
+        const recent = await db.collection("daily").orderBy("created_at", "desc").limit(120).get()
+          .then(q => q.docs.filter(d => d.id.startsWith("wotd_")).slice(0, 30)
+            .map(d => { try { return JSON.parse(d.data().reply).word; } catch { return null; } }).filter(Boolean))
+          .catch(e => { console.error("mots récents", e.message); return []; });
+        prompt += ` Nous sommes le ${day}.` + (recent.length
+          ? ` N'utilise aucun de ces mots déjà proposés : ${recent.map(w => `« ${w} »`).join(", ")}.`
+          : "");
+      }
       const response = await getClaude().messages.create({
         model: "claude-haiku-5-5",
         max_tokens: 4000,
@@ -87,7 +99,7 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
         console.error("daily JSON invalide", mode);
         return res.status(502).json({ error: UNAVAILABLE });
       }
-      await ref.set({ reply, created_at: FieldValue.serverTimestamp() });
+      await ref.set({ reply, kind: mode, created_at: FieldValue.serverTimestamp() });
       return res.json({ reply, shared: true });
     } catch (e) {
       console.error("daily", mode, e?.status, e?.message);
