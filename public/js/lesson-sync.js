@@ -55,6 +55,15 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
       clearTimeout(timer);
       timer = setTimeout(() => push(value), DEBOUNCE_MS);
     };
+    // « Recommencer » efface le brouillon local puis recharge la page. On
+    // date cet effacement : le brouillon distant, plus ancien, n'est alors
+    // plus proposé en reprise (avant, la page proposait aussitôt de
+    // restaurer ce qu'on venait d'effacer).
+    const removeRaw = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = function (key) {
+      removeRaw.call(this, key);
+      if (key === storageKey) setRaw.call(localStorage, stampKey, now());
+    };
   }
 
   async function push(blob) {
@@ -63,7 +72,10 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
     const payload = {
       state: 'started',
       draft: blob,                 // chaîne opaque : aucune structure imposée
-      updatedAt: now(),
+      // L'heure de la saisie locale, pas celle de l'envoi (5 s plus tard au
+      // moins) : sinon le même appareil se croyait en retard sur le distant
+      // et proposait « Reprendre depuis votre ordinateur » à tort.
+      updatedAt: localStorage.getItem(stampKey) || now(),
       device: matchMedia('(max-width: 820px)').matches ? 'mobile' : 'ordinateur'
     };
     if (total) payload.total = total;

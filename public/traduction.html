@@ -255,6 +255,9 @@ const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.n
 
 const params = { sens: 'fr-ru', niveau: 'A2', longueur: 'moyen' };
 let currentText = '';
+// Réglages figés au moment où le texte a été généré : la correction doit
+// porter sur CE texte, même si l'élève touche aux boutons entre-temps.
+let currentParams = null;
 let authToken = null;
 
 const THEMES = {
@@ -384,6 +387,7 @@ document.getElementById('btn-generate').addEventListener('click', async () => {
     const json  = extractJSON(reply);
     if (!json || !json.text) throw new Error('Réponse invalide');
     currentText = json.text;
+    currentParams = { sens, niveau };
 
     document.getElementById('source-label').textContent = sens === 'fr-ru'
       ? 'Texte à traduire en russe · Текст для перевода на русский'
@@ -421,7 +425,7 @@ document.getElementById('btn-correct').addEventListener('click', async () => {
   const traduction = document.getElementById('trad-input').value.trim();
   if (!traduction) { document.getElementById('trad-input').focus(); return; }
 
-  const { sens, niveau } = params;
+  const { sens, niveau } = currentParams || params;
   const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
   const tgtLang = sens === 'fr-ru' ? 'russe' : 'français';
 

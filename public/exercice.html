@@ -494,7 +494,8 @@ JSON attendu (exactement 5 phrases) :
 
     const theme = document.getElementById('theme-select').value;
     const type  = document.getElementById('type-select').value;
-    const today = new Date().toISOString().slice(0, 10);
+    const d0 = new Date();
+    const today = `${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}-${String(d0.getDate()).padStart(2,'0')}`;   // date locale, pas UTC
     _cacheKey   = `exo_${CACHE_V}_${theme}_${type}_${today}`;
 
     if (!forceNew) {
