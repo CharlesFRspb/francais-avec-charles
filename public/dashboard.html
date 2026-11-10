@@ -746,7 +746,7 @@
             <p class="dash-hero-ru reveal">С чего продолжим?</p>
           </div>
           <div class="hero-right reveal">
-            <div class="streak-card" id="streak-card" onclick="toggleStreakPanel()">
+            <div class="streak-card" id="streak-card" role="button" tabindex="0" aria-controls="streak-panel" aria-expanded="false" onclick="toggleStreakPanel()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStreakPanel();}">
               <div class="streak-card-flame" id="streak-card-flame">🔥</div>
               <div class="streak-card-count" id="streak-count">0</div>
               <div class="streak-card-unit">jour<span id="streak-plural"></span> de série</div>
@@ -1120,8 +1120,10 @@
   window.toggleStreakPanel = function() {
     const panel = document.getElementById('streak-panel');
     const inner = document.getElementById('streak-inner');
+    const card = document.getElementById('streak-card');
     if (!panel.classList.contains('open')) {
       panel.classList.add('open');
+      card?.setAttribute('aria-expanded', 'true');
       if (!inner.dataset.loaded) {
         inner.dataset.loaded = '1';
         if (_streakExo) {
@@ -1134,6 +1136,7 @@
       }
     } else {
       panel.classList.remove('open');
+      card?.setAttribute('aria-expanded', 'false');
     }
   };
 

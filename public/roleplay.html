@@ -248,7 +248,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(250,241,225,.94);backdrop-
 
 <!-- MODAL DETAIL -->
 <div class="modal-backdrop" id="modal-backdrop">
-  <div class="modal" id="modal-content"></div>
+  <div class="modal" id="modal-content" role="dialog" aria-modal="true" aria-label="Fiche du scénario" tabindex="-1"></div>
 </div>
 
 <!-- SCREEN 2 : SESSION -->
@@ -382,7 +382,7 @@ function renderCatalog(levelFilter) {
     return;
   }
   grid.innerHTML = filtered.map(s => `
-    <div class="card" data-id="${s.id}">
+    <div class="card" data-id="${s.id}" role="button" tabindex="0">
       <div class="card-top">
         ${s.character_image
           ? `<img class="card-portrait" src="${thumbOf(s.character_image)}" alt="${s.ai_character}" width="64" height="64" loading="lazy" decoding="async">`
@@ -402,7 +402,10 @@ function renderCatalog(levelFilter) {
       </div>
     </div>
   `).join('');
-  grid.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.id)));
+  grid.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => openModal(c.dataset.id));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(c.dataset.id); } });
+  });
 }
 
 document.querySelectorAll('#filters .filter-pill').forEach(btn => {
@@ -418,7 +421,7 @@ function openModal(id) {
   const s = SCENARIOS.find(x => x.id === id);
   if (!s) return;
   document.getElementById('modal-content').innerHTML = `
-    <button class="modal-close" onclick="closeModal()">×</button>
+    <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fermer · Закрыть">×</button>
     ${s.character_image
       ? `<img class="modal-portrait" src="${thumbOf(s.character_image)}" alt="${s.ai_character}" width="140" height="140" decoding="async">`
       : `<div class="modal-emoji">${s.emoji}</div>`}
@@ -457,12 +460,18 @@ function openModal(id) {
 
     <button class="btn-primary" onclick="startSession('${s.id}')">Démarrer · Начать</button>
   `;
+  // Le focus entre dans la fiche, et reviendra sur la carte à la fermeture.
+  _modalReturn = document.activeElement;
   document.getElementById('modal-backdrop').classList.add('active');
   document.body.style.overflow = 'hidden';   // la page ne défile plus derrière
+  document.getElementById('modal-content').focus();
 }
+let _modalReturn = null;
 window.closeModal = () => {
   document.getElementById('modal-backdrop').classList.remove('active');
   document.body.style.overflow = '';
+  if (_modalReturn && document.contains(_modalReturn)) _modalReturn.focus();
+  _modalReturn = null;
 };
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.getElementById('modal-backdrop').classList.contains('active')) closeModal();
