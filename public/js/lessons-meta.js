@@ -178,6 +178,15 @@ export function nextReviewAt(score, reviews = 0, from = new Date()) {
   return d.toISOString().slice(0, 10);
 }
 
-export function isDue(entry, today = new Date().toISOString().slice(0, 10)) {
+/* Date du jour de l'élève (YYYY-MM-DD), dans SON fuseau horaire.
+   toISOString() donne la date UTC : à Moscou (UTC+3), la journée
+   basculait à 3 h du matin, ce qui faussait les séries et le mot du jour. */
+export function localDay(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function isDue(entry, today = localDay()) {
   return !!(entry && entry.completed && entry.reviewAt && entry.reviewAt <= today);
 }
