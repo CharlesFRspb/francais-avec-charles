@@ -217,11 +217,11 @@
       <div class="form-grid">
         <div class="form-group">
           <label>Nom complet</label>
-          <input type="text" id="new-name" placeholder="Ex: Иван Петров">
+          <input type="text" id="new-name" placeholder="Ex : Ivan Petrov (lettres latines)">
         </div>
         <div class="form-group">
           <label>Mot de passe</label>
-          <input type="password" id="new-password" placeholder="Minimum 6 caractères">
+          <input type="password" id="new-password" placeholder="Minimum 8 caractères" autocomplete="new-password">
         </div>
         <div class="form-group">
           <label>Niveau initial</label>
@@ -334,6 +334,14 @@ document.getElementById('btn-create-student').addEventListener('click', async ()
 
   if (!name || !password) {
     showMsg('create-msg', 'Veuillez remplir tous les champs.', false); return;
+  }
+  // L'identifiant de connexion est tiré du nom : il doit rester en lettres
+  // latines sans accents, sinon Firebase refuse l'adresse.
+  if (!/^[a-z0-9._-]+$/.test(login)) {
+    showMsg('create-msg', 'Écrivez le nom en lettres latines, sans accents (ex. : Ivan Petrov). Il sert d’identifiant de connexion.', false); return;
+  }
+  if (password.length < 8) {
+    showMsg('create-msg', 'Mot de passe trop court : 8 caractères minimum.', false); return;
   }
 
   const btn = document.getElementById('btn-create-student');

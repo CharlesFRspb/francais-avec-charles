@@ -1,10 +1,10 @@
 /**
  * Fonctions d'IA (Claude Haiku 5.5) : assistant du site et chat privé.
  */
-const { onRequest, db, getAuth, crypto, Anthropic, getClaude, DAILY_LIMIT, ROLEPLAY_DAILY_LIMIT } = require("./common");
+const { CORS, onRequest, db, getAuth, crypto, Anthropic, getClaude, DAILY_LIMIT, ROLEPLAY_DAILY_LIMIT } = require("./common");
 
 // Chat Mistral
-exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
+exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
 
   const authHeader = req.headers.authorization || "";

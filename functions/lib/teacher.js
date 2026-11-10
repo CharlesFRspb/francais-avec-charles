@@ -1,10 +1,10 @@
 /**
  * Fonctions du professeur : comptes élèves, niveau, devoirs, liste, suppression.
  */
-const { onRequest, db, FieldValue, getAuth, LEVELS, cleanText, publicError, requireTeacher, requireOwnStudent } = require("./common");
+const { CORS, MIN_PASSWORD, onRequest, db, FieldValue, getAuth, LEVELS, cleanText, publicError, requireTeacher, requireOwnStudent } = require("./common");
 
 // Crée un compte étudiant
-exports.createStudent = onRequest({ cors: true }, async (req, res) => {
+exports.createStudent = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   const teacherUid = await requireTeacher(req, res);
   if (!teacherUid) return;
@@ -14,6 +14,8 @@ exports.createStudent = onRequest({ cors: true }, async (req, res) => {
     return res.status(400).json({ error: "Champs manquants." });
   if (!LEVELS.includes(level))
     return res.status(400).json({ error: "Niveau invalide." });
+  if (password.length < MIN_PASSWORD)
+    return res.status(400).json({ error: `Mot de passe trop court (${MIN_PASSWORD} caractères minimum). · Пароль слишком короткий.` });
   if (displayName.length > 80 || email.length > 120)
     return res.status(400).json({ error: "Nom trop long." });
 
@@ -34,7 +36,7 @@ exports.createStudent = onRequest({ cors: true }, async (req, res) => {
 });
 
 // Met à jour le niveau d'un étudiant
-exports.updateStudentLevel = onRequest({ cors: true }, async (req, res) => {
+exports.updateStudentLevel = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   const teacherUid = await requireTeacher(req, res);
   if (!teacherUid) return;
@@ -52,7 +54,7 @@ exports.updateStudentLevel = onRequest({ cors: true }, async (req, res) => {
 });
 
 // Envoie un devoir et un objectif à un étudiant
-exports.setHomework = onRequest({ cors: true }, async (req, res) => {
+exports.setHomework = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   const teacherUid = await requireTeacher(req, res);
   if (!teacherUid) return;
@@ -83,7 +85,7 @@ exports.setHomework = onRequest({ cors: true }, async (req, res) => {
 });
 
 // Récupère les étudiants du professeur connecté
-exports.getStudents = onRequest({ cors: true }, async (req, res) => {
+exports.getStudents = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "GET") return res.status(405).send("Method Not Allowed");
   const teacherUid = await requireTeacher(req, res);
   if (!teacherUid) return;
@@ -126,7 +128,7 @@ exports.getStudents = onRequest({ cors: true }, async (req, res) => {
 });
 
 // Supprime un compte étudiant
-exports.deleteStudent = onRequest({ cors: true }, async (req, res) => {
+exports.deleteStudent = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   const teacherUid = await requireTeacher(req, res);
   if (!teacherUid) return;
