@@ -476,7 +476,7 @@
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
   /* ===== RESPONSIVE ===== */
-  @media (max-width: 1100px) {
+  @media (max-width: 860px) {
     /* Sidebar passe en overlay fixe */
     .sidebar {
       position: fixed;
@@ -652,7 +652,7 @@
 <!-- Overlay mobile -->
 <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 <!-- Bouton mobile -->
-<button class="mobile-sidebar-btn" id="mobile-sidebar-btn" onclick="toggleSidebar()" title="Menu">≡</button>
+<button type="button" class="mobile-sidebar-btn" id="mobile-sidebar-btn" onclick="toggleSidebar()" aria-label="Outils et leçons · Инструменты и уроки" aria-controls="sidebar" title="Outils et leçons">≡</button>
 
 <div class="page-layout">
 
@@ -853,7 +853,7 @@
     <span class="chat-limit" id="chat-limit-label">50 questions aujourd’hui · 50 вопросов</span>
   </div>
   <div class="chat-messages" id="chat-messages">
-    <div class="chat-msg bot">Salut ! Je suis l'assistant-robot de Charles, comment puis-je t'aider ? 🤖<br><br><em>Привет! Я робот-ассистент Шарля, чем могу помочь?</em></div>
+    <div class="chat-msg bot">Bonjour ! Je suis l'assistant de Charles. Comment puis-je vous aider ? 🤖<br><br><em>Здравствуйте! Я ассистент Шарля. Чем могу вам помочь?</em></div>
   </div>
   <div class="chat-input-row">
     <textarea aria-label="Votre question · Ваш вопрос" class="chat-input" id="chat-input" placeholder="Votre question… · Ваш вопрос…" rows="1"></textarea>
@@ -1514,7 +1514,7 @@
   function toggleSidebar() {
     const sidebar  = document.getElementById('sidebar');
     const overlay  = document.getElementById('sidebar-overlay');
-    const isLarge  = window.innerWidth > 1100;
+    const isLarge  = window.innerWidth > 860;
     if (isLarge) {
       const nowCollapsed = !sidebar.classList.contains('collapsed');
       sidebar.classList.toggle('collapsed');
@@ -1532,7 +1532,7 @@
   (function initSidebar() {
     const sidebar = document.getElementById('sidebar');
     const stored  = localStorage.getItem(SIDEBAR_KEY);
-    const isLarge = window.innerWidth > 1100;
+    const isLarge = window.innerWidth > 860;
     if (isLarge) {
       // Ouvert par défaut (stored null = première visite = ouvert)
       if (stored === 'false') sidebar.classList.add('collapsed');
