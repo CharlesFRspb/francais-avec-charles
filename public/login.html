@@ -182,12 +182,12 @@
     <form class="login-card reveal" id="form-login" novalidate>
       <div class="field" id="field-login" style="--trait:var(--cobalt-vif)">
         <div class="field-label"><span class="label-fr">Identifiant</span><span class="label-ru">Имя пользователя</span></div>
-        <input type="text" id="input-login" placeholder="votre identifiant · ваш логин" autocomplete="username" spellcheck="false">
+        <input aria-label="Identifiant · Логин" type="text" id="input-login" placeholder="votre identifiant · ваш логин" autocomplete="username" spellcheck="false">
         <div class="field-error-msg">Identifiant requis · Введите логин</div>
       </div>
       <div class="field" id="field-password" style="--trait:var(--orange)">
         <div class="field-label"><span class="label-fr">Mot de passe</span><span class="label-ru">Пароль</span></div>
-        <input type="password" id="input-password" placeholder="••••••••" autocomplete="current-password">
+        <input aria-label="Mot de passe · Пароль" type="password" id="input-password" placeholder="••••••••" autocomplete="current-password">
         <div class="field-error-msg">Mot de passe requis · Введите пароль</div>
       </div>
       <button class="btn-submit" id="btn-login" type="submit">

@@ -224,21 +224,21 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
       <div class="exo-form reveal" id="exo-form">
         <div class="select-wrap">
           <span class="exo-label">Thème · Тема</span>
-          <select id="theme-select" class="exo-select" disabled>
+          <select aria-label="Thème de l’exercice · Тема" id="theme-select" class="exo-select" disabled>
             <option>Chargement… · Загрузка…</option>
           </select>
           <span class="select-arrow">▾</span>
         </div>
         <div class="select-wrap">
           <span class="exo-label">Type d'exercice · Тип</span>
-          <select id="type-select" class="exo-select">
+          <select aria-label="Type d’exercice · Тип упражнения" id="type-select" class="exo-select">
             <option value="qcm">QCM — Choix multiples</option>
             <option value="trous">Texte à trou</option>
             <option value="ordre">Remise en ordre</option>
           </select>
           <span class="select-arrow">▾</span>
         </div>
-        <button id="gen-btn" class="exo-btn">Générer l'exercice</button>
+        <button id="gen-btn" disabled class="exo-btn">Générer l'exercice</button>
       </div>
 
       <!-- LOADING -->
@@ -347,6 +347,9 @@ function esc(v) {
         group.appendChild(opt);
       });
       select.disabled = false;
+      // Le bouton ne s'active qu'une fois les thèmes chargés : avant, on
+      // pouvait générer un exercice sur le thème « Chargement… ».
+      document.getElementById('gen-btn').disabled = false;
     } catch(e) {
       select.innerHTML = '<option>Chargement impossible · Не удалось загрузить</option>';
     }
@@ -598,7 +601,7 @@ JSON attendu (exactement 5 phrases) :
         <div class="q-num">Phrase ${si + 1} / ${data.sentences.length}</div>
         <div class="trous-sentence">
           ${s.before ? `<span>${esc(s.before)}</span>` : ''}
-          <input type="text" class="trous-input" id="trous-${si}"
+          <input aria-label="Mot manquant · Пропущенное слово" type="text" class="trous-input" id="trous-${si}"
             autocomplete="off" autocorrect="off" spellcheck="false"
             style="width:${inputW}" placeholder="…">
           ${s.after ? `<span>${esc(s.after)}</span>` : ''}
