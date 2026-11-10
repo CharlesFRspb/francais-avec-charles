@@ -5,6 +5,15 @@ const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
 const https = require("https");
 const crypto = require("crypto");
+const Anthropic = require("@anthropic-ai/sdk").default;
+
+// Client Claude créé à la première utilisation : la clé (ANTHROPIC_API_KEY,
+// dans functions/.env) n'est lue qu'à l'exécution, pas au déploiement.
+let _claude = null;
+function getClaude() {
+  if (!_claude) _claude = new Anthropic({ timeout: 25000, maxRetries: 1 });
+  return _claude;
+}
 
 // Région européenne (Belgique) pour latence minimale depuis la Russie
 setGlobalOptions({ region: "europe-west1" });
@@ -405,8 +414,11 @@ exports.mistralChat = onRequest({ cors: true }, async (req, res) => {
     });
   }
 
-  const temperature  = (isCorrection || isEval) ? 0.1 : (isDebrief ? 0.2 : (isRoleplay ? 0.8 : 0.6));
-  const model        = isExercise ? 'mistral-large-latest' : 'mistral-small-latest';
+  // Claude Haiku 5.5 n'accepte pas de température : le ton passe par les
+  // consignes. L'effort règle la réflexion : bas pour la conversation (réponse
+  // rapide), moyen pour ce qui doit produire un JSON exact.
+  const isJsonTask = isExercise || isCorrection || isDebrief || isEval;
+  const effort     = isJsonTask ? "medium" : "low";
 
   let systemContent;
   if (isRoleplay) {
@@ -429,6 +441,8 @@ Règles strictes :
 - Si la question n'a rien à voir avec le français ou la culture française, décline poliment et redirige vers le sujet : "Je suis uniquement là pour t'aider avec le français ! · Я здесь только чтобы помочь тебе с французским !"
 - Pose une courte question à l'étudiant à la fin de chaque réponse pour encourager la pratique.
 - Ne parle jamais de politique, religion, ou tout autre sujet hors apprentissage du français.
+- Écris en texte brut, sans Markdown : pas d'astérisques, de dièses ni de tableaux (la fenêtre de chat les afficherait tels quels). Des retours à la ligne et des tirets suffisent.
+- Reste bref : 120 mots au plus, sauf si l'étudiant demande une explication détaillée.
 Leçons disponibles sur le site (redirige l'étudiant vers la leçon correspondante si le sujet est abordé) :
 - [A2] Le Passé Composé Avancé → lessons/a2-01.html
 - [A2] L'Imparfait → lessons/a2-02.html
@@ -436,58 +450,47 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
 - [B2] Le Subjonctif Passé → lessons/b2-01.html`;
   }
 
-  // Le mode JSON de Mistral, la ou la reponse est parsee par le client. Le
-  // reste du fichier s'en remet a la consigne textuelle seule, ce qui oblige
-  // les pages a rattraper les backticks au parsing.
-  const payload = JSON.stringify({
-    model,
-    temperature,
-    max_tokens: 4096,
-    ...(isEval ? { response_format: { type: "json_object" } } : {}),
-    messages: [
-      { role: "system", content: systemContent },
-      ...messages
-    ]
-  });
+  // Claude exige que la conversation commence par un message de l'élève.
+  // Le roleplay peut s'ouvrir sur une réplique du personnage : on la fait
+  // précéder d'un message neutre.
+  if (messages[0].role !== "user") {
+    messages.unshift({ role: "user", content: "(La scène commence.)" });
+  }
 
-  const options = {
-    hostname: "api.mistral.ai",
-    path: "/v1/chat/completions",
-    method: "POST",
-    timeout: 25000,
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${process.env.MISTRAL_KEY}`
-    }
-  };
-
-  const mistralReq = https.request(options, (mistralRes) => {
-    let data = "";
-    mistralRes.on("data", chunk => data += chunk);
-    mistralRes.on("end", () => {
-      try {
-        const json = JSON.parse(data);
-        const reply = json.choices?.[0]?.message?.content;
-        // Une erreur Mistral (quota, clé, panne) ne doit pas passer pour une réplique.
-        if (mistralRes.statusCode !== 200 || typeof reply !== "string") {
-          console.error("Mistral", mistralRes.statusCode, data.slice(0, 500));
-          return res.status(502).json({ error: "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен." });
-        }
-        const remaining = counterLimit - count - 1;
-        res.json({ reply, remaining });
-      } catch {
-        if (!res.headersSent) res.status(500).json({ error: "Erreur Mistral" });
-      }
+  try {
+    const response = await getClaude().messages.create({
+      model: "claude-haiku-5-5",
+      max_tokens: 8000,              // la réflexion compte dans ce plafond
+      output_config: { effort },
+      system: isJsonTask
+        ? systemContent + "\nRéponds uniquement par l'objet JSON, sans bloc de code ni texte autour."
+        : systemContent,
+      messages,
     });
-  });
 
-  mistralReq.on("timeout", () => {
-    mistralReq.destroy();
-    if (!res.headersSent) res.status(504).json({ error: "Délai dépassé · Превышено время ожидания" });
-  });
-  mistralReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau" }); });
-  mistralReq.write(payload);
-  mistralReq.end();
+    if (response.stop_reason === "refusal") {
+      console.warn("Claude refusal", response.stop_details?.category);
+      return res.status(422).json({ error: "Je ne peux pas répondre à cette demande. · Я не могу ответить на этот запрос." });
+    }
+    // La réponse peut commencer par des blocs de réflexion : on ne garde que le texte.
+    const reply = response.content
+      .filter(b => b.type === "text")
+      .map(b => b.text)
+      .join("")
+      .trim();
+    if (!reply) {
+      console.error("Claude réponse vide", response.stop_reason);
+      return res.status(502).json({ error: "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен." });
+    }
+    const remaining = counterLimit - count - 1;
+    res.json({ reply, remaining });
+  } catch (e) {
+    console.error("Claude", e?.status, e?.message);
+    if (e instanceof Anthropic.APIConnectionTimeoutError) {
+      return res.status(504).json({ error: "Délai dépassé · Превышено время ожидания" });
+    }
+    return res.status(502).json({ error: "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен." });
+  }
 });
 
 // Chat privé — Mistral Large, outil personnel (interface HTML locale)
