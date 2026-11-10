@@ -95,7 +95,20 @@ async function requireAdmin(req, res) {
   }
 }
 
+// Origines autorisées à appeler les fonctions depuis un navigateur : le site,
+// ses domaines Firebase et les aperçus de PR (francais-avec-charles--xxx.web.app).
+const CORS = [
+  "https://francaisaveccharles.pro",
+  "https://www.francaisaveccharles.pro",
+  /^https:\/\/francais-avec-charles(--[a-z0-9-]+)?\.(web\.app|firebaseapp\.com)$/,
+];
+
+// Longueur minimale des mots de passe créés par le prof ou l'admin.
+const MIN_PASSWORD = 8;
+
 module.exports = {
+  CORS,
+  MIN_PASSWORD,
   onRequest,
   db,
   FieldValue,

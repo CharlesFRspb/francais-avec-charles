@@ -1,10 +1,10 @@
 /**
  * Fonctions de l'administrateur : professeurs et rattachement des élèves.
  */
-const { onRequest, db, FieldValue, getAuth, publicError, requireAdmin } = require("./common");
+const { CORS, MIN_PASSWORD, onRequest, db, FieldValue, getAuth, publicError, requireAdmin } = require("./common");
 
 // Attribue tous les étudiants sans teacher_uid à un prof donné (admin, migration one-shot)
-exports.assignUnattachedStudents = onRequest({ cors: true }, async (req, res) => {
+exports.assignUnattachedStudents = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   if (!await requireAdmin(req, res)) return;
 
@@ -26,7 +26,7 @@ exports.assignUnattachedStudents = onRequest({ cors: true }, async (req, res) =>
 });
 
 // Récupère tous les professeurs (admin seulement)
-exports.getTeachers = onRequest({ cors: true }, async (req, res) => {
+exports.getTeachers = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "GET") return res.status(405).send("Method Not Allowed");
   if (!await requireAdmin(req, res)) return;
 
@@ -49,13 +49,15 @@ exports.getTeachers = onRequest({ cors: true }, async (req, res) => {
 });
 
 // Crée un compte professeur (admin seulement)
-exports.createTeacher = onRequest({ cors: true }, async (req, res) => {
+exports.createTeacher = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   if (!await requireAdmin(req, res)) return;
 
   const { email, password, displayName } = req.body || {};
   if (typeof email !== "string" || typeof password !== "string" || typeof displayName !== "string" || !email || !password || !displayName.trim())
     return res.status(400).json({ error: "Champs manquants." });
+  if (password.length < MIN_PASSWORD)
+    return res.status(400).json({ error: `Mot de passe trop court (${MIN_PASSWORD} caractères minimum). · Пароль слишком короткий.` });
 
   try {
     const user = await getAuth().createUser({ email, password, displayName });
@@ -72,7 +74,7 @@ exports.createTeacher = onRequest({ cors: true }, async (req, res) => {
 });
 
 // Supprime un compte professeur (admin seulement)
-exports.deleteTeacher = onRequest({ cors: true }, async (req, res) => {
+exports.deleteTeacher = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
   if (!await requireAdmin(req, res)) return;
 
