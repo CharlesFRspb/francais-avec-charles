@@ -20,7 +20,9 @@ Object.defineProperty(window, 'saveProgressToFirebase', {
   set(fn) {
     _original = async function(score) {
       const result = await fn.call(this, score);
-      if (Number(score) === 100) _maybeShow();
+      // À toute fin de leçon, quel que soit le score : les élèves en difficulté
+      // sont justement ceux dont le retour est le plus utile au professeur.
+      _maybeShow(Number(score));
       return result;
     };
   }
@@ -34,8 +36,8 @@ function _injectStyles() {
   s.textContent = `
     #lf-widget {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 9000;
-      background: var(--paper, #f4ecdc);
-      border-top: 2px solid var(--burgundy, #6f1a2a);
+      background: var(--toile);
+      border-top: 2px solid var(--cobalt);
       box-shadow: 0 -6px 28px rgba(26,29,41,0.13);
       padding: 18px 24px 22px;
       transform: translateY(100%);
@@ -44,56 +46,56 @@ function _injectStyles() {
     #lf-widget.lf-open { transform: translateY(0); }
     #lf-inner { max-width: 680px; margin: 0 auto; }
     #lf-label {
-      font-family: 'Hanken Grotesk', sans-serif;
+      font-family: 'Golos Text', sans-serif;
       font-size: 10px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .26em;
-      color: var(--burgundy, #6f1a2a); margin-bottom: 6px;
+      color: var(--cobalt); margin-bottom: 6px;
     }
     #lf-prompt {
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic; font-size: 17px;
-      color: var(--ink, #1a1d29); margin-bottom: 10px; line-height: 1.5;
+      color: var(--ink); margin-bottom: 10px; line-height: 1.5;
     }
     #lf-input {
       width: 100%; border: 1px solid rgba(26,29,41,0.2);
       background: rgba(26,29,41,0.03); padding: 9px 13px;
-      font-family: 'Newsreader', Georgia, serif; font-size: 16px;
-      color: var(--ink, #1a1d29); outline: none; resize: none; height: 52px;
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px;
+      color: var(--ink); outline: none; resize: none; height: 52px;
       transition: border-color .2s; box-sizing: border-box;
     }
-    #lf-input:focus { border-color: var(--burgundy, #6f1a2a); }
+    #lf-input:focus { border-color: var(--cobalt); }
     #lf-actions { display: flex; gap: 10px; margin-top: 9px; align-items: center; }
     #lf-send {
-      font-family: 'Hanken Grotesk', sans-serif;
+      font-family: 'Golos Text', sans-serif;
       font-size: 10px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .18em;
-      padding: 9px 20px; background: var(--burgundy, #6f1a2a);
-      color: var(--paper, #f4ecdc); border: none; cursor: pointer;
+      padding: 9px 20px; background: var(--cobalt);
+      color: var(--toile); border: none; cursor: pointer;
       transition: background .2s;
     }
-    #lf-send:hover { background: #8b2c3e; }
+    #lf-send:hover { background: var(--cobalt-deep); }
     #lf-send:disabled { opacity: .4; cursor: not-allowed; }
     #lf-skip {
-      font-family: 'Hanken Grotesk', sans-serif;
+      font-family: 'Golos Text', sans-serif;
       font-size: 10px; font-weight: 500;
       text-transform: uppercase; letter-spacing: .18em;
-      color: var(--ink-faint, #6b7080); background: none;
+      color: var(--ink-faint); background: none;
       border: none; cursor: pointer; padding: 9px 6px;
       transition: color .2s;
     }
-    #lf-skip:hover { color: var(--ink, #1a1d29); }
+    #lf-skip:hover { color: var(--ink); }
     #lf-sent {
-      font-family: 'Hanken Grotesk', sans-serif;
+      font-family: 'Golos Text', sans-serif;
       font-size: 11px; font-weight: 500;
       text-transform: uppercase; letter-spacing: .2em;
-      color: var(--olive, #4a5d23); display: none;
+      color: var(--vert-deep); display: none;
     }
   `;
   document.head.appendChild(s);
 }
 
 // ——— Show ———
-function _maybeShow() {
+function _maybeShow(score) {
   try { if (localStorage.getItem(LS_KEY)) return; } catch(e) {}
   _injectStyles();
 
@@ -102,8 +104,10 @@ function _maybeShow() {
   w.innerHTML = `
     <div id="lf-inner">
       <div id="lf-label">Retour pour votre professeur · Отзыв для преподавателя</div>
-      <div id="lf-prompt">Une difficulté ? Une question ? <em style="opacity:.7">(optionnel — une ligne suffit)</em></div>
-      <textarea id="lf-input" placeholder="Laissez un message à votre professeur… · Оставьте сообщение преподавателю…"></textarea>
+      <div id="lf-prompt">${score < 80
+        ? 'Qu’est-ce qui vous a posé problème ? · Что вызвало трудности?'
+        : 'Qu’avez-vous pensé de cette leçon ? · Как вам этот урок?'} <em style="opacity:.7">(optionnel — une ligne suffit)</em></div>
+      <textarea id="lf-input" aria-label="Votre message au professeur · Ваше сообщение" placeholder="Laissez un message à votre professeur… · Оставьте сообщение преподавателю…"></textarea>
       <div id="lf-actions">
         <button id="lf-send">Envoyer →</button>
         <button id="lf-skip">Non merci ×</button>
