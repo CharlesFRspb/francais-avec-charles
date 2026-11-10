@@ -66,10 +66,23 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Progression des étudiants
+    // Progression des étudiants : écrite par js/lesson-sync.js uniquement.
+    // Champs connus, score entre 0 et 100, brouillon borné : un élève ne
+    // peut plus s'attribuer 100 % partout ni gonfler un document.
+    function validProgress(d) {
+      return d.keys().hasOnly(['state', 'draft', 'updatedAt', 'device', 'total',
+                               'completed', 'score', 'completedAt', 'reviews', 'reviewAt'])
+        && (!('score' in d) || (d.score is number && d.score >= 0 && d.score <= 100))
+        && (!('completed' in d) || d.completed is bool)
+        && (!('state' in d) || d.state in ['started', 'completed'])
+        && (!('draft' in d) || (d.draft is string && d.draft.size() <= 50000))
+        && (!('device' in d) || d.device in ['mobile', 'ordinateur'])
+        && (!('reviews' in d) || (d.reviews is int && d.reviews >= 0 && d.reviews <= 1000));
+    }
     match /users/{uid}/progress/{lessonId} {
       allow read: if canSeeStudent(uid);
-      allow write: if isOwner(uid);
+      allow write: if isOwner(uid) && validProgress(request.resource.data);
+      allow delete: if isOwner(uid);
     }
 
     // Retours post-leçon : trois champs, texte borné
@@ -103,7 +116,14 @@ service cloud.firestore {
     // Historique des sessions de roleplay
     match /users/{uid}/roleplays/{sessionId} {
       allow read: if canSeeStudent(uid);
-      allow write: if isOwner(uid);
+      // Une session terminée s'ajoute, elle ne se réécrit pas.
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['scenario_id', 'scenario_title_fr', 'level', 'category',
+             'started_at', 'completed_at', 'messages_count', 'score_global',
+             'objectives_total', 'objectives_met', 'errors_count'])
+        && (request.resource.data.get('score_global', null) == null
+            || (request.resource.data.score_global is number
+                && request.resource.data.score_global >= 0 && request.resource.data.score_global <= 100));
     }
   }
 }
