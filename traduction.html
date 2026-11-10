@@ -2,11 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Traduction · Français avec Charles</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/tokens.css">
 <style>
@@ -490,11 +494,15 @@ document.getElementById('btn-restart').addEventListener('click', () => {
     let url;
     try { url = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
     if (url.origin !== location.origin) return;
-    if (url.pathname === location.pathname && url.hash) return;
+    if (e.defaultPrevented) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
     e.preventDefault();
     document.body.classList.add('fc-fade-out');
     setTimeout(() => { location.href = a.href; }, 150);
   });
+  // Retour arrière depuis le cache : la page revient avec la classe de
+  // sortie encore posée, donc blanche. On la retire.
+  addEventListener('pageshow', () => document.body.classList.remove('fc-fade-out'));
 })();
 </script>
 </body>

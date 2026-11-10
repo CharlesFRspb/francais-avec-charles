@@ -2,11 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boîte à outils · Français avec Charles</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://francaisaveccharles.pro/boiteoutil">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/tokens.css">
 <style>
@@ -47,9 +51,10 @@ h1 em{color:var(--cobalt);font-style:italic;}
 .tool-nav-item{background:var(--paper);border:1px solid var(--line);padding:0 0 16px;
   text-decoration:none;color:var(--ink);transition:background .2s,border-color .2s;
   display:flex;flex-direction:column;gap:5px;}
-.tool-nav-item::before{content:'';display:block;height:5px;background:var(--c,var(--cobalt-vif));margin-bottom:14px;transition:height .2s;}
+/* La bande s'épaissit par transform : elle ne pousse plus la grille (la page sautait de 4 px). */
+.tool-nav-item::before{content:'';display:block;height:5px;background:var(--c,var(--cobalt-vif));margin-bottom:14px;transform-origin:top;transition:transform var(--dur-2) var(--ease-out);}
 .tool-nav-item:hover{background:var(--paper-warm);border-color:var(--line-strong);}
-.tool-nav-item:hover::before{height:9px;}
+.tool-nav-item:hover::before{transform:scaleY(1.8);}
 .tool-nav-label{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ink);padding:0 20px;}
 .tool-nav-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--ink-faint);padding:0 20px;}
 .tool-nav-desc u{text-decoration:none;font-style:normal;}

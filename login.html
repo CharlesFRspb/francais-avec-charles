@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- index.html redirige vers cette page : c'est donc ce titre et cette
      description que Google affiche pour la racine du site. Ils decrivent
@@ -25,6 +26,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Cours de français en ligne pour russophones, du niveau débutant à l'autonomie : leçons, exercices corrigés et suivi personnalisé avec Charles, professeur natif. Онлайн-курсы французского с носителем языка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/tokens.css">
 <style>
@@ -151,7 +155,12 @@
 
 <!-- Colonne gauche : peinture -->
 <div class="painting-col">
-  <img src="tableau-arbre.jpg" alt="Paysage — tableau">
+  <!-- Le tableau n'est affiché qu'au-delà de 800 px : en dessous, la source
+       ne correspond pas et le navigateur ne télécharge que le pixel vide. -->
+  <picture>
+    <source media="(min-width: 801px)" srcset="assets/tableau-arbre.webp" type="image/webp">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Paysage — tableau de Marc Deudon" width="1280" height="944" fetchpriority="high" decoding="async">
+  </picture>
 </div>
 
 <!-- Colonne droite : nav + form + footer -->
@@ -202,7 +211,7 @@
      pas de message, rien. L'affichage ne doit dependre de rien. -->
 <script>
   document.querySelectorAll('.reveal').forEach((el, i) => {
-    setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+    setTimeout(() => el.classList.add('visible'), 60 + i * 60);
   });
 
   // Et si le module ne se charge pas, il faut le dire plutot que de laisser

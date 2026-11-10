@@ -2,11 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon espace · Français avec Charles</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/tokens.css">
 <style>
@@ -157,12 +161,16 @@
   .sidebar-divider { height: 1px; background: var(--line); margin: 12px 18px; flex-shrink: 0; }
 
   /* ===== SIDEBAR COLLAPSÉ ===== */
-  .sidebar.collapsed .sidebar-section-label { display: none; }
-  .sidebar.collapsed .sidebar-tool-text { display: none; }
-  .sidebar.collapsed .sidebar-tool { justify-content: flex-start; padding: 10px 0 10px 16px; }
-  .sidebar.collapsed .sidebar-divider { display: none; }
-  .sidebar.collapsed .sidebar-level-tabs { display: none; }
-  .sidebar.collapsed .sidebar-lessons-list { display: none; }
+  /* Repli : les libellés s'estompent pendant que la barre rétrécit, au lieu
+     de disparaître d'un coup (display:none) avant le mouvement. .sidebar-inner
+     garde sa largeur fixe : c'est l'overflow de .sidebar qui rogne. */
+  .sidebar-section-label, .sidebar-tool-text, .sidebar-divider,
+  .sidebar-level-tabs, .sidebar-lessons-list { transition: opacity var(--dur-2) var(--ease-out); }
+  .sidebar.collapsed .sidebar-section-label,
+  .sidebar.collapsed .sidebar-tool-text,
+  .sidebar.collapsed .sidebar-divider,
+  .sidebar.collapsed .sidebar-level-tabs,
+  .sidebar.collapsed .sidebar-lessons-list { opacity: 0; visibility: hidden; pointer-events: none; }
 
   /* Leçons dans le sidebar */
   .sidebar-lessons { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -415,8 +423,11 @@
   }
 
   /* STREAK PANEL */
-  .streak-panel { overflow: hidden; max-height: 0; transition: max-height .45s ease; }
-  .streak-panel.open { max-height: 1200px; }
+  /* Accordéon à hauteur réelle (grid 0fr -> 1fr) : plus de temps mort à la
+     fermeture ni de contenu rogné au-delà de 1200 px. */
+  .streak-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-3) var(--ease-inout); }
+  .streak-panel.open { grid-template-rows: 1fr; }
+  .streak-clip { overflow: hidden; min-height: 0; }
   .streak-inner { border-top: 2px solid rgba(235,133,9,0.4); background: rgba(235,133,9,0.03); padding: 24px 0 8px; margin-top: 20px; }
   .streak-theme { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-bottom: 18px; }
   .streak-questions { display: flex; flex-direction: column; gap: 16px; }
@@ -769,7 +780,7 @@
           </div>
         </div>
         <div class="streak-panel" id="streak-panel">
-          <div class="streak-inner" id="streak-inner"></div>
+          <div class="streak-clip"><div class="streak-inner" id="streak-inner"></div></div>
         </div>
       </div>
     </section>
@@ -1347,16 +1358,22 @@
     document.getElementById('stat-total').textContent    = auNiveau.length;
     document.getElementById('stat-score').textContent    = avgScore !== null ? avgScore+' %' : '—';
 
-    // Chiffre héros : compte jusqu'à la valeur
+    // Chiffre héros : compte jusqu'à la valeur, une fois son bloc apparu
+    // (avant, il finissait pendant que le bloc était encore transparent).
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
     (function countTo(el, target) {
       if (!el) return;
+      if (calme) { el.textContent = target; return; }
+      el.textContent = 0;
       let n = 0;
+      setTimeout(() => {
       const step = Math.max(1, Math.round(target / 30));
       const t = setInterval(() => {
         n += step;
         if (n >= target) { n = target; clearInterval(t); }
         el.textContent = n;
       }, 24);
+      }, 420);
     })(document.getElementById('stat-progress'), pct);
 
     // La progression se peint : une case par niveau, toutes de même largeur.
@@ -1380,7 +1397,7 @@
         let w = 0;
         if (i < levelIdx)       w = totalNiveau ? 100 : 0;
         else if (i === levelIdx) w = auNiveau.length ? Math.round((auNiveauFaits.length / auNiveau.length) * 100) : 0;
-        setTimeout(() => { fill.style.clipPath = `inset(0 ${100 - w}% 0 0)`; }, 180);
+        setTimeout(() => { fill.style.clipPath = `inset(0 ${100 - w}% 0 0)`; }, calme ? 0 : 650);
 
         // la goutte : le bord du niveau en cours n'est pas encore sec
         if (i === levelIdx) {
@@ -1474,7 +1491,7 @@
 
     setTimeout(() => {
       document.querySelectorAll('.reveal').forEach((el, i) => {
-        setTimeout(() => el.classList.add('visible'), i * 70);
+        setTimeout(() => el.classList.add('visible'), i * 50);
       });
     }, 50);
   }
@@ -1578,11 +1595,15 @@
     let url;
     try { url = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
     if (url.origin !== location.origin) return;
-    if (url.pathname === location.pathname && url.hash) return;
+    if (e.defaultPrevented) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
     e.preventDefault();
     document.body.classList.add('fc-fade-out');
     setTimeout(() => { location.href = a.href; }, 150);
   });
+  // Retour arrière depuis le cache : la page revient avec la classe de
+  // sortie encore posée, donc blanche. On la retire.
+  addEventListener('pageshow', () => document.body.classList.remove('fc-fade-out'));
 })();
 </script>
 </body>
