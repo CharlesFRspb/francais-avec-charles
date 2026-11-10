@@ -3,7 +3,6 @@ const { setGlobalOptions } = require("firebase-functions/v2");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const { getAuth } = require("firebase-admin/auth");
-const https = require("https");
 const crypto = require("crypto");
 const Anthropic = require("@anthropic-ai/sdk").default;
 
@@ -493,8 +492,26 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
   }
 });
 
-// Chat privé — Mistral Large, outil personnel (interface HTML locale)
-exports.chatPrive = onRequest(async (req, res) => {
+// Chat privé — Claude Haiku 5.5, outil personnel (interface HTML locale)
+// Reçoit les messages au format de l'ancienne interface Mistral (OpenAI) :
+// rôles system/user/assistant, contenu texte ou liste de parts text/image_url.
+// Ils sont convertis au format Claude ici, l'interface n'a rien à changer.
+function toClaudeContent(content) {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  return content.map(part => {
+    if (part?.type === "text") return { type: "text", text: String(part.text ?? "") };
+    if (part?.type === "image_url") {
+      const url = typeof part.image_url === "string" ? part.image_url : part.image_url?.url;
+      const m = /^data:(image\/(?:png|jpeg|gif|webp));base64,(.+)$/.exec(url || "");
+      if (m) return { type: "image", source: { type: "base64", media_type: m[1], data: m[2] } };
+      if (/^https?:\/\//.test(url || "")) return { type: "image", source: { type: "url", url } };
+    }
+    return null;
+  }).filter(Boolean);
+}
+
+exports.chatPrive = onRequest({ timeoutSeconds: 120 }, async (req, res) => {
   // CORS explicite : autorise les pages locales (file://, origine "null")
   res.set("Access-Control-Allow-Origin", "*");
   res.set("Access-Control-Allow-Headers", "Content-Type");
@@ -517,45 +534,36 @@ exports.chatPrive = onRequest(async (req, res) => {
     return res.status(400).json({ error: "messages manquant" });
   }
 
-  // mistral-large-latest gère nativement le texte et les images
-  // (capabilities.vision = true). Pixtral a été retiré du catalogue Mistral :
-  // plus aucun identifiant "pixtral-*" n'existe, d'où l'absence de branche.
-  const payload = JSON.stringify({
-    model: "mistral-large-latest",
-    temperature: 0.7,
-    messages
-  });
+  // Les messages system deviennent le prompt système de Claude.
+  const system = messages
+    .filter(m => m?.role === "system")
+    .map(m => typeof m.content === "string" ? m.content : "")
+    .filter(Boolean)
+    .join("\n\n");
+  const convo = messages
+    .filter(m => m?.role === "user" || m?.role === "assistant")
+    .map(m => ({ role: m.role, content: toClaudeContent(m.content) }))
+    .filter(m => typeof m.content === "string" ? m.content.trim() : m.content.length);
+  if (!convo.length) return res.status(400).json({ error: "messages manquant" });
+  if (convo[0].role !== "user") convo.unshift({ role: "user", content: "(Suite de la conversation.)" });
 
-  const options = {
-    hostname: "api.mistral.ai",
-    path: "/v1/chat/completions",
-    method: "POST",
-    timeout: 50000,
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${process.env.MISTRAL_KEY}`
-    }
-  };
-
-  const mistralReq = https.request(options, (mistralRes) => {
-    let data = "";
-    mistralRes.on("data", chunk => data += chunk);
-    mistralRes.on("end", () => {
-      try {
-        const json = JSON.parse(data);
-        const reply = json.choices?.[0]?.message?.content || "Erreur de réponse";
-        res.json({ reply });
-      } catch {
-        if (!res.headersSent) res.status(500).json({ error: "Erreur Mistral" });
-      }
+  try {
+    const response = await new Anthropic({ timeout: 100000, maxRetries: 1 }).messages.create({
+      model: "claude-haiku-5-5",
+      max_tokens: 16000,
+      output_config: { effort: "medium" },
+      ...(system ? { system } : {}),
+      messages: convo,
     });
-  });
-
-  mistralReq.on("timeout", () => {
-    mistralReq.destroy();
-    if (!res.headersSent) res.status(504).json({ error: "Délai dépassé" });
-  });
-  mistralReq.on("error", () => { if (!res.headersSent) res.status(500).json({ error: "Erreur réseau" }); });
-  mistralReq.write(payload);
-  mistralReq.end();
+    if (response.stop_reason === "refusal") {
+      return res.status(422).json({ error: "Demande refusée par le modèle." });
+    }
+    const reply = response.content.filter(b => b.type === "text").map(b => b.text).join("").trim();
+    if (!reply) return res.status(502).json({ error: "Réponse vide" });
+    res.json({ reply });
+  } catch (e) {
+    console.error("chatPrive Claude", e?.status, e?.message);
+    if (e instanceof Anthropic.APIConnectionTimeoutError) return res.status(504).json({ error: "Délai dépassé" });
+    res.status(502).json({ error: "Service indisponible" });
+  }
 });
