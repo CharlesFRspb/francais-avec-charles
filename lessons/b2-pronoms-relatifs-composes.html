@@ -1182,23 +1182,11 @@ document.addEventListener('input', e => {
 </script>
 
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { app, auth, db } from '../js/firebase.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import { initLessonSync } from '../js/lesson-sync.js';
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU",
-  authDomain: "francais-avec-charles.firebaseapp.com",
-  projectId: "francais-avec-charles",
-  storageBucket: "francais-avec-charles.firebasestorage.app",
-  messagingSenderId: "782000189020",
-  appId: "1:782000189020:web:910e722b7e4f2524778099"
-};
-
-const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db   = getFirestore(app);
 
 // Progression : brouillon synchronise entre appareils + ecriture de
 // completion. Tout est dans js/lesson-sync.js, y compris la fonction
