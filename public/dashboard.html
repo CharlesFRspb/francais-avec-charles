@@ -1163,8 +1163,19 @@
       updateDoc(doc(db, 'profiles', uid), { daily_exercise: exo }).catch(() => {});
       renderDailyExo(exo, _streakDone);
     } catch(e) {
+      // L'échec n'est plus définitif pour la journée : on peut relancer,
+      // et rouvrir le panneau relancera aussi la génération.
       const inner = document.getElementById('streak-inner');
-      if (inner) inner.innerHTML += `<div style="color:var(--rouge);font-family:'Golos Text',sans-serif;font-size:12px">Erreur. Réessayez demain · Ошибка.</div>`;
+      if (inner) {
+        delete inner.dataset.loaded;
+        inner.innerHTML = `<div class="page-error" role="alert">L’exercice n’a pas pu être préparé. · Не удалось подготовить упражнение.</div>`
+          + `<button type="button" class="streak-close" id="streak-retry">Réessayer · Повторить</button>`;
+        document.getElementById('streak-retry').addEventListener('click', () => {
+          inner.innerHTML = `<div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink-faint);padding:4px 0 12px">Je prépare votre exercice… · Готовлю упражнение…</div>`;
+          inner.dataset.loaded = '1';
+          generateDailyExo(uid, _profile?.level || 'A1');
+        });
+      }
     }
   }
 

@@ -784,7 +784,20 @@ async function fetchDebrief() {
   } catch (err) {
     document.getElementById('debrief-score').textContent = '⚠';
     document.getElementById('debrief-strengths').textContent = 'Erreur : ' + err.message;
-    document.getElementById('debrief-progress').textContent = 'Réessayez plus tard.';
+    // La conversation est toujours en mémoire : on peut relancer l'analyse
+    // au lieu d'obliger l'élève à refaire toute la scène.
+    const prog = document.getElementById('debrief-progress');
+    prog.textContent = '';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn-secondary';
+    retry.textContent = 'Réessayer l’analyse · Повторить анализ';
+    retry.addEventListener('click', () => {
+      document.getElementById('debrief-strengths').textContent = 'Analyse en cours… · Анализ…';
+      retry.remove();
+      fetchDebrief();
+    });
+    prog.appendChild(retry);
   }
 }
 
