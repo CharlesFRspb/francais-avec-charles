@@ -89,7 +89,7 @@
   .btn-primary{background:var(--bleu);color:var(--paper);}
   .btn-primary:hover{background:#00688c;}
   .btn-sm{padding:7px 16px;font-size:10px;}
-  .btn-ochre{background:var(--ochre);color:var(--paper);}
+  .btn-ochre{background:var(--ochre);color:var(--ink);}
   .btn-ochre:hover{background:var(--ochre-deep);}
   .btn-olive{background:var(--olive);color:var(--paper);}
   .btn-olive:hover{background:#55700d;}
@@ -787,7 +787,7 @@ async function saveNotes(uid) {
     clearTimeout(saved._t);
     saved._t = setTimeout(() => saved.classList.remove('show'), 2000);
   } catch(e) {
-    alert('Erreur sauvegarde notes : ' + e.message);
+    showMsg('hw-msg-' + uid, 'Les notes n’ont pas été enregistrées. Réessayez.', false);
   }
 }
 
@@ -804,10 +804,10 @@ async function deleteStudent(uid, name) {
     if (res.ok) {
       loadStudents();
     } else {
-      alert('Erreur : ' + (data.error || 'Inconnue'));
+      showMsg('hw-msg-' + uid, data.error || 'La suppression a échoué. Réessayez.', false);
     }
   } catch(e) {
-    alert('Erreur réseau : ' + e.message);
+    showMsg('hw-msg-' + uid, 'Erreur réseau : la suppression n’a pas abouti.', false);
   }
 }
 </script>

@@ -60,7 +60,7 @@ h1 em{color:var(--ochre-deep);font-style:italic;}
 .toggle-group{display:flex;flex-wrap:wrap;gap:4px;}
 .toggle-btn{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing: .06em;padding:7px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;transition:all .15s;}
 .toggle-btn:hover{border-color:var(--ochre);color:var(--ochre-deep);}
-.toggle-btn.active{background:var(--ochre);border-color:var(--ochre);color:var(--paper);}
+.toggle-btn.active{background:var(--ochre);border-color:var(--ochre);color:var(--ink);}
 .btn-generate{font-family:'Golos Text',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;padding:13px 28px;background:var(--ochre-deep);color:var(--paper);border:none;cursor:pointer;transition:background .2s,transform .15s;}
 .btn-generate:hover{background:var(--ochre);transform:translateY(-1px);}
 .btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none;}
@@ -144,12 +144,16 @@ footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-
 
 <div class="loading-screen" id="loading-screen"><div><div class="arbre-attente" aria-hidden="true"><i></i><u></u></div><p>Chargement… · Загрузка…</p></div></div>
 
-<nav>
-  <div class="container">
-    <div class="nav-inner">
-      <a href="dashboard.html" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
-      <a href="dashboard.html" class="nav-back">← Mon espace</a>
-    </div>
+<nav class="site-nav" aria-label="Navigation principale">
+  <div class="site-nav-inner">
+    <a href="dashboard.html" class="site-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+    <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button>
+    <ul class="site-links" id="site-links">
+      <li><a href="dashboard.html">Mon espace</a></li>
+      <li><a href="lecons.html">Leçons</a></li>
+      <li><a href="boiteoutil.html" aria-current="page">Outils</a></li>
+      <li><a href="roleplay.html">Roleplay</a></li>
+    </ul>
   </div>
 </nav>
 
@@ -361,6 +365,7 @@ async function callMistral(messages) {
 
 // ÉTAPE 1 : Générer
 document.getElementById('btn-generate').addEventListener('click', async () => {
+  clearError(document.getElementById('btn-generate'));
   const { sens, niveau, longueur } = params;
   const longueurDesc = { court: '1 à 2 phrases', moyen: '5 à 7 phrases', long: 'environ 10 phrases' }[longueur];
   const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
@@ -388,13 +393,29 @@ document.getElementById('btn-generate').addEventListener('click', async () => {
     document.getElementById('step-translate').style.display = 'block';
   } catch(e) {
     hideLoading();
-    alert('Erreur : ' + e.message);
+    showError(document.getElementById('btn-generate'), e.message || 'Le texte n’a pas pu être généré. Réessayez. · Не удалось создать текст.');
   }
   document.getElementById('btn-generate').disabled = false;
 });
 
+// Erreur affichée dans la page, juste après l'élément donné (remplace alert()).
+function showError(afterEl, msg) {
+  let box = afterEl.parentElement.querySelector(':scope > .page-error');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'page-error';
+    box.setAttribute('role', 'alert');
+    afterEl.insertAdjacentElement('afterend', box);
+  }
+  box.textContent = msg;
+}
+function clearError(afterEl) {
+  afterEl.parentElement.querySelector(':scope > .page-error')?.remove();
+}
+
 // ÉTAPE 2 : Corriger
 document.getElementById('btn-correct').addEventListener('click', async () => {
+  clearError(document.getElementById('btn-correct'));
   const traduction = document.getElementById('trad-input').value.trim();
   if (!traduction) { document.getElementById('trad-input').focus(); return; }
 
@@ -466,7 +487,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
   } catch(e) {
     hideLoading();
     document.getElementById('step-translate').style.display = 'block';
-    alert('Erreur : ' + e.message);
+    showError(document.getElementById('btn-correct'), e.message || 'La correction a échoué. Réessayez. · Не удалось проверить.');
   }
   document.getElementById('btn-correct').disabled = false;
 });
@@ -505,5 +526,6 @@ document.getElementById('btn-restart').addEventListener('click', () => {
   addEventListener('pageshow', () => document.body.classList.remove('fc-fade-out'));
 })();
 </script>
+<script src="js/site-nav.js" defer></script>
 </body>
 </html>
