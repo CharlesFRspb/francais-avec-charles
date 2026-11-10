@@ -49,6 +49,9 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
   if (!patched) {
     patched = true;
     Storage.prototype.setItem = function (key, value) {
+      // La leçon réécrit son brouillon de zéro (champs texte, scores) : on y
+      // reporte la liste des clics enregistrés, sinon elle serait perdue.
+      if (key === storageKey) value = keepClicks(value);
       setRaw.call(this, key, value);
       if (key !== storageKey) return;
       setRaw.call(localStorage, stampKey, now());
@@ -84,6 +87,72 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
       await setDoc(ref(user.uid), payload, { merge: true });
       lastSent = blob;               // seulement après succès : un échec sera retenté
     } catch (e) { /* hors ligne ou refus : on retentera au prochain changement */ }
+  }
+
+  // ── 1 bis. Clics de validation (QCM, vrai/faux, boutons « Vérifier ») ──
+  // Le brouillon des leçons ne gardait que le texte saisi : à la reprise,
+  // les QCM déjà répondus et les exercices déjà validés étaient à refaire.
+  // On note chaque clic sur un bouton de validation (par sa position dans
+  // la page), puis on les rejoue après la restauration des champs.
+  const CHECK = /check|verify|valider|corriger/i;
+  const checkButtons = () => [...document.querySelectorAll('main button[onclick]')]
+    .filter(b => CHECK.test(b.getAttribute('onclick')));
+  let replaying = false;
+
+  function readDraft() {
+    try { return JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { return {}; }
+  }
+  function keepClicks(value) {
+    try {
+      const next = JSON.parse(value);
+      if (next && typeof next === 'object' && !Array.isArray(next) && !next.__clicks) {
+        const prev = readDraft().__clicks;
+        if (Array.isArray(prev) && prev.length) { next.__clicks = prev; return JSON.stringify(next); }
+      }
+    } catch { /* brouillon non JSON : laissé tel quel */ }
+    return value;
+  }
+
+  document.addEventListener('click', e => {
+    if (replaying) return;
+    const btn = e.target.closest('main button[onclick]');
+    if (!btn || !CHECK.test(btn.getAttribute('onclick'))) return;
+    const i = checkButtons().indexOf(btn);
+    if (i < 0) return;
+    // Après le traitement du clic par la leçon (qui peut sauvegarder elle-même).
+    setTimeout(() => {
+      const draft = readDraft();
+      const clicks = Array.isArray(draft.__clicks) ? draft.__clicks : [];
+      if (clicks[clicks.length - 1] === i) return;
+      clicks.push(i);
+      draft.__clicks = clicks.slice(-500);
+      localStorage.setItem(storageKey, JSON.stringify(draft));
+    }, 0);
+  }, true);
+
+  function replayClicks() {
+    const clicks = readDraft().__clicks;
+    if (!Array.isArray(clicks) || !clicks.length) return;
+    const buttons = checkButtons();
+    replaying = true;
+    try {
+      for (const i of clicks) {
+        const b = buttons[i];
+        if (b && !b.disabled) b.click();
+      }
+    } finally { replaying = false; }
+  }
+
+  // « Reprendre » appelle restoreProgress() (badge local ou reprise depuis
+  // un autre appareil) : on la complète par le rejeu des clics.
+  if (typeof window.restoreProgress === 'function' && !window.restoreProgress.__withClicks) {
+    const original = window.restoreProgress;
+    window.restoreProgress = function (...args) {
+      const out = original.apply(this, args);
+      replayClicks();
+      return out;
+    };
+    window.restoreProgress.__withClicks = true;
   }
 
   // ── 2. Vidange en quittant la page ───────────────────────────────
