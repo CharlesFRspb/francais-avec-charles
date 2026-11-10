@@ -19,7 +19,8 @@
       "**/*.ps1",
       "assets/*.png",
       "dashboard-apercu.html",
-      "presentation-paysage.html"
+      "presentation-paysage.html",
+      "tools/**"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
