@@ -158,6 +158,8 @@
   .sidebar-tool-label { font-size: 12px; font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
   .sidebar-tool-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
 
+  .sidebar-lesson-item.locked { opacity: .55; cursor: default; }
+  .sidebar-lesson-lock { margin-left: auto; font-size: 11px; }
   .sidebar-divider { height: 1px; background: var(--line); margin: 12px 18px; flex-shrink: 0; }
 
   /* ===== SIDEBAR COLLAPSÉ ===== */
@@ -1254,14 +1256,20 @@
         list.innerHTML = `<div style="padding:16px 18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-faint)">Aucune leçon</div>`;
         return;
       }
+      // Même règle que le catalogue (lecons.html) : au-delà du niveau de
+      // l'élève, la leçon est affichée verrouillée, sans lien.
+      const levelIdx = LEVEL_ORDER.indexOf(LEVEL_ORDER.includes(_profile?.level) ? _profile.level : 'A1');
       list.innerHTML = filtered.map(lesson => {
         const prog = progressMap[getProgressId(lesson)];
         const done = prog?.completed;
-        return `<a href="${lesson.file_path}" class="sidebar-lesson-item">
-          <span class="sidebar-lesson-badge">${lesson.level}</span>
-          <span class="sidebar-lesson-title">${lesson.title_fr}</span>
-          ${done ? '<span class="sidebar-lesson-check">✓</span>' : ''}
-        </a>`;
+        const locked = LEVEL_ORDER.indexOf(lesson.level) > levelIdx;
+        const inner = `<span class="sidebar-lesson-badge">${esc(lesson.level)}</span>
+          <span class="sidebar-lesson-title">${esc(lesson.title_fr)}</span>
+          ${locked ? '<span class="sidebar-lesson-lock" aria-label="Verrouillée · Закрыто">🔒</span>'
+                   : (done ? '<span class="sidebar-lesson-check">✓</span>' : '')}`;
+        return locked
+          ? `<span class="sidebar-lesson-item locked" title="Charles ouvre ce niveau quand vous êtes prêt · Уровень откроется позже">${inner}</span>`
+          : `<a href="${esc(lesson.file_path)}" class="sidebar-lesson-item">${inner}</a>`;
       }).join('');
     }
 
