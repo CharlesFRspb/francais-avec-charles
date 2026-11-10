@@ -1,9 +1,43 @@
 /**
  * Fonctions d'IA (Claude Haiku 5.5) : assistant du site et chat privé.
  */
-const { CORS, onRequest, db, getAuth, crypto, Anthropic, getClaude, DAILY_LIMIT, ROLEPLAY_DAILY_LIMIT } = require("./common");
+const { CORS, onRequest, db, FieldValue, getAuth, crypto, Anthropic, getClaude, DAILY_LIMIT, ROLEPLAY_DAILY_LIMIT, LEVELS } = require("./common");
 
-// Chat Mistral
+// ---- Consignes et messages partagés ----
+const JSON_SYSTEM = "Réponds uniquement par l'objet JSON, sans bloc de code ni texte autour.";
+const UNAVAILABLE = "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен.";
+const REFUSED = "Je ne peux pas répondre à cette demande. · Я не могу ответить на этот запрос.";
+
+const CHAT_SYSTEM = `Tu es l'assistant pédagogique du site "Français avec Charles", créé par Charles, professeur de français natif.
+Ton rôle est d'aider les russophones à apprendre le français : grammaire, conjugaison, vocabulaire, culture et civilisation françaises.
+Règles strictes :
+- Réponds TOUJOURS en français d'abord, puis en russe (en italique ou entre parenthèses).
+- Vouvoie toujours l'étudiant (en russe : вы), comme le reste du site.
+- Sois clair, pédagogique, bienveillant et encourageant.
+- Si l'étudiant fait une faute de français dans sa question, corrige-la gentiment avant de répondre.
+- Si la question n'a rien à voir avec le français ou la culture française, décline poliment et redirige vers le sujet : "Je suis uniquement là pour vous aider avec le français ! · Я здесь только для того, чтобы помогать вам с французским!"
+- Pose une courte question à l'étudiant à la fin de chaque réponse pour encourager la pratique.
+- Ne parle jamais de politique, religion, ou tout autre sujet hors apprentissage du français.
+- Écris en texte brut, sans Markdown : pas d'astérisques, de dièses ni de tableaux (la fenêtre de chat les afficherait tels quels). Des retours à la ligne et des tirets suffisent.
+- Reste bref : 120 mots au plus, sauf si l'étudiant demande une explication détaillée.
+Leçons disponibles sur le site (redirige l'étudiant vers la leçon correspondante si le sujet est abordé) :
+- [A2] Le Passé Composé Avancé → lessons/a2-01.html
+- [A2] L'Imparfait → lessons/a2-02.html
+- [A2] Le Futur Proche → lessons/a2-03.html
+- [B2] Le Subjonctif Passé → lessons/b2-01.html`;
+
+const WOTD_PROMPT = `Génère un mot ou une expression française utile à apprendre aujourd'hui, pour des russophones. Réponds avec exactement ces champs : {"word":"...","type":"mot" ou "expression" ou "locution","level":"A1" ou "A2" ou "B1" ou "B2" ou "C1","definition_fr":"définition courte en français (1 phrase)","example_fr":"une phrase exemple naturelle en français","translation_ru":"traduction en russe du mot/expression","example_ru":"la phrase exemple traduite en russe"}. Préfère le vocabulaire quotidien et les expressions typiquement françaises.`;
+
+function dailyExoPrompt(level) {
+  return `Génère un mini-exercice quotidien de 3 questions QCM de français pour le niveau ${level}, destiné à des russophones. Format exact : {"theme":"sujet en 2-3 mots","questions":[{"q":"question en français","choices":["option A","option B","option C","option D"],"answer":0},{"q":"...","choices":[...],"answer":1},{"q":"...","choices":[...],"answer":2}]} où answer est l'index 0-3 de la bonne réponse. Varie les thèmes (conjugaison, vocabulaire, grammaire, culture française). Adapte la difficulté au niveau ${level}.`;
+}
+
+// La réponse peut commencer par des blocs de réflexion : on ne garde que le texte.
+function textOf(response) {
+  return response.content.filter(b => b.type === "text").map(b => b.text).join("").trim();
+}
+
+// Assistant IA du site (le nom « mistralChat » est conservé : c'est l'URL appelée par les pages)
 exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
 
@@ -17,8 +51,49 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
     return res.status(401).json({ error: "Non autorisé" });
   }
 
-  const { roleplaySystem } = req.body || {};
-  let messages = req.body?.messages;
+  const body = req.body || {};
+  const { roleplaySystem } = body;
+  let messages = body.messages;
+  const level = LEVELS.includes(body.level) ? body.level : "A2";
+
+  // ---- Mode de la demande ----
+  // Les pages envoient désormais un champ `mode`. Sans lui (copies du chat
+  // dans les leçons), on retombe sur l'ancienne détection par préfixe.
+  const MODES = ["chat", "tool", "json", "exercise", "roleplay", "debrief", "eval", "wotd", "daily_exo"];
+  let mode = MODES.includes(body.mode) ? body.mode : null;
+
+  // ---- Mot du jour et exercice du jour : partagés, hors quota ----
+  // Un seul contenu par jour (et par niveau pour l'exercice), généré par le
+  // premier élève qui le demande puis servi à tous. Les consignes vivent
+  // ici : un élève ne peut pas imposer le contenu affiché aux autres.
+  if (mode === "wotd" || mode === "daily_exo") {
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow" }).format(new Date());
+    const ref = db.collection("daily").doc(mode === "wotd" ? `wotd_${day}` : `exo_${day}_${level}`);
+    try {
+      const snap = await ref.get();
+      if (snap.exists && typeof snap.data().reply === "string") {
+        return res.json({ reply: snap.data().reply, shared: true });
+      }
+      const prompt = mode === "wotd" ? WOTD_PROMPT : dailyExoPrompt(level);
+      const response = await getClaude().messages.create({
+        model: "claude-haiku-5-5",
+        max_tokens: 4000,
+        output_config: { effort: "low" },
+        system: JSON_SYSTEM,
+        messages: [{ role: "user", content: prompt }],
+      });
+      const reply = textOf(response);
+      try { JSON.parse(reply); } catch {
+        console.error("daily JSON invalide", mode);
+        return res.status(502).json({ error: UNAVAILABLE });
+      }
+      await ref.set({ reply, created_at: FieldValue.serverTimestamp() });
+      return res.json({ reply, shared: true });
+    } catch (e) {
+      console.error("daily", mode, e?.status, e?.message);
+      return res.status(502).json({ error: UNAVAILABLE });
+    }
+  }
 
   // Validation avant tout décompte : forme, rôles, tailles.
   const MAX_MSG_CHARS = 20000, MAX_TOTAL_CHARS = 60000, MAX_MESSAGES = 40;
@@ -32,23 +107,22 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
   }
 
   const firstContent = messages[0].content;
+  if (!mode) {
+    if (roleplaySystem) mode = "roleplay";
+    else if (firstContent.startsWith("[DEBRIEF]")) mode = "debrief";
+    else if (firstContent.startsWith("[EVAL]")) mode = "eval";
+    else if (/^Génère un (exercice|QCM)/.test(firstContent)) mode = "exercise";
+    else if (firstContent.startsWith("Corrige ")) mode = "json";
+    else mode = "chat";
+  }
+  if (mode === "roleplay" && !roleplaySystem) mode = "chat";
+
   // Les conversations longues ne gardent que leurs derniers échanges.
   messages = messages.map(m => ({ role: m.role, content: m.content })).slice(-MAX_MESSAGES);
   while (messages.length > 1 && messages.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL_CHARS) messages.shift();
 
-  // « Génère un QCM… » (exercice.html) est un exercice comme les autres.
-  const isExercise   = /^Génère un (exercice|QCM)/.test(firstContent);
-  const isCorrection = firstContent.startsWith('Corrige ');
-  const isRoleplay   = !!roleplaySystem;
-  const isDebrief    = firstContent.startsWith('[DEBRIEF]');
-  // Les deux appels techniques du roleplay : paquets de mots-cles au debut de
-  // la scene, booleens d'objectifs a la fin. Ils tournaient sur Groq avec
-  // llama-3.3-70b-versatile, arrete le 16 aout 2026. Ils rejoignent Mistral,
-  // qui fait deja tourner la conversation elle-meme et le debriefing.
-  const isEval       = firstContent.startsWith('[EVAL]');
-
-  // Compteur séparé pour le roleplay (immersion + debrief)
-  const isRoleplayUsage = isRoleplay || isDebrief || isEval;
+  // Compteur séparé pour le roleplay (immersion + débriefing + évaluation)
+  const isRoleplayUsage = mode === "roleplay" || mode === "debrief" || mode === "eval";
   const today = new Date().toISOString().slice(0, 10);
   const counterCol = isRoleplayUsage ? "roleplay_limits" : "chat_limits";
   const counterLimit = isRoleplayUsage ? ROLEPLAY_DAILY_LIMIT : DAILY_LIMIT;
@@ -75,43 +149,24 @@ exports.mistralChat = onRequest({ cors: CORS }, async (req, res) => {
       error: `Limite de ${counterLimit} ${kindFr} par jour atteinte. Revenez demain · Лимит ${counterLimit} ${kindRu} в день исчерпан.`
     });
   }
+  const remaining = counterLimit - count - 1;
 
   // Claude Haiku 5.5 n'accepte pas de température : le ton passe par les
   // consignes. L'effort règle la réflexion : bas pour la conversation (réponse
   // rapide), moyen pour ce qui doit produire un JSON exact.
-  const isJsonTask = isExercise || isCorrection || isDebrief || isEval;
+  const isJsonTask = !["chat", "roleplay", "tool"].includes(mode);
   const effort     = isJsonTask ? "medium" : "low";
-
-  let systemContent;
-  if (isRoleplay) {
-    systemContent = roleplaySystem;
-  } else if (isDebrief) {
-    systemContent = `Tu es un professeur de FLE expérimenté. Tu analyses les performances d'un étudiant russophone après un roleplay et tu renvoies UNIQUEMENT un objet JSON valide, sans markdown, sans backtick, sans texte autour.`;
-  } else if (isEval) {
-    systemContent = `Tu evalues mecaniquement une scene de roleplay FLE. Tu ne commentes pas, tu ne conseilles pas : tu renvoies UNIQUEMENT l'objet JSON demande, sans markdown, sans backtick, sans texte autour.`;
-  } else if (isExercise) {
-    systemContent = `Tu génères des exercices pédagogiques de français en JSON pur. Retourne UNIQUEMENT l'objet JSON demandé, sans aucun texte avant ou après, sans markdown, sans backtick, sans explication.`;
-  } else if (isCorrection) {
-    systemContent = `Tu es un correcteur pédagogique de français pour russophones. Tu évalues les réponses d'étudiants et retournes UNIQUEMENT un objet JSON de résultats. Sois indulgent sur les accents manquants et les majuscules si la forme grammaticale est correcte.`;
-  } else {
-    systemContent = `Tu es l'assistant pédagogique du site "Français avec Charles", créé par Charles, professeur de français natif.
-Ton rôle est d'aider les russophones à apprendre le français : grammaire, conjugaison, vocabulaire, culture et civilisation françaises.
-Règles strictes :
-- Réponds TOUJOURS en français d'abord, puis en russe (en italique ou entre parenthèses).
-- Vouvoie toujours l'étudiant (en russe : вы), comme le reste du site.
-- Sois clair, pédagogique, bienveillant et encourageant.
-- Si l'étudiant fait une faute de français dans sa question, corrige-la gentiment avant de répondre.
-- Si la question n'a rien à voir avec le français ou la culture française, décline poliment et redirige vers le sujet : "Je suis uniquement là pour vous aider avec le français ! · Я здесь только для того, чтобы помогать вам с французским!"
-- Pose une courte question à l'étudiant à la fin de chaque réponse pour encourager la pratique.
-- Ne parle jamais de politique, religion, ou tout autre sujet hors apprentissage du français.
-- Écris en texte brut, sans Markdown : pas d'astérisques, de dièses ni de tableaux (la fenêtre de chat les afficherait tels quels). Des retours à la ligne et des tirets suffisent.
-- Reste bref : 120 mots au plus, sauf si l'étudiant demande une explication détaillée.
-Leçons disponibles sur le site (redirige l'étudiant vers la leçon correspondante si le sujet est abordé) :
-- [A2] Le Passé Composé Avancé → lessons/a2-01.html
-- [A2] L'Imparfait → lessons/a2-02.html
-- [A2] Le Futur Proche → lessons/a2-03.html
-- [B2] Le Subjonctif Passé → lessons/b2-01.html`;
-  }
+  const SYSTEMS = {
+    roleplay: roleplaySystem,
+    debrief: `Tu es un professeur de FLE expérimenté. Tu analyses les performances d'un étudiant russophone après un roleplay et tu renvoies UNIQUEMENT un objet JSON valide, sans markdown, sans backtick, sans texte autour.`,
+    eval: `Tu evalues mecaniquement une scene de roleplay FLE. Tu ne commentes pas, tu ne conseilles pas : tu renvoies UNIQUEMENT l'objet JSON demande, sans markdown, sans backtick, sans texte autour.`,
+    exercise: `Tu génères des exercices pédagogiques de français en JSON pur. Retourne UNIQUEMENT l'objet JSON demandé, sans aucun texte avant ou après, sans markdown, sans backtick, sans explication.`,
+    json: `Tu es un professeur de français pour russophones. Tu suis exactement la consigne et le format demandés.`,
+    // Outils (conjugaison) : texte au format demandé, sans la personnalité du chat.
+    tool: `Tu es un professeur de français pour russophones. Tu suis exactement la consigne et le format demandés, sans rien ajouter.`,
+    chat: CHAT_SYSTEM,
+  };
+  const system = isJsonTask ? SYSTEMS[mode] + "\n" + JSON_SYSTEM : SYSTEMS[mode];
 
   // Claude exige que la conversation commence par un message de l'élève.
   // Le roleplay peut s'ouvrir sur une réplique du personnage : on la fait
@@ -120,39 +175,46 @@ Leçons disponibles sur le site (redirige l'étudiant vers la leçon corresponda
     messages.unshift({ role: "user", content: "(La scène commence.)" });
   }
 
-  try {
-    const response = await getClaude().messages.create({
-      model: "claude-haiku-5-5",
-      max_tokens: 8000,              // la réflexion compte dans ce plafond
-      output_config: { effort },
-      system: isJsonTask
-        ? systemContent + "\nRéponds uniquement par l'objet JSON, sans bloc de code ni texte autour."
-        : systemContent,
-      messages,
-    });
+  const params = { model: "claude-haiku-5-5", max_tokens: 8000, output_config: { effort }, system, messages };
 
+  // ---- Réponse en flux (chat et roleplay) ----
+  // Le texte arrive mot à mot (Server-Sent Events) : le premier mot s'affiche
+  // en moins d'une seconde au lieu d'attendre la réponse complète.
+  if (body.stream === true && !isJsonTask) {
+    res.status(200);
+    res.set({ "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache", "X-Accel-Buffering": "no" });
+    const send = obj => res.write(`data: ${JSON.stringify(obj)}\n\n`);
+    try {
+      const stream = getClaude().messages.stream(params);
+      stream.on("text", t => send({ t }));
+      const final = await stream.finalMessage();
+      if (final.stop_reason === "refusal") send({ error: REFUSED });
+      else send({ done: true, remaining });
+    } catch (e) {
+      console.error("Claude stream", e?.status, e?.message);
+      send({ error: UNAVAILABLE });
+    }
+    return res.end();
+  }
+
+  try {
+    const response = await getClaude().messages.create(params);
     if (response.stop_reason === "refusal") {
       console.warn("Claude refusal", response.stop_details?.category);
-      return res.status(422).json({ error: "Je ne peux pas répondre à cette demande. · Я не могу ответить на этот запрос." });
+      return res.status(422).json({ error: REFUSED });
     }
-    // La réponse peut commencer par des blocs de réflexion : on ne garde que le texte.
-    const reply = response.content
-      .filter(b => b.type === "text")
-      .map(b => b.text)
-      .join("")
-      .trim();
+    const reply = textOf(response);
     if (!reply) {
       console.error("Claude réponse vide", response.stop_reason);
-      return res.status(502).json({ error: "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен." });
+      return res.status(502).json({ error: UNAVAILABLE });
     }
-    const remaining = counterLimit - count - 1;
     res.json({ reply, remaining });
   } catch (e) {
     console.error("Claude", e?.status, e?.message);
     if (e instanceof Anthropic.APIConnectionTimeoutError) {
       return res.status(504).json({ error: "Délai dépassé · Превышено время ожидания" });
     }
-    return res.status(502).json({ error: "Le service est momentanément indisponible. Réessayez. · Сервис временно недоступен." });
+    return res.status(502).json({ error: UNAVAILABLE });
   }
 });
 

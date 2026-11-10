@@ -478,7 +478,7 @@ JSON attendu (exactement 5 phrases) :
     const res = await fetch(FUNCTION_URL, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-      body:    JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+      body:    JSON.stringify({ mode: 'exercise', messages: [{ role: 'user', content: prompt }] })
     });
     const resp = await res.json();
     if (!res.ok) throw new Error(resp.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.');

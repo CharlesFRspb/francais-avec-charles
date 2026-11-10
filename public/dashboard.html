@@ -1056,7 +1056,7 @@
       const res = await fetch(MISTRAL_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ messages: [{ role: 'user', content: WOTD_PROMPT }] })
+        body: JSON.stringify({ mode: 'wotd' })   // mot commun à tous, hors quota
       });
       if (!res.ok) return;
       const data = await res.json();
@@ -1147,7 +1147,7 @@
       const res = await fetch(MISTRAL_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+        body: JSON.stringify({ mode: 'daily_exo', level })   // commun par niveau, hors quota
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
@@ -1567,18 +1567,22 @@
     try {
       const { getAuth } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
       const token = await getAuth().currentUser.getIdToken();
-      const res = await fetch(FUNCTION_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ messages: chatHistory })
-      });
-      const data = await res.json();
-      if (!res.ok) { addMessage(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.', 'error'); }
-      else {
-        addMessage(data.reply, 'bot');
-        chatHistory.push({ role: 'assistant', content: data.reply });
-        remaining = data.remaining;
-        document.getElementById('chat-limit-label').textContent = `${remaining} question${remaining > 1 ? 's' : ''} restante${remaining > 1 ? 's' : ''} · осталось ${remaining}`;
+      const { streamReply } = await import('./js/ai-stream.js');
+      // La réponse s'écrit dans la bulle au fur et à mesure qu'elle arrive.
+      const bubble = addMessage('…', 'bot');
+      try {
+        const r = await streamReply(FUNCTION_URL, token, { mode: 'chat', messages: chatHistory }, t => {
+          bubble.textContent = t;
+          bubble.parentElement.scrollTop = bubble.parentElement.scrollHeight;
+        });
+        chatHistory.push({ role: 'assistant', content: r.text });
+        if (typeof r.remaining === 'number') {
+          remaining = r.remaining;
+          document.getElementById('chat-limit-label').textContent = `${remaining} question${remaining > 1 ? 's' : ''} restante${remaining > 1 ? 's' : ''} · осталось ${remaining}`;
+        }
+      } catch (err) {
+        bubble.remove();
+        addMessage(err.message || 'Erreur de connexion · Ошибка подключения', 'error');
       }
     } catch { addMessage('Erreur de connexion · Ошибка подключения', 'error'); }
     sendBtn.disabled = false; sendBtn.textContent = 'Envoyer';
@@ -1591,6 +1595,7 @@
     div.textContent = text;
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
+    return div;
   }
 </script>
 <script>

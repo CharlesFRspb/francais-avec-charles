@@ -361,7 +361,7 @@ async function callMistral(messages) {
   const res = await fetch(MISTRAL_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-    body: JSON.stringify({ messages })
+    body: JSON.stringify({ mode: 'json', messages })
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Pas de réponse du serveur. Réessayez dans un instant. · Сервер не ответил. Попробуйте ещё раз.');
