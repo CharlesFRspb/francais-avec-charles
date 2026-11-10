@@ -221,14 +221,11 @@ footer{background:var(--ink);padding:32px;text-align:center;position:relative;z-
 <footer><div class="footer-sig">Français avec Charles</div></footer>
 
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { app, auth, db } from './js/firebase.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import { LEVEL_ORDER, CATEGORIES, CATEGORY_ORDER, UI, getProgressId, loadLessons } from './js/lessons-meta.js';
 
-const app  = initializeApp({ apiKey:"AIzaSyBLugXy7RH8AVWKeh7mypDeo-BojOO9eBU", authDomain:"francais-avec-charles.firebaseapp.com", projectId:"francais-avec-charles", storageBucket:"francais-avec-charles.firebasestorage.app", messagingSenderId:"782000189020", appId:"1:782000189020:web:910e722b7e4f2524778099" });
-const auth = getAuth(app);
-const db   = getFirestore(app);
 
 let LESSONS = [], PROGRESS = {}, LEVEL_IDX = 0;
 const filters = { level: 'all', cat: 'all', q: '' };
