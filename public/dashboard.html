@@ -641,7 +641,7 @@
 </div>
 
 <nav>
-  <a href="dashboard.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+  <a href="dashboard" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
   <div class="nav-right">
     <span class="nav-student" id="nav-student-name"></span>
     <span class="nav-level" id="nav-level">—</span>
@@ -664,42 +664,42 @@
     <div class="sidebar-inner">
 
       <div class="sidebar-section-label">Outils · Инструменты</div>
-      <a href="boiteoutil.html" class="sidebar-tool" title="Boîte à outils">
+      <a href="boiteoutil" class="sidebar-tool" title="Boîte à outils">
         <span class="sidebar-tool-icon">⚙</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Boîte à outils</span>
           <span class="sidebar-tool-sub">Инструменты и ресурсы</span>
         </span>
       </a>
-      <a href="conjugaison.html" class="sidebar-tool" title="Conjugaison">
+      <a href="conjugaison" class="sidebar-tool" title="Conjugaison">
         <span class="sidebar-tool-icon">§</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Conjugaison express</span>
           <span class="sidebar-tool-sub">Быстрое спряжение</span>
         </span>
       </a>
-      <a href="vocabulaire.html" class="sidebar-tool" title="Vocabulaire">
+      <a href="vocabulaire" class="sidebar-tool" title="Vocabulaire">
         <span class="sidebar-tool-icon">¶</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Vocabulaire thématique</span>
           <span class="sidebar-tool-sub">Тематическая лексика</span>
         </span>
       </a>
-      <a href="exercice.html" class="sidebar-tool" title="Exercice express">
+      <a href="exercice" class="sidebar-tool" title="Exercice express">
         <span class="sidebar-tool-icon">⁂</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Exercice express</span>
           <span class="sidebar-tool-sub">Быстрые упражнения</span>
         </span>
       </a>
-      <a href="traduction.html" class="sidebar-tool" title="Traduction">
+      <a href="traduction" class="sidebar-tool" title="Traduction">
         <span class="sidebar-tool-icon">↔</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Exercices de traduction</span>
           <span class="sidebar-tool-sub">Перевод и практика</span>
         </span>
       </a>
-      <a href="roleplay.html" class="sidebar-tool" title="Roleplay">
+      <a href="roleplay" class="sidebar-tool" title="Roleplay">
         <span class="sidebar-tool-icon">🎭</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Roleplay <span style="font-size:9px;background:var(--ochre);color:var(--ink);padding:2px 5px;border-radius:3px;margin-left:4px;letter-spacing:.05em;">NEW</span></span>
@@ -709,7 +709,7 @@
 
       <div class="sidebar-divider"></div>
 
-      <a href="lecons.html" class="sidebar-tool" title="Catalogue des leçons">
+      <a href="lecons" class="sidebar-tool" title="Catalogue des leçons">
         <span class="sidebar-tool-icon">☰</span>
         <span class="sidebar-tool-text">
           <span class="sidebar-tool-label">Catalogue des leçons</span>
@@ -831,7 +831,7 @@
         <div class="reprise-grid reveal" id="reprise-grid"></div>
 
         <div class="catalogue-cta reveal">
-          <a href="lecons.html" class="catalogue-link">
+          <a href="lecons" class="catalogue-link">
             <span class="catalogue-link-main">Toutes les leçons <span id="catalogue-count"></span></span>
             <span class="catalogue-link-ru">Все уроки — по темам и уровням</span>
           </a>
@@ -894,7 +894,7 @@
   }
 
   onAuthStateChanged(auth, async user => {
-    if (!user) { window.location.href = 'login.html'; return; }
+    if (!user) { window.location.href = 'login'; return; }
     try {
       // Les trois lectures sont indépendantes : on les lance ensemble.
       const [profileSnap, lessons, progressSnap] = await Promise.all([
@@ -902,10 +902,10 @@
         loadLessons(getDocs, collection, db),
         getDocs(collection(db, 'users', user.uid, 'progress'))
       ]);
-      if (!profileSnap.exists()) { await signOut(auth); window.location.href = 'login.html'; return; }
+      if (!profileSnap.exists()) { await signOut(auth); window.location.href = 'login'; return; }
       const profile = profileSnap.data();
-      if (profile.role === 'teacher') { window.location.href = 'teacher.html'; return; }
-      if (profile.role === 'admin')   { window.location.href = 'admin.html'; return; }
+      if (profile.role === 'teacher') { window.location.href = 'teacher'; return; }
+      if (profile.role === 'admin')   { window.location.href = 'admin'; return; }
 
       updateDoc(doc(db, 'profiles', user.uid), { lastLoginAt: serverTimestamp() }).catch(() => {});
 
@@ -1011,7 +1011,7 @@
 
   document.getElementById('btn-logout').addEventListener('click', async () => {
     await signOut(auth);
-    window.location.href = 'login.html';
+    window.location.href = 'login';
   });
 
   const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
@@ -1283,7 +1283,7 @@
                    : (done ? '<span class="sidebar-lesson-check">✓</span>' : '')}`;
         return locked
           ? `<span class="sidebar-lesson-item locked" title="Charles ouvre ce niveau quand vous êtes prêt · Уровень откроется позже">${inner}</span>`
-          : `<a href="${esc(lesson.file_path)}" class="sidebar-lesson-item">${inner}</a>`;
+          : `<a href="${esc(lesson.file_path.replace(/\.html$/, ''))}" class="sidebar-lesson-item">${inner}</a>`;
       }).join('');
     }
 
@@ -1334,7 +1334,7 @@
           const banner = document.createElement('div');
           banner.className = 'suggest-banner';
           banner.dataset.fp = lesson.file_path;
-          banner.innerHTML = `<span class="suggest-lbl">Charles conseille</span><a href="${esc(lesson.file_path)}" class="suggest-link">${esc(lesson.title)}</a><button type="button" class="suggest-dismiss" title="Ignorer" aria-label="Ignorer">×</button>`;
+          banner.innerHTML = `<span class="suggest-lbl">Charles conseille</span><a href="${esc(lesson.file_path.replace(/\.html$/, ''))}" class="suggest-link">${esc(lesson.title)}</a><button type="button" class="suggest-dismiss" title="Ignorer" aria-label="Ignorer">×</button>`;
           banner.querySelector('.suggest-dismiss').addEventListener('click', () => window.dismissSuggestion(lesson.file_path));
           document.getElementById('hw-grid').insertAdjacentElement('afterend', banner);
         });
@@ -1478,7 +1478,7 @@
       </div>`;
     } else {
       grid.innerHTML = cartes.map(({ lesson, role, roleRu, note, noteRu }) => `
-        <a href="${esc(lesson.file_path)}" class="reprise-card">
+        <a href="${esc(lesson.file_path.replace(/\.html$/, ''))}" class="reprise-card">
           <span class="reprise-band" style="--band:var(--n-${lesson.level.toLowerCase()})"></span>
           <span class="reprise-role">${role} · ${roleRu}</span>
           <span class="reprise-title">${esc(lesson.title_fr)}</span>
@@ -1493,7 +1493,7 @@
     document.getElementById('notion-links').innerHTML = CATEGORY_ORDER.map(cat => {
       const list = lessons.filter(l => (CATEGORIES[l.category] ? l.category : 'syntaxe') === cat);
       if (!list.length) return '';
-      return `<a href="lecons.html?notion=${cat}" class="notion-link">
+      return `<a href="lecons?notion=${cat}" class="notion-link">
         <span class="notion-link-text">${CATEGORIES[cat].fr}<i>${CATEGORIES[cat].ru}</i></span>
         <span class="notion-link-count">${list.filter(isDone).length}/${list.length}</span>
       </a>`;

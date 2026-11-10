@@ -209,7 +209,7 @@
     <span id="nav-save-status">✓ SAUVEGARDÉ</span>
     <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
     <span class="nav-level">Niveau A2</span>
-    <a href="../dashboard.html" class="nav-back">← Mon espace · Мой кабинет</a>
+    <a href="../dashboard" class="nav-back">← Mon espace · Мой кабинет</a>
   </div>
 </nav>
 
@@ -628,7 +628,7 @@
     </p>
     <div class="recap-actions">
       <button class="btn-secondary" style="border-color:var(--paper); color:var(--paper);" onclick="location.reload()">Recommencer · Начать заново</button>
-      <a href="../dashboard.html" class="btn-dashboard">← Mon espace · Мой кабинет</a>
+      <a href="../dashboard" class="btn-dashboard">← Mon espace · Мой кабинет</a>
     </div>
   </div>
 </section>
@@ -863,7 +863,7 @@
   initLessonSync({ auth, db, progressId: 'a2-futur-proche' });
 
   onAuthStateChanged(auth, user => {
-    if (!user) window.location.href = '../login.html';
+    if (!user) window.location.href = '../login';
   });
 </script>
 

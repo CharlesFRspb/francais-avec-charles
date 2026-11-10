@@ -212,13 +212,13 @@ nav{position:sticky;top:0;z-index:400;background:rgba(250,241,225,.94);backdrop-
 
 <nav class="site-nav" aria-label="Navigation principale">
   <div class="site-nav-inner">
-    <a href="dashboard.html" class="site-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+    <a href="dashboard" class="site-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
     <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button>
     <ul class="site-links" id="site-links">
-      <li><a href="dashboard.html">Mon espace</a></li>
-      <li><a href="lecons.html">Leçons</a></li>
-      <li><a href="boiteoutil.html">Outils</a></li>
-      <li><a href="roleplay.html" aria-current="page">Roleplay</a></li>
+      <li><a href="dashboard">Mon espace</a></li>
+      <li><a href="lecons">Leçons</a></li>
+      <li><a href="boiteoutil">Outils</a></li>
+      <li><a href="roleplay" aria-current="page">Roleplay</a></li>
     </ul>
   </div>
 </nav>
@@ -314,7 +314,7 @@ nav{position:sticky;top:0;z-index:400;background:rgba(250,241,225,.94);backdrop-
       <div class="debrief-actions">
         <button class="btn-secondary" onclick="restartScenario()">↻ Refaire ce scénario</button>
         <button class="btn-secondary" onclick="goToCatalog()">← Nouveau scénario</button>
-        <a class="btn-secondary" href="dashboard.html">⌂ Mon espace</a>
+        <a class="btn-secondary" href="dashboard">⌂ Mon espace</a>
       </div>
     </div>
   </div>
@@ -367,7 +367,7 @@ function normalize(s) {
 
 // AUTH
 onAuthStateChanged(auth, async user => {
-  if (!user) { window.location.href = 'login.html'; return; }
+  if (!user) { window.location.href = 'login'; return; }
   authToken = await user.getIdToken();
   document.getElementById('loading-screen').classList.add('hidden');
   renderCatalog('all');

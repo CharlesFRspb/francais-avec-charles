@@ -166,8 +166,8 @@
 <!-- Colonne droite : nav + form + footer -->
 <div class="right-col">
 <nav>
-  <a href="presentation.html" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
-  <a href="presentation.html" class="nav-back">← Présentation · О курсе</a>
+  <a href="presentation" class="brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+  <a href="presentation" class="nav-back">← Présentation · О курсе</a>
 </nav>
 <main>
   <div class="login-wrap">
@@ -238,9 +238,9 @@
       const snap = await getDoc(doc(db, 'profiles', user.uid));
       role = snap.exists() ? snap.data().role : null;
     } catch (e) { console.error(e); }
-    if (role === 'teacher') window.location.href = 'teacher.html';
-    else if (role === 'admin') window.location.href = 'admin.html';
-    else window.location.href = 'dashboard.html';
+    if (role === 'teacher') window.location.href = 'teacher';
+    else if (role === 'admin') window.location.href = 'admin';
+    else window.location.href = 'dashboard';
   }
 
   // Le module a fini de charger : on desamorce la surveillance posee plus haut,

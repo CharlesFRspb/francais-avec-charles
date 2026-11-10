@@ -217,14 +217,14 @@ p:last-child{margin-bottom:0;}
 <nav>
   <div class="container">
     <div class="nav-inner">
-      <a href="../dashboard.html" class="nav-brand">
+      <a href="../dashboard" class="nav-brand">
         <span class="dot"></span>Fran&ccedil;ais <em>avec</em> Charles
       </a>
       <div class="nav-right">
         <span id="nav-save-status" class="nav-save-status">&#10003; Sauvegard&eacute;</span>
         <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
         <span class="nav-level">Niveau B1</span>
-        <a href="../dashboard.html" class="nav-back">&larr; Mon espace &middot; Мой кабинет</a>
+        <a href="../dashboard" class="nav-back">&larr; Mon espace &middot; Мой кабинет</a>
       </div>
     </div>
   </div>
@@ -737,7 +737,7 @@ p:last-child{margin-bottom:0;}
     <p class="recap-msg" id="recap-msg">Terminez les exercices pour voir votre score. &middot; Завершите упражнения.</p>
     <div class="recap-btns">
       <button class="btn-recap-primary" onclick="restartLesson()">Recommencer &middot; Заново</button>
-      <a href="../dashboard.html" class="btn-recap-secondary">&larr; Mon espace &middot; Мой кабинет</a>
+      <a href="../dashboard" class="btn-recap-secondary">&larr; Mon espace &middot; Мой кабинет</a>
     </div>
   </div>
 </section>
@@ -1024,7 +1024,7 @@ import { initLessonSync } from '../js/lesson-sync.js';
 initLessonSync({ auth, db, progressId: 'b1-passe-simple' });
 
 onAuthStateChanged(auth, async user => {
-  if (!user) { window.location.href='../login.html'; return; }
+  if (!user) { window.location.href='../login'; return; }
   try {
     const snap = await getDoc(doc(db, 'users', user.uid, 'progress', 'b1-passe-simple'));
     if (snap.exists() && snap.data().completed) {

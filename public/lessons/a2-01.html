@@ -258,14 +258,14 @@ ul li::before{content:'—';position:absolute;left:0;color:var(--burgundy);font-
 <nav>
   <div class="container">
     <div class="nav-inner">
-      <a href="../dashboard.html" class="nav-brand">
+      <a href="../dashboard" class="nav-brand">
         <span class="dot"></span>Fran&ccedil;ais <em>avec</em> Charles
       </a>
       <div class="nav-right">
         <span id="nav-save-status" class="nav-save-status">&#10003; Sauvegard&eacute;</span>
         <span id="nav-resume-badge" onclick="restoreProgress()" title="Reprendre votre progression">↩ Reprendre · Продолжить</span>
         <span class="nav-level">Niveau A2</span>
-        <a href="../dashboard.html" class="nav-back">&larr; Mon espace &middot; &Mcy;&oy;&jcy; &kcy;&acy;&bcy;&icy;&ncy;&ecy;&tcy;</a>
+        <a href="../dashboard" class="nav-back">&larr; Mon espace &middot; &Mcy;&oy;&jcy; &kcy;&acy;&bcy;&icy;&ncy;&ecy;&tcy;</a>
       </div>
     </div>
   </div>
@@ -841,7 +841,7 @@ ul li::before{content:'—';position:absolute;left:0;color:var(--burgundy);font-
     <p class="recap-msg" id="recap-msg">Terminez les exercices pour voir votre score. &middot; &#1047;&#1072;&#1074;&#1077;&#1088;&#1096;&#1080;&#1090;&#1077; &#1091;&#1087;&#1088;&#1072;&#1078;&#1085;&#1077;&#1085;&#1080;&#1103;.</p>
     <div class="recap-btns">
       <button class="btn-recap-primary" onclick="restartLesson()">Recommencer &middot; &#1047;&#1072;&#1085;&#1086;&#1074;&#1086;</button>
-      <a href="../dashboard.html" class="btn-recap-secondary">&larr; Mon espace &middot; &#1052;&#1086;&#1081; &#1082;&#1072;&#1073;&#1080;&#1085;&#1077;&#1090;</a>
+      <a href="../dashboard" class="btn-recap-secondary">&larr; Mon espace &middot; &#1052;&#1086;&#1081; &#1082;&#1072;&#1073;&#1080;&#1085;&#1077;&#1090;</a>
     </div>
   </div>
 </section>
@@ -1157,7 +1157,7 @@ initLessonSync({ auth, db, progressId: 'a2-pc-avance' });
 
 onAuthStateChanged(auth, async user => {
   if (!user) {
-    window.location.href = '../login.html';
+    window.location.href = '../login';
     return;
   }
   // Restore progress hint
