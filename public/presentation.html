@@ -2,286 +2,328 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  // Langue d'affichage : choisie par le visiteur, sinon celle du navigateur.
+  (function () {
+    var d = document.documentElement, l = null;
+    d.classList.add('js');
+    try { l = localStorage.getItem('pres_lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'ru') l = /^ru/i.test(navigator.language || '') ? 'ru' : 'fr';
+    d.dataset.lang = l;
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La plateforme · Français avec Charles</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://francaisaveccharles.pro/presentation">
-<!-- Apercu de lien (Telegram, WhatsApp, reseaux) et adresse canonique.
-     Le site repond aussi sur francais-avec-charles.web.app : sans canonical,
-     Google peut traiter les deux domaines comme deux sites distincts et
-     diviser le referencement entre eux. -->
+<!-- Apercu de lien (Telegram, WhatsApp, reseaux) et adresse canonique. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Français avec Charles">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://francaisaveccharles.pro/presentation">
 <meta property="og:title" content="Français avec Charles — la méthode">
-<meta property="og:description" content="Comment je travaille, et ce que contient le programme, du niveau A1 à C1.">
+<meta property="og:description" content="Des leçons écrites à la main pour des russophones, et une plateforme pour continuer entre deux cours.">
 <meta property="og:image" content="https://francaisaveccharles.pro/apercu-lien.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Comment je travaille, et ce que contient le programme, du niveau A1 à C1.">
+<meta name="description" content="Des leçons écrites à la main pour des russophones, et une plateforme pour continuer entre deux cours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/tokens.css">
 <style>
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background-color:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.7;font-weight:500;position:relative;overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.12;}
-body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 0%,rgba(235,133,9,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(15,108,176,.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+body{background:var(--toile);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.7;font-weight:500;overflow-x:hidden;}
+.container{max-width:1120px;margin:0 auto;padding:0 40px;}
+a{color:var(--cobalt);}
 
-.container{max-width:1100px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+/* ---- Bilingue : une langue à la fois quand le JS est là, les deux sinon ---- */
+html.js[data-lang="fr"] [lang="ru"]:not(.keep),
+html.js[data-lang="ru"] [lang="fr"]:not(.keep){display:none !important;}
+html:not(.js) [lang="ru"]:not(.keep){font-style:italic;color:var(--ink-faint);margin-top:.4em;}
 
-/* BETA BANNER */
-.beta-banner{background:rgba(170,205,235,.28);border-bottom:1px solid rgba(120,160,200,.25);color:#3a4a63;font-family:'Golos Text',sans-serif;font-size:12px;line-height:1.5;padding:7px 0;position:relative;z-index:400;}
-.beta-banner .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;text-align:center;}
-.beta-banner .beta-icon{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(80,110,150,.5);font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:400;font-style:italic;color:#4a5e7a;opacity:.75;flex-shrink:0;}
-.beta-banner .beta-fr{font-weight:400;opacity:.85;}
-.beta-banner .beta-sep{opacity:.35;}
-.beta-banner .beta-ru{font-style:italic;opacity:.7;}
-@media(max-width:720px){
-  .beta-banner .beta-sep{display:none;}
-  .beta-banner .container{flex-direction:column;gap:3px;}
-}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:500;background:rgba(250,241,225,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:15px 0;}
+/* ---- En-tête ---- */
+nav{position:sticky;top:0;z-index:500;background:var(--toile);border-bottom:1px solid var(--line);padding:12px 0;}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;}
-.nav-brand{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
-.nav-brand .dot{width:7px;height:7px;background:var(--burgundy);border-radius:50%;flex-shrink:0;}
-.nav-brand em{color:var(--burgundy);font-style:italic;}
-.nav-meta{font-family:'Golos Text',sans-serif;font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--ink-faint);}
-.nav-meta .sep{margin:0 8px;opacity:.4;}
+.nav-brand{font-weight:500;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px;}
+.nav-brand .dot{width:8px;height:8px;background:var(--cobalt);flex-shrink:0;}
+.nav-brand em{color:var(--cobalt);}
+.nav-right{display:flex;align-items:center;gap:14px;font-family:'Golos Text',sans-serif;}
+.lang-switch{display:none;border:1px solid var(--line-strong);}
+html.js .lang-switch{display:flex;}
+.lang-switch button{border:none;background:transparent;cursor:pointer;font:600 13px 'Golos Text',sans-serif;color:var(--ink-faint);padding:7px 11px;min-width:40px;transition:background var(--dur-1),color var(--dur-1);}
+.lang-switch button[aria-pressed="true"]{background:var(--ink);color:var(--toile);}
+.nav-login{font-size:14px;font-weight:600;color:var(--cobalt);text-decoration:none;padding:7px 2px;}
+.nav-login:hover{text-decoration:underline;}
 
-/* HERO */
-.hero{padding:96px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
-.hero-ornament{position:absolute;right:-10px;bottom:-40px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:260px;color:var(--burgundy);opacity:.04;line-height:1;user-select:none;pointer-events:none;}
-.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,7vw,84px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin-bottom:18px;}
-.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:22px;color:var(--ink-faint);margin-bottom:48px;}
-.hero-intro{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:960px;}
-.hero-intro-col{padding:28px 32px;font-size:19px;line-height:1.75;color:var(--ink-soft);}
-.hero-intro-col:first-child{border-right:1px solid var(--line);}
-.hero-intro-col.ru{font-style:italic;color:var(--ink-faint);}
+.beta-banner{background:var(--toile-warm);border-bottom:1px solid var(--line);color:var(--ink-soft);font:400 12px/1.5 'Golos Text',sans-serif;padding:8px 0;text-align:center;}
 
-/* SECTIONS */
-.section{padding:72px 0;border-bottom:1px solid var(--line);}
-.section-header{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;}
-.section-label{font-family:'Golos Text',sans-serif;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ochre-deep);}
-.section h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.025em;line-height:1.1;color:var(--ink);margin-bottom:10px;margin-top:4px;}
-.section-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:19px;color:var(--ink-faint);margin-bottom:52px;}
+/* ---- Hero : le texte et le tableau ---- */
+.hero{padding:80px 0 88px;}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+.hero h1{font-weight:300;font-size:clamp(44px,6.4vw,80px);letter-spacing:-.035em;line-height:1.03;margin-bottom:28px;}
+.hero h1 em{color:var(--cobalt);}
+.hero-intro{font-size:21px;line-height:1.7;color:var(--ink-soft);max-width:34em;}
+.hero-intro + .hero-intro{margin-top:14px;}
+.hero-cta{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;}
+.btn{display:inline-block;font:600 15px 'Golos Text',sans-serif;color:var(--toile);background:var(--cobalt);text-decoration:none;padding:15px 30px;transition:background var(--dur-2) var(--ease-out);}
+.btn:hover{background:var(--cobalt-deep);}
+.hero-cta .quiet{font:500 14px 'Golos Text',sans-serif;color:var(--ink-faint);}
+.tableau{position:relative;margin:0;}
+.tableau img{display:block;width:100%;height:auto;box-shadow:0 1px 0 var(--line), 0 24px 48px -28px rgba(20,16,14,.45);}
+.tableau figcaption{font:400 12px/1.5 'Golos Text',sans-serif;color:var(--ink-faint);margin-top:10px;}
 
-/* BLOCS BILINGUES */
-.bilingual-block{margin-bottom:2px;}
-.bilingual-block:last-child{margin-bottom:0;}
-details.bilingual-block{border:1px solid var(--line);}
-details.bilingual-block+details.bilingual-block{border-top:none;}
-details.bilingual-block summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;cursor:pointer;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);background:var(--paper);transition:background .15s;user-select:none;}
-details.bilingual-block summary::-webkit-details-marker{display:none;}
-details.bilingual-block summary::after{content:'＋';font-family:'Cormorant Garamond',serif;font-style:normal;font-size:18px;font-weight:300;color:var(--burgundy);opacity:.6;flex-shrink:0;transition:transform .2s;}
-details.bilingual-block[open] summary::after{content:'－';}
-details.bilingual-block summary:hover{background:var(--paper-warm);}
-details.bilingual-block[open] summary{border-bottom:1px solid var(--line);}
-.bloc-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;}
-.bloc-col{padding:28px 30px;font-size:19px;line-height:1.8;color:var(--ink-soft);}
-.bloc-col.fr{border-right:1px solid var(--line);}
-.bloc-col.ru{font-style:italic;background:rgba(15,108,176,.03);border-left:3px solid var(--burgundy);color:var(--ink-faint);}
+/* ---- Filet d'une couleur du tableau entre les sections ---- */
+.filet{height:4px;background:var(--c,var(--cobalt));}
 
-/* FOOTER */
-footer{padding:64px 0 72px;position:relative;z-index:1;}
-.footer-signature{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:20px;color:var(--burgundy);line-height:2;}
+/* ---- Sections ---- */
+.section{padding:84px 0;}
+.section.warm{background:var(--toile-warm);}
+.kicker{display:block;font:600 13px 'Golos Text',sans-serif;color:var(--cobalt);letter-spacing:.02em;margin-bottom:14px;}
+.section h2{font-weight:300;font-size:clamp(32px,4.2vw,50px);letter-spacing:-.025em;line-height:1.1;max-width:18em;margin-bottom:22px;}
+.lead{font-size:21px;line-height:1.7;color:var(--ink-soft);max-width:38em;}
 
-/* CTA */
-.hero-cta{margin-top:48px;}
-.btn-login{display:inline-flex;align-items:center;gap:10px;font-family:'Golos Text',sans-serif;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--paper);background:var(--burgundy);text-decoration:none;padding:14px 28px;transition:background .2s;}
-.btn-login:hover{background:var(--burgundy-soft);}
+/* « À la main / En appui » : deux colonnes inégales, pas des cartes */
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:52px;}
+.duo h3{font:600 15px 'Golos Text',sans-serif;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.duo h3::before{content:'';width:22px;height:3px;background:var(--c);}
+.duo .main-col h3{--c:var(--cobalt);}
+.duo .side-col h3{--c:var(--turquoise);}
+.duo p{font-size:19px;line-height:1.75;color:var(--ink-soft);}
+.duo p + p{margin-top:12px;}
+.side-col{border-left:1px solid var(--line);padding-left:40px;}
+.duo p.signe{margin-top:22px;font:500 13px 'Golos Text',sans-serif;color:var(--ink-faint);}
+.signe strong{color:var(--ink-soft);font-weight:600;}
 
-@media(max-width:720px){
-  .container{padding:0 20px;}
-  .hero-intro,.bloc-cols{grid-template-columns:1fr;}
-  .hero-intro-col:first-child{border-right:none;border-bottom:1px solid var(--line);}
-  .bloc-col.fr{border-right:none;border-bottom:1px solid var(--line);}
-  .bloc-col.ru{border-left:none;border-top:3px solid var(--burgundy);}
-  .hero{padding:64px 0 52px;}
-  .section{padding:52px 0;}
+/* Points numérotés, en colonne de lecture */
+.points{margin-top:48px;display:grid;gap:40px;max-width:820px;}
+.point{display:grid;grid-template-columns:64px 1fr;gap:8px 20px;}
+.point .num{font-style:italic;font-weight:300;font-size:44px;line-height:1;color:var(--c,var(--cobalt));}
+.point h3{font:600 17px/1.4 'Golos Text',sans-serif;margin-bottom:8px;}
+.point p{font-size:19px;line-height:1.75;color:var(--ink-soft);}
+
+/* Le fil de la semaine */
+.fil{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:1px solid var(--line-strong);}
+.fil li{padding:26px 28px 0 0;position:relative;}
+.fil li::before{content:'';position:absolute;top:-6px;left:0;width:11px;height:11px;background:var(--c);}
+.fil li:nth-child(1){--c:var(--cobalt);}
+.fil li:nth-child(2){--c:var(--vert-acide);}
+.fil li:nth-child(3){--c:var(--orange);}
+.fil .quand{font:600 13px 'Golos Text',sans-serif;color:var(--ink-faint);display:block;margin-bottom:6px;}
+.fil p{font-size:19px;line-height:1.7;color:var(--ink-soft);}
+
+/* ---- Pied de page ---- */
+footer{background:var(--ink);color:var(--toile);padding:60px 0 64px;}
+.footer-signature{font-style:italic;font-size:23px;line-height:1.7;}
+.footer-meta{margin-top:22px;font:400 13px 'Golos Text',sans-serif;opacity:.7;}
+.footer-meta a{color:var(--turquoise);}
+
+/* ---- Apparition douce au défilement ---- */
+html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity var(--dur-4) var(--ease-out),transform var(--dur-4) var(--ease-out);}
+html.js .reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion: reduce){html.js .reveal{opacity:1;transform:none;transition:none;}}
+
+@media (max-width: 860px){
+  .hero-grid,.duo{grid-template-columns:1fr;gap:40px;}
+  .tableau{order:-1;}
+  .side-col{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:32px;}
+  .fil{grid-template-columns:1fr;border-top:none;border-left:1px solid var(--line-strong);}
+  .fil li{padding:0 0 28px 26px;}
+  .fil li::before{top:8px;left:-6px;}
 }
-
+@media (max-width: 720px){
+  .container{padding:0 16px;}
+  .hero{padding:40px 0 64px;}
+  .section{padding:60px 0;}
+  .point{grid-template-columns:44px 1fr;}
+  .point .num{font-size:34px;}
+  .nav-brand{font-size:17px;}
+  .nav-login{display:none;}
+}
+.nav-login{white-space:nowrap;}
 </style>
 </head>
 <body>
 <div class="horizon"></div>
 
 <nav>
-  <div class="container">
-    <div class="nav-inner">
-      <a href="presentation" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
-      <span class="nav-meta">La plateforme<span class="sep">·</span>Платформа</span>
+  <div class="container nav-inner">
+    <a href="presentation" class="nav-brand"><span class="dot"></span>Français <em>avec</em> Charles</a>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Langue · Язык">
+        <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a href="login" class="nav-login"><span lang="fr">Se connecter</span><span lang="ru">Войти</span></a>
     </div>
   </div>
 </nav>
 
 <div class="beta-banner">
   <div class="container">
-    <span class="beta-icon">!</span>
-    <span class="beta-fr">Plateforme en phase de test — accès gratuit pour les bêta-testeurs et leurs élèves.</span>
-    <span class="beta-sep">·</span>
-    <span class="beta-ru">Платформа на этапе тестирования — бесплатный доступ для бета-тестеров и их учеников.</span>
+    <span lang="fr">Plateforme en phase de test — accès gratuit pour les bêta-testeurs et leurs élèves.</span>
+    <span lang="ru">Платформа на этапе тестирования — бесплатный доступ для бета-тестеров и их учеников.</span>
   </div>
 </div>
 
 <main>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <h1>Le cours ne s'arrête pas<br>quand l'heure est finie.</h1>
-    <p class="hero-sub">Занятие не заканчивается вместе с уроком.</p>
-    <div class="hero-intro">
-      <div class="hero-intro-col fr">
-        J'enseigne le français à des russophones, et le même problème revenait toujours : entre deux cours, l'élève est seul. J'ai construit cette plateforme pour combler ce trou. Le professeur voit ce que ses élèves travaillent ; l'élève a un endroit où continuer sans attendre le prochain rendez-vous.
-      </div>
-      <div class="hero-intro-col ru">
-        Я преподаю французский русскоязычным ученикам, и всегда сталкивался с одним и тем же: между занятиями ученик остаётся один. Эту платформу я сделал, чтобы заполнить эту паузу. Преподаватель видит, над чем работают его ученики; ученику есть где продолжить, не дожидаясь следующей встречи.
+  <div class="container hero-grid">
+    <div>
+      <h1 lang="fr">Le cours ne s'arrête pas quand <em>l'heure</em> est finie.</h1>
+      <h1 lang="ru">Занятие не заканчивается вместе с <em>уроком</em>.</h1>
+      <p class="hero-intro" lang="fr">J'enseigne le français à des russophones, et le même problème revenait toujours : entre deux cours, l'élève est seul. J'ai construit cet endroit pour combler ce trou.</p>
+      <p class="hero-intro" lang="ru">Я преподаю французский русскоязычным ученикам, и всегда сталкивался с одним и тем же: между занятиями ученик остаётся один. Я сделал это место, чтобы заполнить эту паузу.</p>
+      <p class="hero-intro" lang="fr">Le professeur voit ce que ses élèves travaillent. L'élève a de quoi continuer sans attendre le prochain rendez-vous.</p>
+      <p class="hero-intro" lang="ru">Преподаватель видит, над чем работают его ученики. Ученику есть чем заняться, не дожидаясь следующей встречи.</p>
+      <div class="hero-cta">
+        <a href="login" class="btn"><span lang="fr">Se connecter</span><span lang="ru">Войти</span></a>
+        <span class="quiet"><span lang="fr">Les comptes sont créés par votre professeur.</span><span lang="ru">Аккаунт создаёт ваш преподаватель.</span></span>
       </div>
     </div>
-    <div class="hero-cta">
-      <a href="login" class="btn-login">Se connecter</a>
-    </div>
-  </div>
-  <div class="hero-ornament">❦</div>
-</section>
-
-<!-- SECTION I — Pour le professeur -->
-<section class="section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-label">Pour le professeur &nbsp;·&nbsp; Для преподавателя</span>
-    </div>
-    <h2>Vous voyez ce que vos élèves font entre deux cours.</h2>
-    <p class="section-sub">Вы видите, чем ваши ученики заняты между занятиями.</p>
-
-    <details class="bilingual-block">
-      <summary>Vous savez où en est chaque élève &nbsp;·&nbsp; Вы знаете, где находится каждый ученик</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Chaque leçon terminée, chaque score, chaque exercice recommencé trois fois : tout est enregistré. Vous ouvrez votre panel avant le cours et vous savez déjà sur quoi appuyer. Plus besoin de commencer la séance par « alors, vous avez travaillé cette semaine ? ».
-        </div>
-        <div class="bloc-col ru">
-          Каждый пройденный урок, каждый результат, каждое упражнение, переделанное трижды, — всё сохраняется. Вы открываете свою панель перед занятием и уже знаете, на чём сделать акцент. Больше не нужно начинать урок с вопроса «ну как, вы позанимались на этой неделе?».
-        </div>
-      </div>
-    </details>
-
-    <details class="bilingual-block">
-      <summary>Ils reviennent sans qu'on le leur demande &nbsp;·&nbsp; Они возвращаются сами, без напоминаний</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Un élève qui revient de lui-même entre les séances progresse deux fois plus vite. J'ai donc soigné ce qui donne envie de revenir : une série à ne pas casser, un exercice du jour qui prend trois minutes, un espace qui garde la trace de tout ce qu'on a déjà fait. Ça marche mieux que les devoirs.
-        </div>
-        <div class="bloc-col ru">
-          Ученик, который сам возвращается к занятиям между уроками, продвигается вдвое быстрее. Поэтому я особенно продумал то, что вызывает желание вернуться: серия, которую не хочется прерывать, упражнение дня на три минуты, пространство, хранящее всё, что уже сделано. Это работает лучше домашних заданий.
-        </div>
-      </div>
-    </details>
-
-    <details class="bilingual-block">
-      <summary>Du travail en plus, sans travail en plus pour vous &nbsp;·&nbsp; Больше практики без нагрузки на вас</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Les exercices se génèrent tout seuls, au niveau de chaque élève. Vous n'avez rien à préparer, rien à corriger : ce que vous avez expliqué en cours se retravaille tout seul pendant la semaine, et vous récupérez l'élève au cours suivant avec le point déjà digéré.
-        </div>
-        <div class="bloc-col ru">
-          Упражнения генерируются автоматически, под уровень каждого ученика. Вам не нужно ничего готовить и ничего проверять: то, что вы объяснили на уроке, само собой отрабатывается в течение недели, и на следующем занятии тема уже усвоена.
-        </div>
-      </div>
-    </details>
+    <figure class="tableau">
+      <img src="assets/tableau-arbre.webp" width="1280" height="944" fetchpriority="high" decoding="async"
+           alt="« Pin parasol », tableau de Marc Deudon : un arbre noir sur un ciel bleu, des bandes turquoise, vert et orange">
+      <figcaption><span lang="fr">« Pin parasol », Marc Deudon, 2026. Ce tableau a donné au site son identité visuelle.</span><span lang="ru">«Пиния», Марк Дёдон, 2026. Эта картина задала визуальный стиль сайта.</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- SECTION II — Pour l'élève -->
+<div class="filet" style="--c:var(--cobalt)"></div>
+
+<!-- La méthode : le liant entre le cours et la semaine -->
 <section class="section">
   <div class="container">
-    <div class="section-header">
-      <span class="section-label">Pour l'élève &nbsp;·&nbsp; Для ученика</span>
+    <span class="kicker reveal"><span lang="fr">La méthode</span><span lang="ru">Метод</span></span>
+    <h2 class="reveal" lang="fr">Un seul fil, du cours à la semaine, et retour.</h2>
+    <h2 class="reveal" lang="ru">Одна нить: от занятия к неделе — и обратно.</h2>
+    <p class="lead reveal" lang="fr">Ce qui se dit en cours ne s'évapore plus en sortant. Le professeur et l'élève travaillent sur la même matière, chacun de son côté, et chacun voit où en est l'autre.</p>
+    <p class="lead reveal" lang="ru">То, что прозвучало на занятии, больше не улетучивается после него. Преподаватель и ученик работают с одним и тем же материалом, каждый со своей стороны, и каждый видит, где находится другой.</p>
+
+    <div class="duo">
+      <div class="main-col reveal">
+        <h3><span lang="fr">Du professeur vers l'élève</span><span lang="ru">От преподавателя к ученику</span></h3>
+        <p lang="fr">Des leçons écrites à la main pour des russophones, un devoir, des leçons suggérées, un niveau qui s'ouvre au bon moment. L'élève retrouve dans la semaine exactement ce qu'on a travaillé ensemble.</p>
+        <p lang="ru">Уроки, написанные вручную для русскоязычных, задание, рекомендованные уроки, уровень, который открывается вовремя. В течение недели ученик находит именно то, над чем мы работали вместе.</p>
+      </div>
+      <div class="side-col reveal">
+        <h3><span lang="fr">De l'élève vers le professeur</span><span lang="ru">От ученика к преподавателю</span></h3>
+        <p lang="fr">Scores, leçons reprises, exercices refaits, ce qui a posé problème : tout remonte. Le cours suivant part de là, pas de zéro.</p>
+        <p lang="ru">Результаты, повторённые уроки, переделанные упражнения, то, что вызвало трудности, — всё это видно преподавателю. Следующее занятие начинается отсюда, а не с нуля.</p>
+        <p lang="fr">Entre les deux, une IA aide l'élève à s'entraîner : exercices variés, réponses à ses questions, mises en situation.</p>
+        <p lang="ru">Между ними ИИ помогает ученику тренироваться: разнообразные упражнения, ответы на вопросы, ситуации для практики.</p>
+        <p class="signe"><span lang="fr">Propulsé par <strong>Claude Haiku</strong>, d'Anthropic.</span><span lang="ru">Работает на <strong>Claude Haiku</strong> от Anthropic.</span></p>
+      </div>
     </div>
-    <h2>Vos leçons, vos erreurs, votre rythme.</h2>
-    <p class="section-sub">Ваши уроки, ваши ошибки, ваш темп.</p>
-
-    <details class="bilingual-block">
-      <summary>Des leçons écrites pour des russophones &nbsp;·&nbsp; Уроки, написанные для русскоязычных</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Vous ne voyez que les leçons de votre niveau. Les suivantes se débloquent quand vous êtes prêt, pas quand le calendrier le décide. Et comme j'écris ces leçons pour des russophones, elles s'arrêtent sur les endroits qui posent vraiment problème quand on vient du russe.
-        </div>
-        <div class="bloc-col ru">
-          Вы видите только уроки своего уровня. Следующие открываются, когда вы готовы, а не когда так решил календарь. И поскольку я пишу эти уроки для русскоязычных, они подробно разбирают именно то, что действительно вызывает трудности, когда родной язык — русский.
-        </div>
-      </div>
-    </details>
-
-    <details class="bilingual-block">
-      <summary>Tout est gardé, rien ne se perd &nbsp;·&nbsp; Всё сохраняется, ничего не теряется</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Vos leçons terminées, vos scores, votre série de jours, le devoir que votre professeur vous a laissé : tout est au même endroit. Vous reprenez une leçon là où vous l'aviez laissée, même trois semaines plus tard. Rien ne se perd.
-        </div>
-        <div class="bloc-col ru">
-          Пройденные уроки, ваши результаты, серия дней подряд, задание, которое оставил преподаватель, — всё в одном месте. Вы продолжаете урок с того места, где остановились, даже если прошло три недели. Ничего не теряется.
-        </div>
-      </div>
-    </details>
-
-    <details class="bilingual-block">
-      <summary>Vous ne tomberez jamais deux fois sur le même exercice &nbsp;·&nbsp; Одинаковых упражнений не бывает</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Conjugaison, vocabulaire, traduction, remise en ordre, mises en situation à jouer : vous pouvez refaire dix fois le même point sans jamais retomber sur la même série. C'est là que se joue la vraie différence — on ne retient pas une règle en la lisant, on la retient en la ratant puis en la refaisant.
-        </div>
-        <div class="bloc-col ru">
-          Спряжение, лексика, перевод, построение фраз, разыгрываемые ситуации — можно десять раз проходить одну тему и ни разу не получить одинаковый набор. Именно в этом вся разница: правило запоминается не тогда, когда его прочитал, а когда ошибся и переделал.
-        </div>
-      </div>
-    </details>
   </div>
 </section>
 
-<!-- SECTION III — La plateforme en son ensemble -->
-<section class="section">
+<div class="filet" style="--c:var(--turquoise)"></div>
+
+<!-- Pour l'élève -->
+<section class="section warm" id="eleve">
   <div class="container">
-    <div class="section-header">
-      <span class="section-label">Comment ça marche &nbsp;·&nbsp; Как это работает</span>
+    <span class="kicker reveal"><span lang="fr">Pour l'élève</span><span lang="ru">Для ученика</span></span>
+    <h2 class="reveal" lang="fr">Vos leçons, vos erreurs, votre rythme.</h2>
+    <h2 class="reveal" lang="ru">Ваши уроки, ваши ошибки, ваш темп.</h2>
+
+    <div class="points">
+      <div class="point reveal" style="--c:var(--cobalt)">
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <h3><span lang="fr">Les leçons de votre niveau, pas plus</span><span lang="ru">Уроки вашего уровня — не больше</span></h3>
+          <p lang="fr">Vous voyez les leçons de votre niveau. Les suivantes s'ouvrent quand votre professeur vous estime prêt, pas quand le calendrier le décide.</p>
+          <p lang="ru">Вы видите уроки своего уровня. Следующие открываются, когда преподаватель считает, что вы готовы, а не когда так решил календарь.</p>
+        </div>
+      </div>
+      <div class="point reveal" style="--c:var(--petrole)">
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <h3><span lang="fr">Rien ne se perd</span><span lang="ru">Ничего не теряется</span></h3>
+          <p lang="fr">Leçons terminées, scores, série de jours, devoir laissé par le professeur : tout est au même endroit. Vous reprenez une leçon là où vous l'aviez laissée, même trois semaines plus tard.</p>
+          <p lang="ru">Пройденные уроки, результаты, серия дней, задание от преподавателя — всё в одном месте. Вы продолжаете урок с того места, где остановились, даже через три недели.</p>
+        </div>
+      </div>
+      <div class="point reveal" style="--c:var(--orange)">
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <h3><span lang="fr">Jamais deux fois la même série</span><span lang="ru">Одна и та же серия не повторяется</span></h3>
+          <p lang="fr">Conjugaison, vocabulaire, traduction, phrases à remettre en ordre, situations à jouer. On ne retient pas une règle en la lisant : on la retient en la ratant, puis en la refaisant.</p>
+          <p lang="ru">Спряжение, лексика, перевод, фразы, которые нужно собрать, ситуации для игры. Правило запоминается не тогда, когда его прочитал, а когда ошибся и переделал.</p>
+        </div>
+      </div>
     </div>
-    <h2>Ce qui relie le cours d'hier à celui de demain.</h2>
-    <p class="section-sub">Что связывает вчерашнее занятие с завтрашним.</p>
+  </div>
+</section>
 
-    <details class="bilingual-block">
-      <summary>Le cours suivant commence plus loin &nbsp;·&nbsp; Следующее занятие начинается дальше</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Le professeur laisse un devoir et un objectif ; l'élève travaille dans la semaine ; le professeur voit ce qui a coincé. Résultat : on ne passe plus la première demi-heure à réviser ce qui aurait dû être acquis. On attaque directement ce qui bloque.
-        </div>
-        <div class="bloc-col ru">
-          Преподаватель оставляет задание и цель, ученик работает в течение недели, преподаватель видит, где возникли трудности. В итоге первые полчаса занятия больше не уходят на повторение того, что должно было быть усвоено. Сразу берёмся за то, что не получается.
+<div class="filet" style="--c:var(--vert-acide)"></div>
+
+<!-- Pour le professeur -->
+<section class="section" id="professeur">
+  <div class="container">
+    <span class="kicker reveal"><span lang="fr">Pour le professeur</span><span lang="ru">Для преподавателя</span></span>
+    <h2 class="reveal" lang="fr">Vous savez ce que vos élèves ont fait entre deux cours.</h2>
+    <h2 class="reveal" lang="ru">Вы знаете, чем ученики занимались между уроками.</h2>
+
+    <div class="points">
+      <div class="point reveal" style="--c:var(--cobalt)">
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <h3><span lang="fr">Où en est chaque élève</span><span lang="ru">Где сейчас каждый ученик</span></h3>
+          <p lang="fr">Chaque leçon terminée, chaque score, l'exercice recommencé trois fois : vous ouvrez votre panel avant le cours et vous savez déjà sur quoi appuyer. Plus besoin de commencer par « alors, vous avez travaillé cette semaine ? ».</p>
+          <p lang="ru">Каждый пройденный урок, каждый результат, упражнение, переделанное трижды: вы открываете панель перед занятием и уже знаете, на чём сделать акцент. Больше не нужно начинать с вопроса «ну как, вы позанимались на этой неделе?».</p>
         </div>
       </div>
-    </details>
-
-    <details class="bilingual-block">
-      <summary>Ce que fait l'IA, et ce qu'elle ne fait pas &nbsp;·&nbsp; Что делает ИИ, а что нет</summary>
-      <div class="bloc-cols">
-        <div class="bloc-col fr">
-          Oui, il y a de l'IA derrière les exercices et les corrections. Non, ce n'est pas un chatbot généraliste branché sur une page. J'ai écrit moi-même les instructions qui l'encadrent, usage par usage : générer un exercice, expliquer une règle, corriger une phrase. Elle n'invente pas la pédagogie, elle exécute la mienne — à trois heures du matin si c'est là que votre élève travaille.
-        </div>
-        <div class="bloc-col ru">
-          Да, за упражнениями и проверкой стоит искусственный интеллект. Нет, это не универсальный чат-бот, прикрученный к странице. Инструкции для него я написал сам, отдельно для каждой задачи: составить упражнение, объяснить правило, исправить фразу. Он не придумывает методику — он выполняет мою. В том числе в три часа ночи, если ваш ученик занимается именно тогда.
+      <div class="point reveal" style="--c:var(--petrole)">
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <h3><span lang="fr">Ce qui a posé problème</span><span lang="ru">Что вызвало трудности</span></h3>
+          <p lang="fr">À la fin de chaque leçon, l'élève peut dire en une phrase ce qui l'a gêné. Vous le lisez dans sa fiche, avec ses notes de séance et l'historique de ses devoirs.</p>
+          <p lang="ru">В конце каждого урока ученик может одной фразой сказать, что ему мешало. Вы читаете это в его карточке, рядом с заметками о занятиях и историей заданий.</p>
         </div>
       </div>
-    </details>
+      <div class="point reveal" style="--c:var(--orange)">
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <h3><span lang="fr">De la pratique en plus, rien à corriger</span><span lang="ru">Больше практики, а проверять ничего не нужно</span></h3>
+          <p lang="fr">Vous laissez un devoir et suggérez des leçons ; les exercices s'adaptent au niveau de chacun. Ce que vous avez expliqué en cours se retravaille pendant la semaine.</p>
+          <p lang="ru">Вы оставляете задание и предлагаете уроки, а упражнения подстраиваются под уровень каждого. То, что вы объяснили на занятии, отрабатывается в течение недели.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="filet" style="--c:var(--orange)"></div>
+
+<!-- Le fil de la semaine -->
+<section class="section warm">
+  <div class="container">
+    <span class="kicker reveal"><span lang="fr">D'un cours à l'autre</span><span lang="ru">От занятия к занятию</span></span>
+    <h2 class="reveal" lang="fr">Le cours suivant commence plus loin.</h2>
+    <h2 class="reveal" lang="ru">Следующее занятие начинается дальше.</h2>
+    <ol class="fil">
+      <li class="reveal">
+        <span class="quand"><span lang="fr">Lundi, en cours</span><span lang="ru">Понедельник, на занятии</span></span>
+        <p lang="fr">Le professeur explique, puis laisse un devoir et un objectif.</p>
+        <p lang="ru">Преподаватель объясняет, затем оставляет задание и цель.</p>
+      </li>
+      <li class="reveal">
+        <span class="quand"><span lang="fr">Dans la semaine</span><span lang="ru">В течение недели</span></span>
+        <p lang="fr">L'élève refait la leçon, s'entraîne, pose ses questions.</p>
+        <p lang="ru">Ученик повторяет урок, тренируется, задаёт вопросы.</p>
+      </li>
+      <li class="reveal">
+        <span class="quand"><span lang="fr">Lundi suivant</span><span lang="ru">Следующий понедельник</span></span>
+        <p lang="fr">Le professeur sait ce qui a coincé. On attaque directement ce qui bloque.</p>
+        <p lang="ru">Преподаватель знает, где были трудности. Сразу берёмся за то, что не получается.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -290,11 +332,37 @@ footer{padding:64px 0 72px;position:relative;z-index:1;}
 <footer>
   <div class="container">
     <p class="footer-signature">
-      Fait à la main par un prof de français, pour ses élèves.<br>
-      Сделано вручную преподавателем французского для своих учеников.
+      <span lang="fr">Fait à la main par un prof de français, pour ses élèves.</span>
+      <span lang="ru">Сделано вручную преподавателем французского для своих учеников.</span>
     </p>
+    <p class="footer-meta"><a href="login"><span lang="fr">Se connecter</span><span lang="ru">Войти</span></a></p>
   </div>
 </footer>
 
+<script>
+  // Sélecteur FR / RU
+  (function () {
+    var d = document.documentElement;
+    var btns = document.querySelectorAll('[data-set-lang]');
+    function apply(l) {
+      d.dataset.lang = l;
+      d.lang = l;
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === l)); });
+      try { localStorage.setItem('pres_lang', l); } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.setLang); }); });
+    apply(d.dataset.lang || 'fr');
+  })();
+
+  // Apparition au défilement
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 </body>
 </html>
