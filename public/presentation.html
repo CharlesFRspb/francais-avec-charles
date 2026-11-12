@@ -116,6 +116,42 @@ html.js .lang-switch{display:flex;}
 .fil .quand{font:600 13px 'Golos Text',sans-serif;color:var(--ink-faint);display:block;margin-bottom:6px;}
 .fil p{font-size:19px;line-height:1.7;color:var(--ink-soft);}
 
+/* ---- Extrait de leçon ---- */
+.extrait-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:48px;align-items:start;}
+.extrait{background:var(--toile);border:1px solid var(--line);border-top:4px solid var(--cobalt);padding:30px 32px;}
+.extrait-src{font:600 12px 'Golos Text',sans-serif;color:var(--ink-faint);letter-spacing:.03em;margin-bottom:14px;display:block;}
+.extrait h3{font-weight:400;font-size:30px;line-height:1.15;margin-bottom:14px;}
+.extrait h3 em{color:var(--cobalt);}
+.extrait p{font-size:19px;line-height:1.7;color:var(--ink-soft);}
+.extrait .nb{margin-top:18px;padding:16px 18px;background:var(--toile-warm);border-left:3px solid var(--orange);font-size:18px;line-height:1.65;}
+.extrait .nb b{display:block;font:600 12px 'Golos Text',sans-serif;color:var(--orange-deep);margin-bottom:4px;}
+.piege{margin-top:18px;font-size:19px;}
+.piege div{display:flex;gap:12px;align-items:baseline;}
+.piege .m{font:700 14px 'Golos Text',sans-serif;width:18px;}
+.piege .ko{color:var(--rouge);} .piege .ok{color:var(--vert);}
+.piege .ko + span{text-decoration:line-through;text-decoration-color:rgba(179,38,30,.5);}
+
+/* ---- Mini-exercices ---- */
+.essai h3{font:600 15px 'Golos Text',sans-serif;margin-bottom:6px;}
+.essai .hint{font:400 13px 'Golos Text',sans-serif;color:var(--ink-faint);margin-bottom:18px;}
+.q{border-top:1px solid var(--line);padding:18px 0;}
+.q:last-child{border-bottom:1px solid var(--line);}
+.q .niv{font:600 11px 'Golos Text',sans-serif;color:var(--ink-faint);letter-spacing:.04em;}
+.q .phrase{font-size:21px;line-height:1.5;margin:4px 0 12px;}
+.q .trou{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--ink-faint);text-align:center;color:var(--cobalt);}
+.choix{display:flex;flex-wrap:wrap;gap:8px;}
+.choix button{font:500 16px 'Golos Text',sans-serif;background:var(--toile);color:var(--ink);border:1px solid var(--line-strong);padding:9px 16px;cursor:pointer;min-height:44px;transition:background var(--dur-1),border-color var(--dur-1),color var(--dur-1);}
+.choix button:hover:not(:disabled){border-color:var(--cobalt);}
+.choix button.juste{background:var(--vert);border-color:var(--vert);color:#fff;}
+.choix button.faux{background:var(--toile-deep);color:var(--ink-faint);text-decoration:line-through;}
+.choix button:disabled{cursor:default;}
+.retour{font-size:17px;line-height:1.6;color:var(--ink-soft);margin-top:10px;}
+.retour:empty{display:none;}
+.retour b{font-family:'Golos Text',sans-serif;font-size:14px;}
+.score-essai{font:600 14px 'Golos Text',sans-serif;margin-top:16px;color:var(--ink-soft);}
+@media (max-width: 860px){.extrait-grid{grid-template-columns:1fr;}}
+@media (max-width: 720px){.extrait{padding:24px 20px;}}
+
 /* ---- Pied de page ---- */
 footer{background:var(--ink);color:var(--toile);padding:60px 0 64px;}
 .footer-signature{font-style:italic;font-size:23px;line-height:1.7;}
@@ -223,10 +259,48 @@ html.js .reveal.in{opacity:1;transform:none;}
   </div>
 </section>
 
+<div class="filet" style="--c:var(--petrole)"></div>
+
+<!-- Extrait de leçon et mini-exercices -->
+<section class="section warm" id="lecons">
+  <div class="container">
+    <span class="kicker reveal"><span lang="fr">Dans une leçon</span><span lang="ru">Внутри урока</span></span>
+    <h2 class="reveal" lang="fr">Écrites pour des russophones, et ça se voit.</h2>
+    <h2 class="reveal" lang="ru">Написаны для русскоязычных — и это заметно.</h2>
+    <p class="lead reveal" lang="fr">Chaque leçon explique la règle, puis s'arrête sur ce que le russe fait autrement. Voici un passage tel que l'élève le voit, et quatre questions tirées des exercices.</p>
+    <p class="lead reveal" lang="ru">Каждый урок объясняет правило, а затем останавливается на том, что в русском устроено иначе. Вот отрывок в том виде, в каком его видит ученик, и четыре вопроса из упражнений.</p>
+
+    <div class="extrait-grid">
+      <article class="extrait reveal">
+        <span class="extrait-src">A2 · LE PRONOM Y</span>
+        <h3>— Tu vas au marché ?<br>— Oui, j'<em>y</em> vais.</h3>
+        <p lang="fr"><em>Y</em> remplace un lieu déjà nommé, ou un groupe introduit par <em>à</em>, pour ne pas le répéter.</p>
+        <p lang="ru"><em>Y</em> заменяет уже названное место или группу с предлогом <em>à</em>, чтобы не повторять её.</p>
+        <div class="nb">
+          <b>NOTA BENE · ВАЖНО</b>
+          <span lang="fr">Le russe n'a pas d'équivalent direct : il répète le lieu ou l'omet (« я туда иду », « иду »). <em>Туда</em> aide à comprendre, mais <em>y</em> se place <strong>avant</strong> le verbe.</span>
+          <span lang="ru">В русском прямого соответствия нет: место повторяют или опускают («я туда иду», «иду»). <em>Туда</em> помогает понять смысл, но <em>y</em> стоит <strong>перед</strong> глаголом.</span>
+        </div>
+        <div class="piege">
+          <div><span class="m ko" aria-label="faux">✗</span><span><em>Je vais y.</em></span></div>
+          <div><span class="m ok" aria-label="juste">✓</span><span><em>J'y vais.</em></span></div>
+        </div>
+      </article>
+
+      <div class="essai reveal">
+        <h3><span lang="fr">À vous</span><span lang="ru">Попробуйте</span></h3>
+        <p class="hint"><span lang="fr">Sans compte : rien n'est enregistré.</span><span lang="ru">Без аккаунта: ничего не сохраняется.</span></p>
+        <div id="essai"></div>
+        <p class="score-essai" id="score-essai" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="filet" style="--c:var(--turquoise)"></div>
 
 <!-- Pour l'élève -->
-<section class="section warm" id="eleve">
+<section class="section" id="eleve">
   <div class="container">
     <span class="kicker reveal"><span lang="fr">Pour l'élève</span><span lang="ru">Для ученика</span></span>
     <h2 class="reveal" lang="fr">Vos leçons, vos erreurs, votre rythme.</h2>
@@ -264,7 +338,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <div class="filet" style="--c:var(--vert-acide)"></div>
 
 <!-- Pour le professeur -->
-<section class="section" id="professeur">
+<section class="section warm" id="professeur">
   <div class="container">
     <span class="kicker reveal"><span lang="fr">Pour le professeur</span><span lang="ru">Для преподавателя</span></span>
     <h2 class="reveal" lang="fr">Vous savez ce que vos élèves ont fait entre deux cours.</h2>
@@ -302,7 +376,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <div class="filet" style="--c:var(--orange)"></div>
 
 <!-- Le fil de la semaine -->
-<section class="section warm">
+<section class="section">
   <div class="container">
     <span class="kicker reveal"><span lang="fr">D'un cours à l'autre</span><span lang="ru">От занятия к занятию</span></span>
     <h2 class="reveal" lang="fr">Le cours suivant commence plus loin.</h2>
@@ -352,6 +426,51 @@ html.js .reveal.in{opacity:1;transform:none;}
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.setLang); }); });
     apply(d.dataset.lang || 'fr');
+  })();
+
+  // Mini-exercices : corrigés dans la page, rien n'est envoyé
+  (function () {
+    var Q = [
+      { niv: 'A2 · pronom y', a: '— Tu vas à Lyon ? — Oui, ', b: '.', choix: ['je vais', "j'y vais", "j'en vais"], ok: 1,
+        fr: "<em>Aller</em> ne reste pas seul en français : il lui faut un complément ou <em>y</em>. En russe, « да, иду » suffit.",
+        ru: "Во французском <em>aller</em> не стоит один: нужно дополнение или <em>y</em>. По-русски достаточно «да, иду»." },
+      { niv: 'A2 · pronom y', a: 'Je pense à Marie. → ', b: '', choix: ["J'y pense.", 'Je pense à elle.'], ok: 1,
+        fr: "<em>Y</em> ne remplace jamais une personne : on garde <em>à</em> + pronom tonique.",
+        ru: "<em>Y</em> никогда не заменяет человека: остаётся <em>à</em> + ударное местоимение." },
+      { niv: 'A1 · articles', a: "J'ai un chien. → Je n'ai pas ", b: ' chien.', choix: ['un', 'de', 'le'], ok: 1,
+        fr: "À la négation, <em>un, une, des</em> deviennent <em>de</em>. Comme le génitif russe : у меня нет соба<b>ки</b>.",
+        ru: "При отрицании <em>un, une, des</em> превращаются в <em>de</em>. Похоже на родительный падеж: у меня нет соба<b>ки</b>." },
+      { niv: 'B1 · subjonctif', a: 'Je ne pense pas que cet appareil ', b: ' cassé.', choix: ['est', 'soit'], ok: 1,
+        fr: "À la forme négative, <em>penser que</em> exprime un doute : subjonctif. À l'affirmative, indicatif : je pense qu'il <em>est</em> cassé.",
+        ru: "В отрицательной форме <em>penser que</em> выражает сомнение — нужен subjonctif. В утвердительной — indicatif: je pense qu'il <em>est</em> cassé." }
+    ];
+    var box = document.getElementById('essai'), out = document.getElementById('score-essai');
+    if (!box) return;
+    var done = 0, good = 0;
+    Q.forEach(function (q, i) {
+      var d = document.createElement('div'); d.className = 'q';
+      d.innerHTML = '<div class="niv">' + q.niv.toUpperCase() + '</div><p class="phrase">' + q.a +
+        '<span class="trou" aria-hidden="true">…</span>' + q.b + '</p><div class="choix" role="group" aria-label="Question ' +
+        (i + 1) + '"></div><p class="retour" aria-live="polite"></p>';
+      var c = d.querySelector('.choix'), r = d.querySelector('.retour'), t = d.querySelector('.trou');
+      q.choix.forEach(function (txt, j) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+        b.addEventListener('click', function () {
+          c.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.ok) x.classList.add('juste'); });
+          var juste = j === q.ok;
+          if (!juste) b.classList.add('faux');
+          t.textContent = q.choix[q.ok];
+          r.innerHTML = '<b>' + (juste ? '✓ ' : '✗ ') + '</b><span lang="fr">' + q.fr + '</span><span lang="ru">' + q.ru + '</span>';
+          done++; if (juste) good++;
+          if (done === Q.length) {
+            out.innerHTML = '<span lang="fr">' + good + ' sur ' + Q.length + '. Dans une vraie leçon, votre professeur verrait ce résultat.</span>' +
+              '<span lang="ru">' + good + ' из ' + Q.length + '. В настоящем уроке ваш преподаватель увидел бы этот результат.</span>';
+          }
+        });
+        c.appendChild(b);
+      });
+      box.appendChild(d);
+    });
   })();
 
   // Apparition au défilement
