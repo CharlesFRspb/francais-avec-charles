@@ -152,6 +152,26 @@ html.js .lang-switch{display:flex;}
 @media (max-width: 860px){.extrait-grid{grid-template-columns:1fr;}}
 @media (max-width: 720px){.extrait{padding:24px 20px;}}
 
+/* ---- Échanges avec l'IA ---- */
+.ia-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:48px;align-items:start;}
+.ia-col{display:grid;gap:28px;}
+.ech{background:var(--toile);border:1px solid var(--line);padding:24px 26px;}
+.ech-tag{font:600 12px 'Golos Text',sans-serif;color:var(--ink-faint);letter-spacing:.03em;display:flex;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.ech-tag span:first-child{color:var(--petrole-deep);}
+.bulle{font:400 15px/1.6 'Golos Text',sans-serif;padding:12px 15px;max-width:92%;margin-bottom:10px;}
+.bulle.el{background:var(--cobalt);color:#fff;margin-left:auto;}
+.bulle.ia{background:var(--toile-warm);color:var(--ink);border-left:3px solid var(--turquoise);}
+.bulle.ia p + p{margin-top:8px;}
+.bulle .ru{color:var(--ink-faint);font-style:italic;}
+.bulle.coupe::after{content:' […]';color:var(--ink-faint);}
+.mot{font-weight:400;font-size:32px;line-height:1.1;margin-bottom:4px;}
+.mot-meta{font:500 12px 'Golos Text',sans-serif;color:var(--ink-faint);margin-bottom:12px;}
+.ech p.def{font-size:18px;line-height:1.6;color:var(--ink-soft);}
+.ech p.ex{font-size:18px;font-style:italic;margin-top:8px;}
+.ia-note{font:400 13px/1.6 'Golos Text',sans-serif;color:var(--ink-faint);margin-top:22px;max-width:60em;}
+@media (max-width: 860px){.ia-grid{grid-template-columns:1fr;}}
+@media (max-width: 720px){.ech{padding:20px 16px;}.bulle{max-width:100%;}}
+
 /* ---- Pied de page ---- */
 footer{background:var(--ink);color:var(--toile);padding:60px 0 64px;}
 .footer-signature{font-style:italic;font-size:23px;line-height:1.7;}
@@ -297,10 +317,57 @@ html.js .reveal.in{opacity:1;transform:none;}
   </div>
 </section>
 
+<div class="filet" style="--c:var(--vert-acide)"></div>
+
+<!-- L'IA en appui : échanges réels -->
+<section class="section" id="ia">
+  <div class="container">
+    <span class="kicker reveal"><span lang="fr">L'IA en appui</span><span lang="ru">ИИ в помощь</span></span>
+    <h2 class="reveal" lang="fr">Une question à 23 h, une réponse tout de suite.</h2>
+    <h2 class="reveal" lang="ru">Вопрос в 23:00 — ответ сразу.</h2>
+    <p class="lead reveal" lang="fr">Entre deux cours, l'élève n'attend pas : il demande, il s'entraîne, il joue une scène. Voici ce que ça donne, avec un compte de test.</p>
+    <p class="lead reveal" lang="ru">Между занятиями ученику не нужно ждать: он спрашивает, тренируется, разыгрывает сцену. Вот как это выглядит на тестовом аккаунте.</p>
+
+    <div class="ia-grid">
+      <article class="ech reveal">
+        <div class="ech-tag"><span lang="fr">ASSISTANT DE LA LEÇON</span><span lang="ru">ПОМОЩНИК УРОКА</span><span>A2 · pronom y</span></div>
+        <div class="bulle el">Je ne comprends pas : « je pense à mon travail » → « j'y pense », mais « je pense à ma mère » → « je pense à elle » ? Почему?</div>
+        <div class="bulle ia coupe">
+          <p>Très bonne question ! On remplace un complément introduit par « à » selon ce qu'il désigne :</p>
+          <p>– une chose ou une idée (« mon travail ») → <b>y</b> : « J'y pense. »<br>– une personne (« ma mère ») → pronom tonique : « Je pense à elle. »</p>
+          <p class="ru">(Местоимение y заменяет неодушевлённые предметы или идеи с предлогом «à». Для людей используются ударные местоимения: à elle, à lui, à eux.)</p>
+          <p>Pour vous entraîner, transformez cette phrase : « Il pense à ses vacances. »</p>
+        </div>
+      </article>
+
+      <div class="ia-col">
+        <article class="ech reveal">
+          <div class="ech-tag"><span lang="fr">MISE EN SITUATION</span><span lang="ru">РОЛЕВАЯ ИГРА</span><span>A2 · au marché</span></div>
+          <div class="bulle ia">Bonjour ! Qu'est-ce qui vous ferait plaisir ce matin ?</div>
+          <div class="bulle el">Bonjour madame, je voudrais des pommes pour faire une tarte.</div>
+          <div class="bulle ia">Ah, une tarte aux pommes ! C'est délicieux. Les pommes sont très belles aujourd'hui. Vous voulez des pommes rouges ou des pommes vertes ?</div>
+          <div class="bulle el">Un kilo, s'il vous plaît. Et vous avez des poires aussi ?</div>
+          <div class="bulle ia">Oui, bien sûr ! Voilà un kilo de belles pommes. Et les poires, elles sont là, à côté. Elles sont très sucrées, goûtez-en une ! Vous en voulez combien ?</div>
+        </article>
+
+        <article class="ech reveal">
+          <div class="ech-tag"><span lang="fr">LE MOT DU JOUR</span><span lang="ru">СЛОВО ДНЯ</span><span>12.11.2026</span></div>
+          <p class="mot">avoir le cafard</p>
+          <p class="mot-meta">expression · B1 · хандрить, быть в унынии</p>
+          <p class="def">Être triste, abattu, sans raison précise.</p>
+          <p class="ex">« Depuis qu'il pleut tout le week-end, j'ai le cafard. »</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="ia-note reveal"><span lang="fr">Échanges réels, obtenus le 12 novembre 2026 avec un compte de test ; seule la réponse de l'assistant est raccourcie. Les leçons, elles, restent écrites à la main.</span><span lang="ru">Настоящие диалоги, полученные 12 ноября 2026 года на тестовом аккаунте; сокращён только ответ помощника. Сами уроки по-прежнему написаны вручную.</span></p>
+  </div>
+</section>
+
 <div class="filet" style="--c:var(--turquoise)"></div>
 
 <!-- Pour l'élève -->
-<section class="section" id="eleve">
+<section class="section warm" id="eleve">
   <div class="container">
     <span class="kicker reveal"><span lang="fr">Pour l'élève</span><span lang="ru">Для ученика</span></span>
     <h2 class="reveal" lang="fr">Vos leçons, vos erreurs, votre rythme.</h2>
@@ -338,7 +405,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <div class="filet" style="--c:var(--vert-acide)"></div>
 
 <!-- Pour le professeur -->
-<section class="section warm" id="professeur">
+<section class="section" id="professeur">
   <div class="container">
     <span class="kicker reveal"><span lang="fr">Pour le professeur</span><span lang="ru">Для преподавателя</span></span>
     <h2 class="reveal" lang="fr">Vous savez ce que vos élèves ont fait entre deux cours.</h2>
@@ -376,7 +443,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <div class="filet" style="--c:var(--orange)"></div>
 
 <!-- Le fil de la semaine -->
-<section class="section">
+<section class="section warm">
   <div class="container">
     <span class="kicker reveal"><span lang="fr">D'un cours à l'autre</span><span lang="ru">От занятия к занятию</span></span>
     <h2 class="reveal" lang="fr">Le cours suivant commence plus loin.</h2>
