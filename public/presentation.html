@@ -172,6 +172,60 @@ html.js .lang-switch{display:flex;}
 @media (max-width: 860px){.ia-grid{grid-template-columns:1fr;}}
 @media (max-width: 720px){.ech{padding:20px 16px;}.bulle{max-width:100%;}}
 
+/* ---- Maquettes des espaces (données fictives) ---- */
+.maquette{margin-top:56px;border:1px solid var(--line-strong);background:var(--toile);box-shadow:0 24px 48px -32px rgba(20,16,14,.4);font-family:'Golos Text',sans-serif;}
+.maq-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-faint);background:var(--toile-warm);}
+.maq-bar b{color:var(--ink);font-weight:600;}
+.maq-horizon{height:6px;background:linear-gradient(to bottom,var(--cobalt-vif) 0 26%,var(--turquoise) 26% 46%,var(--vert-acide) 46% 60%,var(--orange) 60% 100%);}
+.maq-body{padding:24px;display:grid;gap:16px;}
+.maq-legende{font:400 12px 'Golos Text',sans-serif;color:var(--ink-faint);margin-top:10px;}
+.tuile{border:1px solid var(--line);padding:16px 18px;background:#fffaf1;}
+.tuile h4{font:600 11px 'Golos Text',sans-serif;letter-spacing:.05em;color:var(--ink-faint);margin-bottom:8px;text-transform:uppercase;}
+.tuile .gros{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.05;color:var(--ink);}
+.tuile p{font-size:14px;line-height:1.55;color:var(--ink-soft);}
+.tuile .act{display:inline-block;margin-top:10px;font:600 13px 'Golos Text',sans-serif;color:var(--cobalt);background:none;border:none;padding:0;cursor:pointer;}
+.el-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;}
+.el-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.jours{display:flex;gap:5px;margin-top:10px;}
+.jours i{width:18px;height:18px;background:var(--toile-deep);display:block;}
+.jours i.f{background:var(--orange);}
+.barre{height:8px;background:var(--toile-deep);margin:10px 0 6px;position:relative;}
+.barre span{position:absolute;inset:0 auto 0 0;background:var(--cobalt);transition:width var(--dur-5) var(--ease-inout);}
+.devoir{border-left:3px solid var(--cobalt);}
+.reprise{border-left:3px solid var(--orange);}
+.exo-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.exo-mini button{font:500 14px 'Golos Text',sans-serif;border:1px solid var(--line-strong);background:var(--toile);padding:6px 12px;cursor:pointer;min-height:36px;}
+.exo-mini button.juste{background:var(--vert);border-color:var(--vert);color:#fff;}
+.exo-mini button.faux{text-decoration:line-through;color:var(--ink-faint);}
+.exo-ret{font-size:13px;color:var(--ink-soft);margin-top:8px;}
+.exo-ret:empty{display:none;}
+
+.prof-grid{display:grid;grid-template-columns:220px 1fr;min-height:360px;}
+.prof-liste{border-right:1px solid var(--line);padding:12px 0;background:var(--toile-warm);}
+.prof-liste button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:none;background:none;padding:12px 16px;cursor:pointer;font:500 14px 'Golos Text',sans-serif;color:var(--ink);border-left:3px solid transparent;}
+.prof-liste button small{font-size:11px;color:var(--ink-faint);font-weight:600;}
+.prof-liste button[aria-selected="true"]{background:var(--toile);border-left-color:var(--cobalt);font-weight:600;}
+.prof-fiche{padding:22px 24px;display:grid;gap:14px;align-content:start;}
+.fiche-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;}
+.fiche-tete .nom{font-family:'Cormorant Garamond',serif;font-size:30px;}
+.fiche-tete .meta{font-size:13px;color:var(--ink-faint);}
+.lignes{list-style:none;}
+.lignes li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line);}
+.lignes li b{font-weight:600;}
+.lignes .s-ok{color:var(--vert);} .lignes .s-moy{color:var(--orange-deep);} .lignes .s-ko{color:var(--rouge);}
+.retour-el{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--ink);}
+.suggerer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.suggerer button{font:600 13px 'Golos Text',sans-serif;background:var(--cobalt);color:#fff;border:none;padding:9px 14px;cursor:pointer;min-height:38px;}
+.suggerer button[disabled]{background:var(--vert);cursor:default;}
+@media (max-width: 860px){
+  .el-grid,.el-grid2{grid-template-columns:1fr;}
+  .prof-grid{grid-template-columns:1fr;}
+  .prof-liste{display:flex;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:0;}
+  .prof-liste button{flex:0 0 auto;width:auto;border-left:none;border-bottom:3px solid transparent;}
+  .prof-liste button[aria-selected="true"]{border-bottom-color:var(--cobalt);}
+}
+@media (max-width: 720px){.maq-body,.prof-fiche{padding:16px;}}
+
 /* ---- Pied de page ---- */
 footer{background:var(--ink);color:var(--toile);padding:60px 0 64px;}
 .footer-signature{font-style:italic;font-size:23px;line-height:1.7;}
@@ -399,6 +453,45 @@ html.js .reveal.in{opacity:1;transform:none;}
         </div>
       </div>
     </div>
+
+    <div class="maquette reveal" aria-label="Aperçu du tableau de bord élève, données fictives">
+      <div class="maq-horizon"></div>
+      <div class="maq-bar"><span><b>Anna</b> · B1</span><span><span lang="fr">Tableau de bord</span><span lang="ru">Личный кабинет</span></span></div>
+      <div class="maq-body">
+        <div class="el-grid">
+          <div class="tuile reprise">
+            <h4><span lang="fr">Reprendre</span><span lang="ru">Продолжить</span></h4>
+            <p class="gros">Le subjonctif</p>
+            <p><span lang="fr">Arrêtée à l'exercice 3 sur 5, il y a deux jours.</span><span lang="ru">Остановились на упражнении 3 из 5, два дня назад.</span></p>
+            <button type="button" class="act" data-maq="reprise"><span lang="fr">Reprendre là où j'en étais →</span><span lang="ru">Продолжить с того же места →</span></button>
+          </div>
+          <div class="tuile">
+            <h4><span lang="fr">Série</span><span lang="ru">Серия</span></h4>
+            <p class="gros">6 <span style="font-size:20px"><span lang="fr">jours</span><span lang="ru">дней</span></span></p>
+            <div class="jours" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+          </div>
+          <div class="tuile">
+            <h4><span lang="fr">Niveau B1</span><span lang="ru">Уровень B1</span></h4>
+            <p class="gros" id="maq-pct">0 %</p>
+            <div class="barre"><span id="maq-barre" style="width:0"></span></div>
+            <p><span lang="fr">5 leçons sur 8 terminées</span><span lang="ru">5 уроков из 8 пройдено</span></p>
+          </div>
+        </div>
+        <div class="el-grid2">
+          <div class="tuile devoir">
+            <h4><span lang="fr">Devoir de votre professeur</span><span lang="ru">Задание от преподавателя</span></h4>
+            <p><span lang="fr">Refaire la leçon sur le plus-que-parfait et écrire cinq phrases sur votre dernier voyage. Pour jeudi.</span><span lang="ru">Повторить урок о plus-que-parfait и написать пять фраз о вашей последней поездке. К четвергу.</span></p>
+          </div>
+          <div class="tuile">
+            <h4><span lang="fr">Exercice du jour</span><span lang="ru">Упражнение дня</span></h4>
+            <p>Il faut que tu ___ à l'heure.</p>
+            <div class="exo-mini" id="maq-exo"><button type="button">es</button><button type="button" data-ok>sois</button><button type="button">seras</button></div>
+            <p class="exo-ret" id="maq-exo-ret" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="maq-legende"><span lang="fr">Aperçu avec des données fictives. Vous pouvez cliquer.</span><span lang="ru">Пример с вымышленными данными. Можно нажимать.</span></p>
   </div>
 </section>
 
@@ -437,6 +530,20 @@ html.js .reveal.in{opacity:1;transform:none;}
         </div>
       </div>
     </div>
+
+    <div class="maquette reveal" aria-label="Aperçu du panel professeur, données fictives">
+      <div class="maq-horizon"></div>
+      <div class="maq-bar"><span><b><span lang="fr">Panel professeur</span><span lang="ru">Панель преподавателя</span></b></span><span><span lang="fr">3 élèves</span><span lang="ru">3 ученика</span></span></div>
+      <div class="prof-grid">
+        <div class="prof-liste" role="tablist" aria-label="Élèves">
+          <button type="button" role="tab" data-el="0" aria-selected="true">Anna <small>B1</small></button>
+          <button type="button" role="tab" data-el="1" aria-selected="false">Dmitri <small>A2</small></button>
+          <button type="button" role="tab" data-el="2" aria-selected="false">Olga <small>C1</small></button>
+        </div>
+        <div class="prof-fiche" id="maq-fiche" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="maq-legende"><span lang="fr">Aperçu avec des données fictives. Choisissez un élève.</span><span lang="ru">Пример с вымышленными данными. Выберите ученика.</span></p>
   </div>
 </section>
 
@@ -538,6 +645,74 @@ html.js .reveal.in{opacity:1;transform:none;}
       });
       box.appendChild(d);
     });
+  })();
+
+  // Maquettes : tableau de bord élève et panel professeur (données fictives)
+  (function () {
+    var bar = document.getElementById('maq-barre'), pct = document.getElementById('maq-pct');
+    if (bar) {
+      var target = 62, go = function () {
+        bar.style.width = target + '%';
+        var t0 = null, step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1000); pct.textContent = Math.round(target * k) + ' %'; if (k < 1) requestAnimationFrame(step); };
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) pct.textContent = target + ' %'; else requestAnimationFrame(step);
+      };
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { go(); io.disconnect(); } });
+        io.observe(bar);
+      } else go();
+    }
+    var exo = document.getElementById('maq-exo'), ret = document.getElementById('maq-exo-ret');
+    if (exo) exo.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        exo.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.hasAttribute('data-ok')) x.classList.add('juste'); });
+        if (!b.hasAttribute('data-ok')) b.classList.add('faux');
+        ret.innerHTML = '<span lang="fr">« Il faut que » + subjonctif : que tu <b>sois</b>.</span><span lang="ru">После «il faut que» — subjonctif: que tu <b>sois</b>.</span>';
+      });
+    });
+    var rep = document.querySelector('[data-maq="reprise"]');
+    if (rep) rep.addEventListener('click', function () {
+      rep.innerHTML = '<span lang="fr">✓ Dans le vrai site, la leçon s\'ouvre à l\'exercice 3.</span><span lang="ru">✓ На настоящем сайте урок открывается на упражнении 3.</span>';
+    });
+
+    var E = [
+      { nom: 'Anna', niv: 'B1', serie: 6,
+        lecons: [['Le subjonctif', '3/5 exercices', 'moy', 'en cours', 'в процессе'], ['Le plus-que-parfait', '92 %', 'ok'], ['La concordance des temps', '58 %', 'ko']],
+        retour_fr: '« Je mélange toujours le plus-que-parfait et le passé composé dans les récits. »',
+        sugg: 'La concordance des temps' },
+      { nom: 'Dmitri', niv: 'A2', serie: 2,
+        lecons: [['Le pronom y', '64 %', 'moy'], ['Les pronoms toniques', '88 %', 'ok'], ['Le futur simple', '95 %', 'ok']],
+        retour_fr: '« Y et en, je ne sais jamais lequel choisir. »',
+        sugg: 'Le pronom y' },
+      { nom: 'Olga', niv: 'C1', serie: 14,
+        lecons: [["L'inversion stylistique", '90 %', 'ok'], ['Le passé simple et l\'imparfait narratif', '84 %', 'ok'], ['Le subjonctif imparfait', '71 %', 'moy']],
+        retour_fr: '« Très utile, j\'aimerais plus d\'exemples tirés de la littérature. »',
+        sugg: 'Le subjonctif imparfait' }
+    ];
+    var fiche = document.getElementById('maq-fiche'), tabs = document.querySelectorAll('.prof-liste [role="tab"]');
+    if (!fiche) return;
+    function show(i) {
+      var e = E[i];
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(+t.dataset.el === i)); });
+      var rows = e.lecons.map(function (l) { return '<li><span>' + l[0] + '</span><b class="s-' + l[2] + '">' + l[1] + '</b></li>'; }).join('');
+      fiche.innerHTML =
+        '<div class="fiche-tete"><span class="nom">' + e.nom + '</span><span class="meta">' + e.niv + ' · <span lang="fr">série de ' + e.serie + ' jours</span><span lang="ru">серия ' + e.serie + ' дн.</span></span></div>' +
+        '<div class="tuile"><h4><span lang="fr">Cette semaine</span><span lang="ru">На этой неделе</span></h4><ul class="lignes">' + rows + '</ul></div>' +
+        '<div class="tuile"><h4><span lang="fr">Retour en fin de leçon</span><span lang="ru">Отзыв в конце урока</span></h4><p class="retour-el">' + e.retour_fr + '</p></div>' +
+        '<div class="suggerer"><button type="button" id="maq-sugg"><span lang="fr">Suggérer « ' + e.sugg + ' »</span><span lang="ru">Предложить «' + e.sugg + '»</span></button></div>';
+      document.getElementById('maq-sugg').addEventListener('click', function () {
+        this.disabled = true;
+        this.innerHTML = '<span lang="fr">✓ Suggérée : ' + e.nom + ' la verra sur son tableau de bord</span><span lang="ru">✓ Предложено: ученик увидит это в своём кабинете</span>';
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(+t.dataset.el); });
+      t.addEventListener('keydown', function (ev) {
+        var i = +t.dataset.el, n = tabs.length;
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); tabs[(i + 1) % n].focus(); show((i + 1) % n); }
+        if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); tabs[(i + n - 1) % n].focus(); show((i + n - 1) % n); }
+      });
+    });
+    show(0);
   })();
 
   // Apparition au défilement
