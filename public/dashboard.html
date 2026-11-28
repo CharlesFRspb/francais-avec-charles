@@ -313,6 +313,12 @@
   .streak-card-flame { font-size: 36px; line-height: 1; margin-bottom: 10px; }
   .streak-card-count { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 52px; line-height: 1; color: var(--ochre-deep); }
   .streak-card-unit { font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ochre-deep); margin-top: 4px; margin-bottom: 16px; }
+  .streak-week { display: flex; gap: 6px; margin: -4px 0 12px; }
+  .streak-day { display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: 'Golos Text', sans-serif; font-size: 9px; font-weight: 600; color: var(--ink-faint); }
+  .streak-day i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-strong, #c9bfb4); display: block; }
+  .streak-day.on i { background: var(--ochre); border-color: var(--ochre); }
+  .streak-day.today { color: var(--ochre-deep); }
+  .streak-meta { font-family: 'Golos Text', sans-serif; font-size: 11px; line-height: 1.5; color: var(--ink-faint); margin-bottom: 12px; }
   .streak-card-msg { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; line-height: 1.5; color: var(--ink-faint); margin-bottom: 20px; }
   .streak-card-cta { font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--paper); background: var(--ochre); padding: 9px 18px; transition: background .2s; }
   .streak-card:hover .streak-card-cta { background: var(--ochre-deep); }
@@ -750,6 +756,8 @@
               <div class="streak-card-flame" id="streak-card-flame">🔥</div>
               <div class="streak-card-count" id="streak-count">0</div>
               <div class="streak-card-unit">jour<span id="streak-plural"></span> de série</div>
+              <div class="streak-week" id="streak-week" aria-label="Les sept derniers jours · Последние семь дней"></div>
+              <div class="streak-meta" id="streak-meta"></div>
               <div class="streak-card-msg" id="streak-card-msg">Trois minutes aujourd'hui et la série tient.</div>
               <div class="streak-card-cta" id="streak-card-cta">L'exercice du jour</div>
             </div>
@@ -867,6 +875,7 @@
   import { app, auth, db } from './js/firebase.js';
   import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
   import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+  import { recordActivity, liveCount, TOOL_LABELS } from './js/streak.js';
   import { LEVEL_ORDER, LEVELS_META, CATEGORIES, CATEGORY_ORDER, getProgressId, loadLessons, pickReprise, localDay } from './js/lessons-meta.js?v=20261110';
 
 
@@ -1087,24 +1096,26 @@
     const today     = localDay();
     const yesterday = localDay(-1);
     const streak    = profile.daily_streak || { count: 0, last_date: null };
-    let displayCount = streak.count || 0;
-    _streakDone = streak.last_date === today;
-    if (streak.last_date && streak.last_date !== today && streak.last_date !== yesterday) displayCount = 0;
+    const displayCount = liveCount(streak);
+    const dayDone   = streak.last_date === today;
+    // l'exercice du jour n'est plus la seule source de la série
+    _streakDone = !!(streak.log && streak.log[today] && streak.log[today].daily) || (dayDone && !streak.log);
+    renderStreakExtras(streak);
     const card = document.getElementById('streak-card');
     // l'orange ne célèbre que si la série existe vraiment
     card.classList.toggle('streak-live', displayCount > 0);
     document.getElementById('streak-count').textContent  = displayCount;
     document.getElementById('streak-plural').textContent = displayCount > 1 ? 's' : '';
     card.classList.add('visible');
-    if (_streakDone) {
+    if (dayDone) {
       card.classList.add('streak-done');
       document.getElementById('streak-card-flame').textContent = '✓';
       document.getElementById('streak-card-msg').textContent   = displayCount > 1
         ? displayCount + ' jours d\'affilée. Continuez comme ça.'
         : 'C\'est fait pour aujourd\'hui. À demain.';
-      document.getElementById('streak-card-cta').textContent   = 'Revoir l\'exercice';
+      document.getElementById('streak-card-cta').textContent   = _streakDone ? 'Revoir l\'exercice' : 'L\'exercice du jour';
     } else if (displayCount === 0) {
-      document.getElementById('streak-card-msg').textContent = 'Trois minutes, et la série commence.';
+      document.getElementById('streak-card-msg').textContent = 'Une activité par jour : exercice, traduction, roleplay ou leçon.';
       document.getElementById('streak-card-cta').textContent = 'Commencer';
     }
     try {
@@ -1244,18 +1255,39 @@
   };
 
   async function _incrementStreak(uid) {
-    const today     = localDay();
-    const yesterday = localDay(-1);
     if (_streakDone) return;
-    const cur = _profile?.daily_streak || { count: 0, last_date: null };
-    const newCount  = cur.last_date === yesterday ? (cur.count || 0) + 1 : 1;
-    const newStreak = { count: newCount, last_date: today };
-    try {
-      await updateDoc(doc(db, 'profiles', uid), { daily_streak: newStreak });
-      _streakDone = true;
-      if (_profile) _profile.daily_streak = newStreak;
-      document.getElementById('streak-count').textContent = newCount;
-    } catch(e) {}
+    const next = await recordActivity('daily');
+    if (!next) return;
+    _streakDone = true;
+    if (_profile) _profile.daily_streak = next;
+    document.getElementById('streak-count').textContent = next.count;
+    document.getElementById('streak-plural').textContent = next.count > 1 ? 's' : '';
+    renderStreakExtras(next);
+  }
+
+  function renderStreakExtras(streak) {
+    const log = (streak && streak.log) || {};
+    const days = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    let week = '';
+    for (let i = 6; i >= 0; i--) {
+      const key = localDay(-i);
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const on = !!log[key] || (key === streak?.last_date);
+      week += `<span class="streak-day${on ? ' on' : ''}${i === 0 ? ' today' : ''}"><i></i>${days[d.getDay()]}</span>`;
+    }
+    const wk = document.getElementById('streak-week');
+    if (wk) wk.innerHTML = week;
+    const totals = {};
+    for (let i = 0; i < 7; i++) {
+      const e = log[localDay(-i)] || {};
+      for (const t of Object.keys(e)) totals[t] = (totals[t] || 0) + e[t];
+    }
+    const parts = Object.keys(totals).sort((x, y) => totals[y] - totals[x])
+      .map(t => `${esc((TOOL_LABELS[t] || { fr: t }).fr)} ×${totals[t]}`);
+    const best = streak?.best || 0;
+    const meta = document.getElementById('streak-meta');
+    if (meta) meta.innerHTML = (best > 1 ? `Record : ${best} jours · Рекорд: ${best}<br>` : '')
+      + (parts.length ? `7 jours : ${parts.join(', ')}` : '');
   }
   // ——— END STREAK ———
 

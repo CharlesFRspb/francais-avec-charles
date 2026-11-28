@@ -227,6 +227,8 @@ function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
   import { app, auth, db } from './js/firebase.js';
+import { recordActivity, mountStreakBadge } from './js/streak.js';
+mountStreakBadge();
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
 
@@ -359,6 +361,7 @@ function esc(v) {
       document.getElementById('result-verb').textContent = verb.toLowerCase();
       document.getElementById('result-tense').textContent = tense;
       renderResult(data.reply, tense);
+      recordActivity('conjug');
 
     } catch {
       document.getElementById('loading-state').style.display = 'none';
