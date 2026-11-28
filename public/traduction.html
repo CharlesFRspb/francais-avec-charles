@@ -55,6 +55,10 @@ h1 em{color:var(--ochre-deep);font-style:italic;}
 .trad-params{background:var(--paper-warm);border:1px solid var(--line);padding:28px 28px 24px;margin-bottom:40px;}
 .param-row{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:24px;}
 .param-group{display:flex;flex-direction:column;gap:8px;}
+.param-group--theme{flex:1 1 100%;}
+.theme-select{font-family:'Golos Text',sans-serif;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong,#c9bfb4);padding:9px 12px;max-width:100%;width:100%;}
+.theme-select:focus{outline:2px solid var(--ochre);outline-offset:1px;}
+.theme-hint{font-family:'Golos Text',sans-serif;font-size:12px;color:var(--ink-faint);}
 .param-label{font-family:'Golos Text',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing: .06em;color:var(--ochre-deep);}
 .param-ru{font-weight:400;color:var(--ink-faint);letter-spacing:.1em;}
 .toggle-group{display:flex;flex-wrap:wrap;gap:4px;}
@@ -189,6 +193,14 @@ footer{background:var(--ink);padding:24px;text-align:center;position:relative;z-
           </div>
         </div>
 
+        <div class="param-group param-group--theme">
+          <label class="param-label" for="theme-select">Thème · <span class="param-ru">Тема</span></label>
+          <select class="theme-select" id="theme-select">
+            <option value="">Libre : un sujet au hasard · Свободная тема</option>
+          </select>
+          <div class="theme-hint" id="theme-hint" hidden></div>
+        </div>
+
         <div class="param-group">
           <div class="param-label">Niveau · <span class="param-ru">Уровень</span></div>
           <div class="toggle-group">
@@ -252,10 +264,14 @@ import { app, auth, db } from './js/firebase.js';
 import { recordActivity, mountStreakBadge } from './js/streak.js';
 mountStreakBadge();
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { doc, getDoc, getDocs, collection } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import { LEVEL_ORDER, LEVELS_META, loadLessons } from './js/lessons-meta.js?v=20261110';
 
 const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
 
-const params = { sens: 'fr-ru', niveau: 'A2', longueur: 'moyen' };
+const params = { sens: 'fr-ru', niveau: 'A2', longueur: 'moyen', lesson: null };
+// Leçons proposées comme thème : file_path → { title, level }
+const themeLessons = new Map();
 let currentText = '';
 // Réglages figés au moment où le texte a été généré : la correction doit
 // porter sur CE texte, même si l'élève touche aux boutons entre-temps.
@@ -332,7 +348,72 @@ onAuthStateChanged(auth, async user => {
   if (!user) { window.location.href = 'login'; return; }
   authToken = await user.getIdToken();
   document.getElementById('loading-screen').classList.add('hidden');
+  loadThemes(user.uid);
 });
+
+// ——— Thème : leçon recommandée par le professeur, ou n'importe quelle leçon ———
+async function loadThemes(uid) {
+  const sel = document.getElementById('theme-select');
+  let lessons = [], suggested = [], level = null;
+  try {
+    const [ls, prof] = await Promise.all([
+      loadLessons(getDocs, collection, db),
+      getDoc(doc(db, 'profiles', uid)).catch(() => null)
+    ]);
+    lessons = ls;
+    if (prof && prof.exists()) {
+      suggested = prof.data().suggested_lessons || [];
+      level = prof.data().level || null;
+    }
+  } catch (e) { console.warn('Thèmes indisponibles :', e); return; }
+
+  const keyOf = l => l.file_path || l.id;
+  const opt = (l, prefix = '') => {
+    const o = document.createElement('option');
+    o.value = keyOf(l);
+    o.textContent = prefix + (l.title_fr || l.title) + (l.level ? ` (${l.level})` : '');
+    return o;
+  };
+  lessons.forEach(l => themeLessons.set(keyOf(l), { title: l.title_fr || l.title, level: l.level }));
+
+  const rec = suggested.map(sg => lessons.find(l => keyOf(l) === sg.file_path || (l.title_fr || l.title) === sg.title)
+    || (sg.file_path ? { file_path: sg.file_path, title: sg.title, level: null } : null)).filter(Boolean);
+  if (rec.length) {
+    const g = document.createElement('optgroup');
+    g.label = '★ Recommandées par votre professeur · Рекомендовано преподавателем';
+    rec.forEach(l => { themeLessons.set(keyOf(l), themeLessons.get(keyOf(l)) || { title: l.title, level: l.level }); g.appendChild(opt(l, '★ ')); });
+    sel.appendChild(g);
+  }
+  for (const lv of LEVEL_ORDER) {
+    const list = lessons.filter(l => l.level === lv);
+    if (!list.length) continue;
+    const g = document.createElement('optgroup');
+    g.label = `${lv} · ${LEVELS_META[lv]?.name || ''}`;
+    list.forEach(l => g.appendChild(opt(l)));
+    sel.appendChild(g);
+  }
+  // Niveau de départ : celui de l'élève
+  if (level && LEVEL_ORDER.includes(level)) setNiveau(level);
+  let saved = null;
+  try { saved = localStorage.getItem('trad_theme'); } catch (e) {}
+  if (saved && themeLessons.has(saved)) { sel.value = saved; applyTheme(saved, false); }
+}
+
+function setNiveau(lv) {
+  params.niveau = lv;
+  document.querySelectorAll('[data-param="niveau"]').forEach(b => b.classList.toggle('active', b.dataset.val === lv));
+}
+
+function applyTheme(key, moveLevel = true) {
+  const hint = document.getElementById('theme-hint');
+  const l = key ? themeLessons.get(key) : null;
+  params.lesson = l || null;
+  if (l && l.level && moveLevel) setNiveau(l.level);
+  hint.hidden = !l;
+  hint.textContent = l ? `Le texte fera travailler ce point, et la correction le vérifiera en priorité. · Текст будет на эту тему, и проверка обратит на неё особое внимание.` : '';
+  try { key ? localStorage.setItem('trad_theme', key) : localStorage.removeItem('trad_theme'); } catch (e) {}
+}
+document.getElementById('theme-select').addEventListener('change', e => applyTheme(e.target.value));
 
 // Toggle buttons
 document.querySelectorAll('.toggle-btn').forEach(btn => {
@@ -373,13 +454,13 @@ async function callMistral(messages) {
 // ÉTAPE 1 : Générer
 document.getElementById('btn-generate').addEventListener('click', async () => {
   clearError(document.getElementById('btn-generate'));
-  const { sens, niveau, longueur } = params;
+  const { sens, niveau, longueur, lesson } = params;
   const longueurDesc = { court: '1 à 2 phrases', moyen: '5 à 7 phrases', long: 'environ 10 phrases' }[longueur];
   const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
   const tgtLang = sens === 'fr-ru' ? 'russe' : 'français';
 
   const theme = pickTheme(niveau);
-  const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le thème imposé est : "${theme}". Tu ne peux pas changer de thème. Le texte doit être naturel et strictement adapté au niveau ${niveau}. Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
+  const prompt = `Tu es un professeur de français pour russophones. Génère un texte en ${srcLang} de niveau ${niveau} (${longueurDesc}) que l'étudiant devra traduire en ${tgtLang}. Le thème imposé est : "${theme}". Tu ne peux pas changer de thème. Le texte doit être naturel et strictement adapté au niveau ${niveau}.${lesson ? ` Le texte doit surtout faire pratiquer le point de la leçon « ${lesson.title} » : emploie ce point plusieurs fois, naturellement, dans des contextes variés ; le thème imposé n'est que le décor.` : ''} Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"text":"..."}`;
 
   setLoading('Je prépare le texte… · Готовлю текст…');
   document.getElementById('btn-generate').disabled = true;
@@ -389,7 +470,7 @@ document.getElementById('btn-generate').addEventListener('click', async () => {
     const json  = extractJSON(reply);
     if (!json || !json.text) throw new Error('Réponse invalide');
     currentText = json.text;
-    currentParams = { sens, niveau };
+    currentParams = { sens, niveau, lesson };
 
     document.getElementById('source-label').textContent = sens === 'fr-ru'
       ? 'Texte à traduire en russe · Текст для перевода на русский'
@@ -427,7 +508,7 @@ document.getElementById('btn-correct').addEventListener('click', async () => {
   const traduction = document.getElementById('trad-input').value.trim();
   if (!traduction) { document.getElementById('trad-input').focus(); return; }
 
-  const { sens, niveau } = currentParams || params;
+  const { sens, niveau, lesson } = currentParams || params;
   const srcLang = sens === 'fr-ru' ? 'français' : 'russe';
   const tgtLang = sens === 'fr-ru' ? 'russe' : 'français';
 
@@ -444,7 +525,9 @@ Une traduction grammaticalement parfaite mais hors-sujet doit avoir un SENS proc
 
 TOLÉRANCE ORTHOGRAPHIQUE — règle impérative : les accents absents ou erronés et les apostrophes absentes ou mal formées ne sont JAMAIS des erreurs. « j ai mange » vaut « j'ai mangé », « a cote » vaut « à côté ». N'en tiens aucun compte dans les scores et ne les fais jamais figurer dans errors ; tu peux au plus les mentionner en une demi-phrase dans l'appréciation. En revanche une faute qui change le mot ou la forme grammaticale (parler / parlé / parlais) reste une vraie erreur.
 
-Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, errors doit être [].`;
+${lesson ? `POINT TRAVAILLÉ : ce texte entraîne la leçon « ${lesson.title} ». Vérifie ce point en priorité : chaque faute qui le concerne doit figurer dans errors, et l'appréciation dit en une phrase s'il est maîtrisé.
+
+` : ''}Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-100,"score_forme":0-100,"appreciation":"commentaire général en français puis en russe (séparés par · )","errors":[{"fragment_original":"...","traduction_eleve":"...","correction":"...","explication":"explication en français · объяснение на русском"}],"reference":"traduction de référence complète"}. Si la traduction est parfaite, errors doit être [].`;
 
   setLoading('Je corrige… · Проверяю…');
   document.getElementById('btn-correct').disabled = true;
