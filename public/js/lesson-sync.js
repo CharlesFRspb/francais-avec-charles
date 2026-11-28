@@ -20,6 +20,8 @@
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 import { doc, getDoc, setDoc, deleteField } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import { nextReviewAt } from './lessons-meta.js';
+import { recordActivity, mountStreakBadge } from './streak.js';
+mountStreakBadge();
 
 /* Assez court pour ne rien perdre d'utile, assez long pour qu'une leçon
    de vingt minutes tienne dans quelques dizaines d'écritures. */
@@ -173,6 +175,7 @@ export function initLessonSync({ auth, db, progressId, total = null }) {
     if (!user) return;
     completed = true;
     clearTimeout(timer);
+    recordActivity('lecon');
     const snap = await getDoc(ref(user.uid)).catch(() => null);
     const reviews = snap && snap.exists() ? (snap.data().reviews ?? 0) : 0;
     try {

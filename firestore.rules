@@ -33,6 +33,14 @@ service cloud.firestore {
     // Création et suppression : uniquement via les Cloud Functions (Admin SDK,
     // qui ignore ces règles) ou par l'admin. Personne ne peut se créer un
     // profil ni toucher à son propre rôle.
+    // La flamme (js/streak.js) n'avance que d'un jour à la fois, et le record ne dépasse jamais la série.
+    function streakStepOk() {
+      let before = resource.data.get('daily_streak', {});
+      let after  = request.resource.data.get('daily_streak', {});
+      return after.get('count', 0) is int &&
+        after.get('count', 0) <= before.get('count', 0) + 1 &&
+        (after.get('best', 0) <= after.get('count', 0) || after.get('best', 0) <= before.get('best', 0));
+    }
     match /profiles/{uid} {
       allow read: if isOwner(uid) || isAdmin() ||
         (isTeacher() && resource.data.get('teacher_uid', null) == request.auth.uid);
@@ -40,7 +48,8 @@ service cloud.firestore {
       allow update: if isAdmin()
         || (isOwner(uid) &&
             request.resource.data.diff(resource.data).affectedKeys()
-              .hasOnly(['lastLoginAt', 'wotd', 'suggested_lesson', 'suggested_lessons', 'daily_streak', 'daily_exercise']))
+              .hasOnly(['lastLoginAt', 'wotd', 'suggested_lesson', 'suggested_lessons', 'daily_streak', 'daily_exercise']) &&
+            streakStepOk())
         || (isTeacher() &&
             resource.data.get('role', null) == 'student' &&
             resource.data.get('teacher_uid', null) == request.auth.uid &&

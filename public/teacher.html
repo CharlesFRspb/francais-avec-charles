@@ -402,6 +402,15 @@ async function loadStudents() {
     document.getElementById('students-count').textContent =
       `${students.length} étudiant${students.length !== 1 ? 's' : ''} inscrit${students.length !== 1 ? 's' : ''}`;
 
+    // Série commune (js/streak.js) : vivante si la dernière activité date d'hier ou d'aujourd'hui.
+    function streakLine(st) {
+      if (!st || !st.last_date) return '';
+      const day = o => { const d = new Date(); d.setDate(d.getDate() + o); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+      const live = (st.last_date === day(0) || st.last_date === day(-1)) ? (st.count || 0) : 0;
+      const last = new Date(st.last_date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+      const best = st.best > 1 ? ` · record ${st.best}` : '';
+      return `<div style="font-family:'Golos Text',sans-serif;font-size:11px;color:${live ? 'var(--ochre-deep)' : 'var(--ink-faint)'};margin-top:3px;letter-spacing:.04em">${live ? `🔥 ${live} j` : 'Série en pause'} · actif le ${esc(last)}${best}</div>`;
+    }
     if (students.length === 0) {
       list.innerHTML = '<div class="empty">Aucun étudiant. Créez-en un dans l\'onglet "Créer un étudiant".</div>';
       return;
@@ -432,7 +441,7 @@ async function loadStudents() {
           <div>
             <div class="student-name">${esc(s.display_name)}</div>
             <div class="student-email">${esc(s.email)}</div>
-            ${(s.daily_streak?.count > 0) ? `<div style="font-family:'Golos Text',sans-serif;font-size:11px;color:var(--ochre-deep);margin-top:3px;letter-spacing:.04em">🔥 ${s.daily_streak.count} jr</div>` : ''}
+            ${streakLine(s.daily_streak)}
           </div>
           <span class="level-badge">${esc(s.level)}</span>
           <div class="progress-info"><strong>${s.completed}</strong> leçon${s.completed !== 1 ? 's' : ''}<br>${s.avgScore !== null ? s.avgScore + '% moy.' : '—'}</div>

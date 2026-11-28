@@ -249,6 +249,8 @@ function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 import { app, auth, db } from './js/firebase.js';
+import { recordActivity, mountStreakBadge } from './js/streak.js';
+mountStreakBadge();
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
 const MISTRAL_URL = 'https://europe-west1-francais-avec-charles.cloudfunctions.net/mistralChat';
@@ -490,6 +492,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans markdown : {"score_sens":0-1
 
     hideLoading();
     document.getElementById('step-correction').style.display = 'block';
+    recordActivity('trad');
   } catch(e) {
     hideLoading();
     document.getElementById('step-translate').style.display = 'block';

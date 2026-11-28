@@ -284,6 +284,8 @@ function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
   import { app, auth, db } from './js/firebase.js';
+import { recordActivity, mountStreakBadge } from './js/streak.js';
+mountStreakBadge();
   import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
   import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
@@ -812,6 +814,7 @@ JSON attendu (exactement 5 phrases) :
     document.getElementById('score-msg').textContent =
       pool[Math.floor(Math.random() * pool.length)];
     document.getElementById('score-area').style.display = 'block';
+    recordActivity('express');
     document.getElementById('score-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
