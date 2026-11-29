@@ -615,8 +615,9 @@
 /* Carte de serie : aplat plein. Tous les enfants ont leur propre couleur,
    il faut donc tous les reprendre, sinon ils restent ocre sur orange. */
 .streak-card.streak-live,.streak-card.streak-done{border-color:transparent!important;}
-.streak-card.streak-live{background:#eb8509!important;}
-.streak-card.streak-done{background:#b4d806!important;}
+/* Lavis : la couleur se pose autour de la flamme et se fond dans le papier, comme la peinture de l'arbre. */
+.streak-card.streak-live{background:radial-gradient(ellipse 90% 70% at 50% 22%,rgba(235,133,9,.32),rgba(235,133,9,.10) 55%,rgba(235,133,9,0) 85%),var(--paper)!important;}
+.streak-card.streak-done{background:radial-gradient(ellipse 90% 70% at 50% 22%,rgba(180,216,6,.38),rgba(180,216,6,.12) 55%,rgba(180,216,6,0) 85%),var(--paper)!important;}
 .streak-card.streak-live .streak-card-count,.streak-card.streak-done .streak-card-count,
 .streak-card.streak-live .streak-card-unit,.streak-card.streak-done .streak-card-unit,
 .streak-card.streak-live .streak-card-msg,.streak-card.streak-done .streak-card-msg{color:var(--ink)!important;}
