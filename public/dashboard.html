@@ -616,8 +616,20 @@
    il faut donc tous les reprendre, sinon ils restent ocre sur orange. */
 .streak-card.streak-live,.streak-card.streak-done{border-color:transparent!important;}
 /* Lavis : la couleur se pose autour de la flamme et se fond dans le papier, comme la peinture de l'arbre. */
-.streak-card.streak-live{background:radial-gradient(ellipse 90% 70% at 50% 22%,rgba(235,133,9,.32),rgba(235,133,9,.10) 55%,rgba(235,133,9,0) 85%),var(--paper)!important;}
-.streak-card.streak-done{background:radial-gradient(ellipse 90% 70% at 50% 22%,rgba(180,216,6,.38),rgba(180,216,6,.12) 55%,rgba(180,216,6,0) 85%),var(--paper)!important;}
+.streak-card.streak-live{background:radial-gradient(ellipse 75% 60% at 50% 32%,rgba(235,133,9,.30),rgba(235,133,9,.10) 50%,rgba(235,133,9,0) 72%),var(--paper)!important;}
+.streak-card.streak-done{background:radial-gradient(ellipse 75% 60% at 50% 32%,rgba(180,216,6,.36),rgba(180,216,6,.12) 50%,rgba(180,216,6,0) 72%),var(--paper)!important;}
+/* Proportions : la carte ne dépasse pas le bloc de titre, l'arbre est centré sur la hauteur du hero. */
+@media (min-width: 901px){
+  .streak-card{padding:20px 22px 18px!important}
+  .streak-card-flame{margin-bottom:6px!important}
+  .streak-card-flame .bud{width:28px!important;height:32px!important}
+  .streak-card-count{font-size:44px!important}
+  .streak-card-unit{margin-bottom:12px!important}
+  .streak-meta{margin-bottom:4px!important}
+  .streak-card-msg{margin-bottom:14px!important}
+  .hero-arbre{top:50%!important;transform:translateY(-55%)}
+}
+.streak-card-flame .bud{width:24px;height:28px;display:block;color:var(--ink)}
 .streak-card.streak-live .streak-card-count,.streak-card.streak-done .streak-card-count,
 .streak-card.streak-live .streak-card-unit,.streak-card.streak-done .streak-card-unit,
 .streak-card.streak-live .streak-card-msg,.streak-card.streak-done .streak-card-msg{color:var(--ink)!important;}
@@ -756,7 +768,7 @@
           </div>
           <div class="hero-right reveal">
             <div class="streak-card" id="streak-card" role="button" tabindex="0" aria-controls="streak-panel" aria-expanded="false" onclick="toggleStreakPanel()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStreakPanel();}">
-              <div class="streak-card-flame" id="streak-card-flame">🔥</div>
+              <div class="streak-card-flame" id="streak-card-flame"></div>
               <div class="streak-card-count" id="streak-count">0</div>
               <div class="streak-card-unit">jour<span id="streak-plural"></span> de série</div>
               <div class="streak-week" id="streak-week" aria-label="Les sept derniers jours · Последние семь дней"></div>
@@ -878,7 +890,8 @@
   import { app, auth, db } from './js/firebase.js';
   import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
   import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
-  import { recordActivity, liveCount, TOOL_LABELS } from './js/streak.js';
+  import { recordActivity, liveCount, TOOL_LABELS, BUD_SVG } from './js/streak.js';
+  document.getElementById('streak-card-flame').innerHTML = BUD_SVG;
   import { LEVEL_ORDER, LEVELS_META, CATEGORIES, CATEGORY_ORDER, getProgressId, loadLessons, pickReprise, localDay } from './js/lessons-meta.js?v=20261110';
 
 
@@ -1112,7 +1125,6 @@
     card.classList.add('visible');
     if (dayDone) {
       card.classList.add('streak-done');
-      document.getElementById('streak-card-flame').textContent = '✓';
       document.getElementById('streak-card-msg').textContent   = displayCount > 1
         ? displayCount + ' jours d\'affilée. Continuez comme ça.'
         : 'C\'est fait pour aujourd\'hui. À demain.';
@@ -1213,7 +1225,7 @@
       html += `<button class="streak-submit" id="streak-submit" onclick="window._streakSubmit()" disabled>Valider · Проверить</button>`;
     } else {
       const cnt = _profile?.daily_streak?.count || 1;
-      html += `<div class="streak-result">✓ Exercice complété · Упражнение выполнено<br><strong>🔥 ${cnt} jour${cnt>1?'s':''} de suite</strong><br><span style="font-size:13px;color:var(--ink-faint)">Revenez demain · Возвращайтесь завтра</span></div>`;
+      html += `<div class="streak-result">✓ Exercice complété · Упражнение выполнено<br><strong>${cnt} jour${cnt>1?'s':''} de suite</strong><br><span style="font-size:13px;color:var(--ink-faint)">Revenez demain · Возвращайтесь завтра</span></div>`;
     }
     html += `<button class="streak-close" onclick="toggleStreakPanel()">Fermer ×</button>`;
     inner.innerHTML = html;
@@ -1252,7 +1264,7 @@
     const inner = document.getElementById('streak-inner');
     const result = document.createElement('div');
     result.className = 'streak-result';
-    result.innerHTML = `${correct}/${total} — ${msg} · <strong>🔥 ${cnt} jour${cnt>1?'s':''}</strong><br><span style="font-size:13px;color:var(--ink-faint)">Revenez demain · Возвращайтесь завтра</span>`;
+    result.innerHTML = `${correct}/${total} — ${msg} · <strong>${cnt} jour${cnt>1?'s':''}</strong><br><span style="font-size:13px;color:var(--ink-faint)">Revenez demain · Возвращайтесь завтра</span>`;
     const close = inner.querySelector('.streak-close');
     if (close) inner.insertBefore(result, close); else inner.appendChild(result);
   };

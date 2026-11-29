@@ -11,6 +11,9 @@
 import { auth, db } from './firebase.js';
 import { doc, runTransaction, getDoc } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
+/* Le bourgeon : la série pousse comme l'arbre du site. Dessin naïf, contour décalé du remplissage. */
+export const BUD_SVG = '<svg class="bud" viewBox="0 0 32 36" aria-hidden="true"><g transform="rotate(-7 16 18)"><path d="M15.5 3C9 10.5 6.8 17 8.2 23.4c1.4 6.1 13.6 6.8 15.4.7 2-6.5-1.2-13.9-8.1-21.1z" fill="var(--orange,#eb8509)" opacity=".88"/></g><path d="M16.8 2.4c-6.1 7.4-8.4 14-7.1 20.2 1.2 5.3 12.8 6.1 14.6.4 1.9-6.1-.9-13.4-7.5-20.6z" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M15.3 26.6c.3-5.8.8-11.4 1.6-16.8M16 18.8l-3.4-3.1M16.5 14.2l2.9-2.7M16.2 22.4l3-2.4" stroke="var(--paper,#faf0e0)" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M15.6 28.4c-.3 1.6-.9 3-1.8 4.3" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none" opacity=".75"/></svg>';
+
 export const TOOL_LABELS = {
   daily:  { fr: 'Exercice du jour', ru: 'Упражнение дня' },
   express:{ fr: 'Exercice express', ru: 'Экспресс-упражнение' },
@@ -66,7 +69,7 @@ export async function recordActivity(tool) {
   }
 }
 
-/* ——— Badge 🔥 dans la barre de navigation ——— */
+/* ——— Badge (bourgeon) dans la barre de navigation ——— */
 let badge = null;
 function updateBadge(streak) {
   if (!badge) return;
@@ -85,8 +88,10 @@ function injectStyles() {
   const s = document.createElement('style');
   s.id = 'streak-css';
   s.textContent = `
-  .streak-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Golos Text',sans-serif;font-size:12px;font-weight:600;color:var(--orange,#eb8509);text-decoration:none;padding:3px 9px;border:1px solid currentColor;border-radius:999px;line-height:1.4;white-space:nowrap}
+  .streak-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Golos Text',sans-serif;font-size:12px;font-weight:600;color:var(--ink,#14100e);text-decoration:none;padding:3px 9px;border:1px solid currentColor;border-radius:999px;line-height:1.4;white-space:nowrap}
   .streak-badge--off{color:var(--ink-faint,#8a817a);filter:grayscale(1)}
+  .streak-badge .bud{width:12px;height:14px}
+  .streak-toast .bud{width:14px;height:16px;vertical-align:-2px;color:#faf0e0}
   .streak-badge--done{background:rgba(235,133,9,.1)}
   .streak-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:9999;background:var(--ink,#14100e);color:#fff;font-family:'Golos Text',sans-serif;font-size:14px;padding:12px 20px;box-shadow:0 8px 28px rgba(0,0,0,.25);transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center}
   .streak-toast.show{opacity:1;transform:translate(-50%,0)}
@@ -102,8 +107,8 @@ function toast(streak) {
   el.className = 'streak-toast';
   el.setAttribute('role', 'status');
   el.innerHTML = streak.firstToday
-    ? `🔥 ${n > 1 ? `Série maintenue : ${n} jours` : 'Série lancée : 1 jour'}<small>${n > 1 ? `Серия продолжается: ${n} дн.` : 'Серия начата: 1 день'}</small>`
-    : `🔥 ${n} jour${n > 1 ? 's' : ''} · déjà fait aujourd'hui<small>Сегодня уже засчитано</small>`;
+    ? `${BUD_SVG} ${n > 1 ? `Série maintenue : ${n} jours` : 'Série lancée : 1 jour'}<small>${n > 1 ? `Серия продолжается: ${n} дн.` : 'Серия начата: 1 день'}</small>`
+    : `${BUD_SVG} ${n} jour${n > 1 ? 's' : ''} · déjà fait aujourd'hui<small>Сегодня уже засчитано</small>`;
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
   setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 3200);
@@ -118,7 +123,7 @@ export function mountStreakBadge() {
   badge = document.createElement('a');
   badge.href = '/dashboard';
   badge.className = 'streak-badge streak-badge--off';
-  badge.innerHTML = '🔥 <b>0</b>';
+  badge.innerHTML = BUD_SVG + ' <b>0</b>';
   li.appendChild(badge);
   nav.appendChild(li);
   auth.authStateReady().then(async () => {
